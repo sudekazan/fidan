@@ -1,0 +1,40 @@
+# Fidan
+
+Flutter ile iOS odak / Pomodoro uygulaması: odaklandıkça ağaç büyür, seanslar orman olur. Önce yalnızca App Store (iPhone + iPad); Android kodu hazır kalır. Ana dil İngilizce, Türkçe ikinci dil.
+
+## Belge
+Tüm ürün kararları `docs/fidan-yapim-belgesi.md` içinde. Baştan okuma; işe göre ilgili başlığa `grep -n "^#"` ile bulup yalnızca o bölümü oku:
+- Ekranlar, akışlar, oyunlaştırma (coin, seri, seviye, rozet), istatistik: "1. Ürün ve tasarım gereksinimleri"
+- Paketler, klasör yapısı, veri modeli, sunucu API: "Teknik mimari ve veri modeli"
+- Aşamalar ve sıradaki iş: "Yapılacaklar listesi", "Kabul kriterleri"
+- Ağaç SVG'leri: EK A · animasyonlar: EK B · orman yerleşimi: EK C · ekran ölçüleri: EK D · İngilizce metinler: EK E
+
+Belgede olmayan bir şeyi icat etme, sor.
+
+## Kod düzeni
+- `lib/core/` tema (`theme/`), router, uygulama kökü · `lib/data/database/` drift tabloları · `lib/features/<özellik>/` · `lib/l10n/` ARB dosyaları
+- Material paketi bu Flutter sürümünde `package:material_ui/material_ui.dart`.
+- Renkler `context.colors` (FidanColors), metinler `context.l10n` üzerinden; koda renk kodu ve kullanıcı metni yazılmaz.
+- Zamanlayıcı saniye saymaz: `lib/features/timer/focus_timer.dart`, her hesap `bitiş − şimdi`.
+
+## Komutlar
+- Tablo değişince: `dart run build_runner build`
+- ARB değişince: `flutter gen-l10n`
+
+## Git
+- Her değişiklikten sonra commit at ve `git push` yap (Sude onayladı).
+
+## Son kararlar
+- 2026-12-20: Bundle ID `com.sudekazan.fidan`; en düşük iOS 16.0.
+- 2026-12-20: Riverpod elle yazılır (riverpod_generator yok); kod üretimi yalnızca drift için. Kimlikler için `uuid` paketi.
+- 2026-12-20: Nunito değişken yazı tipi `assets/fonts/` altında (OFL).
+- 2026-12-20: Ağaç türü kimlikleri: cam, zeytin, cinar, ihlamur, sedir, mese, kiraz, erguvan.
+- 2026-12-20: ARB'ye yalnızca belgede iki dili de yazan metinler girer; eksik çeviri uydurulmaz, sorulur.
+
+## Açık sorular (Sude'nin cevabı bekleniyor)
+- Ücretsiz arka plan sesi 1 mi, 2 mi (yağmur + orman)?
+- "+4 Pro ağaç türü" hangileri? Belgede tanımlı değil.
+- Rozet adı "Morning Bird" (EK D) mi, "Early Bird" (EK E) mi?
+- Geri dön bildirimi sabit "10 saniye" mi, seçilen tanınan süreye göre mi?
+- Başlangıç etiketleri İş ve Okuma'nın İngilizcesi (Ders = Study).
+- Uygulama engelleme Swift iskeleti: Family Controls yeteneği Apple Developer'da açık mı?
