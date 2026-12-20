@@ -43,7 +43,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get giveUpConfirm => 'Vazgeç ve kurusun';
 
   @override
-  String get leaveWarning => 'Ağacın kurumak üzere, 10 saniye içinde geri dön.';
+  String leaveWarning(int n) {
+    return 'Ağacın kurumak üzere, $n saniye içinde geri dön.';
+  }
 
   @override
   String get completeTitle => 'Ağacın ormanına eklendi!';
@@ -382,4 +384,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notNow => 'Şimdi değil';
+
+  @override
+  String get leaveWarningNow => 'Ağacın kurumak üzere, hemen geri dön.';
+
+  @override
+  String get notifPrimerTitle => 'Seans bitince haber verelim mi?';
+
+  @override
+  String get notifPrimerYes => 'Evet, haber ver';
 }

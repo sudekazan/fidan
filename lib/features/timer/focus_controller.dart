@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart' show immutable;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/notifications/notifications.dart';
+import '../../core/notifications/reminder_plan.dart';
 import '../../core/settings/settings.dart';
 import '../../data/database/app_database.dart';
 import '../../data/repositories/progress_repository.dart';
@@ -84,6 +86,7 @@ class FocusController extends Notifier<FocusState> {
   Clock get _now => ref.read(clockProvider);
   SessionRepository get _sessions => ref.read(sessionRepositoryProvider);
   AppSettings get _settings => ref.read(settingsProvider);
+  FocusNotifications get _notify => ref.read(focusNotificationsProvider);
   SharedPreferences get _prefs => ref.read(sharedPreferencesProvider);
 
   @override
@@ -147,6 +150,10 @@ class FocusController extends Notifier<FocusState> {
     await _clearBreak();
     await _savePause(null);
     await _clearLeave();
+    await _notify.cancelBreakDone();
+    if (planned != null) {
+      await _notify.scheduleFocusDone(session.startedAt.add(planned));
+    }
     state = state.copyWith(
       phase: FocusPhase.focusing,
       session: () => session,
@@ -190,6 +197,8 @@ class FocusController extends Notifier<FocusState> {
     await _prefs.setInt(_kCycle, 0);
     await _savePause(null);
     await _clearLeave();
+    await _notify.cancelFocusDone();
+    await _notify.cancelLeaveWarning();
     state = state.copyWith(
       phase: FocusPhase.withered,
       session: () => null,
@@ -208,6 +217,7 @@ class FocusController extends Notifier<FocusState> {
     }
     final paused = timer.pause(_now());
     await _savePause(paused);
+    await _notify.cancelFocusDone();
     state = state.copyWith(timer: () => paused);
   }
 
@@ -221,6 +231,8 @@ class FocusController extends Notifier<FocusState> {
     }
     final resumed = timer.resume(_now());
     await _savePause(resumed);
+    final end = resumed.endsAt(_now());
+    if (end != null) await _notify.scheduleFocusDone(end);
     state = state.copyWith(timer: () => resumed);
     await tick();
   }
@@ -235,6 +247,7 @@ class FocusController extends Notifier<FocusState> {
     await _prefs.setInt(_kBreakStart, timer.startedAt.millisecondsSinceEpoch);
     await _prefs.setInt(_kBreakSeconds, minutes * 60);
     await _prefs.setBool(_kBreakLong, state.isLongBreak);
+    await _notify.scheduleBreakDone(timer.endsAt(timer.startedAt)!);
     state = state.copyWith(
       phase: FocusPhase.onBreak,
       timer: () => timer,
@@ -245,6 +258,7 @@ class FocusController extends Notifier<FocusState> {
   /// "Molayı atla", "Molayı bitir" ya da kurumadan sonra odak ekranına dön.
   Future<void> backToIdle() async {
     await _clearBreak();
+    await _notify.cancelBreakDone();
     state = state.copyWith(
       phase: FocusPhase.idle,
       timer: () => null,
@@ -265,6 +279,7 @@ class FocusController extends Notifier<FocusState> {
     if (_prefs.getInt(_kLeftAt) != null) return false;
     await _prefs.setInt(_kLeftAt, _now().millisecondsSinceEpoch);
     await _prefs.setBool(_kLockedAway, false);
+    await _notify.showLeaveWarning(_settings.graceSeconds);
     return true;
   }
 
@@ -272,6 +287,7 @@ class FocusController extends Notifier<FocusState> {
   Future<void> onLocked() async {
     if (_prefs.getInt(_kLeftAt) == null) return;
     await _prefs.setBool(_kLockedAway, true);
+    await _notify.cancelLeaveWarning();
   }
 
   /// Kilit açıldı ama uygulama hâlâ arka planda: çıkış süresi yeniden başlar.
@@ -300,6 +316,7 @@ class FocusController extends Notifier<FocusState> {
     final leftAtMs = _prefs.getInt(_kLeftAt);
     final locked = _prefs.getBool(_kLockedAway) ?? false;
     await _clearLeave();
+    if (leftAtMs != null) await _notify.cancelLeaveWarning();
     final timer = state.timer;
     if (state.phase != FocusPhase.focusing || timer == null) return;
     if (leftAtMs != null && !locked) {
@@ -339,6 +356,9 @@ class FocusController extends Notifier<FocusState> {
     await _prefs.setInt(_kCycle, nextPosition);
     await _savePause(null);
     await _clearLeave();
+    await _notify.cancelFocusDone();
+    await _notify.cancelLeaveWarning();
+    await ref.read(reminderServiceProvider).refresh();
     state = state.copyWith(
       phase: FocusPhase.completed,
       session: () => null,

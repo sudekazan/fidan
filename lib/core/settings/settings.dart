@@ -30,6 +30,9 @@ class AppSettings {
     this.stopwatchMode = false,
     this.tagId,
     this.speciesId = 'cam',
+    this.dailyReminder = false,
+    this.dailyReminderMinutes,
+    this.streakReminder = true,
   });
 
   /// Odak süresi (5–120 dk).
@@ -67,6 +70,15 @@ class AppSettings {
   /// Son seçilen ağaç ya da [randomSpecies].
   final String speciesId;
 
+  /// Günlük hatırlatma (varsayılan kapalı).
+  final bool dailyReminder;
+
+  /// Günlük hatırlatma saati, gece yarısından itibaren dakika. Boşsa seçilmedi.
+  final int? dailyReminderMinutes;
+
+  /// Seri hatırlatması (saat 20:00, varsayılan açık).
+  final bool streakReminder;
+
   AppSettings copyWith({
     int? focusMinutes,
     int? shortBreakMinutes,
@@ -83,6 +95,9 @@ class AppSettings {
     bool? stopwatchMode,
     String? Function()? tagId,
     String? speciesId,
+    bool? dailyReminder,
+    int? Function()? dailyReminderMinutes,
+    bool? streakReminder,
   }) {
     return AppSettings(
       focusMinutes: focusMinutes ?? this.focusMinutes,
@@ -100,6 +115,11 @@ class AppSettings {
       stopwatchMode: stopwatchMode ?? this.stopwatchMode,
       tagId: tagId != null ? tagId() : this.tagId,
       speciesId: speciesId ?? this.speciesId,
+      dailyReminder: dailyReminder ?? this.dailyReminder,
+      dailyReminderMinutes: dailyReminderMinutes != null
+          ? dailyReminderMinutes()
+          : this.dailyReminderMinutes,
+      streakReminder: streakReminder ?? this.streakReminder,
     );
   }
 }
@@ -127,6 +147,9 @@ class SettingsController extends Notifier<AppSettings> {
       stopwatchMode: p.getBool('stopwatchMode') ?? d.stopwatchMode,
       tagId: p.getString('tagId'),
       speciesId: p.getString('speciesId') ?? d.speciesId,
+      dailyReminder: p.getBool('dailyReminder') ?? d.dailyReminder,
+      dailyReminderMinutes: p.getInt('dailyReminderMinutes'),
+      streakReminder: p.getBool('streakReminder') ?? d.streakReminder,
     );
   }
 
@@ -152,6 +175,11 @@ class SettingsController extends Notifier<AppSettings> {
           ? _p.remove('tagId')
           : _p.setString('tagId', next.tagId!),
       _p.setString('speciesId', next.speciesId),
+      _p.setBool('dailyReminder', next.dailyReminder),
+      next.dailyReminderMinutes == null
+          ? _p.remove('dailyReminderMinutes')
+          : _p.setInt('dailyReminderMinutes', next.dailyReminderMinutes!),
+      _p.setBool('streakReminder', next.streakReminder),
     ]);
   }
 }

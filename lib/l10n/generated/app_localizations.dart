@@ -164,8 +164,8 @@ abstract class AppLocalizations {
   /// Uygulamadan çıkınca giden bildirim
   ///
   /// In en, this message translates to:
-  /// **'Your tree is about to wither — come back within 10 seconds.'**
-  String get leaveWarning;
+  /// **'Your tree is about to wither — come back within {n} seconds.'**
+  String leaveWarning(int n);
 
   /// Seans tamamlandı başlığı
   ///
@@ -748,6 +748,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not now'**
   String get notNow;
+
+  /// Geri dön bildirimi (tanınan süre 0)
+  ///
+  /// In en, this message translates to:
+  /// **'Your tree is about to wither — come back now.'**
+  String get leaveWarningNow;
+
+  /// Bildirim izni açıklaması
+  ///
+  /// In en, this message translates to:
+  /// **'Want us to let you know when a session ends?'**
+  String get notifPrimerTitle;
+
+  /// Bildirim izni: evet
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, notify me'**
+  String get notifPrimerYes;
 }
 
 class _AppLocalizationsDelegate

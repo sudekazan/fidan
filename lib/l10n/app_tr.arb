@@ -11,7 +11,7 @@
   "giveUpTitle": "Ağacın kuruyacak. Emin misin?",
   "giveUpKeep": "Devam et",
   "giveUpConfirm": "Vazgeç ve kurusun",
-  "leaveWarning": "Ağacın kurumak üzere, 10 saniye içinde geri dön.",
+  "leaveWarning": "Ağacın kurumak üzere, {n} saniye içinde geri dön.",
   "completeTitle": "Ağacın ormanına eklendi!",
   "withered": "Bu sefer olmadı. Bir sonraki ağaç seni bekliyor.",
   "streakLost": "Yeni bir seri başlatmak için en iyi gün bugün.",
@@ -108,5 +108,8 @@
   "endBreak": "Molayı bitir",
   "startNextFocus": "Sonraki odağa başla",
   "comingSoon": "Bu ekran yakında gelecek.",
-  "notNow": "Şimdi değil"
+  "notNow": "Şimdi değil",
+  "leaveWarningNow": "Ağacın kurumak üzere, hemen geri dön.",
+  "notifPrimerTitle": "Seans bitince haber verelim mi?",
+  "notifPrimerYes": "Evet, haber ver"
 }

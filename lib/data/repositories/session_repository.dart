@@ -80,6 +80,21 @@ class SessionRepository {
   /// Verilen aralıkta başlayan tamamlanmış seansların toplam odak süresi.
   /// Gece yarısını geçen seans başladığı güne yazılır; kuruyanlar sayılmaz.
   Stream<Duration> watchFocusBetween(DateTime from, DateTime to) {
+    final (q, sum) = _focusQuery(from, to);
+    return q.watchSingle().map((r) => Duration(seconds: r.read(sum) ?? 0));
+  }
+
+  /// Aynı toplamın tek seferlik okuması.
+  Future<Duration> focusBetween(DateTime from, DateTime to) async {
+    final (q, sum) = _focusQuery(from, to);
+    final r = await q.getSingle();
+    return Duration(seconds: r.read(sum) ?? 0);
+  }
+
+  (JoinedSelectStatement<HasResultSet, dynamic>, Expression<int>) _focusQuery(
+    DateTime from,
+    DateTime to,
+  ) {
     final sum = _db.sessions.actualSeconds.sum();
     final q = _db.selectOnly(_db.sessions)
       ..addColumns([sum])
@@ -89,7 +104,7 @@ class SessionRepository {
             _db.sessions.startedAt.isBiggerOrEqualValue(from) &
             _db.sessions.startedAt.isSmallerThanValue(to),
       );
-    return q.watchSingle().map((r) => Duration(seconds: r.read(sum) ?? 0));
+    return (q, sum);
   }
 
   /// Hiç bitmiş seans var mı? (Boş durum metni için.)

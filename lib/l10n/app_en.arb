@@ -44,9 +44,14 @@
   "@giveUpConfirm": {
     "description": "Vazgeç onayı: kurusun"
   },
-  "leaveWarning": "Your tree is about to wither — come back within 10 seconds.",
+  "leaveWarning": "Your tree is about to wither — come back within {n} seconds.",
   "@leaveWarning": {
-    "description": "Uygulamadan çıkınca giden bildirim"
+    "description": "Uygulamadan çıkınca giden bildirim",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   },
   "completeTitle": "Your tree was planted!",
   "@completeTitle": {
@@ -566,5 +571,17 @@
   "notNow": "Not now",
   "@notNow": {
     "description": "Kapatma butonu"
+  },
+  "leaveWarningNow": "Your tree is about to wither — come back now.",
+  "@leaveWarningNow": {
+    "description": "Geri dön bildirimi (tanınan süre 0)"
+  },
+  "notifPrimerTitle": "Want us to let you know when a session ends?",
+  "@notifPrimerTitle": {
+    "description": "Bildirim izni açıklaması"
+  },
+  "notifPrimerYes": "Yes, notify me",
+  "@notifPrimerYes": {
+    "description": "Bildirim izni: evet"
   }
 }

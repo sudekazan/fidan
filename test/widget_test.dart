@@ -1,11 +1,14 @@
 import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart' show SizedBox;
 import 'package:fidan/core/app.dart';
+import 'package:fidan/core/notifications/notifications.dart';
 import 'package:fidan/core/settings/settings.dart';
 import 'package:fidan/data/database/app_database.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'helpers/fake_notifications.dart';
 
 void main() {
   testWidgets('Uygulama Odak ekranında açılır', (tester) async {
@@ -18,6 +21,7 @@ void main() {
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
           appDatabaseProvider.overrideWithValue(db),
+          focusNotificationsProvider.overrideWithValue(FakeNotifications()),
         ],
         child: const FidanApp(),
       ),

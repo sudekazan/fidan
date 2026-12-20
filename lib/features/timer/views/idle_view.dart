@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/format.dart';
+import '../../../core/notifications/notifications.dart';
 import '../../../core/rules/game_rules.dart';
 import '../../../core/settings/settings.dart';
 import '../../../core/theme/app_colors.dart';
@@ -59,6 +60,7 @@ class IdleView extends ConsumerWidget {
     void set(AppSettings next) => settingsCtrl.update(next);
 
     Future<void> start() async {
+      await _askNotificationsOnce(context, ref);
       if (settings.haptics) HapticFeedback.lightImpact();
       await ref.read(focusControllerProvider.notifier).start();
     }
@@ -276,4 +278,33 @@ class _GoalBar extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Bildirim izni ilk seans başlarken bir kez istenir: önce uygulamanın kendi
+/// açıklaması, kullanıcı "Evet" derse sistem penceresi.
+Future<void> _askNotificationsOnce(BuildContext context, WidgetRef ref) async {
+  const key = 'notifPrimerShown';
+  final prefs = ref.read(sharedPreferencesProvider);
+  if (prefs.getBool(key) ?? false) return;
+  await prefs.setBool(key, true);
+  if (!context.mounted) return;
+  final l10n = context.l10n;
+  final yes = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(l10n.notifPrimerTitle),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: Text(l10n.notNow),
+        ),
+        FilledButton(
+          style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+          onPressed: () => Navigator.pop(context, true),
+          child: Text(l10n.notifPrimerYes),
+        ),
+      ],
+    ),
+  );
+  if (yes == true) await LocalFocusNotifications.requestPermission();
 }

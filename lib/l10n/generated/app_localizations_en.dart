@@ -43,8 +43,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get giveUpConfirm => 'Give up and let it wither';
 
   @override
-  String get leaveWarning =>
-      'Your tree is about to wither — come back within 10 seconds.';
+  String leaveWarning(int n) {
+    return 'Your tree is about to wither — come back within $n seconds.';
+  }
 
   @override
   String get completeTitle => 'Your tree was planted!';
@@ -382,4 +383,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notNow => 'Not now';
+
+  @override
+  String get leaveWarningNow => 'Your tree is about to wither — come back now.';
+
+  @override
+  String get notifPrimerTitle => 'Want us to let you know when a session ends?';
+
+  @override
+  String get notifPrimerYes => 'Yes, notify me';
 }

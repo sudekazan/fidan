@@ -1,4 +1,5 @@
 import 'package:drift/native.dart';
+import 'package:fidan/core/notifications/notifications.dart';
 import 'package:fidan/core/settings/settings.dart';
 import 'package:fidan/data/database/app_database.dart';
 import 'package:fidan/features/timer/focus_controller.dart';
@@ -7,8 +8,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helpers/fake_notifications.dart';
+
 void main() {
   late DateTime now;
+  late FakeNotifications notes;
   late AppDatabase db;
   late SharedPreferences prefs;
 
@@ -22,6 +26,7 @@ void main() {
         sharedPreferencesProvider.overrideWithValue(prefs),
         appDatabaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(() => now),
+        focusNotificationsProvider.overrideWithValue(notes),
       ],
     );
     addTearDown(c.dispose);
@@ -29,6 +34,7 @@ void main() {
   }
 
   setUp(() {
+    notes = FakeNotifications();
     now = DateTime(2026, 12, 21, 10);
     db = AppDatabase(NativeDatabase.memory());
   });
@@ -137,6 +143,7 @@ void main() {
         sharedPreferencesProvider.overrideWithValue(prefs),
         appDatabaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(() => now),
+        focusNotificationsProvider.overrideWithValue(notes),
       ],
     );
     addTearDown(c2.dispose);
@@ -156,6 +163,7 @@ void main() {
         sharedPreferencesProvider.overrideWithValue(prefs),
         appDatabaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(() => now),
+        focusNotificationsProvider.overrideWithValue(notes),
       ],
     );
     addTearDown(c2.dispose);
@@ -177,6 +185,7 @@ void main() {
         sharedPreferencesProvider.overrideWithValue(prefs),
         appDatabaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(() => now),
+        focusNotificationsProvider.overrideWithValue(notes),
       ],
     );
     addTearDown(c2.dispose);
@@ -298,6 +307,7 @@ void main() {
           sharedPreferencesProvider.overrideWithValue(prefs),
           appDatabaseProvider.overrideWithValue(db),
           clockProvider.overrideWithValue(() => now),
+          focusNotificationsProvider.overrideWithValue(notes),
         ],
       );
       addTearDown(c2.dispose);
@@ -314,5 +324,63 @@ void main() {
       await ctrl(c).startBreak();
       expect(await ctrl(c).onAppHidden(), isFalse);
     });
+  });
+
+  group('Bildirimler', () {
+    test(
+      'başlayınca bitiş bildirimi planlanır, vazgeçince iptal edilir',
+      () async {
+        final c = await make();
+        await ctrl(c).start();
+        expect(notes.focusDoneAt, DateTime(2026, 12, 21, 10, 25));
+        await ctrl(c).wither(WitherReason.gaveUp);
+        expect(notes.focusDoneAt, isNull);
+      },
+    );
+
+    test('aramada bitiş bildirimi kayar', () async {
+      final c = await make();
+      await ctrl(c).start();
+      now = now.add(const Duration(minutes: 5));
+      await ctrl(c).onCallStarted();
+      expect(notes.focusDoneAt, isNull);
+      now = now.add(const Duration(minutes: 3));
+      await ctrl(c).onCallEnded(inForeground: true);
+      expect(notes.focusDoneAt, DateTime(2026, 12, 21, 10, 28));
+    });
+
+    test(
+      'çıkışta geri dön uyarısı seçilen süreyle gider, kilitte iptal edilir',
+      () async {
+        final c = await make(values: {'graceSeconds': 30});
+        await ctrl(c).start();
+        await ctrl(c).onAppHidden();
+        expect(notes.calls, contains('leave:30'));
+        notes.calls.clear();
+        await ctrl(c).onLocked();
+        expect(notes.calls, ['cancelLeave']);
+      },
+    );
+
+    test('kronometrede bitiş bildirimi yok', () async {
+      final c = await make(values: {'stopwatchMode': true});
+      await ctrl(c).start();
+      expect(notes.calls, isNot(contains('focusDone')));
+    });
+
+    test(
+      'tamamlanınca hatırlatmalar yeniden planlanır, mola bildirimi kurulur',
+      () async {
+        final c = await make();
+        await ctrl(c).start();
+        now = now.add(const Duration(minutes: 25));
+        await ctrl(c).tick();
+        expect(notes.calls.any((e) => e.startsWith('reminders:')), isTrue);
+        await ctrl(c).startBreak();
+        expect(notes.calls.last, 'breakDone');
+        await ctrl(c).backToIdle();
+        expect(notes.calls.last, 'cancelBreakDone');
+      },
+    );
   });
 }

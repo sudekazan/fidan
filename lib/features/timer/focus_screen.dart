@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/notifications/reminder_plan.dart';
 import '../../core/settings/settings.dart';
 import '../../data/repositories/tag_repository.dart';
 import '../../l10n/l10n.dart';
@@ -40,6 +41,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
           .update(settings.copyWith(tagId: () => firstTag));
     }
     await ref.read(focusControllerProvider.notifier).restore();
+    await ref.read(reminderServiceProvider).refresh();
   }
 
   @override
