@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/rules/game_rules.dart';
 import 'tables.dart';
 
 export 'tables.dart';
@@ -12,16 +13,7 @@ part 'app_database.g.dart';
 const starterSpeciesId = 'cam';
 
 /// 8 ağaç türünün kimlikleri (fiyat sırasıyla).
-const speciesIds = [
-  'cam',
-  'zeytin',
-  'cinar',
-  'ihlamur',
-  'sedir',
-  'mese',
-  'kiraz',
-  'erguvan',
-];
+final speciesIds = [for (final s in speciesCatalog) s.id];
 
 @DriftDatabase(
   tables: [

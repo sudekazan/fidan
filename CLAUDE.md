@@ -30,12 +30,15 @@ Belgede olmayan bir şeyi icat etme, sor.
 - 2026-12-20: Nunito değişken yazı tipi `assets/fonts/` altında (OFL).
 - 2026-12-20: Ağaç türü kimlikleri: cam, zeytin, cinar, ihlamur, sedir, mese, kiraz, erguvan.
 - 2026-12-20: Yapım belgesi herkese açık repoya konmaz; `.gitignore`'da, yalnızca yerelde.
-- 2026-12-20: ARB'ye yalnızca belgede iki dili de yazan metinler girer; eksik çeviri uydurulmaz, sorulur.
+- 2026-12-20: Belgede tek dili olan metinlerin eksik dilini Claude yazar; her aşama sonunda yeni metinlerin listesi Sude'ye gösterilir.
+- 2026-12-20: Başlangıç etiketleri: Study/Ders, Work/İş, Reading/Okuma.
+- 2026-12-20: Rozet adı Early Bird (Erkenci).
+- 2026-12-20: Geri dön bildirimi seçilen tanınan süreyi yazar (0 sn için ayrı metin).
+- 2026-12-20: Erkenci/Gece Kuşu seansın bitiş saatine bakar: 04:00–08:59 Erkenci, 22:00–03:59 Gece Kuşu.
+- 2026-12-20: Kronometrede 10 dk altı seans XP verir, coin vermez. Kuruyan seans XP ve coin vermez.
+- 2026-12-20: Seri koruyucu yalnızca 1 kaçırılan günü kurtarır; 2+ gün kaçınca seri bozulur.
 
 ## Açık sorular (Sude'nin cevabı bekleniyor)
 - Ücretsiz arka plan sesi 1 mi, 2 mi (yağmur + orman)?
 - "+4 Pro ağaç türü" hangileri? Belgede tanımlı değil.
-- Rozet adı "Morning Bird" (EK D) mi, "Early Bird" (EK E) mi?
-- Geri dön bildirimi sabit "10 saniye" mi, seçilen tanınan süreye göre mi?
-- Başlangıç etiketleri İş ve Okuma'nın İngilizcesi (Ders = Study).
 - Uygulama engelleme Swift iskeleti: Family Controls yeteneği Apple Developer'da açık mı?
