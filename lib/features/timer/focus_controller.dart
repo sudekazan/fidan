@@ -1,0 +1,308 @@
+import 'dart:math';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart' show immutable;
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../core/settings/settings.dart';
+import '../../data/database/app_database.dart';
+import '../../data/repositories/progress_repository.dart';
+import '../../data/repositories/session_repository.dart';
+import 'focus_timer.dart';
+
+enum FocusPhase { idle, focusing, completed, withered, onBreak }
+
+/// Ağacın neden kuruduğu (kullanıcıya nedeni söylemek için).
+enum WitherReason { gaveUp, leftApp }
+
+@immutable
+class FocusState {
+  const FocusState({
+    this.phase = FocusPhase.idle,
+    this.session,
+    this.timer,
+    this.result,
+    this.witherReason,
+    this.cyclePosition = 0,
+    this.isLongBreak = false,
+  });
+
+  final FocusPhase phase;
+
+  /// Odak sırasında veritabanındaki seans.
+  final Session? session;
+
+  /// Odak ya da mola zamanlayıcısı.
+  final FocusTimer? timer;
+
+  /// Biten seansın sonucu (tamamlandı/kurudu ekranı için).
+  final SessionResult? result;
+  final WitherReason? witherReason;
+
+  /// Pomodoro döngüsünde sıradaki (ya da süren) odağın sırası, 0'dan başlar.
+  final int cyclePosition;
+  final bool isLongBreak;
+
+  bool get isStopwatch => timer?.isStopwatch ?? false;
+
+  FocusState copyWith({
+    FocusPhase? phase,
+    Session? Function()? session,
+    FocusTimer? Function()? timer,
+    SessionResult? Function()? result,
+    WitherReason? Function()? witherReason,
+    int? cyclePosition,
+    bool? isLongBreak,
+  }) {
+    return FocusState(
+      phase: phase ?? this.phase,
+      session: session != null ? session() : this.session,
+      timer: timer != null ? timer() : this.timer,
+      result: result != null ? result() : this.result,
+      witherReason: witherReason != null ? witherReason() : this.witherReason,
+      cyclePosition: cyclePosition ?? this.cyclePosition,
+      isLongBreak: isLongBreak ?? this.isLongBreak,
+    );
+  }
+}
+
+/// Odak akışı: boşta → odak → tamamlandı → mola → boşta.
+/// Süre her zaman zaman damgasıyla hesaplanır; durum veritabanına ve
+/// cihaz ayarlarına yazılır, uygulama kapanıp açılınca geri yüklenir.
+class FocusController extends Notifier<FocusState> {
+  static const _kCycle = 'focus.cyclePosition';
+  static const _kPausedTotal = 'focus.pausedTotalMs';
+  static const _kPausedAt = 'focus.pausedAtMs';
+  static const _kBreakStart = 'focus.breakStartMs';
+  static const _kBreakSeconds = 'focus.breakSeconds';
+  static const _kBreakLong = 'focus.breakLong';
+
+  final _random = Random();
+
+  Clock get _now => ref.read(clockProvider);
+  SessionRepository get _sessions => ref.read(sessionRepositoryProvider);
+  AppSettings get _settings => ref.read(settingsProvider);
+  SharedPreferences get _prefs => ref.read(sharedPreferencesProvider);
+
+  @override
+  FocusState build() {
+    final prefs = ref.read(sharedPreferencesProvider);
+    return FocusState(cyclePosition: prefs.getInt(_kCycle) ?? 0);
+  }
+
+  /// Uygulama açılınca yarım kalan seansı ya da molayı geri yükler.
+  Future<void> restore() async {
+    final running = await _sessions.running();
+    if (running != null) {
+      final pausedAtMs = _prefs.getInt(_kPausedAt);
+      final timer = FocusTimer(
+        startedAt: running.startedAt,
+        plannedDuration: running.plannedSeconds == null
+            ? null
+            : Duration(seconds: running.plannedSeconds!),
+        pausedTotal: Duration(milliseconds: _prefs.getInt(_kPausedTotal) ?? 0),
+        pausedAt: pausedAtMs == null
+            ? null
+            : DateTime.fromMillisecondsSinceEpoch(pausedAtMs),
+      );
+      state = state.copyWith(
+        phase: FocusPhase.focusing,
+        session: () => running,
+        timer: () => timer,
+      );
+      await tick();
+      return;
+    }
+    final breakStart = _prefs.getInt(_kBreakStart);
+    if (breakStart != null) {
+      state = state.copyWith(
+        phase: FocusPhase.onBreak,
+        isLongBreak: _prefs.getBool(_kBreakLong) ?? false,
+        timer: () => FocusTimer(
+          startedAt: DateTime.fromMillisecondsSinceEpoch(breakStart),
+          plannedDuration: Duration(
+            seconds: _prefs.getInt(_kBreakSeconds) ?? 0,
+          ),
+        ),
+      );
+    }
+  }
+
+  /// Odak seansını başlatır.
+  Future<void> start() async {
+    if (state.phase == FocusPhase.focusing) return;
+    final s = _settings;
+    final speciesId = await _resolveSpecies(s.speciesId);
+    final planned = s.stopwatchMode ? null : Duration(minutes: s.focusMinutes);
+    final session = await _sessions.start(
+      mode: s.stopwatchMode ? SessionMode.stopwatch : SessionMode.pomodoro,
+      speciesId: speciesId,
+      plannedSeconds: planned?.inSeconds,
+      tagId: s.tagId,
+      cycleIndex: state.cyclePosition,
+    );
+    await _clearBreak();
+    await _savePause(null);
+    state = state.copyWith(
+      phase: FocusPhase.focusing,
+      session: () => session,
+      timer: () =>
+          FocusTimer(startedAt: session.startedAt, plannedDuration: planned),
+      result: () => null,
+      witherReason: () => null,
+    );
+  }
+
+  /// Ekran her saniye çağırır: süre dolduysa seansı tamamlar.
+  Future<void> tick() async {
+    final timer = state.timer;
+    if (state.phase != FocusPhase.focusing || timer == null) return;
+    if (!timer.isStopwatch && timer.isFinished(_now())) {
+      await _complete();
+    }
+  }
+
+  /// Kronometrede "Bitir".
+  Future<void> finishStopwatch() async {
+    if (state.phase == FocusPhase.focusing && state.isStopwatch) {
+      await _complete();
+    }
+  }
+
+  /// Vazgeçme onaylandı ya da uygulamadan çıkış süresi aşıldı.
+  Future<void> wither(WitherReason reason) async {
+    final session = state.session;
+    final timer = state.timer;
+    if (state.phase != FocusPhase.focusing ||
+        session == null ||
+        timer == null) {
+      return;
+    }
+    final result = await _sessions.wither(
+      session.id,
+      focused: timer.elapsed(_now()),
+    );
+    // Kesinti döngüyü sıfırlar.
+    await _prefs.setInt(_kCycle, 0);
+    await _savePause(null);
+    state = state.copyWith(
+      phase: FocusPhase.withered,
+      session: () => null,
+      timer: () => null,
+      result: () => result,
+      witherReason: () => reason,
+      cyclePosition: 0,
+    );
+  }
+
+  /// Telefon araması başladı: sayaç durur.
+  Future<void> pause() async {
+    final timer = state.timer;
+    if (state.phase != FocusPhase.focusing || timer == null || timer.isPaused) {
+      return;
+    }
+    final paused = timer.pause(_now());
+    await _savePause(paused);
+    state = state.copyWith(timer: () => paused);
+  }
+
+  /// Arama bitti: kaldığı yerden devam eder.
+  Future<void> resume() async {
+    final timer = state.timer;
+    if (state.phase != FocusPhase.focusing ||
+        timer == null ||
+        !timer.isPaused) {
+      return;
+    }
+    final resumed = timer.resume(_now());
+    await _savePause(resumed);
+    state = state.copyWith(timer: () => resumed);
+    await tick();
+  }
+
+  /// "Molaya başla".
+  Future<void> startBreak() async {
+    final s = _settings;
+    final minutes = state.isLongBreak
+        ? s.longBreakMinutes
+        : s.shortBreakMinutes;
+    final timer = FocusTimer.start(_now(), planned: Duration(minutes: minutes));
+    await _prefs.setInt(_kBreakStart, timer.startedAt.millisecondsSinceEpoch);
+    await _prefs.setInt(_kBreakSeconds, minutes * 60);
+    await _prefs.setBool(_kBreakLong, state.isLongBreak);
+    state = state.copyWith(
+      phase: FocusPhase.onBreak,
+      timer: () => timer,
+      result: () => null,
+    );
+  }
+
+  /// "Molayı atla", "Molayı bitir" ya da kurumadan sonra odak ekranına dön.
+  Future<void> backToIdle() async {
+    await _clearBreak();
+    state = state.copyWith(
+      phase: FocusPhase.idle,
+      timer: () => null,
+      result: () => null,
+      witherReason: () => null,
+    );
+  }
+
+  Future<void> _complete() async {
+    final session = state.session!;
+    final timer = state.timer!;
+    final focused = timer.elapsed(_now());
+    final every = _settings.longBreakEvery;
+    final isPomodoro = !timer.isStopwatch;
+    final position = state.cyclePosition;
+    final completesCycle = isPomodoro && position + 1 >= every;
+
+    final result = await _sessions.complete(
+      session.id,
+      focused: focused,
+      completesCycle: completesCycle,
+    );
+    final nextPosition = isPomodoro ? (position + 1) % every : position;
+    await _prefs.setInt(_kCycle, nextPosition);
+    await _savePause(null);
+    state = state.copyWith(
+      phase: FocusPhase.completed,
+      session: () => null,
+      timer: () => null,
+      result: () => result,
+      cyclePosition: nextPosition,
+      isLongBreak: completesCycle,
+    );
+  }
+
+  Future<String> _resolveSpecies(String choice) async {
+    if (choice != randomSpecies) return choice;
+    final all = await ref.read(progressRepositoryProvider).watchSpecies().first;
+    final unlocked = all.where((s) => s.isUnlocked).toList();
+    return unlocked[_random.nextInt(unlocked.length)].id;
+  }
+
+  Future<void> _savePause(FocusTimer? t) async {
+    if (t == null) {
+      await _prefs.remove(_kPausedTotal);
+      await _prefs.remove(_kPausedAt);
+      return;
+    }
+    await _prefs.setInt(_kPausedTotal, t.pausedTotal.inMilliseconds);
+    if (t.pausedAt == null) {
+      await _prefs.remove(_kPausedAt);
+    } else {
+      await _prefs.setInt(_kPausedAt, t.pausedAt!.millisecondsSinceEpoch);
+    }
+  }
+
+  Future<void> _clearBreak() async {
+    await _prefs.remove(_kBreakStart);
+    await _prefs.remove(_kBreakSeconds);
+    await _prefs.remove(_kBreakLong);
+  }
+}
+
+final focusControllerProvider = NotifierProvider<FocusController, FocusState>(
+  FocusController.new,
+);
