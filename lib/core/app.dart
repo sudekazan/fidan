@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/l10n.dart';
+import 'motion.dart';
 import 'router.dart';
 import 'settings/settings.dart';
 import 'theme/app_theme.dart';
@@ -37,6 +38,7 @@ class _FidanAppState extends ConsumerState<FidanApp> {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: _router,
+      builder: (context, child) => MotionGate(child: child!),
     );
   }
 }

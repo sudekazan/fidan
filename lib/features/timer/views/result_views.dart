@@ -10,6 +10,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../l10n/l10n.dart';
+import '../../forest/leaf_burst.dart';
 import '../../forest/tree_view.dart';
 import '../../profile/names.dart';
 import '../focus_controller.dart';
@@ -115,10 +116,14 @@ class _CompletedViewState extends ConsumerState<CompletedView> {
                     shape: BoxShape.circle,
                   ),
                   alignment: Alignment.center,
-                  child: TreeView(
-                    speciesId: result.session.speciesId,
-                    stage: TreeStage.mature,
-                    size: 170,
+                  child: LeafBurst(
+                    leafColor: c.primary,
+                    coinColor: c.coin,
+                    child: TreeView(
+                      speciesId: result.session.speciesId,
+                      stage: TreeStage.mature,
+                      size: 170,
+                    ),
                   ),
                 ),
               ),
@@ -126,10 +131,12 @@ class _CompletedViewState extends ConsumerState<CompletedView> {
             Row(
               children: [
                 Expanded(
-                  child: _StatCard(
-                    icon: Icons.circle,
-                    iconColor: c.coin,
-                    text: l10n.coinsEarned(result.coins),
+                  child: Pop(
+                    child: _StatCard(
+                      icon: Icons.circle,
+                      iconColor: c.coin,
+                      text: l10n.coinsEarned(result.coins),
+                    ),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.cardGap),
@@ -277,6 +284,7 @@ class WitheredView extends ConsumerWidget {
               speciesId: state.result!.session.speciesId,
               stage: TreeStage.young,
               withered: true,
+              animateWither: true,
               size: 170,
             ),
           ),

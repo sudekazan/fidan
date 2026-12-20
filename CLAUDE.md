@@ -20,6 +20,7 @@ Belgede olmayan bir şeyi icat etme, sor.
 ## Komutlar
 - Tablo değişince: `dart run build_runner build`
 - ARB değişince: `flutter gen-l10n`
+- Belgedeki SVG'ler değişince: `python3 tool/gen_art.py docs/fidan-yapim-belgesi.md && dart format lib/features/forest/art`
 
 ## Git
 - Her değişiklikten sonra commit at ve `git push` yap (Sude onayladı).
@@ -40,6 +41,7 @@ Belgede olmayan bir şeyi icat etme, sor.
 - 2026-12-20: Varsayılanlar: odak 25, kısa mola 5, uzun mola 15 dk, uzun mola her 4 odakta; molayı ve sonraki odağı otomatik başlat açık; ekranı açık tut açık; tanınan süre 10 sn.
 - 2026-12-20: Kronometrede "Bitir" butonu var (Claude seçti): 10 dk+ ise ağaç dikilir, altıysa yalnızca istatistik. Vazgeç kurutur.
 - 2026-12-20: "Özel" süre: 5 dk adımlı tekerlek (5–120).
+- 2026-12-20: Ağaçlar ve canlılar CustomPainter ile çizilir (flutter_svg/flutter_animate yok); EK A SVG'leri `tool/gen_art.py` ile Dart'a çevrilir, tüm animasyonlar EK B'ye göre.
 
 ## Açık sorular (Sude'nin cevabı bekleniyor)
 - Ücretsiz arka plan sesi 1 mi, 2 mi (yağmur + orman)?
