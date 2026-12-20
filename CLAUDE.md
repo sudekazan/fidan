@@ -3,7 +3,7 @@
 Flutter ile iOS odak / Pomodoro uygulaması: odaklandıkça ağaç büyür, seanslar orman olur. Önce yalnızca App Store (iPhone + iPad); Android kodu hazır kalır. Ana dil İngilizce, Türkçe ikinci dil.
 
 ## Belge
-Tüm ürün kararları `docs/fidan-yapim-belgesi.md` içinde. Baştan okuma; işe göre ilgili başlığa `grep -n "^#"` ile bulup yalnızca o bölümü oku:
+Tüm ürün kararları `docs/fidan-yapim-belgesi.md` içinde. Belge yalnızca yerelde durur, git'e eklenmez (repo herkese açık). Baştan okuma; işe göre ilgili başlığa `grep -n "^#"` ile bulup yalnızca o bölümü oku:
 - Ekranlar, akışlar, oyunlaştırma (coin, seri, seviye, rozet), istatistik: "1. Ürün ve tasarım gereksinimleri"
 - Paketler, klasör yapısı, veri modeli, sunucu API: "Teknik mimari ve veri modeli"
 - Aşamalar ve sıradaki iş: "Yapılacaklar listesi", "Kabul kriterleri"
@@ -29,6 +29,7 @@ Belgede olmayan bir şeyi icat etme, sor.
 - 2026-12-20: Riverpod elle yazılır (riverpod_generator yok); kod üretimi yalnızca drift için. Kimlikler için `uuid` paketi.
 - 2026-12-20: Nunito değişken yazı tipi `assets/fonts/` altında (OFL).
 - 2026-12-20: Ağaç türü kimlikleri: cam, zeytin, cinar, ihlamur, sedir, mese, kiraz, erguvan.
+- 2026-12-20: Yapım belgesi herkese açık repoya konmaz; `.gitignore`'da, yalnızca yerelde.
 - 2026-12-20: ARB'ye yalnızca belgede iki dili de yazan metinler girer; eksik çeviri uydurulmaz, sorulur.
 
 ## Açık sorular (Sude'nin cevabı bekleniyor)
