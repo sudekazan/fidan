@@ -553,4 +553,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stageMature => 'grown tree';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingStart => 'Plant your first tree';
+
+  @override
+  String get onboardingTitle1 => 'Focus. Grow a forest.';
+
+  @override
+  String get onboardingBody1 =>
+      'Every focus session plants a tree. Stay with it and watch it grow.';
+
+  @override
+  String get onboardingTitle2 => 'Leave the app and your tree withers.';
+
+  @override
+  String get onboardingBody2 =>
+      'Locking your phone or taking a call is fine. You get a few seconds to come back.';
+
+  @override
+  String get onboardingTitle3 => 'Focus every day, grow your forest.';
+
+  @override
+  String get onboardingBody3 =>
+      'Your trees turn into a forest, and flowers, butterflies and birds move in.';
+
+  @override
+  String onboardingPage(int n, int total) {
+    return 'Page $n of $total';
+  }
 }

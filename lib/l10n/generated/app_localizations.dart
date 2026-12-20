@@ -1036,6 +1036,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'grown tree'**
   String get stageMature;
+
+  /// Onboarding: skip button (top right)
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// Onboarding: next page button
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// Onboarding: last page button
+  ///
+  /// In en, this message translates to:
+  /// **'Plant your first tree'**
+  String get onboardingStart;
+
+  /// Onboarding page 1 title
+  ///
+  /// In en, this message translates to:
+  /// **'Focus. Grow a forest.'**
+  String get onboardingTitle1;
+
+  /// Onboarding page 1 text
+  ///
+  /// In en, this message translates to:
+  /// **'Every focus session plants a tree. Stay with it and watch it grow.'**
+  String get onboardingBody1;
+
+  /// Onboarding page 2 title
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the app and your tree withers.'**
+  String get onboardingTitle2;
+
+  /// Onboarding page 2 text
+  ///
+  /// In en, this message translates to:
+  /// **'Locking your phone or taking a call is fine. You get a few seconds to come back.'**
+  String get onboardingBody2;
+
+  /// Onboarding page 3 title
+  ///
+  /// In en, this message translates to:
+  /// **'Focus every day, grow your forest.'**
+  String get onboardingTitle3;
+
+  /// Onboarding page 3 text
+  ///
+  /// In en, this message translates to:
+  /// **'Your trees turn into a forest, and flowers, butterflies and birds move in.'**
+  String get onboardingBody3;
+
+  /// Onboarding page indicator (screen reader)
+  ///
+  /// In en, this message translates to:
+  /// **'Page {n} of {total}'**
+  String onboardingPage(int n, int total);
 }
 
 class _AppLocalizationsDelegate

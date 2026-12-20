@@ -25,6 +25,12 @@ abstract final class AppTypography {
   /// Sayfa başlıkları: 28/34, 800.
   static final titleLarge = _style(28, 34, 800);
 
+  /// Tanıtım başlığı: 30/36, 800 (EK D 1).
+  static final display = _style(30, 36, 800);
+
+  /// Tanıtım metni: 17/24.
+  static final bodyLarge = _style(17, 24, 500);
+
   /// Kart başlıkları: 20/26, 700.
   static final titleMedium = _style(20, 26, 700);
 

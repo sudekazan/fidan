@@ -12,7 +12,7 @@ import 'helpers/fake_notifications.dart';
 
 void main() {
   testWidgets('Uygulama Odak ekranında açılır', (tester) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'onboarding.done': true});
     final prefs = await SharedPreferences.getInstance();
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);

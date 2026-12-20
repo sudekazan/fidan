@@ -548,4 +548,39 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get stageMature => 'olgun ağaç';
+
+  @override
+  String get onboardingSkip => 'Geç';
+
+  @override
+  String get onboardingNext => 'İleri';
+
+  @override
+  String get onboardingStart => 'İlk ağacını dik';
+
+  @override
+  String get onboardingTitle1 => 'Odaklan, ağacın büyüsün.';
+
+  @override
+  String get onboardingBody1 =>
+      'Her odak seansı bir ağaç diker. Odakta kal, büyümesini izle.';
+
+  @override
+  String get onboardingTitle2 => 'Uygulamadan çıkarsan ağacın kurur.';
+
+  @override
+  String get onboardingBody2 =>
+      'Telefonu kilitlemek ya da aramaya bakmak sorun değil. Geri dönmek için birkaç saniyen var.';
+
+  @override
+  String get onboardingTitle3 => 'Her gün odaklan, ormanını büyüt.';
+
+  @override
+  String get onboardingBody3 =>
+      'Ağaçların ormana dönüşür; çiçekler, kelebekler ve kuşlar gelir.';
+
+  @override
+  String onboardingPage(int n, int total) {
+    return 'Sayfa $n/$total';
+  }
 }

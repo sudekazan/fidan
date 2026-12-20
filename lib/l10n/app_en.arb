@@ -805,5 +805,53 @@
   "stageMature": "grown tree",
   "@stageMature": {
     "description": "Ağaç aşaması (cümle içinde)"
+  },
+  "onboardingSkip": "Skip",
+  "@onboardingSkip": {
+    "description": "Onboarding: skip button (top right)"
+  },
+  "onboardingNext": "Next",
+  "@onboardingNext": {
+    "description": "Onboarding: next page button"
+  },
+  "onboardingStart": "Plant your first tree",
+  "@onboardingStart": {
+    "description": "Onboarding: last page button"
+  },
+  "onboardingTitle1": "Focus. Grow a forest.",
+  "@onboardingTitle1": {
+    "description": "Onboarding page 1 title"
+  },
+  "onboardingBody1": "Every focus session plants a tree. Stay with it and watch it grow.",
+  "@onboardingBody1": {
+    "description": "Onboarding page 1 text"
+  },
+  "onboardingTitle2": "Leave the app and your tree withers.",
+  "@onboardingTitle2": {
+    "description": "Onboarding page 2 title"
+  },
+  "onboardingBody2": "Locking your phone or taking a call is fine. You get a few seconds to come back.",
+  "@onboardingBody2": {
+    "description": "Onboarding page 2 text"
+  },
+  "onboardingTitle3": "Focus every day, grow your forest.",
+  "@onboardingTitle3": {
+    "description": "Onboarding page 3 title"
+  },
+  "onboardingBody3": "Your trees turn into a forest, and flowers, butterflies and birds move in.",
+  "@onboardingBody3": {
+    "description": "Onboarding page 3 text"
+  },
+  "onboardingPage": "Page {n} of {total}",
+  "@onboardingPage": {
+    "description": "Onboarding page indicator (screen reader)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }

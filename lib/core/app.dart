@@ -17,7 +17,9 @@ class FidanApp extends ConsumerStatefulWidget {
 }
 
 class _FidanAppState extends ConsumerState<FidanApp> {
-  late final GoRouter _router = createRouter();
+  late final GoRouter _router = createRouter(
+    ref.read(sharedPreferencesProvider),
+  );
 
   @override
   void dispose() {

@@ -156,5 +156,15 @@
   "stageSeed": "tohum",
   "stageSapling": "fidan",
   "stageYoung": "genç ağaç",
-  "stageMature": "olgun ağaç"
+  "stageMature": "olgun ağaç",
+  "onboardingSkip": "Geç",
+  "onboardingNext": "İleri",
+  "onboardingStart": "İlk ağacını dik",
+  "onboardingTitle1": "Odaklan, ağacın büyüsün.",
+  "onboardingBody1": "Her odak seansı bir ağaç diker. Odakta kal, büyümesini izle.",
+  "onboardingTitle2": "Uygulamadan çıkarsan ağacın kurur.",
+  "onboardingBody2": "Telefonu kilitlemek ya da aramaya bakmak sorun değil. Geri dönmek için birkaç saniyen var.",
+  "onboardingTitle3": "Her gün odaklan, ormanını büyüt.",
+  "onboardingBody3": "Ağaçların ormana dönüşür; çiçekler, kelebekler ve kuşlar gelir.",
+  "onboardingPage": "Sayfa {n}/{total}"
 }
