@@ -1,0 +1,77 @@
+import 'package:drift/drift.dart';
+import 'package:drift_flutter/drift_flutter.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'tables.dart';
+
+export 'tables.dart';
+
+part 'app_database.g.dart';
+
+/// Başlangıç ağacı: ücretsiz ve ilk açılışta açık.
+const starterSpeciesId = 'cam';
+
+/// 8 ağaç türünün kimlikleri (fiyat sırasıyla).
+const speciesIds = [
+  'cam',
+  'zeytin',
+  'cinar',
+  'ihlamur',
+  'sedir',
+  'mese',
+  'kiraz',
+  'erguvan',
+];
+
+@DriftDatabase(
+  tables: [
+    Sessions,
+    Tags,
+    Species,
+    Badges,
+    UserProgress,
+    CoachPlans,
+    SyncQueue,
+  ],
+)
+class AppDatabase extends _$AppDatabase {
+  AppDatabase([QueryExecutor? executor])
+    : super(executor ?? driftDatabase(name: 'fidan'));
+
+  @override
+  int get schemaVersion => 1;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (m) async {
+      await m.createAll();
+      await _seed();
+    },
+    beforeOpen: (details) async {
+      await customStatement('PRAGMA foreign_keys = ON');
+    },
+  );
+
+  /// İlk kurulumda: 8 tür (yalnızca Çam açık) ve tek ilerleme satırı.
+  /// Başlangıç etiketleri (Ders, İş, Okuma) 2. aşamada ilk açılışla eklenecek.
+  Future<void> _seed() async {
+    final now = DateTime.now();
+    await batch((b) {
+      b.insertAll(species, [
+        for (final id in speciesIds)
+          SpeciesCompanion.insert(
+            id: id,
+            isUnlocked: Value(id == starterSpeciesId),
+            unlockedAt: Value(id == starterSpeciesId ? now : null),
+          ),
+      ]);
+      b.insert(userProgress, UserProgressCompanion.insert());
+    });
+  }
+}
+
+final appDatabaseProvider = Provider<AppDatabase>((ref) {
+  final db = AppDatabase();
+  ref.onDispose(db.close);
+  return db;
+});
