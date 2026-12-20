@@ -517,4 +517,35 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get storyJudas =>
       'Her nisan erguvanlar İstanbul Boğazı\'nın kıyılarını mora boyar.';
+
+  @override
+  String get liveFocusing => 'Odaklanıyor';
+
+  @override
+  String liveFocusingTag(String tag) {
+    return 'Odaklanıyor · $tag';
+  }
+
+  @override
+  String get liveBreak => 'Mola';
+
+  @override
+  String get liveTreePlanted => 'Ağaç dikildi!';
+
+  @override
+  String liveTreeStage(String stage, String tree) {
+    return '$tree şu an $stage';
+  }
+
+  @override
+  String get stageSeed => 'tohum';
+
+  @override
+  String get stageSapling => 'fidan';
+
+  @override
+  String get stageYoung => 'genç ağaç';
+
+  @override
+  String get stageMature => 'olgun ağaç';
 }

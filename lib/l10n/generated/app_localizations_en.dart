@@ -522,4 +522,35 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get storyJudas =>
       'Every April, Judas trees paint the shores of the Bosphorus purple.';
+
+  @override
+  String get liveFocusing => 'Focusing';
+
+  @override
+  String liveFocusingTag(String tag) {
+    return 'Focusing · $tag';
+  }
+
+  @override
+  String get liveBreak => 'Break';
+
+  @override
+  String get liveTreePlanted => 'Tree planted!';
+
+  @override
+  String liveTreeStage(String stage, String tree) {
+    return 'Your $tree is a $stage';
+  }
+
+  @override
+  String get stageSeed => 'seed';
+
+  @override
+  String get stageSapling => 'sapling';
+
+  @override
+  String get stageYoung => 'young tree';
+
+  @override
+  String get stageMature => 'grown tree';
 }

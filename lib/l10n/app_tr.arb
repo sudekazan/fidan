@@ -147,5 +147,14 @@
   "storyCedar": "Toros sedirleri Toros Dağları'nın yükseklerinde geniş, yassı dal katlarıyla büyür.",
   "storyOak": "Meşe yavaş büyür ve uzun yaşar; palamutları sincapları, alakargaları ve daha birçok hayvanı besler.",
   "storyCherry": "Kiraz baharda beyaz ve pembe çiçek açar; adı bugünkü Giresun olan Kerasus'tan gelir.",
-  "storyJudas": "Her nisan erguvanlar İstanbul Boğazı'nın kıyılarını mora boyar."
+  "storyJudas": "Her nisan erguvanlar İstanbul Boğazı'nın kıyılarını mora boyar.",
+  "liveFocusing": "Odaklanıyor",
+  "liveFocusingTag": "Odaklanıyor · {tag}",
+  "liveBreak": "Mola",
+  "liveTreePlanted": "Ağaç dikildi!",
+  "liveTreeStage": "{tree} şu an {stage}",
+  "stageSeed": "tohum",
+  "stageSapling": "fidan",
+  "stageYoung": "genç ağaç",
+  "stageMature": "olgun ağaç"
 }

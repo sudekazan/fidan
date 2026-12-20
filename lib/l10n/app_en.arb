@@ -756,5 +756,54 @@
   "storyJudas": "Every April, Judas trees paint the shores of the Bosphorus purple.",
   "@storyJudas": {
     "description": "Ağaç koleksiyonu hikâyesi"
+  },
+  "liveFocusing": "Focusing",
+  "@liveFocusing": {
+    "description": "Live Activity başlığı (etiket yoksa)"
+  },
+  "liveFocusingTag": "Focusing · {tag}",
+  "@liveFocusingTag": {
+    "description": "Live Activity başlığı",
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "liveBreak": "Break",
+  "@liveBreak": {
+    "description": "Live Activity mola başlığı"
+  },
+  "liveTreePlanted": "Tree planted!",
+  "@liveTreePlanted": {
+    "description": "Seans bitince 5 dk gösterilen Live Activity"
+  },
+  "liveTreeStage": "Your {tree} is a {stage}",
+  "@liveTreeStage": {
+    "description": "Live Activity alt satırı, örn. Your Plane Tree is a sapling",
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      },
+      "tree": {
+        "type": "String"
+      }
+    }
+  },
+  "stageSeed": "seed",
+  "@stageSeed": {
+    "description": "Ağaç aşaması (cümle içinde)"
+  },
+  "stageSapling": "sapling",
+  "@stageSapling": {
+    "description": "Ağaç aşaması (cümle içinde)"
+  },
+  "stageYoung": "young tree",
+  "@stageYoung": {
+    "description": "Ağaç aşaması (cümle içinde)"
+  },
+  "stageMature": "grown tree",
+  "@stageMature": {
+    "description": "Ağaç aşaması (cümle içinde)"
   }
 }

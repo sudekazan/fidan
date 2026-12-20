@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:material_ui/material_ui.dart' show Locale;
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -65,12 +64,7 @@ class LocalFocusNotifications implements FocusNotifications {
         false;
   }
 
-  AppLocalizations get _l10n {
-    final code =
-        _ref.read(settingsProvider).localeCode ??
-        PlatformDispatcher.instance.locale.languageCode;
-    return lookupAppLocalizations(Locale(code == 'tr' ? 'tr' : 'en'));
-  }
+  AppLocalizations get _l10n => l10nFor(_ref.read(settingsProvider).localeCode);
 
   Future<bool> _init() async {
     if (_ready) return true;

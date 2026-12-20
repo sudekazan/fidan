@@ -982,6 +982,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every April, Judas trees paint the shores of the Bosphorus purple.'**
   String get storyJudas;
+
+  /// Live Activity başlığı (etiket yoksa)
+  ///
+  /// In en, this message translates to:
+  /// **'Focusing'**
+  String get liveFocusing;
+
+  /// Live Activity başlığı
+  ///
+  /// In en, this message translates to:
+  /// **'Focusing · {tag}'**
+  String liveFocusingTag(String tag);
+
+  /// Live Activity mola başlığı
+  ///
+  /// In en, this message translates to:
+  /// **'Break'**
+  String get liveBreak;
+
+  /// Seans bitince 5 dk gösterilen Live Activity
+  ///
+  /// In en, this message translates to:
+  /// **'Tree planted!'**
+  String get liveTreePlanted;
+
+  /// Live Activity alt satırı, örn. Your Plane Tree is a sapling
+  ///
+  /// In en, this message translates to:
+  /// **'Your {tree} is a {stage}'**
+  String liveTreeStage(String stage, String tree);
+
+  /// Ağaç aşaması (cümle içinde)
+  ///
+  /// In en, this message translates to:
+  /// **'seed'**
+  String get stageSeed;
+
+  /// Ağaç aşaması (cümle içinde)
+  ///
+  /// In en, this message translates to:
+  /// **'sapling'**
+  String get stageSapling;
+
+  /// Ağaç aşaması (cümle içinde)
+  ///
+  /// In en, this message translates to:
+  /// **'young tree'**
+  String get stageYoung;
+
+  /// Ağaç aşaması (cümle içinde)
+  ///
+  /// In en, this message translates to:
+  /// **'grown tree'**
+  String get stageMature;
 }
 
 class _AppLocalizationsDelegate

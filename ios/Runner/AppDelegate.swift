@@ -1,3 +1,4 @@
+import ActivityKit
 import CallKit
 import Flutter
 import UIKit
@@ -17,6 +18,9 @@ import UIKit
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "DeviceEventsPlugin") {
       DeviceEventsPlugin.register(with: registrar)
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "LiveActivityPlugin") {
+      LiveActivityPlugin.register(with: registrar)
     }
   }
 }
@@ -100,5 +104,126 @@ final class DeviceEventsPlugin: NSObject, FlutterPlugin, FlutterStreamHandler, C
 
   private func send(_ event: String) {
     DispatchQueue.main.async { [weak self] in self?.sink?(event) }
+  }
+}
+
+// MARK: - Live Activity
+
+/// Kilit ekranı ve Dynamic Island kartının verisi. Aynı tanım
+/// FidanLiveActivity eklentisinde de var; ActivityKit türü adından eşler.
+struct FocusActivityAttributes: ActivityAttributes {
+  public struct ContentState: Codable, Hashable {
+    var kind: String
+    var start: Date
+    var end: Date?
+    var paused: Bool
+    var frozenClock: String
+    var progress: Double
+    var title: String
+    var detail: String
+    var subtitle: String
+    var image: String
+  }
+}
+
+/// "fidan/live_activity" kanalı: start, update, end.
+final class LiveActivityPlugin: NSObject {
+  static func register(with registrar: FlutterPluginRegistrar) {
+    let channel = FlutterMethodChannel(name: "fidan/live_activity", binaryMessenger: registrar.messenger())
+    channel.setMethodCallHandler { call, result in
+      if #available(iOS 16.1, *) {
+        LiveActivityController.shared.handle(call, result: result)
+      } else {
+        result(nil)
+      }
+    }
+  }
+}
+
+@available(iOS 16.1, *)
+final class LiveActivityController {
+  static let shared = LiveActivityController()
+  private var activity: Activity<FocusActivityAttributes>?
+
+  func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+    let args = call.arguments as? [String: Any]
+    Task { @MainActor in
+      switch call.method {
+      case "start":
+        guard let state = Self.state(args) else { return result(nil) }
+        await self.endAll()
+        guard ActivityAuthorizationInfo().areActivitiesEnabled else { return result(nil) }
+        do {
+          if #available(iOS 16.2, *) {
+            self.activity = try Activity.request(
+              attributes: FocusActivityAttributes(),
+              content: ActivityContent(state: state, staleDate: nil)
+            )
+          } else {
+            self.activity = try Activity.request(attributes: FocusActivityAttributes(), contentState: state)
+          }
+          result(nil)
+        } catch {
+          result(FlutterError(code: "start", message: error.localizedDescription, details: nil))
+        }
+      case "update":
+        guard let state = Self.state(args), let activity = self.activity else { return result(nil) }
+        if #available(iOS 16.2, *) {
+          await activity.update(ActivityContent(state: state, staleDate: nil))
+        } else {
+          await activity.update(using: state)
+        }
+        result(nil)
+      case "end":
+        let state = Self.state(args?["content"] as? [String: Any])
+        let after = (args?["dismissAfter"] as? Int) ?? 0
+        let policy: ActivityUIDismissalPolicy =
+          after > 0 ? .after(Date().addingTimeInterval(TimeInterval(after))) : .immediate
+        for activity in Activity<FocusActivityAttributes>.activities {
+          await Self.end(activity, state: state, policy: policy)
+        }
+        self.activity = nil
+        result(nil)
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
+  }
+
+  /// Uygulama yeniden açıldığında kalmış eski kartlar da kapanır.
+  private func endAll() async {
+    for activity in Activity<FocusActivityAttributes>.activities {
+      await Self.end(activity, state: nil, policy: .immediate)
+    }
+    activity = nil
+  }
+
+  private static func end(
+    _ activity: Activity<FocusActivityAttributes>,
+    state: FocusActivityAttributes.ContentState?,
+    policy: ActivityUIDismissalPolicy
+  ) async {
+    if #available(iOS 16.2, *) {
+      let content = state.map { ActivityContent(state: $0, staleDate: nil) }
+      await activity.end(content, dismissalPolicy: policy)
+    } else {
+      await activity.end(using: state, dismissalPolicy: policy)
+    }
+  }
+
+  private static func state(_ a: [String: Any]?) -> FocusActivityAttributes.ContentState? {
+    guard let a, let start = a["start"] as? Double else { return nil }
+    return FocusActivityAttributes.ContentState(
+      kind: a["kind"] as? String ?? "focus",
+      start: Date(timeIntervalSince1970: start),
+      end: (a["end"] as? Double).map { Date(timeIntervalSince1970: $0) },
+      paused: a["paused"] as? Bool ?? false,
+      frozenClock: a["frozenClock"] as? String ?? "",
+      progress: a["progress"] as? Double ?? 0,
+      title: a["title"] as? String ?? "",
+      detail: a["detail"] as? String ?? "",
+      subtitle: a["subtitle"] as? String ?? "",
+      image: a["image"] as? String ?? "tree_seed"
+    )
   }
 }
