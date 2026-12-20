@@ -190,4 +190,129 @@ void main() {
     await ctrl(c).start();
     expect(st(c).session!.speciesId, starterSpeciesId);
   });
+
+  group('Çıkış kuralı (tanınan süre 10 sn)', () {
+    Future<ProviderContainer> focusing() async {
+      final c = await make();
+      await ctrl(c).start();
+      now = now.add(const Duration(minutes: 5));
+      return c;
+    }
+
+    test('10 sn içinde dönünce kurumaz', () async {
+      final c = await focusing();
+      expect(await ctrl(c).onAppHidden(), isTrue);
+      now = now.add(const Duration(seconds: 10));
+      await ctrl(c).onAppResumed();
+      expect(st(c).phase, FocusPhase.focusing);
+    });
+
+    test('11. saniyede kurur ve nedeni çıkıştır', () async {
+      final c = await focusing();
+      await ctrl(c).onAppHidden();
+      now = now.add(const Duration(seconds: 11));
+      await ctrl(c).onAppResumed();
+      expect(st(c).phase, FocusPhase.withered);
+      expect(st(c).witherReason, WitherReason.leftApp);
+    });
+
+    test('ekran kilidi ceza değildir', () async {
+      final c = await focusing();
+      await ctrl(c).onAppHidden();
+      await ctrl(c).onLocked();
+      now = now.add(const Duration(minutes: 3));
+      await ctrl(c).onAppResumed();
+      expect(st(c).phase, FocusPhase.focusing);
+    });
+
+    test('kilitliyken süre dolarsa dönünce tamamlanır', () async {
+      final c = await focusing();
+      await ctrl(c).onAppHidden();
+      await ctrl(c).onLocked();
+      now = now.add(const Duration(minutes: 30));
+      await ctrl(c).onAppResumed();
+      expect(st(c).phase, FocusPhase.completed);
+    });
+
+    test('kilidi açıp başka uygulamada kalınca süre yeniden başlar', () async {
+      final c = await focusing();
+      await ctrl(c).onAppHidden();
+      await ctrl(c).onLocked();
+      now = now.add(const Duration(minutes: 2));
+      await ctrl(c).onUnlocked(inForeground: false);
+      now = now.add(const Duration(seconds: 30));
+      await ctrl(c).onAppResumed();
+      expect(st(c).phase, FocusPhase.withered);
+    });
+
+    test(
+      'bitişten hemen önce çıkılırsa yalnızca bitişe kadarki süre sayılır',
+      () async {
+        final c = await make();
+        await ctrl(c).start();
+        now = now.add(const Duration(minutes: 24, seconds: 55));
+        await ctrl(c).onAppHidden();
+        now = now.add(const Duration(minutes: 1));
+        await ctrl(c).onAppResumed();
+        expect(st(c).phase, FocusPhase.completed);
+      },
+    );
+
+    test('arama sırasında çıkış sayılmaz, sayaç durur', () async {
+      final c = await focusing();
+      await ctrl(c).onCallStarted();
+      expect(await ctrl(c).onAppHidden(), isFalse);
+      now = now.add(const Duration(minutes: 4));
+      await ctrl(c).onCallEnded(inForeground: true);
+      await ctrl(c).onAppResumed();
+      expect(st(c).phase, FocusPhase.focusing);
+      expect(st(c).timer!.remaining(now), const Duration(minutes: 20));
+    });
+
+    test('arama bitince uygulama arka plandaysa çıkış başlar', () async {
+      final c = await focusing();
+      await ctrl(c).onCallStarted();
+      now = now.add(const Duration(minutes: 1));
+      await ctrl(c).onCallEnded(inForeground: false);
+      now = now.add(const Duration(seconds: 20));
+      await ctrl(c).onAppResumed();
+      expect(st(c).phase, FocusPhase.withered);
+    });
+
+    test('tanınan süre 0 ise her çıkış kurutur', () async {
+      final c = await make(values: {'graceSeconds': 0});
+      await ctrl(c).start();
+      await ctrl(c).onAppHidden();
+      now = now.add(const Duration(seconds: 1));
+      await ctrl(c).onAppResumed();
+      expect(st(c).phase, FocusPhase.withered);
+    });
+
+    test('uygulama dışarıdayken kapanırsa açılışta kural uygulanır', () async {
+      final c1 = await focusing();
+      await ctrl(c1).onAppHidden();
+      c1.dispose();
+      now = now.add(const Duration(minutes: 2));
+      final c2 = ProviderContainer(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          appDatabaseProvider.overrideWithValue(db),
+          clockProvider.overrideWithValue(() => now),
+        ],
+      );
+      addTearDown(c2.dispose);
+      await ctrl(c2).restore();
+      expect(st(c2).phase, FocusPhase.withered);
+      expect(st(c2).witherReason, WitherReason.leftApp);
+    });
+
+    test('molada çıkmak serbesttir', () async {
+      final c = await make();
+      await ctrl(c).start();
+      now = now.add(const Duration(minutes: 25));
+      await ctrl(c).tick();
+      await ctrl(c).startBreak();
+      expect(await ctrl(c).onAppHidden(), isFalse);
+    });
+  });
 }

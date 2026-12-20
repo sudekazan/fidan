@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 
+import '../features/timer/focus_guard.dart';
 import '../features/timer/focus_screen.dart';
 import '../l10n/l10n.dart';
 import 'shell.dart';
@@ -23,7 +24,8 @@ GoRouter createRouter() => GoRouter(
   initialLocation: AppRoutes.focus,
   routes: [
     StatefulShellRoute.indexedStack(
-      builder: (context, state, shell) => AppShell(shell: shell),
+      builder: (context, state, shell) =>
+          FocusGuard(child: AppShell(shell: shell)),
       branches: [
         StatefulShellBranch(
           routes: [

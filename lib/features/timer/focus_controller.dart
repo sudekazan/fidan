@@ -76,6 +76,8 @@ class FocusController extends Notifier<FocusState> {
   static const _kBreakStart = 'focus.breakStartMs';
   static const _kBreakSeconds = 'focus.breakSeconds';
   static const _kBreakLong = 'focus.breakLong';
+  static const _kLeftAt = 'focus.leftAtMs';
+  static const _kLockedAway = 'focus.lockedAway';
 
   final _random = Random();
 
@@ -110,7 +112,8 @@ class FocusController extends Notifier<FocusState> {
         session: () => running,
         timer: () => timer,
       );
-      await tick();
+      // Uygulama dışarıdayken kapanmış olabilir: çıkış kuralı uygulanır.
+      await onAppResumed();
       return;
     }
     final breakStart = _prefs.getInt(_kBreakStart);
@@ -143,6 +146,7 @@ class FocusController extends Notifier<FocusState> {
     );
     await _clearBreak();
     await _savePause(null);
+    await _clearLeave();
     state = state.copyWith(
       phase: FocusPhase.focusing,
       session: () => session,
@@ -185,6 +189,7 @@ class FocusController extends Notifier<FocusState> {
     // Kesinti döngüyü sıfırlar.
     await _prefs.setInt(_kCycle, 0);
     await _savePause(null);
+    await _clearLeave();
     state = state.copyWith(
       phase: FocusPhase.withered,
       session: () => null,
@@ -248,6 +253,74 @@ class FocusController extends Notifier<FocusState> {
     );
   }
 
+  // ------------------------------------------------------------ Çıkış kuralı
+
+  /// Uygulama arka plana gitti. Odak sürerken çıkış anı kaydedilir.
+  /// Çıkış sayılırsa true döner (geri dön bildirimi gönderilsin diye).
+  Future<bool> onAppHidden() async {
+    final timer = state.timer;
+    if (state.phase != FocusPhase.focusing || timer == null) return false;
+    // Arama sırasında sayaç durur, çıkış sayılmaz.
+    if (timer.isPaused) return false;
+    if (_prefs.getInt(_kLeftAt) != null) return false;
+    await _prefs.setInt(_kLeftAt, _now().millisecondsSinceEpoch);
+    await _prefs.setBool(_kLockedAway, false);
+    return true;
+  }
+
+  /// Ekran kilitlendi: bu çıkış ceza sayılmaz.
+  Future<void> onLocked() async {
+    if (_prefs.getInt(_kLeftAt) == null) return;
+    await _prefs.setBool(_kLockedAway, true);
+  }
+
+  /// Kilit açıldı ama uygulama hâlâ arka planda: çıkış süresi yeniden başlar.
+  Future<void> onUnlocked({required bool inForeground}) async {
+    if (inForeground || state.phase != FocusPhase.focusing) return;
+    if (_prefs.getInt(_kLeftAt) == null) return;
+    await _prefs.setInt(_kLeftAt, _now().millisecondsSinceEpoch);
+    await _prefs.setBool(_kLockedAway, false);
+  }
+
+  /// Telefon araması başladı: sayaç durur, çıkış sayılmaz.
+  Future<void> onCallStarted() async {
+    await _clearLeave();
+    await pause();
+  }
+
+  /// Arama bitti: sayaç devam eder. Uygulama arka plandaysa çıkış başlar.
+  Future<void> onCallEnded({required bool inForeground}) async {
+    await resume();
+    if (!inForeground) await onAppHidden();
+  }
+
+  /// Uygulamaya dönüldü: tanınan süre aşıldıysa ağaç kurur.
+  /// Bitiş anından sonra geçen süre sayılmaz.
+  Future<void> onAppResumed() async {
+    final leftAtMs = _prefs.getInt(_kLeftAt);
+    final locked = _prefs.getBool(_kLockedAway) ?? false;
+    await _clearLeave();
+    final timer = state.timer;
+    if (state.phase != FocusPhase.focusing || timer == null) return;
+    if (leftAtMs != null && !locked) {
+      final leftAt = DateTime.fromMillisecondsSinceEpoch(leftAtMs);
+      final now = _now();
+      final end = timer.endsAt(now);
+      final until = end != null && end.isBefore(now) ? end : now;
+      final away = until.difference(leftAt);
+      if (away > Duration(seconds: _settings.graceSeconds)) {
+        await wither(WitherReason.leftApp);
+        return;
+      }
+    }
+    await tick();
+  }
+
+  Future<void> _clearLeave() async {
+    await _prefs.remove(_kLeftAt);
+    await _prefs.remove(_kLockedAway);
+  }
+
   Future<void> _complete() async {
     final session = state.session!;
     final timer = state.timer!;
@@ -265,6 +338,7 @@ class FocusController extends Notifier<FocusState> {
     final nextPosition = isPomodoro ? (position + 1) % every : position;
     await _prefs.setInt(_kCycle, nextPosition);
     await _savePause(null);
+    await _clearLeave();
     state = state.copyWith(
       phase: FocusPhase.completed,
       session: () => null,
