@@ -44,6 +44,16 @@ class AppDatabase extends _$AppDatabase {
     },
   );
 
+  /// Çevrimdışı değişikliği senkron kuyruğuna yazar (3. aşamada sunucuya gider).
+  Future<void> enqueueSync(String table, String recordId, String operation) =>
+      into(syncQueue).insert(
+        SyncQueueCompanion.insert(
+          targetTable: table,
+          recordId: recordId,
+          operation: operation,
+        ),
+      );
+
   /// İlk kurulumda: 8 tür (yalnızca Çam açık) ve tek ilerleme satırı.
   /// Başlangıç etiketleri (Ders, İş, Okuma) 2. aşamada ilk açılışla eklenecek.
   Future<void> _seed() async {

@@ -521,7 +521,7 @@ class TagsCompanion extends UpdateCompanion<Tag> {
   }
 }
 
-class $SpeciesTable extends Species with TableInfo<$SpeciesTable, Specy> {
+class $SpeciesTable extends Species with TableInfo<$SpeciesTable, SpeciesData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -612,7 +612,7 @@ class $SpeciesTable extends Species with TableInfo<$SpeciesTable, Specy> {
   static const String $name = 'species';
   @override
   VerificationContext validateIntegrity(
-    Insertable<Specy> instance, {
+    Insertable<SpeciesData> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -658,9 +658,9 @@ class $SpeciesTable extends Species with TableInfo<$SpeciesTable, Specy> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Specy map(Map<String, dynamic> data, {String? tablePrefix}) {
+  SpeciesData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Specy(
+    return SpeciesData(
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -694,7 +694,7 @@ class $SpeciesTable extends Species with TableInfo<$SpeciesTable, Specy> {
   }
 }
 
-class Specy extends DataClass implements Insertable<Specy> {
+class SpeciesData extends DataClass implements Insertable<SpeciesData> {
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -705,7 +705,7 @@ class Specy extends DataClass implements Insertable<Specy> {
   final String id;
   final bool isUnlocked;
   final DateTime? unlockedAt;
-  const Specy({
+  const SpeciesData({
     required this.createdAt,
     required this.updatedAt,
     this.deletedAt,
@@ -744,12 +744,12 @@ class Specy extends DataClass implements Insertable<Specy> {
     );
   }
 
-  factory Specy.fromJson(
+  factory SpeciesData.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Specy(
+    return SpeciesData(
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
       deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
@@ -771,14 +771,14 @@ class Specy extends DataClass implements Insertable<Specy> {
     };
   }
 
-  Specy copyWith({
+  SpeciesData copyWith({
     DateTime? createdAt,
     DateTime? updatedAt,
     Value<DateTime?> deletedAt = const Value.absent(),
     String? id,
     bool? isUnlocked,
     Value<DateTime?> unlockedAt = const Value.absent(),
-  }) => Specy(
+  }) => SpeciesData(
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
@@ -786,8 +786,8 @@ class Specy extends DataClass implements Insertable<Specy> {
     isUnlocked: isUnlocked ?? this.isUnlocked,
     unlockedAt: unlockedAt.present ? unlockedAt.value : this.unlockedAt,
   );
-  Specy copyWithCompanion(SpeciesCompanion data) {
-    return Specy(
+  SpeciesData copyWithCompanion(SpeciesCompanion data) {
+    return SpeciesData(
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
@@ -803,7 +803,7 @@ class Specy extends DataClass implements Insertable<Specy> {
 
   @override
   String toString() {
-    return (StringBuffer('Specy(')
+    return (StringBuffer('SpeciesData(')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('deletedAt: $deletedAt, ')
@@ -820,7 +820,7 @@ class Specy extends DataClass implements Insertable<Specy> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Specy &&
+      (other is SpeciesData &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
           other.deletedAt == this.deletedAt &&
@@ -829,7 +829,7 @@ class Specy extends DataClass implements Insertable<Specy> {
           other.unlockedAt == this.unlockedAt);
 }
 
-class SpeciesCompanion extends UpdateCompanion<Specy> {
+class SpeciesCompanion extends UpdateCompanion<SpeciesData> {
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   final Value<DateTime?> deletedAt;
@@ -855,7 +855,7 @@ class SpeciesCompanion extends UpdateCompanion<Specy> {
     this.unlockedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id);
-  static Insertable<Specy> custom({
+  static Insertable<SpeciesData> custom({
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
     Expression<DateTime>? deletedAt,
@@ -4022,7 +4022,7 @@ typedef $$SpeciesTableUpdateCompanionBuilder = SpeciesCompanion Function({
 });
 
 final class $$SpeciesTableReferences
-    extends BaseReferences<_$AppDatabase, $SpeciesTable, Specy> {
+    extends BaseReferences<_$AppDatabase, $SpeciesTable, SpeciesData> {
   $$SpeciesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static MultiTypedResultKey<$SessionsTable, List<Session>> _sessionsRefsTable(
@@ -4212,14 +4212,14 @@ class $$SpeciesTableTableManager
         RootTableManager<
           _$AppDatabase,
           $SpeciesTable,
-          Specy,
+          SpeciesData,
           $$SpeciesTableFilterComposer,
           $$SpeciesTableOrderingComposer,
           $$SpeciesTableAnnotationComposer,
           $$SpeciesTableCreateCompanionBuilder,
           $$SpeciesTableUpdateCompanionBuilder,
-          (Specy, $$SpeciesTableReferences),
-          Specy,
+          (SpeciesData, $$SpeciesTableReferences),
+          SpeciesData,
           PrefetchHooks Function({bool sessionsRefs})
         > {
   $$SpeciesTableTableManager(_$AppDatabase db, $SpeciesTable table)
@@ -4272,7 +4272,7 @@ class $$SpeciesTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$SpeciesTable, Specy>(table),
+                  e.readTable<$SpeciesTable, SpeciesData>(table),
                   $$SpeciesTableReferences(db, table, e),
                 ),
               )
@@ -4286,7 +4286,7 @@ class $$SpeciesTableTableManager
                 return [
                   if (sessionsRefs)
                     await $_getPrefetchedDataByColumns<
-                      Specy,
+                      SpeciesData,
                       $SpeciesTable,
                       Session,
                       $SessionsTable
@@ -4312,14 +4312,14 @@ typedef $$SpeciesTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
       $SpeciesTable,
-      Specy,
+      SpeciesData,
       $$SpeciesTableFilterComposer,
       $$SpeciesTableOrderingComposer,
       $$SpeciesTableAnnotationComposer,
       $$SpeciesTableCreateCompanionBuilder,
       $$SpeciesTableUpdateCompanionBuilder,
-      (Specy, $$SpeciesTableReferences),
-      Specy,
+      (SpeciesData, $$SpeciesTableReferences),
+      SpeciesData,
       PrefetchHooks Function({bool sessionsRefs})
     >;
 typedef $$SessionsTableCreateCompanionBuilder = SessionsCompanion Function({

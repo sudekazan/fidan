@@ -1,0 +1,277 @@
+import 'package:drift/drift.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/rules/game_rules.dart';
+import '../../features/timer/focus_timer.dart';
+import '../database/app_database.dart';
+
+/// Bir seans bitince kullanıcıya gösterilecek sonuç.
+class SessionResult {
+  const SessionResult({
+    required this.session,
+    this.plantedTree = false,
+    this.coins = 0,
+    this.xp = 0,
+    this.newLevel,
+    this.streak = 0,
+    this.newBadges = const [],
+  });
+
+  final Session session;
+  final bool plantedTree;
+  final int coins;
+  final int xp;
+
+  /// Seviye atlandıysa yeni seviye.
+  final int? newLevel;
+  final int streak;
+  final List<BadgeId> newBadges;
+}
+
+/// Seansları yazar ve her seans sonunda coin, XP, seri ve rozetleri
+/// tek bir işlemde hesaplar.
+class SessionRepository {
+  SessionRepository(this._db, this._clock);
+
+  final AppDatabase _db;
+  final Clock _clock;
+
+  Future<Session> start({
+    required SessionMode mode,
+    required String speciesId,
+    int? plannedSeconds,
+    String? tagId,
+    int cycleIndex = 0,
+  }) async {
+    final session = await _db
+        .into(_db.sessions)
+        .insertReturning(
+          SessionsCompanion.insert(
+            startedAt: _clock(),
+            mode: mode,
+            plannedSeconds: Value(plannedSeconds),
+            status: SessionStatus.running,
+            tagId: Value(tagId),
+            speciesId: speciesId,
+            cycleIndex: Value(cycleIndex),
+          ),
+        );
+    await _db.enqueueSync('sessions', session.id, 'insert');
+    return session;
+  }
+
+  /// Uygulama açılınca yarım kalan seans.
+  Future<Session?> running() =>
+      (_db.select(_db.sessions)
+            ..where((s) => s.status.equalsValue(SessionStatus.running))
+            ..orderBy([(s) => OrderingTerm.desc(s.startedAt)])
+            ..limit(1))
+          .getSingleOrNull();
+
+  Future<bool> hasAny() async {
+    final row =
+        await (_db.select(_db.sessions)
+              ..where((s) => s.status.equalsValue(SessionStatus.running).not())
+              ..limit(1))
+            .getSingleOrNull();
+    return row != null;
+  }
+
+  /// Seans tamamlandı.
+  Future<SessionResult> complete(
+    String id, {
+    required Duration focused,
+    bool completesCycle = false,
+    bool isPro = false,
+  }) {
+    return _db.transaction(() async {
+      final now = _clock();
+      final s = await _byId(id);
+      final planted = plantsTree(
+        isStopwatch: s.mode == SessionMode.stopwatch,
+        focused: focused,
+      );
+      final firstToday = planted && !await _plantedOn(s.startedAt);
+      final coins = coinsForSession(
+        focused: focused,
+        plantedTree: planted,
+        completesCycle: completesCycle,
+        firstTreeOfDay: firstToday,
+        isPro: isPro,
+      );
+      final xp = xpForSession(focused: focused, withered: false);
+
+      final updated = s.copyWith(
+        status: SessionStatus.completed,
+        endedAt: Value(now),
+        actualSeconds: focused.inSeconds,
+        coinsEarned: coins,
+        updatedAt: now,
+      );
+      await _db.update(_db.sessions).replace(updated);
+      await _db.enqueueSync('sessions', id, 'update');
+
+      final p = await _db.select(_db.userProgress).getSingle();
+      final oldLevel = levelForXp(p.xp);
+      var streak = StreakState(
+        current: p.currentStreak,
+        best: p.bestStreak,
+        freezes: p.streakFreezes,
+        lastFocusDate: p.lastFocusDate,
+      );
+      if (planted) {
+        streak = onTreePlanted(
+          streak,
+          s.startedAt,
+          rule: isPro ? FreezeRule.pro : FreezeRule.free,
+        );
+      }
+      final newXp = p.xp + xp;
+      await _db
+          .update(_db.userProgress)
+          .replace(
+            p.copyWith(
+              coins: p.coins + coins,
+              xp: newXp,
+              currentStreak: streak.current,
+              bestStreak: streak.best,
+              streakFreezes: streak.freezes,
+              lastFocusDate: Value(streak.lastFocusDate),
+              updatedAt: now,
+            ),
+          );
+      await _db.enqueueSync('user_progress', p.id, 'update');
+
+      final newBadges = await _awardBadges(
+        currentStreak: streak.current,
+        completesCycle: completesCycle && planted,
+      );
+      final newLevel = levelForXp(newXp);
+      return SessionResult(
+        session: updated,
+        plantedTree: planted,
+        coins: coins,
+        xp: xp,
+        newLevel: newLevel > oldLevel ? newLevel : null,
+        streak: streak.current,
+        newBadges: newBadges,
+      );
+    });
+  }
+
+  /// Seans kurudu: coin ve XP yok, seri ve coin silinmez.
+  Future<SessionResult> wither(String id, {required Duration focused}) {
+    return _db.transaction(() async {
+      final now = _clock();
+      final s = await _byId(id);
+      final updated = s.copyWith(
+        status: SessionStatus.withered,
+        endedAt: Value(now),
+        actualSeconds: focused.inSeconds,
+        coinsEarned: 0,
+        updatedAt: now,
+      );
+      await _db.update(_db.sessions).replace(updated);
+      await _db.enqueueSync('sessions', id, 'update');
+      return SessionResult(session: updated);
+    });
+  }
+
+  Future<Session> _byId(String id) =>
+      (_db.select(_db.sessions)..where((s) => s.id.equals(id))).getSingle();
+
+  /// O gün (başlangıç gününe göre) daha önce ağaç dikildi mi?
+  Future<bool> _plantedOn(DateTime day) async {
+    final from = DateTime(day.year, day.month, day.day);
+    final to = from.add(const Duration(days: 1));
+    final rows =
+        await (_db.select(_db.sessions)..where(
+              (s) =>
+                  s.status.equalsValue(SessionStatus.completed) &
+                  s.deletedAt.isNull() &
+                  s.startedAt.isBiggerOrEqualValue(from) &
+                  s.startedAt.isSmallerThanValue(to),
+            ))
+            .get();
+    return rows.any(_isTree);
+  }
+
+  static bool _isTree(Session s) =>
+      s.status == SessionStatus.completed &&
+      plantsTree(
+        isStopwatch: s.mode == SessionMode.stopwatch,
+        focused: Duration(seconds: s.actualSeconds),
+      );
+
+  Future<List<BadgeId>> _awardBadges({
+    required int currentStreak,
+    required bool completesCycle,
+  }) async {
+    final sessions =
+        await (_db.select(_db.sessions)
+              ..where(
+                (s) =>
+                    s.status.equalsValue(SessionStatus.running).not() &
+                    s.deletedAt.isNull(),
+              )
+              ..orderBy([(s) => OrderingTerm.asc(s.startedAt)]))
+            .get();
+
+    var trees = 0, early = 0, night = 0, consecutive = 0;
+    var longest = Duration.zero, total = Duration.zero;
+    for (final s in sessions) {
+      final focused = Duration(seconds: s.actualSeconds);
+      if (s.status == SessionStatus.withered) {
+        consecutive = 0;
+        continue;
+      }
+      total += focused;
+      if (focused > longest) longest = focused;
+      if (!_isTree(s)) continue;
+      trees++;
+      consecutive++;
+      final end = s.endedAt;
+      if (end != null && isEarlyBirdTime(end)) early++;
+      if (end != null && isNightOwlTime(end)) night++;
+    }
+    final unlocked = await (_db.select(
+      _db.species,
+    )..where((s) => s.isUnlocked)).get();
+    final existing = await _db.select(_db.badges).get();
+    final have = {for (final b in existing) b.id};
+    final alreadyFullCycle = have.contains(BadgeId.fullCycle.id);
+
+    final earned = earnedBadges(
+      BadgeStats(
+        treesPlanted: trees,
+        earlyBirdSessions: early,
+        nightOwlSessions: night,
+        currentStreak: currentStreak,
+        longestSession: longest,
+        fullCycleCompleted: completesCycle || alreadyFullCycle,
+        consecutiveCompleted: consecutive,
+        totalFocus: total,
+        unlockedSpecies: unlocked.length,
+      ),
+    );
+    final fresh = [
+      for (final b in BadgeId.values)
+        if (earned.contains(b) && !have.contains(b.id)) b,
+    ];
+    final now = _clock();
+    for (final b in fresh) {
+      await _db
+          .into(_db.badges)
+          .insert(BadgesCompanion.insert(id: b.id, earnedAt: now));
+      await _db.enqueueSync('badges', b.id, 'insert');
+    }
+    return fresh;
+  }
+}
+
+final sessionRepositoryProvider = Provider<SessionRepository>(
+  (ref) => SessionRepository(
+    ref.watch(appDatabaseProvider),
+    ref.watch(clockProvider),
+  ),
+);

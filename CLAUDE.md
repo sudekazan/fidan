@@ -37,6 +37,9 @@ Belgede olmayan bir şeyi icat etme, sor.
 - 2026-12-20: Erkenci/Gece Kuşu seansın bitiş saatine bakar: 04:00–08:59 Erkenci, 22:00–03:59 Gece Kuşu.
 - 2026-12-20: Kronometrede 10 dk altı seans XP verir, coin vermez. Kuruyan seans XP ve coin vermez.
 - 2026-12-20: Seri koruyucu yalnızca 1 kaçırılan günü kurtarır; 2+ gün kaçınca seri bozulur.
+- 2026-12-20: Varsayılanlar: odak 25, kısa mola 5, uzun mola 15 dk, uzun mola her 4 odakta; molayı ve sonraki odağı otomatik başlat açık; ekranı açık tut açık; tanınan süre 10 sn.
+- 2026-12-20: Kronometrede "Bitir" butonu var (Claude seçti): 10 dk+ ise ağaç dikilir, altıysa yalnızca istatistik. Vazgeç kurutur.
+- 2026-12-20: "Özel" süre: 5 dk adımlı tekerlek (5–120).
 
 ## Açık sorular (Sude'nin cevabı bekleniyor)
 - Ücretsiz arka plan sesi 1 mi, 2 mi (yağmur + orman)?

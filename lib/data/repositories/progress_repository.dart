@@ -1,0 +1,87 @@
+import 'package:drift/drift.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/rules/game_rules.dart';
+import '../../features/timer/focus_timer.dart';
+import '../database/app_database.dart';
+
+/// Ağaç açma sonucu.
+enum UnlockResult { unlocked, notEnoughCoins, alreadyUnlocked }
+
+/// Kullanıcı ilerlemesi (coin, XP, seri), ağaç türleri ve rozetler.
+class ProgressRepository {
+  ProgressRepository(this._db, this._clock);
+
+  final AppDatabase _db;
+  final Clock _clock;
+
+  Stream<UserProgressData> watchProgress() =>
+      _db.select(_db.userProgress).watchSingle();
+
+  Stream<List<SpeciesData>> watchSpecies() => _db.select(_db.species).watch();
+
+  Stream<List<Badge>> watchBadges() => _db.select(_db.badges).watch();
+
+  /// Coin harcayarak bir ağaç türünü açar. 8 türün hepsi açılınca
+  /// Koleksiyoncu rozeti verilir.
+  Future<UnlockResult> unlockSpecies(String id) {
+    return _db.transaction(() async {
+      final species = await (_db.select(
+        _db.species,
+      )..where((s) => s.id.equals(id))).getSingle();
+      if (species.isUnlocked) return UnlockResult.alreadyUnlocked;
+      final price = speciesCatalog.firstWhere((s) => s.id == id).price;
+      final p = await _db.select(_db.userProgress).getSingle();
+      if (p.coins < price) return UnlockResult.notEnoughCoins;
+
+      final now = _clock();
+      await _db
+          .update(_db.userProgress)
+          .replace(p.copyWith(coins: p.coins - price, updatedAt: now));
+      await _db.enqueueSync('user_progress', p.id, 'update');
+      await _db
+          .update(_db.species)
+          .replace(
+            species.copyWith(
+              isUnlocked: true,
+              unlockedAt: Value(now),
+              updatedAt: now,
+            ),
+          );
+      await _db.enqueueSync('species', id, 'update');
+
+      final unlocked = await (_db.select(
+        _db.species,
+      )..where((s) => s.isUnlocked)).get();
+      if (unlocked.length >= speciesCatalog.length) {
+        final exists = await (_db.select(
+          _db.badges,
+        )..where((b) => b.id.equals(BadgeId.collector.id))).getSingleOrNull();
+        if (exists == null) {
+          await _db
+              .into(_db.badges)
+              .insert(
+                BadgesCompanion.insert(id: BadgeId.collector.id, earnedAt: now),
+              );
+          await _db.enqueueSync('badges', BadgeId.collector.id, 'insert');
+        }
+      }
+      return UnlockResult.unlocked;
+    });
+  }
+}
+
+final progressRepositoryProvider = Provider<ProgressRepository>(
+  (ref) => ProgressRepository(
+    ref.watch(appDatabaseProvider),
+    ref.watch(clockProvider),
+  ),
+);
+
+final progressProvider = StreamProvider<UserProgressData>(
+  (ref) => ref.watch(progressRepositoryProvider).watchProgress(),
+);
+
+final speciesProvider = StreamProvider<List<SpeciesData>>(
+  (ref) => ref.watch(progressRepositoryProvider).watchSpecies(),
+);

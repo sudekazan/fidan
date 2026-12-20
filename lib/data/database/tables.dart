@@ -60,6 +60,7 @@ class Tags extends Table with SyncColumns {
   Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('SpeciesData')
 class Species extends Table with SyncColumns {
   /// Tür kimliği, örn. `cinar`.
   TextColumn get id => text()();
