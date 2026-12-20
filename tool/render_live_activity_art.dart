@@ -1,7 +1,7 @@
 // Live Activity eklentisinin ağaç görsellerini üretir (tohum, fidan ve
 // 8 türün genç/olgun hâli). Çalıştırma (proje kökünden):
 //   flutter test tool/render_live_activity_art.dart
-// Çıktı: ios/FidanLiveActivitySource/Assets.xcassets/tree_*.imageset
+// Çıktı: ios/FidanLiveActivity/Assets.xcassets/tree_*.imageset
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -13,7 +13,7 @@ import 'package:fidan/features/forest/art/tree_art.dart';
 import 'package:fidan/features/timer/focus_timer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-const _dir = 'ios/FidanLiveActivitySource/Assets.xcassets';
+const _dir = 'ios/FidanLiveActivity/Assets.xcassets';
 const _px = 192.0; // 64 pt @3x
 
 Future<void> _write(String name, ArtGroup art) async {
