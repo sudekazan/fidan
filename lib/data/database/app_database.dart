@@ -31,13 +31,16 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'fidan'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) async {
       await m.createAll();
       await _seed();
+    },
+    onUpgrade: (m, from, to) async {
+      if (from < 2) await m.addColumn(sessions, sessions.clearedAt);
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

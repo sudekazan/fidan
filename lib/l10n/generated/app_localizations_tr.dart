@@ -393,4 +393,76 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notifPrimerYes => 'Evet, haber ver';
+
+  @override
+  String get periodDay => 'Gün';
+
+  @override
+  String get periodWeek => 'Hafta';
+
+  @override
+  String get periodMonth => 'Ay';
+
+  @override
+  String get periodYear => 'Yıl';
+
+  @override
+  String get previousPeriod => 'Önceki dönem';
+
+  @override
+  String get nextPeriod => 'Sonraki dönem';
+
+  @override
+  String get statPlanted => 'Dikilen ağaç';
+
+  @override
+  String get statWithered => 'Kuruyan';
+
+  @override
+  String get statFocusTime => 'Odak süresi';
+
+  @override
+  String get treeCollection => 'Ağaç koleksiyonu';
+
+  @override
+  String get forestHint => 'Seansını görmek için bir ağaca dokun.';
+
+  @override
+  String get forestEmpty => 'Ormanın burada büyüyecek';
+
+  @override
+  String get plantFirstTree => 'İlk ağacı dik';
+
+  @override
+  String get witheredTree => 'Kuru ağaç';
+
+  @override
+  String clearFor(int n) {
+    return '$n coin\'e temizle';
+  }
+
+  @override
+  String get clearHint => 'İstatistiklerinde vazgeçilen seans olarak kalır.';
+
+  @override
+  String clearNotEnough(int n) {
+    return 'Temizlemek için $n coin gerekiyor.';
+  }
+
+  @override
+  String forestA11y(int planted, int withered) {
+    return 'Orman: $planted ağaç, $withered kuru';
+  }
+
+  @override
+  String get creatureFlowers => 'Ormanında çiçekler açtı!';
+
+  @override
+  String get creatureBee => 'Ormanına bir arı geldi!';
+
+  @override
+  String get creaturePond => 'Ormanında bir gölet belirdi!';
+
+  @override
+  String get creatureBirds => 'Ormanına kuşlar geldi!';
 }

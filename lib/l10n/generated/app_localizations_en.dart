@@ -392,4 +392,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifPrimerYes => 'Yes, notify me';
+
+  @override
+  String get periodDay => 'Day';
+
+  @override
+  String get periodWeek => 'Week';
+
+  @override
+  String get periodMonth => 'Month';
+
+  @override
+  String get periodYear => 'Year';
+
+  @override
+  String get previousPeriod => 'Previous period';
+
+  @override
+  String get nextPeriod => 'Next period';
+
+  @override
+  String get statPlanted => 'Trees planted';
+
+  @override
+  String get statWithered => 'Withered';
+
+  @override
+  String get statFocusTime => 'Focus time';
+
+  @override
+  String get treeCollection => 'Tree collection';
+
+  @override
+  String get forestHint => 'Tap a tree to see that session.';
+
+  @override
+  String get forestEmpty => 'Your forest will grow here';
+
+  @override
+  String get plantFirstTree => 'Plant the first tree';
+
+  @override
+  String get witheredTree => 'Withered tree';
+
+  @override
+  String clearFor(int n) {
+    return 'Clear for $n coins';
+  }
+
+  @override
+  String get clearHint => 'It stays in your stats as a given-up session.';
+
+  @override
+  String clearNotEnough(int n) {
+    return 'You need $n coins to clear it.';
+  }
+
+  @override
+  String forestA11y(int planted, int withered) {
+    return 'Forest: $planted trees, $withered withered';
+  }
+
+  @override
+  String get creatureFlowers => 'Flowers bloomed in your forest!';
+
+  @override
+  String get creatureBee => 'A bee joined your forest!';
+
+  @override
+  String get creaturePond => 'A pond appeared in your forest!';
+
+  @override
+  String get creatureBirds => 'Birds came to your forest!';
 }

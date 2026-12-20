@@ -37,6 +37,9 @@ class Sessions extends Table with SyncColumns {
   IntColumn get cycleIndex => integer().withDefault(const Constant(0))();
   BoolColumn get blockingUsed => boolean().withDefault(const Constant(false))();
 
+  /// Kuru ağaç 20 coin'le ormandan temizlendiyse dolu. Seans istatistikte kalır.
+  DateTimeColumn get clearedAt => dateTime().nullable()();
+
   @override
   Set<Column> get primaryKey => {id};
 }

@@ -766,6 +766,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yes, notify me'**
   String get notifPrimerYes;
+
+  /// Orman/istatistik dönem seçici
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get periodDay;
+
+  /// Dönem seçici
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get periodWeek;
+
+  /// Dönem seçici
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get periodMonth;
+
+  /// Dönem seçici
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get periodYear;
+
+  /// Ok butonu erişilebilirlik etiketi
+  ///
+  /// In en, this message translates to:
+  /// **'Previous period'**
+  String get previousPeriod;
+
+  /// Ok butonu erişilebilirlik etiketi
+  ///
+  /// In en, this message translates to:
+  /// **'Next period'**
+  String get nextPeriod;
+
+  /// Orman özet kartı
+  ///
+  /// In en, this message translates to:
+  /// **'Trees planted'**
+  String get statPlanted;
+
+  /// Orman özet kartı
+  ///
+  /// In en, this message translates to:
+  /// **'Withered'**
+  String get statWithered;
+
+  /// Orman özet kartı
+  ///
+  /// In en, this message translates to:
+  /// **'Focus time'**
+  String get statFocusTime;
+
+  /// Orman ekranı butonu
+  ///
+  /// In en, this message translates to:
+  /// **'Tree collection'**
+  String get treeCollection;
+
+  /// Orman ekranı ipucu
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a tree to see that session.'**
+  String get forestHint;
+
+  /// Orman boş durum
+  ///
+  /// In en, this message translates to:
+  /// **'Your forest will grow here'**
+  String get forestEmpty;
+
+  /// Orman boş durum butonu
+  ///
+  /// In en, this message translates to:
+  /// **'Plant the first tree'**
+  String get plantFirstTree;
+
+  /// Seans detayı başlığı
+  ///
+  /// In en, this message translates to:
+  /// **'Withered tree'**
+  String get witheredTree;
+
+  /// Kuru ağacı temizleme butonu
+  ///
+  /// In en, this message translates to:
+  /// **'Clear for {n} coins'**
+  String clearFor(int n);
+
+  /// Temizleme açıklaması
+  ///
+  /// In en, this message translates to:
+  /// **'It stays in your stats as a given-up session.'**
+  String get clearHint;
+
+  /// Coin yetmediğinde
+  ///
+  /// In en, this message translates to:
+  /// **'You need {n} coins to clear it.'**
+  String clearNotEnough(int n);
+
+  /// Orman çiziminin ekran okuyucu etiketi
+  ///
+  /// In en, this message translates to:
+  /// **'Forest: {planted} trees, {withered} withered'**
+  String forestA11y(int planted, int withered);
+
+  /// Yeni canlı baloncuğu
+  ///
+  /// In en, this message translates to:
+  /// **'Flowers bloomed in your forest!'**
+  String get creatureFlowers;
+
+  /// Yeni canlı baloncuğu
+  ///
+  /// In en, this message translates to:
+  /// **'A bee joined your forest!'**
+  String get creatureBee;
+
+  /// Yeni canlı baloncuğu
+  ///
+  /// In en, this message translates to:
+  /// **'A pond appeared in your forest!'**
+  String get creaturePond;
+
+  /// Yeni canlı baloncuğu
+  ///
+  /// In en, this message translates to:
+  /// **'Birds came to your forest!'**
+  String get creatureBirds;
 }
 
 class _AppLocalizationsDelegate

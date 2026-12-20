@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 
+import '../features/forest/forest_screen.dart';
 import '../features/timer/focus_guard.dart';
 import '../features/timer/focus_screen.dart';
 import '../l10n/l10n.dart';
@@ -36,7 +37,12 @@ GoRouter createRouter() => GoRouter(
           ],
         ),
         StatefulShellBranch(
-          routes: [_placeholder(AppRoutes.forest, (l) => l.tabForest)],
+          routes: [
+            GoRoute(
+              path: AppRoutes.forest,
+              builder: (context, state) => const ForestScreen(),
+            ),
+          ],
         ),
         StatefulShellBranch(
           routes: [_placeholder(AppRoutes.stats, (l) => l.tabStats)],

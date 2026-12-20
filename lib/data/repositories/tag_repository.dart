@@ -87,3 +87,8 @@ final tagRepositoryProvider = Provider<TagRepository>(
 final activeTagsProvider = StreamProvider<List<Tag>>(
   (ref) => ref.watch(tagRepositoryProvider).watchActive(),
 );
+
+/// Arşivlenenler dahil tüm etiketler (eski seansların etiketi için).
+final allTagsProvider = StreamProvider<List<Tag>>(
+  (ref) => ref.watch(tagRepositoryProvider).watchAll(),
+);

@@ -1115,6 +1115,17 @@ class $SessionsTable extends Sessions with TableInfo<$SessionsTable, Session> {
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _clearedAtMeta = const VerificationMeta(
+    'clearedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> clearedAt = GeneratedColumn<DateTime>(
+    'cleared_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     createdAt,
@@ -1132,6 +1143,7 @@ class $SessionsTable extends Sessions with TableInfo<$SessionsTable, Session> {
     coinsEarned,
     cycleIndex,
     blockingUsed,
+    clearedAt,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1236,6 +1248,12 @@ class $SessionsTable extends Sessions with TableInfo<$SessionsTable, Session> {
         ),
       );
     }
+    if (data.containsKey('cleared_at')) {
+      context.handle(
+        _clearedAtMeta,
+        clearedAt.isAcceptableOrUnknown(data['cleared_at']!, _clearedAtMeta),
+      );
+    }
     return context;
   }
 
@@ -1309,6 +1327,10 @@ class $SessionsTable extends Sessions with TableInfo<$SessionsTable, Session> {
         DriftSqlType.bool,
         data['${effectivePrefix}blocking_used'],
       )!,
+      clearedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}cleared_at'],
+      ),
     );
   }
 
@@ -1345,6 +1367,9 @@ class Session extends DataClass implements Insertable<Session> {
   /// Pomodoro döngüsündeki sırası (örn. 4 odaktan 2.si).
   final int cycleIndex;
   final bool blockingUsed;
+
+  /// Kuru ağaç 20 coin'le ormandan temizlendiyse dolu. Seans istatistikte kalır.
+  final DateTime? clearedAt;
   const Session({
     required this.createdAt,
     required this.updatedAt,
@@ -1361,6 +1386,7 @@ class Session extends DataClass implements Insertable<Session> {
     required this.coinsEarned,
     required this.cycleIndex,
     required this.blockingUsed,
+    this.clearedAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1394,6 +1420,9 @@ class Session extends DataClass implements Insertable<Session> {
     map['coins_earned'] = Variable<int>(coinsEarned);
     map['cycle_index'] = Variable<int>(cycleIndex);
     map['blocking_used'] = Variable<bool>(blockingUsed);
+    if (!nullToAbsent || clearedAt != null) {
+      map['cleared_at'] = Variable<DateTime>(clearedAt);
+    }
     return map;
   }
 
@@ -1422,6 +1451,9 @@ class Session extends DataClass implements Insertable<Session> {
       coinsEarned: Value(coinsEarned),
       cycleIndex: Value(cycleIndex),
       blockingUsed: Value(blockingUsed),
+      clearedAt: clearedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(clearedAt),
     );
   }
 
@@ -1450,6 +1482,7 @@ class Session extends DataClass implements Insertable<Session> {
       coinsEarned: serializer.fromJson<int>(json['coinsEarned']),
       cycleIndex: serializer.fromJson<int>(json['cycleIndex']),
       blockingUsed: serializer.fromJson<bool>(json['blockingUsed']),
+      clearedAt: serializer.fromJson<DateTime?>(json['clearedAt']),
     );
   }
   @override
@@ -1475,6 +1508,7 @@ class Session extends DataClass implements Insertable<Session> {
       'coinsEarned': serializer.toJson<int>(coinsEarned),
       'cycleIndex': serializer.toJson<int>(cycleIndex),
       'blockingUsed': serializer.toJson<bool>(blockingUsed),
+      'clearedAt': serializer.toJson<DateTime?>(clearedAt),
     };
   }
 
@@ -1494,6 +1528,7 @@ class Session extends DataClass implements Insertable<Session> {
     int? coinsEarned,
     int? cycleIndex,
     bool? blockingUsed,
+    Value<DateTime?> clearedAt = const Value.absent(),
   }) => Session(
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
@@ -1512,6 +1547,7 @@ class Session extends DataClass implements Insertable<Session> {
     coinsEarned: coinsEarned ?? this.coinsEarned,
     cycleIndex: cycleIndex ?? this.cycleIndex,
     blockingUsed: blockingUsed ?? this.blockingUsed,
+    clearedAt: clearedAt.present ? clearedAt.value : this.clearedAt,
   );
   Session copyWithCompanion(SessionsCompanion data) {
     return Session(
@@ -1540,6 +1576,7 @@ class Session extends DataClass implements Insertable<Session> {
       blockingUsed: data.blockingUsed.present
           ? data.blockingUsed.value
           : this.blockingUsed,
+      clearedAt: data.clearedAt.present ? data.clearedAt.value : this.clearedAt,
     );
   }
 
@@ -1560,7 +1597,8 @@ class Session extends DataClass implements Insertable<Session> {
           ..write('speciesId: $speciesId, ')
           ..write('coinsEarned: $coinsEarned, ')
           ..write('cycleIndex: $cycleIndex, ')
-          ..write('blockingUsed: $blockingUsed')
+          ..write('blockingUsed: $blockingUsed, ')
+          ..write('clearedAt: $clearedAt')
           ..write(')'))
         .toString();
   }
@@ -1582,6 +1620,7 @@ class Session extends DataClass implements Insertable<Session> {
     coinsEarned,
     cycleIndex,
     blockingUsed,
+    clearedAt,
   );
   @override
   bool operator ==(Object other) =>
@@ -1601,7 +1640,8 @@ class Session extends DataClass implements Insertable<Session> {
           other.speciesId == this.speciesId &&
           other.coinsEarned == this.coinsEarned &&
           other.cycleIndex == this.cycleIndex &&
-          other.blockingUsed == this.blockingUsed);
+          other.blockingUsed == this.blockingUsed &&
+          other.clearedAt == this.clearedAt);
 }
 
 class SessionsCompanion extends UpdateCompanion<Session> {
@@ -1620,6 +1660,7 @@ class SessionsCompanion extends UpdateCompanion<Session> {
   final Value<int> coinsEarned;
   final Value<int> cycleIndex;
   final Value<bool> blockingUsed;
+  final Value<DateTime?> clearedAt;
   final Value<int> rowid;
   const SessionsCompanion({
     this.createdAt = const Value.absent(),
@@ -1637,6 +1678,7 @@ class SessionsCompanion extends UpdateCompanion<Session> {
     this.coinsEarned = const Value.absent(),
     this.cycleIndex = const Value.absent(),
     this.blockingUsed = const Value.absent(),
+    this.clearedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   SessionsCompanion.insert({
@@ -1655,6 +1697,7 @@ class SessionsCompanion extends UpdateCompanion<Session> {
     this.coinsEarned = const Value.absent(),
     this.cycleIndex = const Value.absent(),
     this.blockingUsed = const Value.absent(),
+    this.clearedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : startedAt = Value(startedAt),
        mode = Value(mode),
@@ -1676,6 +1719,7 @@ class SessionsCompanion extends UpdateCompanion<Session> {
     Expression<int>? coinsEarned,
     Expression<int>? cycleIndex,
     Expression<bool>? blockingUsed,
+    Expression<DateTime>? clearedAt,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1694,6 +1738,7 @@ class SessionsCompanion extends UpdateCompanion<Session> {
       if (coinsEarned != null) 'coins_earned': coinsEarned,
       if (cycleIndex != null) 'cycle_index': cycleIndex,
       if (blockingUsed != null) 'blocking_used': blockingUsed,
+      if (clearedAt != null) 'cleared_at': clearedAt,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1714,6 +1759,7 @@ class SessionsCompanion extends UpdateCompanion<Session> {
     Value<int>? coinsEarned,
     Value<int>? cycleIndex,
     Value<bool>? blockingUsed,
+    Value<DateTime?>? clearedAt,
     Value<int>? rowid,
   }) {
     return SessionsCompanion(
@@ -1732,6 +1778,7 @@ class SessionsCompanion extends UpdateCompanion<Session> {
       coinsEarned: coinsEarned ?? this.coinsEarned,
       cycleIndex: cycleIndex ?? this.cycleIndex,
       blockingUsed: blockingUsed ?? this.blockingUsed,
+      clearedAt: clearedAt ?? this.clearedAt,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1788,6 +1835,9 @@ class SessionsCompanion extends UpdateCompanion<Session> {
     if (blockingUsed.present) {
       map['blocking_used'] = Variable<bool>(blockingUsed.value);
     }
+    if (clearedAt.present) {
+      map['cleared_at'] = Variable<DateTime>(clearedAt.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1812,6 +1862,7 @@ class SessionsCompanion extends UpdateCompanion<Session> {
           ..write('coinsEarned: $coinsEarned, ')
           ..write('cycleIndex: $cycleIndex, ')
           ..write('blockingUsed: $blockingUsed, ')
+          ..write('clearedAt: $clearedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -4338,6 +4389,7 @@ typedef $$SessionsTableCreateCompanionBuilder = SessionsCompanion Function({
   Value<int> coinsEarned,
   Value<int> cycleIndex,
   Value<bool> blockingUsed,
+  Value<DateTime?> clearedAt,
   Value<int> rowid,
 });
 typedef $$SessionsTableUpdateCompanionBuilder = SessionsCompanion Function({
@@ -4356,6 +4408,7 @@ typedef $$SessionsTableUpdateCompanionBuilder = SessionsCompanion Function({
   Value<int> coinsEarned,
   Value<int> cycleIndex,
   Value<bool> blockingUsed,
+  Value<DateTime?> clearedAt,
   Value<int> rowid,
 });
 
@@ -4471,6 +4524,11 @@ class $$SessionsTableFilterComposer
 
   ColumnFilters<bool> get blockingUsed => $composableBuilder(
     column: $table.blockingUsed,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get clearedAt => $composableBuilder(
+    column: $table.clearedAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4595,6 +4653,11 @@ class $$SessionsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<DateTime> get clearedAt => $composableBuilder(
+    column: $table.clearedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$TagsTableOrderingComposer get tagId {
     final $$TagsTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -4700,6 +4763,9 @@ class $$SessionsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<DateTime> get clearedAt =>
+      $composableBuilder(column: $table.clearedAt, builder: (column) => column);
+
   $$TagsTableAnnotationComposer get tagId {
     final $$TagsTableAnnotationComposer composer = $composerBuilder(
       composer: this,
@@ -4790,6 +4856,7 @@ class $$SessionsTableTableManager
                 Value<int> coinsEarned = const Value.absent(),
                 Value<int> cycleIndex = const Value.absent(),
                 Value<bool> blockingUsed = const Value.absent(),
+                Value<DateTime?> clearedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SessionsCompanion(
                 createdAt: createdAt,
@@ -4807,6 +4874,7 @@ class $$SessionsTableTableManager
                 coinsEarned: coinsEarned,
                 cycleIndex: cycleIndex,
                 blockingUsed: blockingUsed,
+                clearedAt: clearedAt,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -4826,6 +4894,7 @@ class $$SessionsTableTableManager
                 Value<int> coinsEarned = const Value.absent(),
                 Value<int> cycleIndex = const Value.absent(),
                 Value<bool> blockingUsed = const Value.absent(),
+                Value<DateTime?> clearedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SessionsCompanion.insert(
                 createdAt: createdAt,
@@ -4843,6 +4912,7 @@ class $$SessionsTableTableManager
                 coinsEarned: coinsEarned,
                 cycleIndex: cycleIndex,
                 blockingUsed: blockingUsed,
+                clearedAt: clearedAt,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

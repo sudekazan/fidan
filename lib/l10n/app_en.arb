@@ -583,5 +583,111 @@
   "notifPrimerYes": "Yes, notify me",
   "@notifPrimerYes": {
     "description": "Bildirim izni: evet"
+  },
+  "periodDay": "Day",
+  "@periodDay": {
+    "description": "Orman/istatistik dönem seçici"
+  },
+  "periodWeek": "Week",
+  "@periodWeek": {
+    "description": "Dönem seçici"
+  },
+  "periodMonth": "Month",
+  "@periodMonth": {
+    "description": "Dönem seçici"
+  },
+  "periodYear": "Year",
+  "@periodYear": {
+    "description": "Dönem seçici"
+  },
+  "previousPeriod": "Previous period",
+  "@previousPeriod": {
+    "description": "Ok butonu erişilebilirlik etiketi"
+  },
+  "nextPeriod": "Next period",
+  "@nextPeriod": {
+    "description": "Ok butonu erişilebilirlik etiketi"
+  },
+  "statPlanted": "Trees planted",
+  "@statPlanted": {
+    "description": "Orman özet kartı"
+  },
+  "statWithered": "Withered",
+  "@statWithered": {
+    "description": "Orman özet kartı"
+  },
+  "statFocusTime": "Focus time",
+  "@statFocusTime": {
+    "description": "Orman özet kartı"
+  },
+  "treeCollection": "Tree collection",
+  "@treeCollection": {
+    "description": "Orman ekranı butonu"
+  },
+  "forestHint": "Tap a tree to see that session.",
+  "@forestHint": {
+    "description": "Orman ekranı ipucu"
+  },
+  "forestEmpty": "Your forest will grow here",
+  "@forestEmpty": {
+    "description": "Orman boş durum"
+  },
+  "plantFirstTree": "Plant the first tree",
+  "@plantFirstTree": {
+    "description": "Orman boş durum butonu"
+  },
+  "witheredTree": "Withered tree",
+  "@witheredTree": {
+    "description": "Seans detayı başlığı"
+  },
+  "clearFor": "Clear for {n} coins",
+  "@clearFor": {
+    "description": "Kuru ağacı temizleme butonu",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "clearHint": "It stays in your stats as a given-up session.",
+  "@clearHint": {
+    "description": "Temizleme açıklaması"
+  },
+  "clearNotEnough": "You need {n} coins to clear it.",
+  "@clearNotEnough": {
+    "description": "Coin yetmediğinde",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "forestA11y": "Forest: {planted} trees, {withered} withered",
+  "@forestA11y": {
+    "description": "Orman çiziminin ekran okuyucu etiketi",
+    "placeholders": {
+      "planted": {
+        "type": "int"
+      },
+      "withered": {
+        "type": "int"
+      }
+    }
+  },
+  "creatureFlowers": "Flowers bloomed in your forest!",
+  "@creatureFlowers": {
+    "description": "Yeni canlı baloncuğu"
+  },
+  "creatureBee": "A bee joined your forest!",
+  "@creatureBee": {
+    "description": "Yeni canlı baloncuğu"
+  },
+  "creaturePond": "A pond appeared in your forest!",
+  "@creaturePond": {
+    "description": "Yeni canlı baloncuğu"
+  },
+  "creatureBirds": "Birds came to your forest!",
+  "@creatureBirds": {
+    "description": "Yeni canlı baloncuğu"
   }
 }
