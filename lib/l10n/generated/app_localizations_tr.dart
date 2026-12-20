@@ -173,4 +173,213 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get badgeCollector => 'Koleksiyoncu';
+
+  @override
+  String get today => 'Bugün';
+
+  @override
+  String minutes(int n) {
+    return '$n dk';
+  }
+
+  @override
+  String hoursMinutes(int h, String m) {
+    return '$h sa $m dk';
+  }
+
+  @override
+  String get firstTreePrompt => 'İlk ağacını dikmeye hazır mısın?';
+
+  @override
+  String dailyGoal(int done, int goal) {
+    return 'Günlük hedef $done / $goal dk';
+  }
+
+  @override
+  String streakDays(int n) {
+    return '$n günlük seri';
+  }
+
+  @override
+  String coinsA11y(int n) {
+    return '$n coin';
+  }
+
+  @override
+  String get custom => 'Özel';
+
+  @override
+  String get modePomodoro => 'Pomodoro';
+
+  @override
+  String get modeStopwatch => 'Kronometre';
+
+  @override
+  String get chooseTree => 'Ağaç seç';
+
+  @override
+  String get randomTree => 'Rastgele';
+
+  @override
+  String unlockFor(int price) {
+    return '$price coin\'e aç';
+  }
+
+  @override
+  String notEnoughCoins(int n, String time) {
+    return '$n coin daha, yaklaşık $time odak';
+  }
+
+  @override
+  String get chooseTag => 'Etiket seç';
+
+  @override
+  String get noTag => 'Etiketsiz';
+
+  @override
+  String get newTag => 'Yeni etiket';
+
+  @override
+  String get editTag => 'Etiketi düzenle';
+
+  @override
+  String get tagName => 'İsim';
+
+  @override
+  String get tagColor => 'Renk';
+
+  @override
+  String get save => 'Kaydet';
+
+  @override
+  String get deleteTag => 'Etiketi sil';
+
+  @override
+  String get tagDeleted => 'Etiket silindi';
+
+  @override
+  String get undo => 'Geri al';
+
+  @override
+  String get tagStudy => 'Ders';
+
+  @override
+  String get tagWork => 'İş';
+
+  @override
+  String get tagReading => 'Okuma';
+
+  @override
+  String get focusDuration => 'Odak süresi';
+
+  @override
+  String setMinutes(int n) {
+    return '$n dk ayarla';
+  }
+
+  @override
+  String startA11y(int minutes, String tag) {
+    return 'Odaklanmaya başla, $minutes dakika, $tag';
+  }
+
+  @override
+  String focusOf(int n, int total) {
+    return 'Odak $n/$total';
+  }
+
+  @override
+  String treeGrowing(String tree) {
+    return '$tree büyüyor';
+  }
+
+  @override
+  String get lockNote =>
+      'Telefonu kilitlemek sorun değil, uygulamadan çıkmak sorun.';
+
+  @override
+  String get finish => 'Bitir';
+
+  @override
+  String minutesLeftA11y(int n) {
+    return '$n dakika kaldı';
+  }
+
+  @override
+  String minutesElapsedA11y(int n) {
+    return '$n dakika';
+  }
+
+  @override
+  String focusMinutesDone(int n) {
+    return '$n dakika odak';
+  }
+
+  @override
+  String coinsEarned(int n) {
+    return '+$n coin';
+  }
+
+  @override
+  String newBadge(String name) {
+    return 'Yeni rozet: $name';
+  }
+
+  @override
+  String levelUp(int n, String title) {
+    return '$n. seviyeye ulaştın: $title';
+  }
+
+  @override
+  String startBreakMinutes(int n) {
+    return '$n dk molaya başla';
+  }
+
+  @override
+  String get skipBreak => 'Molayı atla';
+
+  @override
+  String breakStartsIn(int n) {
+    return 'Mola $n sn sonra başlıyor';
+  }
+
+  @override
+  String get noTreeTitle => 'İstatistiklerine eklendi';
+
+  @override
+  String get noTreeHint =>
+      'Kronometrede 10 dakikadan kısa seanslar ağaç dikmez.';
+
+  @override
+  String leftAppReason(int n) {
+    return 'Uygulamadan $n saniyeden uzun süre çıktın.';
+  }
+
+  @override
+  String get leftAppReasonNow => 'Odak sırasında uygulamadan çıktın.';
+
+  @override
+  String get plantNewTree => 'Yeni bir ağaç dik';
+
+  @override
+  String get breakLong => 'Uzun mola';
+
+  @override
+  String get breathe => 'Nefes al';
+
+  @override
+  String upNext(int n, int total) {
+    return 'Sıradaki: Odak $n/$total';
+  }
+
+  @override
+  String get endBreak => 'Molayı bitir';
+
+  @override
+  String get startNextFocus => 'Sonraki odağa başla';
+
+  @override
+  String get comingSoon => 'Bu ekran yakında gelecek.';
+
+  @override
+  String get notNow => 'Şimdi değil';
 }

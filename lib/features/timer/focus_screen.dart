@@ -1,0 +1,66 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/settings/settings.dart';
+import '../../data/repositories/tag_repository.dart';
+import '../../l10n/l10n.dart';
+import 'focus_controller.dart';
+import 'views/active_view.dart';
+import 'views/break_view.dart';
+import 'views/idle_view.dart';
+import 'views/result_views.dart';
+
+/// Odak sekmesi: durumuna göre boşta, aktif seans, tamamlandı, kurudu ya da mola.
+class FocusScreen extends ConsumerStatefulWidget {
+  const FocusScreen({super.key});
+
+  @override
+  ConsumerState<FocusScreen> createState() => _FocusScreenState();
+}
+
+class _FocusScreenState extends ConsumerState<FocusScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _bootstrap());
+  }
+
+  /// İlk açılışta başlangıç etiketlerini ekler, yarım kalan seansı geri yükler.
+  Future<void> _bootstrap() async {
+    final l10n = context.l10n;
+    final firstTag = await ref.read(tagRepositoryProvider).ensureDefaults([
+      l10n.tagStudy,
+      l10n.tagWork,
+      l10n.tagReading,
+    ]);
+    final settings = ref.read(settingsProvider);
+    if (firstTag != null && settings.tagId == null) {
+      await ref
+          .read(settingsProvider.notifier)
+          .update(settings.copyWith(tagId: () => firstTag));
+    }
+    await ref.read(focusControllerProvider.notifier).restore();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final phase = ref.watch(focusControllerProvider.select((s) => s.phase));
+    final child = switch (phase) {
+      FocusPhase.idle => const IdleView(key: ValueKey('idle')),
+      FocusPhase.focusing => const ActiveView(key: ValueKey('focusing')),
+      FocusPhase.completed => const CompletedView(key: ValueKey('completed')),
+      FocusPhase.withered => const WitheredView(key: ValueKey('withered')),
+      FocusPhase.onBreak => const BreakView(key: ValueKey('break')),
+    };
+    return Scaffold(
+      body: SafeArea(
+        child: AnimatedSwitcher(
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 250),
+          child: child,
+        ),
+      ),
+    );
+  }
+}

@@ -21,6 +21,42 @@ class TagRepository {
   /// Tüm etiketler (arşivliler dahil): eski seansların etiketi için.
   Stream<List<Tag>> watchAll() => _db.select(_db.tags).watch();
 
+  Future<Tag> create(String name, int colorIndex) async {
+    final count = (await _db.select(_db.tags).get()).length;
+    final tag = await _db
+        .into(_db.tags)
+        .insertReturning(
+          TagsCompanion.insert(
+            name: name,
+            colorIndex: colorIndex,
+            sortOrder: Value(count),
+          ),
+        );
+    await _db.enqueueSync('tags', tag.id, 'insert');
+    return tag;
+  }
+
+  Future<void> rename(Tag tag, String name, int colorIndex) async {
+    await _db
+        .update(_db.tags)
+        .replace(
+          tag.copyWith(
+            name: name,
+            colorIndex: colorIndex,
+            updatedAt: DateTime.now(),
+          ),
+        );
+    await _db.enqueueSync('tags', tag.id, 'update');
+  }
+
+  /// Silinen etiket arşivlenir; [archived] false ise geri alınır.
+  Future<void> setArchived(Tag tag, {required bool archived}) async {
+    await _db
+        .update(_db.tags)
+        .replace(tag.copyWith(isArchived: archived, updatedAt: DateTime.now()));
+    await _db.enqueueSync('tags', tag.id, 'update');
+  }
+
   /// Hiç etiket yoksa başlangıç etiketlerini ekler (Study, Work, Reading).
   /// İsimler cihaz diline göre gelir. İlk etiketin kimliğini döner.
   Future<String?> ensureDefaults(List<String> names) async {

@@ -1,0 +1,215 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/format.dart';
+import '../../../core/settings/settings.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/app_typography.dart';
+import '../../../core/widgets/ring.dart';
+import '../../../core/widgets/tick_builder.dart';
+import '../../../l10n/l10n.dart';
+import '../focus_controller.dart';
+
+/// Mola: renkler mola rengine döner; isteğe bağlı nefes egzersizi.
+/// Molada uygulamadan çıkmak serbesttir.
+class BreakView extends ConsumerStatefulWidget {
+  const BreakView({super.key});
+
+  @override
+  ConsumerState<BreakView> createState() => _BreakViewState();
+}
+
+class _BreakViewState extends ConsumerState<BreakView> {
+  /// Ekran açıldığında mola zaten bitmişse otomatik başlatma yapılmaz
+  /// (kullanıcı uygulamada değilken odak başlamasın).
+  bool? _wasFinishedOnOpen;
+  bool _autoStarted = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final c = context.colors;
+    final state = ref.watch(focusControllerProvider);
+    final ctrl = ref.read(focusControllerProvider.notifier);
+    final settings = ref.watch(settingsProvider);
+    final timer = state.timer!;
+
+    return ColoredBox(
+      color: c.breakBackground,
+      child: TickBuilder(
+        builder: (context, now) {
+          final finished = timer.isFinished(now);
+          _wasFinishedOnOpen ??= finished;
+          if (finished &&
+              !_wasFinishedOnOpen! &&
+              settings.autoStartFocus &&
+              !_autoStarted) {
+            _autoStarted = true;
+            WidgetsBinding.instance.addPostFrameCallback((_) => ctrl.start());
+          }
+          return LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.screen,
+              ),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Column(
+                      children: [
+                        const SizedBox(height: AppSpacing.xl),
+                        Text(
+                          state.isLongBreak ? l10n.breakLong : l10n.breakShort,
+                          style: AppTypography.small.copyWith(
+                            color: c.breakColor,
+                            fontSize: 15,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(
+                          l10n.breakTitle,
+                          textAlign: TextAlign.center,
+                          style: AppTypography.titleLarge,
+                        ),
+                      ],
+                    ),
+                    Column(
+                      children: [
+                        const SizedBox(height: AppSpacing.xl),
+                        TimerRing(
+                          progress: timer.progress(now) ?? 0,
+                          color: c.breakRing,
+                          trackColor: c.breakTrack,
+                          child: const _Breath(),
+                        ),
+                        const SizedBox(height: AppSpacing.l),
+                        Semantics(
+                          liveRegion: true,
+                          label: l10n.minutesLeftA11y(
+                            (timer.remaining(now)!.inSeconds / 60).ceil(),
+                          ),
+                          excludeSemantics: true,
+                          child: Text(
+                            formatClock(timer.remaining(now)!),
+                            style: AppTypography.timer,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.l),
+                        Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(AppSpacing.l),
+                            child: Text(
+                              l10n.upNext(
+                                state.cyclePosition + 1,
+                                settings.longBreakEvery,
+                              ),
+                              textAlign: TextAlign.center,
+                              style: AppTypography.body,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const SizedBox(height: AppSpacing.xl),
+                        FilledButton(
+                          style: FilledButton.styleFrom(
+                            backgroundColor: c.breakRing,
+                            foregroundColor: c.onPrimary,
+                          ),
+                          onPressed: finished ? ctrl.start : ctrl.backToIdle,
+                          child: Text(
+                            finished ? l10n.startNextFocus : l10n.endBreak,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.l),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// Nefes dairesi: 4 sn büyür (al), 4 sn küçülür (ver).
+class _Breath extends StatefulWidget {
+  const _Breath();
+
+  @override
+  State<_Breath> createState() => _BreathState();
+}
+
+class _BreathState extends State<_Breath> with SingleTickerProviderStateMixin {
+  late final _ctrl = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 4),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _ctrl.stop();
+      _ctrl.value = 0.5;
+    } else if (!_ctrl.isAnimating) {
+      _ctrl.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return AnimatedBuilder(
+      animation: _ctrl,
+      builder: (context, _) {
+        final t = Curves.easeInOut.transform(_ctrl.value);
+        final size = 120 + 60 * t;
+        return Stack(
+          alignment: Alignment.center,
+          children: [
+            Container(
+              width: size,
+              height: size,
+              decoration: BoxDecoration(
+                color: c.breathOuter,
+                shape: BoxShape.circle,
+              ),
+            ),
+            Container(
+              width: size * 0.68,
+              height: size * 0.68,
+              decoration: BoxDecoration(
+                color: c.breathInner,
+                shape: BoxShape.circle,
+              ),
+            ),
+            Text(
+              context.l10n.breathe,
+              style: AppTypography.body.copyWith(
+                color: c.breakColor,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}

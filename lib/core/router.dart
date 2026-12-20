@@ -1,17 +1,48 @@
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart';
 
-/// Sayfa yolları. Sekmeler (Odak, Orman, İstatistik, Profil) 2. aşamada eklenecek.
+import '../features/timer/focus_screen.dart';
+import '../l10n/l10n.dart';
+import 'shell.dart';
+import 'widgets/placeholder_screen.dart';
+
 abstract final class AppRoutes {
   static const focus = '/';
+  static const forest = '/forest';
+  static const stats = '/stats';
+  static const profile = '/profile';
 }
 
-final appRouter = GoRouter(
+GoRoute _placeholder(String path, String Function(AppLocalizations) title) =>
+    GoRoute(
+      path: path,
+      builder: (context, state) =>
+          PlaceholderScreen(title: title(context.l10n)),
+    );
+
+GoRouter createRouter() => GoRouter(
   initialLocation: AppRoutes.focus,
   routes: [
-    GoRoute(
-      path: AppRoutes.focus,
-      builder: (context, state) => const Scaffold(),
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, shell) => AppShell(shell: shell),
+      branches: [
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: AppRoutes.focus,
+              builder: (context, state) => const FocusScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [_placeholder(AppRoutes.forest, (l) => l.tabForest)],
+        ),
+        StatefulShellBranch(
+          routes: [_placeholder(AppRoutes.stats, (l) => l.tabStats)],
+        ),
+        StatefulShellBranch(
+          routes: [_placeholder(AppRoutes.profile, (l) => l.tabProfile)],
+        ),
+      ],
     ),
   ],
 );

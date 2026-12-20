@@ -77,6 +77,29 @@ class SessionRepository {
     return row != null;
   }
 
+  /// Verilen aralıkta başlayan tamamlanmış seansların toplam odak süresi.
+  /// Gece yarısını geçen seans başladığı güne yazılır; kuruyanlar sayılmaz.
+  Stream<Duration> watchFocusBetween(DateTime from, DateTime to) {
+    final sum = _db.sessions.actualSeconds.sum();
+    final q = _db.selectOnly(_db.sessions)
+      ..addColumns([sum])
+      ..where(
+        _db.sessions.status.equalsValue(SessionStatus.completed) &
+            _db.sessions.deletedAt.isNull() &
+            _db.sessions.startedAt.isBiggerOrEqualValue(from) &
+            _db.sessions.startedAt.isSmallerThanValue(to),
+      );
+    return q.watchSingle().map((r) => Duration(seconds: r.read(sum) ?? 0));
+  }
+
+  /// Hiç bitmiş seans var mı? (Boş durum metni için.)
+  Stream<bool> watchHasAny() {
+    final q = _db.select(_db.sessions)
+      ..where((s) => s.status.equalsValue(SessionStatus.running).not())
+      ..limit(1);
+    return q.watch().map((rows) => rows.isNotEmpty);
+  }
+
   /// Seans tamamlandı.
   Future<SessionResult> complete(
     String id, {
@@ -274,4 +297,17 @@ final sessionRepositoryProvider = Provider<SessionRepository>(
     ref.watch(appDatabaseProvider),
     ref.watch(clockProvider),
   ),
+);
+
+/// Bugünkü toplam odak süresi.
+final todayFocusProvider = StreamProvider<Duration>((ref) {
+  final now = ref.watch(clockProvider)();
+  final from = DateTime(now.year, now.month, now.day);
+  return ref
+      .watch(sessionRepositoryProvider)
+      .watchFocusBetween(from, from.add(const Duration(days: 1)));
+});
+
+final hasSessionsProvider = StreamProvider<bool>(
+  (ref) => ref.watch(sessionRepositoryProvider).watchHasAny(),
 );

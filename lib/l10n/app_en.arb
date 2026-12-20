@@ -220,5 +220,351 @@
   "badgeCollector": "Collector",
   "@badgeCollector": {
     "description": "Rozet"
+  },
+  "today": "Today",
+  "@today": {
+    "description": "Odak ekranı üst satırı"
+  },
+  "minutes": "{n} min",
+  "@minutes": {
+    "description": "Kısa dakika",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursMinutes": "{h} h {m} min",
+  "@hoursMinutes": {
+    "description": "Saat ve dakika",
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "firstTreePrompt": "Ready to plant your first tree?",
+  "@firstTreePrompt": {
+    "description": "Hiç seans yokken üst metin"
+  },
+  "dailyGoal": "Daily goal {done} / {goal} min",
+  "@dailyGoal": {
+    "description": "Günlük hedef çubuğu",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "streakDays": "{n}-day streak",
+  "@streakDays": {
+    "description": "Seri",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "coinsA11y": "{n} coins",
+  "@coinsA11y": {
+    "description": "Coin hapı ekran okuyucu",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "custom": "Custom",
+  "@custom": {
+    "description": "Özel süre çipi"
+  },
+  "modePomodoro": "Pomodoro",
+  "@modePomodoro": {
+    "description": "Mod"
+  },
+  "modeStopwatch": "Stopwatch",
+  "@modeStopwatch": {
+    "description": "Mod"
+  },
+  "chooseTree": "Choose a tree",
+  "@chooseTree": {
+    "description": "Ağaç seç alt sayfası"
+  },
+  "randomTree": "Random",
+  "@randomTree": {
+    "description": "Rastgele ağaç"
+  },
+  "unlockFor": "Unlock for {price} coins",
+  "@unlockFor": {
+    "description": "Kilitli ağacı açma butonu",
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "notEnoughCoins": "{n} more coins, about {time} of focus",
+  "@notEnoughCoins": {
+    "description": "Coin yetmiyor",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseTag": "Choose a tag",
+  "@chooseTag": {
+    "description": "Etiket seç alt sayfası"
+  },
+  "noTag": "No tag",
+  "@noTag": {
+    "description": "Etiket seçilmemiş"
+  },
+  "newTag": "New tag",
+  "@newTag": {
+    "description": "Yeni etiket"
+  },
+  "editTag": "Edit tag",
+  "@editTag": {
+    "description": "Etiket düzenle başlığı"
+  },
+  "tagName": "Name",
+  "@tagName": {
+    "description": "Etiket adı alanı"
+  },
+  "tagColor": "Color",
+  "@tagColor": {
+    "description": "Etiket rengi"
+  },
+  "save": "Save",
+  "@save": {
+    "description": "Kaydet butonu"
+  },
+  "deleteTag": "Delete tag",
+  "@deleteTag": {
+    "description": "Etiketi sil"
+  },
+  "tagDeleted": "Tag deleted",
+  "@tagDeleted": {
+    "description": "Etiket silindi bildirimi"
+  },
+  "undo": "Undo",
+  "@undo": {
+    "description": "Geri al"
+  },
+  "tagStudy": "Study",
+  "@tagStudy": {
+    "description": "Başlangıç etiketi"
+  },
+  "tagWork": "Work",
+  "@tagWork": {
+    "description": "Başlangıç etiketi"
+  },
+  "tagReading": "Reading",
+  "@tagReading": {
+    "description": "Başlangıç etiketi"
+  },
+  "focusDuration": "Focus duration",
+  "@focusDuration": {
+    "description": "Özel süre alt sayfası"
+  },
+  "setMinutes": "Set {n} min",
+  "@setMinutes": {
+    "description": "Özel süre onay butonu",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "startA11y": "Start focusing, {minutes} minutes, {tag}",
+  "@startA11y": {
+    "description": "Ana buton ekran okuyucu",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "focusOf": "Focus {n} of {total}",
+  "@focusOf": {
+    "description": "Döngü",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "treeGrowing": "Your {tree} is growing",
+  "@treeGrowing": {
+    "description": "Aktif seans",
+    "placeholders": {
+      "tree": {
+        "type": "String"
+      }
+    }
+  },
+  "lockNote": "Locking your phone is fine. Leaving the app is not.",
+  "@lockNote": {
+    "description": "Aktif seans notu"
+  },
+  "finish": "Finish",
+  "@finish": {
+    "description": "Kronometre bitir"
+  },
+  "minutesLeftA11y": "{n} minutes left",
+  "@minutesLeftA11y": {
+    "description": "Zamanlayıcı ekran okuyucu",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesElapsedA11y": "{n} minutes",
+  "@minutesElapsedA11y": {
+    "description": "Kronometre ekran okuyucu",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "focusMinutesDone": "{n} minutes of focus",
+  "@focusMinutesDone": {
+    "description": "Seans tamamlandı",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "coinsEarned": "+{n} coins",
+  "@coinsEarned": {
+    "description": "Kazanılan coin",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "newBadge": "New badge: {name}",
+  "@newBadge": {
+    "description": "Yeni rozet kartı",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "levelUp": "You reached level {n}: {title}",
+  "@levelUp": {
+    "description": "Seviye atlama",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "startBreakMinutes": "Start {n}-min break",
+  "@startBreakMinutes": {
+    "description": "Molaya başla butonu",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "skipBreak": "Skip break",
+  "@skipBreak": {
+    "description": "Molayı atla"
+  },
+  "breakStartsIn": "Break starts in {n}",
+  "@breakStartsIn": {
+    "description": "Otomatik mola geri sayımı",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "noTreeTitle": "Saved to your stats",
+  "@noTreeTitle": {
+    "description": "Kısa kronometre seansı başlığı"
+  },
+  "noTreeHint": "Stopwatch sessions under 10 minutes don't plant a tree.",
+  "@noTreeHint": {
+    "description": "Kısa kronometre açıklaması"
+  },
+  "leftAppReason": "You left the app for more than {n} seconds.",
+  "@leftAppReason": {
+    "description": "Kuruma nedeni",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "leftAppReasonNow": "You left the app during focus.",
+  "@leftAppReasonNow": {
+    "description": "Kuruma nedeni (tanınan süre 0)"
+  },
+  "plantNewTree": "Plant a new tree",
+  "@plantNewTree": {
+    "description": "Kuruma sonrası buton"
+  },
+  "breakLong": "Long break",
+  "@breakLong": {
+    "description": "Mola başlığı"
+  },
+  "breathe": "Breathe",
+  "@breathe": {
+    "description": "Nefes dairesi"
+  },
+  "upNext": "Up next: Focus {n} of {total}",
+  "@upNext": {
+    "description": "Mola kartı",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "endBreak": "End break",
+  "@endBreak": {
+    "description": "Molayı bitir"
+  },
+  "startNextFocus": "Start next focus",
+  "@startNextFocus": {
+    "description": "Mola bitince"
+  },
+  "comingSoon": "This screen is coming soon.",
+  "@comingSoon": {
+    "description": "Henüz yapılmamış sekmeler için geçici metin"
+  },
+  "notNow": "Not now",
+  "@notNow": {
+    "description": "Kapatma butonu"
   }
 }

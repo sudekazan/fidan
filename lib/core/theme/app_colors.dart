@@ -16,6 +16,15 @@ class FidanColors extends ThemeExtension<FidanColors> {
     required this.textSecondary,
     required this.error,
     required this.line,
+    required this.streakBackground,
+    required this.scene,
+    required this.breakBackground,
+    required this.breakRing,
+    required this.breakTrack,
+    required this.breathOuter,
+    required this.breathInner,
+    required this.badgeBackground,
+    required this.badgeBorder,
   });
 
   /// Ekran arka planı.
@@ -51,6 +60,33 @@ class FidanColors extends ThemeExtension<FidanColors> {
   /// Ayırıcılar, kart kenarları.
   final Color line;
 
+  /// Seri rozeti zemini (EK D).
+  final Color streakBackground;
+
+  /// Açık yeşil sahne ve orman kartı zemini (EK D).
+  final Color scene;
+
+  /// Mola ekranı zemini (EK D).
+  final Color breakBackground;
+
+  /// Mola halkası ve butonu (EK D).
+  final Color breakRing;
+
+  /// Mola halkasının izi (EK D).
+  final Color breakTrack;
+
+  /// Nefes dairesi dış (EK D).
+  final Color breathOuter;
+
+  /// Nefes dairesi iç (EK D).
+  final Color breathInner;
+
+  /// Rozet kartı zemini (EK D).
+  final Color badgeBackground;
+
+  /// Rozet kartı kenarı (EK D).
+  final Color badgeBorder;
+
   static const light = FidanColors(
     background: Color(0xFFF7F4EC),
     surface: Color(0xFFFFFFFF),
@@ -63,6 +99,15 @@ class FidanColors extends ThemeExtension<FidanColors> {
     textSecondary: Color(0xFF5B6660),
     error: Color(0xFFB4433A),
     line: Color(0xFFE4DFD3),
+    streakBackground: Color(0xFFFFF1E3),
+    scene: Color(0xFFE3F0E8),
+    breakBackground: Color(0xFFFBF5EF),
+    breakRing: Color(0xFFC9683A),
+    breakTrack: Color(0xFFF1DED0),
+    breathOuter: Color(0xFFF7D9C4),
+    breathInner: Color(0xFFF2C3A3),
+    badgeBackground: Color(0xFFFBF3DE),
+    badgeBorder: Color(0xFFEEDBA8),
   );
 
   static const dark = FidanColors(
@@ -77,6 +122,15 @@ class FidanColors extends ThemeExtension<FidanColors> {
     textSecondary: Color(0xFFA3B1A9),
     error: Color(0xFFE07A6E),
     line: Color(0xFF2A3630),
+    streakBackground: Color(0xFF3A2A1E),
+    scene: Color(0xFF1C2B23),
+    breakBackground: Color(0xFF1A1512),
+    breakRing: Color(0xFFF0A672),
+    breakTrack: Color(0xFF3A2A22),
+    breathOuter: Color(0xFF4A3326),
+    breathInner: Color(0xFF6A4530),
+    badgeBackground: Color(0xFF2E2817),
+    badgeBorder: Color(0xFF5C4C25),
   );
 
   @override
@@ -92,6 +146,15 @@ class FidanColors extends ThemeExtension<FidanColors> {
     Color? textSecondary,
     Color? error,
     Color? line,
+    Color? streakBackground,
+    Color? scene,
+    Color? breakBackground,
+    Color? breakRing,
+    Color? breakTrack,
+    Color? breathOuter,
+    Color? breathInner,
+    Color? badgeBackground,
+    Color? badgeBorder,
   }) {
     return FidanColors(
       background: background ?? this.background,
@@ -105,6 +168,15 @@ class FidanColors extends ThemeExtension<FidanColors> {
       textSecondary: textSecondary ?? this.textSecondary,
       error: error ?? this.error,
       line: line ?? this.line,
+      streakBackground: streakBackground ?? this.streakBackground,
+      scene: scene ?? this.scene,
+      breakBackground: breakBackground ?? this.breakBackground,
+      breakRing: breakRing ?? this.breakRing,
+      breakTrack: breakTrack ?? this.breakTrack,
+      breathOuter: breathOuter ?? this.breathOuter,
+      breathInner: breathInner ?? this.breathInner,
+      badgeBackground: badgeBackground ?? this.badgeBackground,
+      badgeBorder: badgeBorder ?? this.badgeBorder,
     );
   }
 
@@ -127,6 +199,31 @@ class FidanColors extends ThemeExtension<FidanColors> {
       textSecondary: Color.lerp(textSecondary, other.textSecondary, t)!,
       error: Color.lerp(error, other.error, t)!,
       line: Color.lerp(line, other.line, t)!,
+      streakBackground: Color.lerp(
+        streakBackground,
+        other.streakBackground,
+        t,
+      )!,
+      scene: Color.lerp(scene, other.scene, t)!,
+      breakBackground: Color.lerp(breakBackground, other.breakBackground, t)!,
+      breakRing: Color.lerp(breakRing, other.breakRing, t)!,
+      breakTrack: Color.lerp(breakTrack, other.breakTrack, t)!,
+      breathOuter: Color.lerp(breathOuter, other.breathOuter, t)!,
+      breathInner: Color.lerp(breathInner, other.breathInner, t)!,
+      badgeBackground: Color.lerp(badgeBackground, other.badgeBackground, t)!,
+      badgeBorder: Color.lerp(badgeBorder, other.badgeBorder, t)!,
     );
   }
 }
+
+/// Etiketlerin 8 rengi (colorIndex 0–7).
+const tagColors = [
+  Color(0xFF2F6B4F),
+  Color(0xFFC9683A),
+  Color(0xFF3F6E9A),
+  Color(0xFFD9A441),
+  Color(0xFF7A4E7E),
+  Color(0xFF2E8C88),
+  Color(0xFFB4536A),
+  Color(0xFF6B7A70),
+];

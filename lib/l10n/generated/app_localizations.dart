@@ -418,6 +418,336 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Collector'**
   String get badgeCollector;
+
+  /// Odak ekranı üst satırı
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// Kısa dakika
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String minutes(int n);
+
+  /// Saat ve dakika
+  ///
+  /// In en, this message translates to:
+  /// **'{h} h {m} min'**
+  String hoursMinutes(int h, String m);
+
+  /// Hiç seans yokken üst metin
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to plant your first tree?'**
+  String get firstTreePrompt;
+
+  /// Günlük hedef çubuğu
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal {done} / {goal} min'**
+  String dailyGoal(int done, int goal);
+
+  /// Seri
+  ///
+  /// In en, this message translates to:
+  /// **'{n}-day streak'**
+  String streakDays(int n);
+
+  /// Coin hapı ekran okuyucu
+  ///
+  /// In en, this message translates to:
+  /// **'{n} coins'**
+  String coinsA11y(int n);
+
+  /// Özel süre çipi
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get custom;
+
+  /// Mod
+  ///
+  /// In en, this message translates to:
+  /// **'Pomodoro'**
+  String get modePomodoro;
+
+  /// Mod
+  ///
+  /// In en, this message translates to:
+  /// **'Stopwatch'**
+  String get modeStopwatch;
+
+  /// Ağaç seç alt sayfası
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a tree'**
+  String get chooseTree;
+
+  /// Rastgele ağaç
+  ///
+  /// In en, this message translates to:
+  /// **'Random'**
+  String get randomTree;
+
+  /// Kilitli ağacı açma butonu
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock for {price} coins'**
+  String unlockFor(int price);
+
+  /// Coin yetmiyor
+  ///
+  /// In en, this message translates to:
+  /// **'{n} more coins, about {time} of focus'**
+  String notEnoughCoins(int n, String time);
+
+  /// Etiket seç alt sayfası
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a tag'**
+  String get chooseTag;
+
+  /// Etiket seçilmemiş
+  ///
+  /// In en, this message translates to:
+  /// **'No tag'**
+  String get noTag;
+
+  /// Yeni etiket
+  ///
+  /// In en, this message translates to:
+  /// **'New tag'**
+  String get newTag;
+
+  /// Etiket düzenle başlığı
+  ///
+  /// In en, this message translates to:
+  /// **'Edit tag'**
+  String get editTag;
+
+  /// Etiket adı alanı
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get tagName;
+
+  /// Etiket rengi
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get tagColor;
+
+  /// Kaydet butonu
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// Etiketi sil
+  ///
+  /// In en, this message translates to:
+  /// **'Delete tag'**
+  String get deleteTag;
+
+  /// Etiket silindi bildirimi
+  ///
+  /// In en, this message translates to:
+  /// **'Tag deleted'**
+  String get tagDeleted;
+
+  /// Geri al
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// Başlangıç etiketi
+  ///
+  /// In en, this message translates to:
+  /// **'Study'**
+  String get tagStudy;
+
+  /// Başlangıç etiketi
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get tagWork;
+
+  /// Başlangıç etiketi
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get tagReading;
+
+  /// Özel süre alt sayfası
+  ///
+  /// In en, this message translates to:
+  /// **'Focus duration'**
+  String get focusDuration;
+
+  /// Özel süre onay butonu
+  ///
+  /// In en, this message translates to:
+  /// **'Set {n} min'**
+  String setMinutes(int n);
+
+  /// Ana buton ekran okuyucu
+  ///
+  /// In en, this message translates to:
+  /// **'Start focusing, {minutes} minutes, {tag}'**
+  String startA11y(int minutes, String tag);
+
+  /// Döngü
+  ///
+  /// In en, this message translates to:
+  /// **'Focus {n} of {total}'**
+  String focusOf(int n, int total);
+
+  /// Aktif seans
+  ///
+  /// In en, this message translates to:
+  /// **'Your {tree} is growing'**
+  String treeGrowing(String tree);
+
+  /// Aktif seans notu
+  ///
+  /// In en, this message translates to:
+  /// **'Locking your phone is fine. Leaving the app is not.'**
+  String get lockNote;
+
+  /// Kronometre bitir
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get finish;
+
+  /// Zamanlayıcı ekran okuyucu
+  ///
+  /// In en, this message translates to:
+  /// **'{n} minutes left'**
+  String minutesLeftA11y(int n);
+
+  /// Kronometre ekran okuyucu
+  ///
+  /// In en, this message translates to:
+  /// **'{n} minutes'**
+  String minutesElapsedA11y(int n);
+
+  /// Seans tamamlandı
+  ///
+  /// In en, this message translates to:
+  /// **'{n} minutes of focus'**
+  String focusMinutesDone(int n);
+
+  /// Kazanılan coin
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} coins'**
+  String coinsEarned(int n);
+
+  /// Yeni rozet kartı
+  ///
+  /// In en, this message translates to:
+  /// **'New badge: {name}'**
+  String newBadge(String name);
+
+  /// Seviye atlama
+  ///
+  /// In en, this message translates to:
+  /// **'You reached level {n}: {title}'**
+  String levelUp(int n, String title);
+
+  /// Molaya başla butonu
+  ///
+  /// In en, this message translates to:
+  /// **'Start {n}-min break'**
+  String startBreakMinutes(int n);
+
+  /// Molayı atla
+  ///
+  /// In en, this message translates to:
+  /// **'Skip break'**
+  String get skipBreak;
+
+  /// Otomatik mola geri sayımı
+  ///
+  /// In en, this message translates to:
+  /// **'Break starts in {n}'**
+  String breakStartsIn(int n);
+
+  /// Kısa kronometre seansı başlığı
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your stats'**
+  String get noTreeTitle;
+
+  /// Kısa kronometre açıklaması
+  ///
+  /// In en, this message translates to:
+  /// **'Stopwatch sessions under 10 minutes don\'t plant a tree.'**
+  String get noTreeHint;
+
+  /// Kuruma nedeni
+  ///
+  /// In en, this message translates to:
+  /// **'You left the app for more than {n} seconds.'**
+  String leftAppReason(int n);
+
+  /// Kuruma nedeni (tanınan süre 0)
+  ///
+  /// In en, this message translates to:
+  /// **'You left the app during focus.'**
+  String get leftAppReasonNow;
+
+  /// Kuruma sonrası buton
+  ///
+  /// In en, this message translates to:
+  /// **'Plant a new tree'**
+  String get plantNewTree;
+
+  /// Mola başlığı
+  ///
+  /// In en, this message translates to:
+  /// **'Long break'**
+  String get breakLong;
+
+  /// Nefes dairesi
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe'**
+  String get breathe;
+
+  /// Mola kartı
+  ///
+  /// In en, this message translates to:
+  /// **'Up next: Focus {n} of {total}'**
+  String upNext(int n, int total);
+
+  /// Molayı bitir
+  ///
+  /// In en, this message translates to:
+  /// **'End break'**
+  String get endBreak;
+
+  /// Mola bitince
+  ///
+  /// In en, this message translates to:
+  /// **'Start next focus'**
+  String get startNextFocus;
+
+  /// Henüz yapılmamış sekmeler için geçici metin
+  ///
+  /// In en, this message translates to:
+  /// **'This screen is coming soon.'**
+  String get comingSoon;
+
+  /// Kapatma butonu
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
 }
 
 class _AppLocalizationsDelegate

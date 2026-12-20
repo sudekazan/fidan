@@ -174,4 +174,212 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get badgeCollector => 'Collector';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String minutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String hoursMinutes(int h, String m) {
+    return '$h h $m min';
+  }
+
+  @override
+  String get firstTreePrompt => 'Ready to plant your first tree?';
+
+  @override
+  String dailyGoal(int done, int goal) {
+    return 'Daily goal $done / $goal min';
+  }
+
+  @override
+  String streakDays(int n) {
+    return '$n-day streak';
+  }
+
+  @override
+  String coinsA11y(int n) {
+    return '$n coins';
+  }
+
+  @override
+  String get custom => 'Custom';
+
+  @override
+  String get modePomodoro => 'Pomodoro';
+
+  @override
+  String get modeStopwatch => 'Stopwatch';
+
+  @override
+  String get chooseTree => 'Choose a tree';
+
+  @override
+  String get randomTree => 'Random';
+
+  @override
+  String unlockFor(int price) {
+    return 'Unlock for $price coins';
+  }
+
+  @override
+  String notEnoughCoins(int n, String time) {
+    return '$n more coins, about $time of focus';
+  }
+
+  @override
+  String get chooseTag => 'Choose a tag';
+
+  @override
+  String get noTag => 'No tag';
+
+  @override
+  String get newTag => 'New tag';
+
+  @override
+  String get editTag => 'Edit tag';
+
+  @override
+  String get tagName => 'Name';
+
+  @override
+  String get tagColor => 'Color';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get deleteTag => 'Delete tag';
+
+  @override
+  String get tagDeleted => 'Tag deleted';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get tagStudy => 'Study';
+
+  @override
+  String get tagWork => 'Work';
+
+  @override
+  String get tagReading => 'Reading';
+
+  @override
+  String get focusDuration => 'Focus duration';
+
+  @override
+  String setMinutes(int n) {
+    return 'Set $n min';
+  }
+
+  @override
+  String startA11y(int minutes, String tag) {
+    return 'Start focusing, $minutes minutes, $tag';
+  }
+
+  @override
+  String focusOf(int n, int total) {
+    return 'Focus $n of $total';
+  }
+
+  @override
+  String treeGrowing(String tree) {
+    return 'Your $tree is growing';
+  }
+
+  @override
+  String get lockNote => 'Locking your phone is fine. Leaving the app is not.';
+
+  @override
+  String get finish => 'Finish';
+
+  @override
+  String minutesLeftA11y(int n) {
+    return '$n minutes left';
+  }
+
+  @override
+  String minutesElapsedA11y(int n) {
+    return '$n minutes';
+  }
+
+  @override
+  String focusMinutesDone(int n) {
+    return '$n minutes of focus';
+  }
+
+  @override
+  String coinsEarned(int n) {
+    return '+$n coins';
+  }
+
+  @override
+  String newBadge(String name) {
+    return 'New badge: $name';
+  }
+
+  @override
+  String levelUp(int n, String title) {
+    return 'You reached level $n: $title';
+  }
+
+  @override
+  String startBreakMinutes(int n) {
+    return 'Start $n-min break';
+  }
+
+  @override
+  String get skipBreak => 'Skip break';
+
+  @override
+  String breakStartsIn(int n) {
+    return 'Break starts in $n';
+  }
+
+  @override
+  String get noTreeTitle => 'Saved to your stats';
+
+  @override
+  String get noTreeHint =>
+      'Stopwatch sessions under 10 minutes don\'t plant a tree.';
+
+  @override
+  String leftAppReason(int n) {
+    return 'You left the app for more than $n seconds.';
+  }
+
+  @override
+  String get leftAppReasonNow => 'You left the app during focus.';
+
+  @override
+  String get plantNewTree => 'Plant a new tree';
+
+  @override
+  String get breakLong => 'Long break';
+
+  @override
+  String get breathe => 'Breathe';
+
+  @override
+  String upNext(int n, int total) {
+    return 'Up next: Focus $n of $total';
+  }
+
+  @override
+  String get endBreak => 'End break';
+
+  @override
+  String get startNextFocus => 'Start next focus';
+
+  @override
+  String get comingSoon => 'This screen is coming soon.';
+
+  @override
+  String get notNow => 'Not now';
 }
