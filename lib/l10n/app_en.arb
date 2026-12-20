@@ -1,0 +1,224 @@
+{
+  "@@locale": "en",
+  "appName": "Fidan",
+  "@appName": {
+    "description": "Uygulama adı"
+  },
+  "slogan": "Grow your focus.",
+  "@slogan": {
+    "description": "Slogan"
+  },
+  "tabFocus": "Focus",
+  "@tabFocus": {
+    "description": "Alt sekme"
+  },
+  "tabForest": "Forest",
+  "@tabForest": {
+    "description": "Alt sekme"
+  },
+  "tabStats": "Stats",
+  "@tabStats": {
+    "description": "Alt sekme"
+  },
+  "tabProfile": "Profile",
+  "@tabProfile": {
+    "description": "Alt sekme"
+  },
+  "start": "Start focusing",
+  "@start": {
+    "description": "Ana buton"
+  },
+  "giveUp": "Give up",
+  "@giveUp": {
+    "description": "Seans sırasında vazgeç butonu"
+  },
+  "giveUpTitle": "Your tree will wither. Are you sure?",
+  "@giveUpTitle": {
+    "description": "Vazgeç onayı başlığı"
+  },
+  "giveUpKeep": "Keep going",
+  "@giveUpKeep": {
+    "description": "Vazgeç onayı: devam"
+  },
+  "giveUpConfirm": "Give up and let it wither",
+  "@giveUpConfirm": {
+    "description": "Vazgeç onayı: kurusun"
+  },
+  "leaveWarning": "Your tree is about to wither — come back within 10 seconds.",
+  "@leaveWarning": {
+    "description": "Uygulamadan çıkınca giden bildirim"
+  },
+  "completeTitle": "Your tree was planted!",
+  "@completeTitle": {
+    "description": "Seans tamamlandı başlığı"
+  },
+  "withered": "Not this time. Your next tree is waiting.",
+  "@withered": {
+    "description": "Kuruma sonrası"
+  },
+  "streakLost": "Today is the best day to start a new streak.",
+  "@streakLost": {
+    "description": "Seri bozulunca"
+  },
+  "breakShort": "Short break",
+  "@breakShort": {
+    "description": "Mola başlığı"
+  },
+  "breakTitle": "Stretch, sip some water",
+  "@breakTitle": {
+    "description": "Mola alt başlığı"
+  },
+  "focusDoneNotif": "Your tree has grown! Time for a break?",
+  "@focusDoneNotif": {
+    "description": "Odak bitti bildirimi"
+  },
+  "breakDoneNotif": "Break's over. Plant another tree?",
+  "@breakDoneNotif": {
+    "description": "Mola bitti bildirimi"
+  },
+  "dailyReminder": "How about adding a tree to your forest today?",
+  "@dailyReminder": {
+    "description": "Günlük hatırlatma"
+  },
+  "streakReminder": "Keep your {n}-day streak alive — 25 minutes is enough.",
+  "@streakReminder": {
+    "description": "Seri hatırlatması",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPrompt": "Don't lose your forest — back it up.",
+  "@backupPrompt": {
+    "description": "Giriş önerisi"
+  },
+  "creatureNew": "A butterfly joined your forest!",
+  "@creatureNew": {
+    "description": "Yeni canlı baloncuğu"
+  },
+  "shieldText": "Your tree is growing. See you soon.",
+  "@shieldText": {
+    "description": "Engel ekranı metni"
+  },
+  "coachLimit": "Your coach will be ready again tomorrow.",
+  "@coachLimit": {
+    "description": "Koç günlük sınırı"
+  },
+  "saveError": "We couldn't save your session. Retrying — your data is safe.",
+  "@saveError": {
+    "description": "Kayıt hatası"
+  },
+  "treePine": "Pine",
+  "@treePine": {
+    "description": "Ağaç türü"
+  },
+  "treeOlive": "Olive",
+  "@treeOlive": {
+    "description": "Ağaç türü"
+  },
+  "treePlane": "Plane Tree",
+  "@treePlane": {
+    "description": "Ağaç türü"
+  },
+  "treeLinden": "Linden",
+  "@treeLinden": {
+    "description": "Ağaç türü"
+  },
+  "treeCedar": "Cedar",
+  "@treeCedar": {
+    "description": "Ağaç türü"
+  },
+  "treeOak": "Oak",
+  "@treeOak": {
+    "description": "Ağaç türü"
+  },
+  "treeCherry": "Cherry",
+  "@treeCherry": {
+    "description": "Ağaç türü"
+  },
+  "treeJudas": "Judas Tree",
+  "@treeJudas": {
+    "description": "Ağaç türü"
+  },
+  "levelSeed": "Seed",
+  "@levelSeed": {
+    "description": "Seviye 1–2"
+  },
+  "levelSprout": "Sprout",
+  "@levelSprout": {
+    "description": "Seviye 3–5"
+  },
+  "levelSapling": "Sapling",
+  "@levelSapling": {
+    "description": "Seviye 6–9"
+  },
+  "levelTree": "Tree",
+  "@levelTree": {
+    "description": "Seviye 10–14"
+  },
+  "levelGrove": "Grove",
+  "@levelGrove": {
+    "description": "Seviye 15–19"
+  },
+  "levelForest": "Forest",
+  "@levelForest": {
+    "description": "Seviye 20+"
+  },
+  "badgeFirstTree": "First Sapling",
+  "@badgeFirstTree": {
+    "description": "Rozet"
+  },
+  "badgeEarlyBird": "Early Bird",
+  "@badgeEarlyBird": {
+    "description": "Rozet"
+  },
+  "badgeNightOwl": "Night Owl",
+  "@badgeNightOwl": {
+    "description": "Rozet"
+  },
+  "badgeStreak3": "3-Day Streak",
+  "@badgeStreak3": {
+    "description": "Rozet"
+  },
+  "badgeStreak7": "Weekly Streak",
+  "@badgeStreak7": {
+    "description": "Rozet"
+  },
+  "badgeStreak30": "Monthly Streak",
+  "@badgeStreak30": {
+    "description": "Rozet"
+  },
+  "badgeStreak100": "100 Days",
+  "@badgeStreak100": {
+    "description": "Rozet"
+  },
+  "badgeMarathon": "Marathon",
+  "@badgeMarathon": {
+    "description": "Rozet"
+  },
+  "badgeFullCycle": "Full Cycle",
+  "@badgeFullCycle": {
+    "description": "Rozet"
+  },
+  "badgeLoyal": "Loyal",
+  "@badgeLoyal": {
+    "description": "Rozet"
+  },
+  "badgeHours10": "10 Hours",
+  "@badgeHours10": {
+    "description": "Rozet"
+  },
+  "badgeHours100": "100 Hours",
+  "@badgeHours100": {
+    "description": "Rozet"
+  },
+  "badgeGrove": "Grove",
+  "@badgeGrove": {
+    "description": "Rozet"
+  },
+  "badgeCollector": "Collector",
+  "@badgeCollector": {
+    "description": "Rozet"
+  }
+}
