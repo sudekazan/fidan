@@ -465,4 +465,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get creatureBirds => 'Ormanına kuşlar geldi!';
+
+  @override
+  String get share => 'Paylaş';
+
+  @override
+  String get shareToday => 'Bugün';
+
+  @override
+  String get shareThisWeek => 'Bu hafta';
+
+  @override
+  String get shareThisMonth => 'Bu ay';
+
+  @override
+  String shareCaption(int n, String period, String time) {
+    return '$period $n ağaç · $time';
+  }
 }

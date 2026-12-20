@@ -464,4 +464,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creatureBirds => 'Birds came to your forest!';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get shareToday => 'Today';
+
+  @override
+  String get shareThisWeek => 'This week';
+
+  @override
+  String get shareThisMonth => 'This month';
+
+  @override
+  String shareCaption(int n, String period, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n trees',
+      one: '1 tree',
+    );
+    return '$period $_temp0 · $time';
+  }
 }

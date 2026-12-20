@@ -745,3 +745,37 @@ double _pingPong(double t, double period) {
   final p = (t / period) % 2;
   return p <= 1 ? p : 2 - p;
 }
+
+/// Paylaşım görseli için ormanın hareketsiz çizimi (canlılar yerinde).
+void paintForestStill(
+  Canvas canvas,
+  Size size, {
+  required ForestData data,
+  required int baseGrid,
+  required bool night,
+}) {
+  final layout = ForestLayout.compute(
+    trees: data.trees.length,
+    liveTrees: data.liveTrees,
+    baseGrid: baseGrid,
+  );
+  // Telefondaki ölçülerle çiz, sonra alana büyüt.
+  final k = size.width / 350;
+  final phone = Size(350, size.height / k);
+  canvas.save();
+  canvas.scale(k);
+  _ForestPainter(
+    data: data,
+    layout: layout,
+    geometry: IsoGeometry.fit(phone, n: layout.n, baseGrid: baseGrid),
+    time: 0,
+    animate: false,
+    showCreatures: true,
+    night: night,
+    boost: const {},
+    drop: 1,
+    dropTreeId: null,
+    onHits: (_) {},
+  ).paint(canvas, phone);
+  canvas.restore();
+}

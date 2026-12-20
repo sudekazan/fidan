@@ -898,6 +898,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Birds came to your forest!'**
   String get creatureBirds;
+
+  /// Orman ekranı paylaş butonu
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// Paylaşım görseli: içinde bulunulan gün
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get shareToday;
+
+  /// Paylaşım görseli: içinde bulunulan hafta
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get shareThisWeek;
+
+  /// Paylaşım görseli: içinde bulunulan ay
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get shareThisMonth;
+
+  /// Paylaşım görselinin altındaki özet, örn. This week 17 trees · 7 h 05 min
+  ///
+  /// In en, this message translates to:
+  /// **'{period} {n, plural, =1{1 tree} other{{n} trees}} · {time}'**
+  String shareCaption(int n, String period, String time);
 }
 
 class _AppLocalizationsDelegate

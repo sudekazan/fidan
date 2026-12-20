@@ -689,5 +689,36 @@
   "creatureBirds": "Birds came to your forest!",
   "@creatureBirds": {
     "description": "Yeni canlı baloncuğu"
+  },
+  "share": "Share",
+  "@share": {
+    "description": "Orman ekranı paylaş butonu"
+  },
+  "shareToday": "Today",
+  "@shareToday": {
+    "description": "Paylaşım görseli: içinde bulunulan gün"
+  },
+  "shareThisWeek": "This week",
+  "@shareThisWeek": {
+    "description": "Paylaşım görseli: içinde bulunulan hafta"
+  },
+  "shareThisMonth": "This month",
+  "@shareThisMonth": {
+    "description": "Paylaşım görseli: içinde bulunulan ay"
+  },
+  "shareCaption": "{period} {n, plural, =1{1 tree} other{{n} trees}} · {time}",
+  "@shareCaption": {
+    "description": "Paylaşım görselinin altındaki özet, örn. This week 17 trees · 7 h 05 min",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "period": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
   }
 }

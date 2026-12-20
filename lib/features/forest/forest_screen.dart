@@ -20,6 +20,7 @@ import '../timer/sheets/tree_picker_sheet.dart';
 import 'forest_model.dart';
 import 'forest_scene.dart';
 import 'session_detail_sheet.dart';
+import 'share_image.dart';
 
 typedef _Range = ({DateTime from, DateTime to});
 
@@ -108,6 +109,36 @@ class _ForestScreenState extends ConsumerState<ForestScreen> {
     };
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
+    );
+  }
+
+  Future<void> _share(
+    BuildContext context,
+    Period period,
+    ForestData data,
+    DateTime now,
+  ) {
+    final l10n = context.l10n;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final box = context.findRenderObject() as RenderBox?;
+    final current = period.contains(now);
+    final label = !current
+        ? formatPeriod(period, locale)
+        : switch (period.kind) {
+            PeriodKind.day => l10n.shareToday,
+            PeriodKind.week => l10n.shareThisWeek,
+            _ => l10n.shareThisMonth,
+          };
+    return shareForest(
+      data: data,
+      baseGrid: period.baseGrid,
+      caption: l10n.shareCaption(
+        data.planted,
+        label,
+        formatMinutes(l10n, data.focus.inMinutes),
+      ),
+      wordmark: l10n.appName.toLowerCase(),
+      origin: box == null ? null : box.localToGlobal(Offset.zero) & box.size,
     );
   }
 
@@ -279,11 +310,34 @@ class _ForestScreenState extends ConsumerState<ForestScreen> {
               ],
             ),
           const SizedBox(height: AppSpacing.l),
-          OutlinedButton.icon(
-            style: OutlinedButton.styleFrom(minimumSize: const Size(48, 52)),
-            onPressed: () => showTreePicker(context),
-            icon: const Icon(Icons.park_outlined),
-            label: Text(l10n.treeCollection),
+          Row(
+            children: [
+              if (period.kind != PeriodKind.year && data.trees.isNotEmpty) ...[
+                Expanded(
+                  child: Builder(
+                    builder: (context) => OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(48, 52),
+                      ),
+                      onPressed: () => _share(context, period, data, now),
+                      icon: const Icon(Icons.ios_share_rounded),
+                      label: Text(l10n.share),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.cardGap),
+              ],
+              Expanded(
+                child: FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(48, 52),
+                  ),
+                  onPressed: () => showTreePicker(context),
+                  icon: const Icon(Icons.park_outlined),
+                  label: Text(l10n.treeCollection),
+                ),
+              ),
+            ],
           ),
           if (period.kind != PeriodKind.year && data.trees.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.m),

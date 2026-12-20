@@ -133,5 +133,10 @@
   "creatureFlowers": "Ormanında çiçekler açtı!",
   "creatureBee": "Ormanına bir arı geldi!",
   "creaturePond": "Ormanında bir gölet belirdi!",
-  "creatureBirds": "Ormanına kuşlar geldi!"
+  "creatureBirds": "Ormanına kuşlar geldi!",
+  "share": "Paylaş",
+  "shareToday": "Bugün",
+  "shareThisWeek": "Bu hafta",
+  "shareThisMonth": "Bu ay",
+  "shareCaption": "{period} {n} ağaç · {time}"
 }
