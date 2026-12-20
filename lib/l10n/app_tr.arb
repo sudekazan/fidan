@@ -138,5 +138,14 @@
   "shareToday": "Bugün",
   "shareThisWeek": "Bu hafta",
   "shareThisMonth": "Bu ay",
-  "shareCaption": "{period} {n} ağaç · {time}"
+  "shareCaption": "{period} {n} ağaç · {time}",
+  "unlocked": "Açık",
+  "storyPine": "Çam ormanları Türkiye'nin kıyılarını ve dağlarını kaplar, havayı reçine kokusuyla doldurur.",
+  "storyOlive": "Zeytin ağaçları bin yıldan uzun yaşayabilir; dalı çok eskiden beri barışın simgesidir.",
+  "storyPlane": "Anadolu'da çınarlar köy meydanlarını yüzyıllarca gölgeler.",
+  "storyLinden": "Ihlamur çiçekleri yaz başında sokakları kokutur, kurutulup sakinleştirici bir çay olur.",
+  "storyCedar": "Toros sedirleri Toros Dağları'nın yükseklerinde geniş, yassı dal katlarıyla büyür.",
+  "storyOak": "Meşe yavaş büyür ve uzun yaşar; palamutları sincapları, alakargaları ve daha birçok hayvanı besler.",
+  "storyCherry": "Kiraz baharda beyaz ve pembe çiçek açar; adı bugünkü Giresun olan Kerasus'tan gelir.",
+  "storyJudas": "Her nisan erguvanlar İstanbul Boğazı'nın kıyılarını mora boyar."
 }

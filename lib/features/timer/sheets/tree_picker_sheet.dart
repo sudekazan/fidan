@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/format.dart';
 import '../../../core/rules/game_rules.dart';
 import '../../../core/settings/settings.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -12,6 +11,7 @@ import '../../../data/repositories/progress_repository.dart';
 import '../../../l10n/l10n.dart';
 import '../../forest/species.dart';
 import '../../forest/tree_view.dart';
+import '../../forest/unlock_species.dart';
 import '../focus_timer.dart';
 
 /// Ağaç seç: açık türler seçilir, kilitliler coin ile açılır.
@@ -82,42 +82,11 @@ class _TreePickerSheet extends ConsumerWidget {
     WidgetRef ref,
     SpeciesInfo info,
   ) async {
-    final l10n = context.l10n;
-    final coins = ref.read(progressProvider).value?.coins ?? 0;
-    final missing = info.price - coins;
-    final unlock = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(speciesName(l10n, info.id)),
-        content: missing > 0
-            ? Text(
-                l10n.notEnoughCoins(missing, formatMinutes(l10n, missing * 5)),
-              )
-            : null,
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(l10n.notNow),
-          ),
-          if (missing <= 0)
-            FilledButton(
-              style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-              onPressed: () => Navigator.pop(context, true),
-              child: Text(l10n.unlockFor(info.price)),
-            ),
-        ],
-      ),
-    );
-    if (unlock != true) return;
-    final result = await ref
-        .read(progressRepositoryProvider)
-        .unlockSpecies(info.id);
-    if (result == UnlockResult.unlocked) {
-      await ref
-          .read(settingsProvider.notifier)
-          .update(ref.read(settingsProvider).copyWith(speciesId: info.id));
-      if (context.mounted) Navigator.pop(context);
-    }
+    if (!await confirmUnlockSpecies(context, ref, info)) return;
+    await ref
+        .read(settingsProvider.notifier)
+        .update(ref.read(settingsProvider).copyWith(speciesId: info.id));
+    if (context.mounted) Navigator.pop(context);
   }
 }
 

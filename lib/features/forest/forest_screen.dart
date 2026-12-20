@@ -16,7 +16,7 @@ import '../../data/repositories/progress_repository.dart';
 import '../../data/repositories/session_repository.dart';
 import '../../l10n/l10n.dart';
 import '../timer/focus_timer.dart';
-import '../timer/sheets/tree_picker_sheet.dart';
+import 'collection_sheet.dart';
 import 'forest_model.dart';
 import 'forest_scene.dart';
 import 'session_detail_sheet.dart';
@@ -332,7 +332,7 @@ class _ForestScreenState extends ConsumerState<ForestScreen> {
                   style: FilledButton.styleFrom(
                     minimumSize: const Size(48, 52),
                   ),
-                  onPressed: () => showTreePicker(context),
+                  onPressed: () => showCollection(context),
                   icon: const Icon(Icons.park_outlined),
                   label: Text(l10n.treeCollection),
                 ),

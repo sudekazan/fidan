@@ -482,4 +482,39 @@ class AppLocalizationsTr extends AppLocalizations {
   String shareCaption(int n, String period, String time) {
     return '$period $n ağaç · $time';
   }
+
+  @override
+  String get unlocked => 'Açık';
+
+  @override
+  String get storyPine =>
+      'Çam ormanları Türkiye\'nin kıyılarını ve dağlarını kaplar, havayı reçine kokusuyla doldurur.';
+
+  @override
+  String get storyOlive =>
+      'Zeytin ağaçları bin yıldan uzun yaşayabilir; dalı çok eskiden beri barışın simgesidir.';
+
+  @override
+  String get storyPlane =>
+      'Anadolu\'da çınarlar köy meydanlarını yüzyıllarca gölgeler.';
+
+  @override
+  String get storyLinden =>
+      'Ihlamur çiçekleri yaz başında sokakları kokutur, kurutulup sakinleştirici bir çay olur.';
+
+  @override
+  String get storyCedar =>
+      'Toros sedirleri Toros Dağları\'nın yükseklerinde geniş, yassı dal katlarıyla büyür.';
+
+  @override
+  String get storyOak =>
+      'Meşe yavaş büyür ve uzun yaşar; palamutları sincapları, alakargaları ve daha birçok hayvanı besler.';
+
+  @override
+  String get storyCherry =>
+      'Kiraz baharda beyaz ve pembe çiçek açar; adı bugünkü Giresun olan Kerasus\'tan gelir.';
+
+  @override
+  String get storyJudas =>
+      'Her nisan erguvanlar İstanbul Boğazı\'nın kıyılarını mora boyar.';
 }

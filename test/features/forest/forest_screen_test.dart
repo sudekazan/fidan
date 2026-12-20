@@ -4,6 +4,7 @@ import 'package:fidan/core/settings/settings.dart';
 import 'package:fidan/core/theme/app_theme.dart';
 import 'package:fidan/data/database/app_database.dart';
 import 'package:fidan/data/repositories/forest_repository.dart';
+import 'package:fidan/features/forest/collection_sheet.dart';
 import 'package:fidan/features/forest/forest_screen.dart';
 import 'package:fidan/features/forest/session_detail_sheet.dart';
 import 'package:fidan/features/timer/focus_timer.dart';
@@ -134,6 +135,26 @@ void main() {
     await tester.tap(find.text('Clear for 20 coins'));
     await settle(tester);
     expect(find.text('You need 20 coins to clear it.'), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('koleksiyon: hikâyeler, açık tür ve fiyatlar', (tester) async {
+    await tester.pumpWidget(
+      app(
+        Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showCollection(context),
+            child: const Text('open'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await settle(tester);
+    expect(find.text('Tree collection'), findsOneWidget);
+    expect(find.text('Unlocked'), findsOneWidget); // yalnızca çam
+    expect(find.textContaining('Pine forests'), findsOneWidget);
+    expect(find.text('Unlock for 30 coins'), findsOneWidget);
     await close(tester);
   });
 }

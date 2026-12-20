@@ -12,3 +12,16 @@ String speciesName(AppLocalizations l10n, String id) => switch (id) {
   'erguvan' => l10n.treeJudas,
   _ => id,
 };
+
+/// Koleksiyondaki kısa hikâye.
+String speciesStory(AppLocalizations l10n, String id) => switch (id) {
+  'cam' => l10n.storyPine,
+  'zeytin' => l10n.storyOlive,
+  'cinar' => l10n.storyPlane,
+  'ihlamur' => l10n.storyLinden,
+  'sedir' => l10n.storyCedar,
+  'mese' => l10n.storyOak,
+  'kiraz' => l10n.storyCherry,
+  'erguvan' => l10n.storyJudas,
+  _ => '',
+};

@@ -928,6 +928,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{period} {n, plural, =1{1 tree} other{{n} trees}} · {time}'**
   String shareCaption(int n, String period, String time);
+
+  /// Koleksiyonda açılmış tür
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked'**
+  String get unlocked;
+
+  /// Ağaç koleksiyonu hikâyesi
+  ///
+  /// In en, this message translates to:
+  /// **'Pine forests cover Turkey\'s coasts and mountains, filling the air with the scent of resin.'**
+  String get storyPine;
+
+  /// Ağaç koleksiyonu hikâyesi
+  ///
+  /// In en, this message translates to:
+  /// **'Olive trees can live for more than a thousand years; their branch has long been a sign of peace.'**
+  String get storyOlive;
+
+  /// Ağaç koleksiyonu hikâyesi (EN belgeden)
+  ///
+  /// In en, this message translates to:
+  /// **'In Anatolia, plane trees shade village squares for centuries.'**
+  String get storyPlane;
+
+  /// Ağaç koleksiyonu hikâyesi
+  ///
+  /// In en, this message translates to:
+  /// **'Linden blossoms scent the streets in early summer and are dried for a calming tea.'**
+  String get storyLinden;
+
+  /// Ağaç koleksiyonu hikâyesi
+  ///
+  /// In en, this message translates to:
+  /// **'Taurus cedars grow high in the Taurus Mountains in wide, flat layers of branches.'**
+  String get storyCedar;
+
+  /// Ağaç koleksiyonu hikâyesi
+  ///
+  /// In en, this message translates to:
+  /// **'Oaks grow slowly and live long; their acorns feed squirrels, jays and many other animals.'**
+  String get storyOak;
+
+  /// Ağaç koleksiyonu hikâyesi
+  ///
+  /// In en, this message translates to:
+  /// **'Cherry trees bloom white and pink in spring; the fruit\'s name comes from Kerasus, today\'s Giresun.'**
+  String get storyCherry;
+
+  /// Ağaç koleksiyonu hikâyesi
+  ///
+  /// In en, this message translates to:
+  /// **'Every April, Judas trees paint the shores of the Bosphorus purple.'**
+  String get storyJudas;
 }
 
 class _AppLocalizationsDelegate

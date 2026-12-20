@@ -720,5 +720,41 @@
         "type": "String"
       }
     }
+  },
+  "unlocked": "Unlocked",
+  "@unlocked": {
+    "description": "Koleksiyonda açılmış tür"
+  },
+  "storyPine": "Pine forests cover Turkey's coasts and mountains, filling the air with the scent of resin.",
+  "@storyPine": {
+    "description": "Ağaç koleksiyonu hikâyesi"
+  },
+  "storyOlive": "Olive trees can live for more than a thousand years; their branch has long been a sign of peace.",
+  "@storyOlive": {
+    "description": "Ağaç koleksiyonu hikâyesi"
+  },
+  "storyPlane": "In Anatolia, plane trees shade village squares for centuries.",
+  "@storyPlane": {
+    "description": "Ağaç koleksiyonu hikâyesi (EN belgeden)"
+  },
+  "storyLinden": "Linden blossoms scent the streets in early summer and are dried for a calming tea.",
+  "@storyLinden": {
+    "description": "Ağaç koleksiyonu hikâyesi"
+  },
+  "storyCedar": "Taurus cedars grow high in the Taurus Mountains in wide, flat layers of branches.",
+  "@storyCedar": {
+    "description": "Ağaç koleksiyonu hikâyesi"
+  },
+  "storyOak": "Oaks grow slowly and live long; their acorns feed squirrels, jays and many other animals.",
+  "@storyOak": {
+    "description": "Ağaç koleksiyonu hikâyesi"
+  },
+  "storyCherry": "Cherry trees bloom white and pink in spring; the fruit's name comes from Kerasus, today's Giresun.",
+  "@storyCherry": {
+    "description": "Ağaç koleksiyonu hikâyesi"
+  },
+  "storyJudas": "Every April, Judas trees paint the shores of the Bosphorus purple.",
+  "@storyJudas": {
+    "description": "Ağaç koleksiyonu hikâyesi"
   }
 }

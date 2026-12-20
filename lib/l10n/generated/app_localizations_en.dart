@@ -487,4 +487,39 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$period $_temp0 · $time';
   }
+
+  @override
+  String get unlocked => 'Unlocked';
+
+  @override
+  String get storyPine =>
+      'Pine forests cover Turkey\'s coasts and mountains, filling the air with the scent of resin.';
+
+  @override
+  String get storyOlive =>
+      'Olive trees can live for more than a thousand years; their branch has long been a sign of peace.';
+
+  @override
+  String get storyPlane =>
+      'In Anatolia, plane trees shade village squares for centuries.';
+
+  @override
+  String get storyLinden =>
+      'Linden blossoms scent the streets in early summer and are dried for a calming tea.';
+
+  @override
+  String get storyCedar =>
+      'Taurus cedars grow high in the Taurus Mountains in wide, flat layers of branches.';
+
+  @override
+  String get storyOak =>
+      'Oaks grow slowly and live long; their acorns feed squirrels, jays and many other animals.';
+
+  @override
+  String get storyCherry =>
+      'Cherry trees bloom white and pink in spring; the fruit\'s name comes from Kerasus, today\'s Giresun.';
+
+  @override
+  String get storyJudas =>
+      'Every April, Judas trees paint the shores of the Bosphorus purple.';
 }
