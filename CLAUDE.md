@@ -43,6 +43,7 @@ Belgede olmayan bir şeyi icat etme, sor.
 - 2026-12-20: "Özel" süre: 5 dk adımlı tekerlek (5–120).
 - 2026-12-20: Ağaçlar ve canlılar CustomPainter ile çizilir (flutter_svg/flutter_animate yok); EK A SVG'leri `tool/gen_art.py` ile Dart'a çevrilir, tüm animasyonlar EK B'ye göre.
 - 2026-12-22: Rozetler daire içinde ikon; günlük hatırlatmanın varsayılan saati yok, açılınca saat seçtirilir; tüm verileri silmek ayarları korur.
+- 2026-12-22: Sunucu Node.js + PostgreSQL, Docker ile kendi VPS'te (`~/fidan-server`, ayrı repo); paketler dio, sign_in_with_apple, flutter_secure_storage, telemetrydecksdk; SPM yalnız bu projede açık; Crashlytics 5. aşamada.
 
 ## Açık sorular (Sude'nin cevabı bekleniyor)
 - Ücretsiz arka plan sesi 1 mi, 2 mi (yağmur + orman)?
