@@ -54,6 +54,19 @@ abstract final class AppTheme {
       scaffoldBackgroundColor: c.background,
       extensions: [c],
       dividerTheme: DividerThemeData(color: c.line, thickness: 1, space: 1),
+      appBarTheme: AppBarTheme(
+        backgroundColor: c.background,
+        foregroundColor: c.text,
+        surfaceTintColor: Colors.transparent,
+        scrolledUnderElevation: 0,
+        centerTitle: true,
+        titleTextStyle: AppTypography.titleMedium.copyWith(color: c.text),
+      ),
+      switchTheme: SwitchThemeData(
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? c.primary : null,
+        ),
+      ),
       cardTheme: CardThemeData(
         color: c.surface,
         elevation: 0,

@@ -57,6 +57,37 @@ class AppDatabase extends _$AppDatabase {
         ),
       );
 
+  /// Tüm verileri siler ve ilk kurulum hâline döner (Ayarlar > Tüm
+  /// verileri sil). Seanslar etiketlere bağlı olduğu için önce silinir.
+  Future<void> resetAll() => transaction(() async {
+    for (final t in <TableInfo>[
+      sessions,
+      coachPlans,
+      syncQueue,
+      badges,
+      species,
+      userProgress,
+      tags,
+    ]) {
+      await delete(t).go();
+    }
+    await _seed();
+  });
+
+  /// Dışa aktarma için tüm tablolar (senkron kuyruğu hariç).
+  Future<Map<String, Object?>> exportAll() async => {
+    'app': 'fidan',
+    'exportedAt': DateTime.now().toUtc().toIso8601String(),
+    'sessions': [for (final r in await select(sessions).get()) r.toJson()],
+    'tags': [for (final r in await select(tags).get()) r.toJson()],
+    'species': [for (final r in await select(species).get()) r.toJson()],
+    'badges': [for (final r in await select(badges).get()) r.toJson()],
+    'userProgress': [
+      for (final r in await select(userProgress).get()) r.toJson(),
+    ],
+    'coachPlans': [for (final r in await select(coachPlans).get()) r.toJson()],
+  };
+
   /// İlk kurulumda: 8 tür (yalnızca Çam açık) ve tek ilerleme satırı.
   /// Başlangıç etiketleri (Ders, İş, Okuma) 2. aşamada ilk açılışla eklenecek.
   Future<void> _seed() async {

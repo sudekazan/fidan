@@ -853,5 +853,353 @@
         "type": "int"
       }
     }
+  },
+  "levelLabel": "Level {n} · {title}",
+  "@levelLabel": {
+    "description": "Profile: level and level title",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "xpToNext": "{xp} XP to level {level}",
+  "@xpToNext": {
+    "description": "Profile: XP left to next level",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "xpProgressA11y": "{done} of {need} XP",
+  "@xpProgressA11y": {
+    "description": "Profile: level bar (screen reader)",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "need": {
+        "type": "int"
+      }
+    }
+  },
+  "statCoins": "Coins",
+  "@statCoins": {
+    "description": "Profile stat"
+  },
+  "statStreak": "Streak",
+  "@statStreak": {
+    "description": "Profile stat"
+  },
+  "statBestStreak": "Best streak",
+  "@statBestStreak": {
+    "description": "Profile stat"
+  },
+  "daysCount": "{n, plural, =1{1 day} other{{n} days}}",
+  "@daysCount": {
+    "description": "Number of days",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "streakFreezes": "Freezes {n}/2",
+  "@streakFreezes": {
+    "description": "Profile: saved streak freezes (max 2)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "badgesTitle": "Badges",
+  "@badgesTitle": {
+    "description": "Profile: badges header"
+  },
+  "badgesCount": "{n}/{total}",
+  "@badgesCount": {
+    "description": "Profile: earned badges count",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "myTags": "My tags",
+  "@myTags": {
+    "description": "Profile row and screen title"
+  },
+  "settings": "Settings",
+  "@settings": {
+    "description": "Profile row and screen title"
+  },
+  "badgeHowFirstTree": "Plant your first tree",
+  "@badgeHowFirstTree": {
+    "description": "Badge: how to earn"
+  },
+  "badgeHowEarlyBird": "Complete 5 sessions before 9 AM",
+  "@badgeHowEarlyBird": {
+    "description": "Badge: how to earn"
+  },
+  "badgeHowNightOwl": "Complete 5 sessions after 10 PM",
+  "@badgeHowNightOwl": {
+    "description": "Badge: how to earn"
+  },
+  "badgeHowStreak3": "Reach a 3-day streak",
+  "@badgeHowStreak3": {
+    "description": "Badge: how to earn"
+  },
+  "badgeHowStreak7": "Reach a 7-day streak",
+  "@badgeHowStreak7": {
+    "description": "Badge: how to earn"
+  },
+  "badgeHowStreak30": "Reach a 30-day streak",
+  "@badgeHowStreak30": {
+    "description": "Badge: how to earn"
+  },
+  "badgeHowStreak100": "Reach a 100-day streak",
+  "@badgeHowStreak100": {
+    "description": "Badge: how to earn"
+  },
+  "badgeHowMarathon": "Focus for 90 minutes in one go",
+  "@badgeHowMarathon": {
+    "description": "Badge: how to earn"
+  },
+  "badgeHowFullCycle": "Finish a 4-focus Pomodoro cycle without stopping",
+  "@badgeHowFullCycle": {
+    "description": "Badge: how to earn"
+  },
+  "badgeHowLoyal": "Complete 20 sessions in a row without a withered tree",
+  "@badgeHowLoyal": {
+    "description": "Badge: how to earn"
+  },
+  "badgeHowHours10": "Focus for 10 hours in total",
+  "@badgeHowHours10": {
+    "description": "Badge: how to earn"
+  },
+  "badgeHowHours100": "Focus for 100 hours in total",
+  "@badgeHowHours100": {
+    "description": "Badge: how to earn"
+  },
+  "badgeHowGrove": "Plant 100 trees",
+  "@badgeHowGrove": {
+    "description": "Badge: how to earn"
+  },
+  "badgeHowCollector": "Unlock all 8 tree species",
+  "@badgeHowCollector": {
+    "description": "Badge: how to earn"
+  },
+  "badgeEarnedOn": "Earned on {date}",
+  "@badgeEarnedOn": {
+    "description": "Badge detail: earned date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "badgeNotEarned": "Not earned yet",
+  "@badgeNotEarned": {
+    "description": "Badge detail"
+  },
+  "badgeLockedA11y": "{name}, locked",
+  "@badgeLockedA11y": {
+    "description": "Badge grid (screen reader)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "badgeEarnedA11y": "{name}, earned",
+  "@badgeEarnedA11y": {
+    "description": "Badge grid (screen reader)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsEmpty": "No tags yet",
+  "@tagsEmpty": {
+    "description": "My tags: empty state"
+  },
+  "settingsTimer": "Timer",
+  "@settingsTimer": {
+    "description": "Settings group"
+  },
+  "settingsFocusRules": "Focus rules",
+  "@settingsFocusRules": {
+    "description": "Settings group"
+  },
+  "settingsSoundHaptics": "Sound & haptics",
+  "@settingsSoundHaptics": {
+    "description": "Settings group"
+  },
+  "settingsNotifications": "Notifications",
+  "@settingsNotifications": {
+    "description": "Settings group"
+  },
+  "settingsAppearance": "Appearance",
+  "@settingsAppearance": {
+    "description": "Settings group"
+  },
+  "settingsData": "Data",
+  "@settingsData": {
+    "description": "Settings group"
+  },
+  "settingFocus": "Focus",
+  "@settingFocus": {
+    "description": "Settings row"
+  },
+  "settingShortBreak": "Short break",
+  "@settingShortBreak": {
+    "description": "Settings row"
+  },
+  "settingLongBreak": "Long break",
+  "@settingLongBreak": {
+    "description": "Settings row"
+  },
+  "settingLongBreakEvery": "Long break every",
+  "@settingLongBreakEvery": {
+    "description": "Settings row"
+  },
+  "focusesCount": "{n} focuses",
+  "@focusesCount": {
+    "description": "Settings: long break interval value",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "settingAutoBreak": "Auto-start breaks",
+  "@settingAutoBreak": {
+    "description": "Settings row"
+  },
+  "settingAutoFocus": "Auto-start next focus",
+  "@settingAutoFocus": {
+    "description": "Settings row"
+  },
+  "settingGrace": "Grace period",
+  "@settingGrace": {
+    "description": "Settings row"
+  },
+  "settingGraceHint": "How long you can leave the app before your tree withers.",
+  "@settingGraceHint": {
+    "description": "Settings row hint"
+  },
+  "secondsShort": "{n} s",
+  "@secondsShort": {
+    "description": "Seconds value",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "settingHaptics": "Haptics",
+  "@settingHaptics": {
+    "description": "Settings row"
+  },
+  "settingDailyReminder": "Daily reminder",
+  "@settingDailyReminder": {
+    "description": "Settings row"
+  },
+  "settingReminderTime": "Reminder time",
+  "@settingReminderTime": {
+    "description": "Settings row"
+  },
+  "settingStreakReminder": "Streak reminder",
+  "@settingStreakReminder": {
+    "description": "Settings row"
+  },
+  "settingStreakReminderHint": "At 20:00 if you haven't focused that day.",
+  "@settingStreakReminderHint": {
+    "description": "Settings row hint"
+  },
+  "settingTheme": "Theme",
+  "@settingTheme": {
+    "description": "Settings row"
+  },
+  "themeSystem": "System",
+  "@themeSystem": {
+    "description": "Theme option"
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Theme option"
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Theme option"
+  },
+  "settingLanguage": "Language",
+  "@settingLanguage": {
+    "description": "Settings row"
+  },
+  "languageSystem": "System",
+  "@languageSystem": {
+    "description": "Language option"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Language option (always in its own language)"
+  },
+  "languageTurkish": "Türkçe",
+  "@languageTurkish": {
+    "description": "Language option (always in its own language)"
+  },
+  "exportData": "Export data",
+  "@exportData": {
+    "description": "Settings row"
+  },
+  "deleteAllData": "Delete all data",
+  "@deleteAllData": {
+    "description": "Settings row (red)"
+  },
+  "deleteAllTitle": "Delete all data?",
+  "@deleteAllTitle": {
+    "description": "Delete confirmation title"
+  },
+  "deleteAllBody": "Your trees, sessions, coins, badges and tags will be deleted from this device. This can't be undone.",
+  "@deleteAllBody": {
+    "description": "Delete confirmation text"
+  },
+  "deleteAllPrompt": "Type {word} to confirm",
+  "@deleteAllPrompt": {
+    "description": "Delete confirmation field label",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteWord": "DELETE",
+  "@deleteWord": {
+    "description": "Word the user must type to delete all data"
+  },
+  "deleteAllConfirm": "Delete everything",
+  "@deleteAllConfirm": {
+    "description": "Delete confirmation button"
+  },
+  "deleteAllDone": "All data deleted",
+  "@deleteAllDone": {
+    "description": "Snackbar after deleting"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Generic cancel button"
   }
 }

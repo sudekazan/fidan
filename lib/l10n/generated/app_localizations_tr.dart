@@ -583,4 +583,240 @@ class AppLocalizationsTr extends AppLocalizations {
   String onboardingPage(int n, int total) {
     return 'Sayfa $n/$total';
   }
+
+  @override
+  String levelLabel(int n, String title) {
+    return 'Seviye $n · $title';
+  }
+
+  @override
+  String xpToNext(int level, int xp) {
+    return '$level. seviyeye $xp XP kaldı';
+  }
+
+  @override
+  String xpProgressA11y(int done, int need) {
+    return '$need XP\'nin $done XP\'si';
+  }
+
+  @override
+  String get statCoins => 'Coin';
+
+  @override
+  String get statStreak => 'Seri';
+
+  @override
+  String get statBestStreak => 'En uzun seri';
+
+  @override
+  String daysCount(int n) {
+    return '$n gün';
+  }
+
+  @override
+  String streakFreezes(int n) {
+    return 'Koruyucu $n/2';
+  }
+
+  @override
+  String get badgesTitle => 'Rozetler';
+
+  @override
+  String badgesCount(int n, int total) {
+    return '$n/$total';
+  }
+
+  @override
+  String get myTags => 'Etiketlerim';
+
+  @override
+  String get settings => 'Ayarlar';
+
+  @override
+  String get badgeHowFirstTree => 'İlk ağacını dik';
+
+  @override
+  String get badgeHowEarlyBird => 'Saat 09:00\'dan önce 5 seans tamamla';
+
+  @override
+  String get badgeHowNightOwl => 'Saat 22:00\'den sonra 5 seans tamamla';
+
+  @override
+  String get badgeHowStreak3 => '3 günlük seriye ulaş';
+
+  @override
+  String get badgeHowStreak7 => '7 günlük seriye ulaş';
+
+  @override
+  String get badgeHowStreak30 => '30 günlük seriye ulaş';
+
+  @override
+  String get badgeHowStreak100 => '100 günlük seriye ulaş';
+
+  @override
+  String get badgeHowMarathon => 'Tek seferde 90 dk odaklan';
+
+  @override
+  String get badgeHowFullCycle =>
+      '4 odaklık bir Pomodoro döngüsünü kesintisiz tamamla';
+
+  @override
+  String get badgeHowLoyal =>
+      'Hiç ağaç kurutmadan arka arkaya 20 seans tamamla';
+
+  @override
+  String get badgeHowHours10 => 'Toplam 10 saat odaklan';
+
+  @override
+  String get badgeHowHours100 => 'Toplam 100 saat odaklan';
+
+  @override
+  String get badgeHowGrove => '100 ağaç dik';
+
+  @override
+  String get badgeHowCollector => '8 ağaç türünün hepsini aç';
+
+  @override
+  String badgeEarnedOn(String date) {
+    return '$date tarihinde kazanıldı';
+  }
+
+  @override
+  String get badgeNotEarned => 'Henüz kazanılmadı';
+
+  @override
+  String badgeLockedA11y(String name) {
+    return '$name, kilitli';
+  }
+
+  @override
+  String badgeEarnedA11y(String name) {
+    return '$name, kazanıldı';
+  }
+
+  @override
+  String get tagsEmpty => 'Henüz etiket yok';
+
+  @override
+  String get settingsTimer => 'Zamanlayıcı';
+
+  @override
+  String get settingsFocusRules => 'Odak kuralı';
+
+  @override
+  String get settingsSoundHaptics => 'Ses ve titreşim';
+
+  @override
+  String get settingsNotifications => 'Bildirimler';
+
+  @override
+  String get settingsAppearance => 'Görünüm';
+
+  @override
+  String get settingsData => 'Veriler';
+
+  @override
+  String get settingFocus => 'Odak süresi';
+
+  @override
+  String get settingShortBreak => 'Kısa mola';
+
+  @override
+  String get settingLongBreak => 'Uzun mola';
+
+  @override
+  String get settingLongBreakEvery => 'Uzun mola aralığı';
+
+  @override
+  String focusesCount(int n) {
+    return '$n odakta bir';
+  }
+
+  @override
+  String get settingAutoBreak => 'Molayı otomatik başlat';
+
+  @override
+  String get settingAutoFocus => 'Sonraki odağı otomatik başlat';
+
+  @override
+  String get settingGrace => 'Tanınan süre';
+
+  @override
+  String get settingGraceHint =>
+      'Uygulamadan çıkınca ağacın kurumadan önce tanınan süre.';
+
+  @override
+  String secondsShort(int n) {
+    return '$n sn';
+  }
+
+  @override
+  String get settingHaptics => 'Titreşim';
+
+  @override
+  String get settingDailyReminder => 'Günlük hatırlatma';
+
+  @override
+  String get settingReminderTime => 'Hatırlatma saati';
+
+  @override
+  String get settingStreakReminder => 'Seri hatırlatması';
+
+  @override
+  String get settingStreakReminderHint =>
+      'O gün odaklanmadıysan saat 20:00\'de.';
+
+  @override
+  String get settingTheme => 'Tema';
+
+  @override
+  String get themeSystem => 'Sistem';
+
+  @override
+  String get themeLight => 'Açık';
+
+  @override
+  String get themeDark => 'Koyu';
+
+  @override
+  String get settingLanguage => 'Dil';
+
+  @override
+  String get languageSystem => 'Sistem';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageTurkish => 'Türkçe';
+
+  @override
+  String get exportData => 'Verileri dışa aktar';
+
+  @override
+  String get deleteAllData => 'Tüm verileri sil';
+
+  @override
+  String get deleteAllTitle => 'Tüm veriler silinsin mi?';
+
+  @override
+  String get deleteAllBody =>
+      'Ağaçların, seansların, coin\'lerin, rozetlerin ve etiketlerin bu cihazdan silinir. Bu işlem geri alınamaz.';
+
+  @override
+  String deleteAllPrompt(String word) {
+    return 'Onaylamak için $word yaz';
+  }
+
+  @override
+  String get deleteWord => 'SİL';
+
+  @override
+  String get deleteAllConfirm => 'Her şeyi sil';
+
+  @override
+  String get deleteAllDone => 'Tüm veriler silindi';
+
+  @override
+  String get cancel => 'İptal';
 }

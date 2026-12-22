@@ -85,3 +85,7 @@ final progressProvider = StreamProvider<UserProgressData>(
 final speciesProvider = StreamProvider<List<SpeciesData>>(
   (ref) => ref.watch(progressRepositoryProvider).watchSpecies(),
 );
+
+final badgesProvider = StreamProvider<List<Badge>>(
+  (ref) => ref.watch(progressRepositoryProvider).watchBadges(),
+);

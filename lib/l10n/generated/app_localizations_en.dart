@@ -588,4 +588,246 @@ class AppLocalizationsEn extends AppLocalizations {
   String onboardingPage(int n, int total) {
     return 'Page $n of $total';
   }
+
+  @override
+  String levelLabel(int n, String title) {
+    return 'Level $n · $title';
+  }
+
+  @override
+  String xpToNext(int level, int xp) {
+    return '$xp XP to level $level';
+  }
+
+  @override
+  String xpProgressA11y(int done, int need) {
+    return '$done of $need XP';
+  }
+
+  @override
+  String get statCoins => 'Coins';
+
+  @override
+  String get statStreak => 'Streak';
+
+  @override
+  String get statBestStreak => 'Best streak';
+
+  @override
+  String daysCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String streakFreezes(int n) {
+    return 'Freezes $n/2';
+  }
+
+  @override
+  String get badgesTitle => 'Badges';
+
+  @override
+  String badgesCount(int n, int total) {
+    return '$n/$total';
+  }
+
+  @override
+  String get myTags => 'My tags';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get badgeHowFirstTree => 'Plant your first tree';
+
+  @override
+  String get badgeHowEarlyBird => 'Complete 5 sessions before 9 AM';
+
+  @override
+  String get badgeHowNightOwl => 'Complete 5 sessions after 10 PM';
+
+  @override
+  String get badgeHowStreak3 => 'Reach a 3-day streak';
+
+  @override
+  String get badgeHowStreak7 => 'Reach a 7-day streak';
+
+  @override
+  String get badgeHowStreak30 => 'Reach a 30-day streak';
+
+  @override
+  String get badgeHowStreak100 => 'Reach a 100-day streak';
+
+  @override
+  String get badgeHowMarathon => 'Focus for 90 minutes in one go';
+
+  @override
+  String get badgeHowFullCycle =>
+      'Finish a 4-focus Pomodoro cycle without stopping';
+
+  @override
+  String get badgeHowLoyal =>
+      'Complete 20 sessions in a row without a withered tree';
+
+  @override
+  String get badgeHowHours10 => 'Focus for 10 hours in total';
+
+  @override
+  String get badgeHowHours100 => 'Focus for 100 hours in total';
+
+  @override
+  String get badgeHowGrove => 'Plant 100 trees';
+
+  @override
+  String get badgeHowCollector => 'Unlock all 8 tree species';
+
+  @override
+  String badgeEarnedOn(String date) {
+    return 'Earned on $date';
+  }
+
+  @override
+  String get badgeNotEarned => 'Not earned yet';
+
+  @override
+  String badgeLockedA11y(String name) {
+    return '$name, locked';
+  }
+
+  @override
+  String badgeEarnedA11y(String name) {
+    return '$name, earned';
+  }
+
+  @override
+  String get tagsEmpty => 'No tags yet';
+
+  @override
+  String get settingsTimer => 'Timer';
+
+  @override
+  String get settingsFocusRules => 'Focus rules';
+
+  @override
+  String get settingsSoundHaptics => 'Sound & haptics';
+
+  @override
+  String get settingsNotifications => 'Notifications';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsData => 'Data';
+
+  @override
+  String get settingFocus => 'Focus';
+
+  @override
+  String get settingShortBreak => 'Short break';
+
+  @override
+  String get settingLongBreak => 'Long break';
+
+  @override
+  String get settingLongBreakEvery => 'Long break every';
+
+  @override
+  String focusesCount(int n) {
+    return '$n focuses';
+  }
+
+  @override
+  String get settingAutoBreak => 'Auto-start breaks';
+
+  @override
+  String get settingAutoFocus => 'Auto-start next focus';
+
+  @override
+  String get settingGrace => 'Grace period';
+
+  @override
+  String get settingGraceHint =>
+      'How long you can leave the app before your tree withers.';
+
+  @override
+  String secondsShort(int n) {
+    return '$n s';
+  }
+
+  @override
+  String get settingHaptics => 'Haptics';
+
+  @override
+  String get settingDailyReminder => 'Daily reminder';
+
+  @override
+  String get settingReminderTime => 'Reminder time';
+
+  @override
+  String get settingStreakReminder => 'Streak reminder';
+
+  @override
+  String get settingStreakReminderHint =>
+      'At 20:00 if you haven\'t focused that day.';
+
+  @override
+  String get settingTheme => 'Theme';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get settingLanguage => 'Language';
+
+  @override
+  String get languageSystem => 'System';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageTurkish => 'Türkçe';
+
+  @override
+  String get exportData => 'Export data';
+
+  @override
+  String get deleteAllData => 'Delete all data';
+
+  @override
+  String get deleteAllTitle => 'Delete all data?';
+
+  @override
+  String get deleteAllBody =>
+      'Your trees, sessions, coins, badges and tags will be deleted from this device. This can\'t be undone.';
+
+  @override
+  String deleteAllPrompt(String word) {
+    return 'Type $word to confirm';
+  }
+
+  @override
+  String get deleteWord => 'DELETE';
+
+  @override
+  String get deleteAllConfirm => 'Delete everything';
+
+  @override
+  String get deleteAllDone => 'All data deleted';
+
+  @override
+  String get cancel => 'Cancel';
 }

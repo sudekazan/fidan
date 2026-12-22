@@ -9,6 +9,7 @@ import '../../core/settings/settings.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_typography.dart';
+import '../../core/widgets/cards.dart';
 import '../../core/widgets/pills.dart';
 import '../../data/database/app_database.dart';
 import '../../data/repositories/forest_repository.dart';
@@ -296,14 +297,11 @@ class _ForestScreenState extends ConsumerState<ForestScreen> {
           if (period.kind != PeriodKind.year)
             Row(
               children: [
-                _SummaryCard(value: '${data.planted}', label: l10n.statPlanted),
+                StatCard(value: '${data.planted}', label: l10n.statPlanted),
                 const SizedBox(width: AppSpacing.cardGap),
-                _SummaryCard(
-                  value: '${data.withered}',
-                  label: l10n.statWithered,
-                ),
+                StatCard(value: '${data.withered}', label: l10n.statWithered),
                 const SizedBox(width: AppSpacing.cardGap),
-                _SummaryCard(
+                StatCard(
                   value: formatMinutes(l10n, data.focus.inMinutes),
                   label: l10n.statFocusTime,
                 ),
@@ -348,44 +346,6 @@ class _ForestScreenState extends ConsumerState<ForestScreen> {
             ),
           ],
         ],
-      ),
-    );
-  }
-}
-
-class _SummaryCard extends StatelessWidget {
-  const _SummaryCard({required this.value, required this.label});
-  final String value;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.m,
-          vertical: AppSpacing.m,
-        ),
-        decoration: BoxDecoration(
-          color: c.surface,
-          border: Border.all(color: c.line),
-          borderRadius: BorderRadius.circular(AppRadius.card),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(value, style: AppTypography.titleMedium),
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              label,
-              style: AppTypography.small.copyWith(color: c.textSecondary),
-            ),
-          ],
-        ),
       ),
     );
   }

@@ -4,6 +4,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../features/forest/forest_screen.dart';
 import '../features/onboarding/onboarding.dart';
 import '../features/onboarding/onboarding_screen.dart';
+import '../features/profile/profile_screen.dart';
+import '../features/profile/settings_screen.dart';
+import '../features/profile/tags_screen.dart';
 import '../features/timer/focus_guard.dart';
 import '../features/timer/focus_screen.dart';
 import '../l10n/l10n.dart';
@@ -16,6 +19,8 @@ abstract final class AppRoutes {
   static const stats = '/stats';
   static const profile = '/profile';
   static const welcome = '/welcome';
+  static const tags = '/profile/tags';
+  static const settings = '/profile/settings';
 }
 
 GoRoute _placeholder(String path, String Function(AppLocalizations) title) =>
@@ -64,7 +69,22 @@ GoRouter createRouter(SharedPreferences prefs) => GoRouter(
           routes: [_placeholder(AppRoutes.stats, (l) => l.tabStats)],
         ),
         StatefulShellBranch(
-          routes: [_placeholder(AppRoutes.profile, (l) => l.tabProfile)],
+          routes: [
+            GoRoute(
+              path: AppRoutes.profile,
+              builder: (context, state) => const ProfileScreen(),
+              routes: [
+                GoRoute(
+                  path: 'tags',
+                  builder: (context, state) => const TagsScreen(),
+                ),
+                GoRoute(
+                  path: 'settings',
+                  builder: (context, state) => const SettingsScreen(),
+                ),
+              ],
+            ),
+          ],
         ),
       ],
     ),

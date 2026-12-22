@@ -1096,6 +1096,420 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Page {n} of {total}'**
   String onboardingPage(int n, int total);
+
+  /// Profile: level and level title
+  ///
+  /// In en, this message translates to:
+  /// **'Level {n} · {title}'**
+  String levelLabel(int n, String title);
+
+  /// Profile: XP left to next level
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP to level {level}'**
+  String xpToNext(int level, int xp);
+
+  /// Profile: level bar (screen reader)
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {need} XP'**
+  String xpProgressA11y(int done, int need);
+
+  /// Profile stat
+  ///
+  /// In en, this message translates to:
+  /// **'Coins'**
+  String get statCoins;
+
+  /// Profile stat
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get statStreak;
+
+  /// Profile stat
+  ///
+  /// In en, this message translates to:
+  /// **'Best streak'**
+  String get statBestStreak;
+
+  /// Number of days
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day} other{{n} days}}'**
+  String daysCount(int n);
+
+  /// Profile: saved streak freezes (max 2)
+  ///
+  /// In en, this message translates to:
+  /// **'Freezes {n}/2'**
+  String streakFreezes(int n);
+
+  /// Profile: badges header
+  ///
+  /// In en, this message translates to:
+  /// **'Badges'**
+  String get badgesTitle;
+
+  /// Profile: earned badges count
+  ///
+  /// In en, this message translates to:
+  /// **'{n}/{total}'**
+  String badgesCount(int n, int total);
+
+  /// Profile row and screen title
+  ///
+  /// In en, this message translates to:
+  /// **'My tags'**
+  String get myTags;
+
+  /// Profile row and screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// Badge: how to earn
+  ///
+  /// In en, this message translates to:
+  /// **'Plant your first tree'**
+  String get badgeHowFirstTree;
+
+  /// Badge: how to earn
+  ///
+  /// In en, this message translates to:
+  /// **'Complete 5 sessions before 9 AM'**
+  String get badgeHowEarlyBird;
+
+  /// Badge: how to earn
+  ///
+  /// In en, this message translates to:
+  /// **'Complete 5 sessions after 10 PM'**
+  String get badgeHowNightOwl;
+
+  /// Badge: how to earn
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a 3-day streak'**
+  String get badgeHowStreak3;
+
+  /// Badge: how to earn
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a 7-day streak'**
+  String get badgeHowStreak7;
+
+  /// Badge: how to earn
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a 30-day streak'**
+  String get badgeHowStreak30;
+
+  /// Badge: how to earn
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a 100-day streak'**
+  String get badgeHowStreak100;
+
+  /// Badge: how to earn
+  ///
+  /// In en, this message translates to:
+  /// **'Focus for 90 minutes in one go'**
+  String get badgeHowMarathon;
+
+  /// Badge: how to earn
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a 4-focus Pomodoro cycle without stopping'**
+  String get badgeHowFullCycle;
+
+  /// Badge: how to earn
+  ///
+  /// In en, this message translates to:
+  /// **'Complete 20 sessions in a row without a withered tree'**
+  String get badgeHowLoyal;
+
+  /// Badge: how to earn
+  ///
+  /// In en, this message translates to:
+  /// **'Focus for 10 hours in total'**
+  String get badgeHowHours10;
+
+  /// Badge: how to earn
+  ///
+  /// In en, this message translates to:
+  /// **'Focus for 100 hours in total'**
+  String get badgeHowHours100;
+
+  /// Badge: how to earn
+  ///
+  /// In en, this message translates to:
+  /// **'Plant 100 trees'**
+  String get badgeHowGrove;
+
+  /// Badge: how to earn
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock all 8 tree species'**
+  String get badgeHowCollector;
+
+  /// Badge detail: earned date
+  ///
+  /// In en, this message translates to:
+  /// **'Earned on {date}'**
+  String badgeEarnedOn(String date);
+
+  /// Badge detail
+  ///
+  /// In en, this message translates to:
+  /// **'Not earned yet'**
+  String get badgeNotEarned;
+
+  /// Badge grid (screen reader)
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, locked'**
+  String badgeLockedA11y(String name);
+
+  /// Badge grid (screen reader)
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, earned'**
+  String badgeEarnedA11y(String name);
+
+  /// My tags: empty state
+  ///
+  /// In en, this message translates to:
+  /// **'No tags yet'**
+  String get tagsEmpty;
+
+  /// Settings group
+  ///
+  /// In en, this message translates to:
+  /// **'Timer'**
+  String get settingsTimer;
+
+  /// Settings group
+  ///
+  /// In en, this message translates to:
+  /// **'Focus rules'**
+  String get settingsFocusRules;
+
+  /// Settings group
+  ///
+  /// In en, this message translates to:
+  /// **'Sound & haptics'**
+  String get settingsSoundHaptics;
+
+  /// Settings group
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotifications;
+
+  /// Settings group
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// Settings group
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get settingsData;
+
+  /// Settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get settingFocus;
+
+  /// Settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Short break'**
+  String get settingShortBreak;
+
+  /// Settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Long break'**
+  String get settingLongBreak;
+
+  /// Settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Long break every'**
+  String get settingLongBreakEvery;
+
+  /// Settings: long break interval value
+  ///
+  /// In en, this message translates to:
+  /// **'{n} focuses'**
+  String focusesCount(int n);
+
+  /// Settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-start breaks'**
+  String get settingAutoBreak;
+
+  /// Settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-start next focus'**
+  String get settingAutoFocus;
+
+  /// Settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Grace period'**
+  String get settingGrace;
+
+  /// Settings row hint
+  ///
+  /// In en, this message translates to:
+  /// **'How long you can leave the app before your tree withers.'**
+  String get settingGraceHint;
+
+  /// Seconds value
+  ///
+  /// In en, this message translates to:
+  /// **'{n} s'**
+  String secondsShort(int n);
+
+  /// Settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Haptics'**
+  String get settingHaptics;
+
+  /// Settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminder'**
+  String get settingDailyReminder;
+
+  /// Settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get settingReminderTime;
+
+  /// Settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Streak reminder'**
+  String get settingStreakReminder;
+
+  /// Settings row hint
+  ///
+  /// In en, this message translates to:
+  /// **'At 20:00 if you haven\'t focused that day.'**
+  String get settingStreakReminderHint;
+
+  /// Settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingTheme;
+
+  /// Theme option
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// Theme option
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// Theme option
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// Settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingLanguage;
+
+  /// Language option
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get languageSystem;
+
+  /// Language option (always in its own language)
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// Language option (always in its own language)
+  ///
+  /// In en, this message translates to:
+  /// **'Türkçe'**
+  String get languageTurkish;
+
+  /// Settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Export data'**
+  String get exportData;
+
+  /// Settings row (red)
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all data'**
+  String get deleteAllData;
+
+  /// Delete confirmation title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all data?'**
+  String get deleteAllTitle;
+
+  /// Delete confirmation text
+  ///
+  /// In en, this message translates to:
+  /// **'Your trees, sessions, coins, badges and tags will be deleted from this device. This can\'t be undone.'**
+  String get deleteAllBody;
+
+  /// Delete confirmation field label
+  ///
+  /// In en, this message translates to:
+  /// **'Type {word} to confirm'**
+  String deleteAllPrompt(String word);
+
+  /// Word the user must type to delete all data
+  ///
+  /// In en, this message translates to:
+  /// **'DELETE'**
+  String get deleteWord;
+
+  /// Delete confirmation button
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything'**
+  String get deleteAllConfirm;
+
+  /// Snackbar after deleting
+  ///
+  /// In en, this message translates to:
+  /// **'All data deleted'**
+  String get deleteAllDone;
+
+  /// Generic cancel button
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
 }
 
 class _AppLocalizationsDelegate
