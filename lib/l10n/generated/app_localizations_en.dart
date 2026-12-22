@@ -895,4 +895,73 @@ class AppLocalizationsEn extends AppLocalizations {
   String statsHoursA11y(String day, String hour) {
     return 'Most focus on $day around $hour';
   }
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get accountBackupTitle => 'Back up your forest';
+
+  @override
+  String get accountBackupBody =>
+      'Sign in so your trees stay safe if you change or lose your phone.';
+
+  @override
+  String get signInWithApple => 'Sign in with Apple';
+
+  @override
+  String get appleAccount => 'Apple account';
+
+  @override
+  String lastBackup(String time) {
+    return 'Last backup: $time';
+  }
+
+  @override
+  String get neverBackedUp => 'Not backed up yet';
+
+  @override
+  String get backupNow => 'Back up now';
+
+  @override
+  String get backingUp => 'Backing up…';
+
+  @override
+  String get backupDone => 'Backup complete';
+
+  @override
+  String get backupFailed =>
+      'Couldn\'t back up. Your data is safe on this phone; we\'ll try again later.';
+
+  @override
+  String get signInFailed => 'Couldn\'t sign in. Please try again.';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get signOutHint => 'Your data stays on this phone.';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountBody =>
+      'All your backups will be deleted from our server and Fidan\'s access to your Apple ID will be removed. This can\'t be undone.';
+
+  @override
+  String get deleteAccountLocal => 'Also delete data on this phone';
+
+  @override
+  String get accountDeleted => 'Your account was deleted';
+
+  @override
+  String get accountDeleteFailed =>
+      'Couldn\'t delete your account. Check your connection and try again.';
+
+  @override
+  String get signInSuggestTitle => 'Don\'t lose your forest. Back it up.';
 }

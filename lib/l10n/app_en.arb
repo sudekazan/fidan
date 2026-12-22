@@ -1306,5 +1306,94 @@
         "type": "String"
       }
     }
+  },
+  "account": "Account",
+  "@account": {
+    "description": "Profile row, settings group and screen title"
+  },
+  "accountBackupTitle": "Back up your forest",
+  "@accountBackupTitle": {
+    "description": "Account card (signed out), from spec"
+  },
+  "accountBackupBody": "Sign in so your trees stay safe if you change or lose your phone.",
+  "@accountBackupBody": {
+    "description": "Account card (signed out)"
+  },
+  "signInWithApple": "Sign in with Apple",
+  "@signInWithApple": {
+    "description": "Sign in button"
+  },
+  "appleAccount": "Apple account",
+  "@appleAccount": {
+    "description": "Account name when Apple did not share a name"
+  },
+  "lastBackup": "Last backup: {time}",
+  "@lastBackup": {
+    "description": "Account: last backup time",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "neverBackedUp": "Not backed up yet",
+  "@neverBackedUp": {
+    "description": "Account: no backup yet"
+  },
+  "backupNow": "Back up now",
+  "@backupNow": {
+    "description": "Account button"
+  },
+  "backingUp": "Backing up…",
+  "@backingUp": {
+    "description": "Account: backup in progress"
+  },
+  "backupDone": "Backup complete",
+  "@backupDone": {
+    "description": "Snackbar"
+  },
+  "backupFailed": "Couldn't back up. Your data is safe on this phone; we'll try again later.",
+  "@backupFailed": {
+    "description": "Backup error"
+  },
+  "signInFailed": "Couldn't sign in. Please try again.",
+  "@signInFailed": {
+    "description": "Sign in error"
+  },
+  "signOut": "Sign out",
+  "@signOut": {
+    "description": "Account button"
+  },
+  "signOutHint": "Your data stays on this phone.",
+  "@signOutHint": {
+    "description": "Account: sign out hint"
+  },
+  "deleteAccount": "Delete account",
+  "@deleteAccount": {
+    "description": "Account button (red)"
+  },
+  "deleteAccountTitle": "Delete your account?",
+  "@deleteAccountTitle": {
+    "description": "Delete account confirmation title"
+  },
+  "deleteAccountBody": "All your backups will be deleted from our server and Fidan's access to your Apple ID will be removed. This can't be undone.",
+  "@deleteAccountBody": {
+    "description": "Delete account confirmation text"
+  },
+  "deleteAccountLocal": "Also delete data on this phone",
+  "@deleteAccountLocal": {
+    "description": "Delete account option"
+  },
+  "accountDeleted": "Your account was deleted",
+  "@accountDeleted": {
+    "description": "Snackbar"
+  },
+  "accountDeleteFailed": "Couldn't delete your account. Check your connection and try again.",
+  "@accountDeleteFailed": {
+    "description": "Delete account error"
+  },
+  "signInSuggestTitle": "Don't lose your forest. Back it up.",
+  "@signInSuggestTitle": {
+    "description": "Sign-in suggestion after the 3rd session (from spec)"
   }
 }

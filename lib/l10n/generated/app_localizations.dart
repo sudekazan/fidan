@@ -1594,6 +1594,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Most focus on {day} around {hour}'**
   String statsHoursA11y(String day, String hour);
+
+  /// Profile row, settings group and screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account;
+
+  /// Account card (signed out), from spec
+  ///
+  /// In en, this message translates to:
+  /// **'Back up your forest'**
+  String get accountBackupTitle;
+
+  /// Account card (signed out)
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in so your trees stay safe if you change or lose your phone.'**
+  String get accountBackupBody;
+
+  /// Sign in button
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Apple'**
+  String get signInWithApple;
+
+  /// Account name when Apple did not share a name
+  ///
+  /// In en, this message translates to:
+  /// **'Apple account'**
+  String get appleAccount;
+
+  /// Account: last backup time
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup: {time}'**
+  String lastBackup(String time);
+
+  /// Account: no backup yet
+  ///
+  /// In en, this message translates to:
+  /// **'Not backed up yet'**
+  String get neverBackedUp;
+
+  /// Account button
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get backupNow;
+
+  /// Account: backup in progress
+  ///
+  /// In en, this message translates to:
+  /// **'Backing up…'**
+  String get backingUp;
+
+  /// Snackbar
+  ///
+  /// In en, this message translates to:
+  /// **'Backup complete'**
+  String get backupDone;
+
+  /// Backup error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t back up. Your data is safe on this phone; we\'ll try again later.'**
+  String get backupFailed;
+
+  /// Sign in error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t sign in. Please try again.'**
+  String get signInFailed;
+
+  /// Account button
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// Account: sign out hint
+  ///
+  /// In en, this message translates to:
+  /// **'Your data stays on this phone.'**
+  String get signOutHint;
+
+  /// Account button (red)
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount;
+
+  /// Delete account confirmation title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteAccountTitle;
+
+  /// Delete account confirmation text
+  ///
+  /// In en, this message translates to:
+  /// **'All your backups will be deleted from our server and Fidan\'s access to your Apple ID will be removed. This can\'t be undone.'**
+  String get deleteAccountBody;
+
+  /// Delete account option
+  ///
+  /// In en, this message translates to:
+  /// **'Also delete data on this phone'**
+  String get deleteAccountLocal;
+
+  /// Snackbar
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was deleted'**
+  String get accountDeleted;
+
+  /// Delete account error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete your account. Check your connection and try again.'**
+  String get accountDeleteFailed;
+
+  /// Sign-in suggestion after the 3rd session (from spec)
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t lose your forest. Back it up.'**
+  String get signInSuggestTitle;
 }
 
 class _AppLocalizationsDelegate

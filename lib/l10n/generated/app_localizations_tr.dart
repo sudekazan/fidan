@@ -878,4 +878,73 @@ class AppLocalizationsTr extends AppLocalizations {
   String statsHoursA11y(String day, String hour) {
     return 'En çok $day günü saat $hour civarında odaklandın';
   }
+
+  @override
+  String get account => 'Hesap';
+
+  @override
+  String get accountBackupTitle => 'Ormanını yedekle';
+
+  @override
+  String get accountBackupBody =>
+      'Telefonunu değiştirir ya da kaybedersen ağaçların kaybolmasın diye giriş yap.';
+
+  @override
+  String get signInWithApple => 'Apple ile giriş yap';
+
+  @override
+  String get appleAccount => 'Apple hesabı';
+
+  @override
+  String lastBackup(String time) {
+    return 'Son yedekleme: $time';
+  }
+
+  @override
+  String get neverBackedUp => 'Henüz yedeklenmedi';
+
+  @override
+  String get backupNow => 'Şimdi yedekle';
+
+  @override
+  String get backingUp => 'Yedekleniyor…';
+
+  @override
+  String get backupDone => 'Yedekleme tamamlandı';
+
+  @override
+  String get backupFailed =>
+      'Yedeklenemedi. Verilerin bu telefonda güvende, sonra yeniden deneriz.';
+
+  @override
+  String get signInFailed => 'Giriş yapılamadı. Lütfen tekrar dene.';
+
+  @override
+  String get signOut => 'Çıkış yap';
+
+  @override
+  String get signOutHint => 'Verilerin bu telefonda kalır.';
+
+  @override
+  String get deleteAccount => 'Hesabı sil';
+
+  @override
+  String get deleteAccountTitle => 'Hesabın silinsin mi?';
+
+  @override
+  String get deleteAccountBody =>
+      'Sunucudaki tüm yedeklerin silinir ve Fidan\'ın Apple hesabına erişimi kaldırılır. Bu işlem geri alınamaz.';
+
+  @override
+  String get deleteAccountLocal => 'Bu telefondaki verileri de sil';
+
+  @override
+  String get accountDeleted => 'Hesabın silindi';
+
+  @override
+  String get accountDeleteFailed =>
+      'Hesap silinemedi. İnternet bağlantını kontrol edip tekrar dene.';
+
+  @override
+  String get signInSuggestTitle => 'Ormanın kaybolmasın, yedekle.';
 }

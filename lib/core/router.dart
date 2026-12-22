@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../features/forest/forest_screen.dart';
+import '../features/account/account_screen.dart';
 import '../features/onboarding/onboarding.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/profile/profile_screen.dart';
@@ -20,6 +21,7 @@ abstract final class AppRoutes {
   static const welcome = '/welcome';
   static const tags = '/profile/tags';
   static const settings = '/profile/settings';
+  static const account = '/profile/account';
 }
 
 GoRouter createRouter(SharedPreferences prefs) => GoRouter(
@@ -78,6 +80,10 @@ GoRouter createRouter(SharedPreferences prefs) => GoRouter(
                 GoRoute(
                   path: 'settings',
                   builder: (context, state) => const SettingsScreen(),
+                ),
+                GoRoute(
+                  path: 'account',
+                  builder: (context, state) => const AccountScreen(),
                 ),
               ],
             ),

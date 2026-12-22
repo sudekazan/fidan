@@ -1,4 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/analytics.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -33,6 +36,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   Future<void> _finish() async {
     await markOnboardingDone(ref.read(sharedPreferencesProvider));
+    Analytics.send(Signal.onboardingCompleted);
     if (mounted) context.go(AppRoutes.focus);
   }
 

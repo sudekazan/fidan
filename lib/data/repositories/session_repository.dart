@@ -115,6 +115,14 @@ class SessionRepository {
     return q.watch().map((rows) => rows.isNotEmpty);
   }
 
+  /// Tamamlanan seans sayısı (giriş önerisi için).
+  Future<int> completedCount() async {
+    final rows = await (_db.select(
+      _db.sessions,
+    )..where((s) => s.status.equalsValue(SessionStatus.completed))).get();
+    return rows.length;
+  }
+
   /// Seans tamamlandı.
   Future<SessionResult> complete(
     String id, {

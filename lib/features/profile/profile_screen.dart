@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/api/api.dart';
 import '../../core/router.dart';
 import '../../core/rules/game_rules.dart';
 import '../../core/theme/app_spacing.dart';
@@ -11,6 +12,7 @@ import '../../core/widgets/cards.dart';
 import '../../core/widgets/pills.dart';
 import '../../data/repositories/progress_repository.dart';
 import '../../l10n/l10n.dart';
+import '../account/account_widgets.dart';
 import '../timer/focus_timer.dart';
 import 'badges.dart';
 import 'names.dart';
@@ -67,6 +69,10 @@ class ProfileScreen extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.l),
+          if (ref.watch(accountAvailableProvider)) ...[
+            AccountCard(onOpen: () => context.go(AppRoutes.account)),
+            const SizedBox(height: AppSpacing.cardGap),
+          ],
           _LevelCard(level: level),
           const SizedBox(height: AppSpacing.cardGap),
           Row(
@@ -128,6 +134,14 @@ class ProfileScreen extends ConsumerWidget {
                   onTap: () => context.go(AppRoutes.tags),
                 ),
                 Divider(height: 1, color: c.line),
+                if (ref.watch(accountAvailableProvider)) ...[
+                  _NavRow(
+                    icon: Icons.person_outline_rounded,
+                    label: l10n.account,
+                    onTap: () => context.go(AppRoutes.account),
+                  ),
+                  Divider(height: 1, color: c.line),
+                ],
                 _NavRow(
                   icon: Icons.settings_outlined,
                   label: l10n.settings,

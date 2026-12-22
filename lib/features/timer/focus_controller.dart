@@ -1,15 +1,18 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart' show immutable;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/analytics.dart';
 import '../../core/notifications/notifications.dart';
 import '../../core/notifications/reminder_plan.dart';
 import '../../core/settings/settings.dart';
 import '../../data/database/app_database.dart';
 import '../../data/repositories/progress_repository.dart';
 import '../../data/repositories/session_repository.dart';
+import '../account/account_controller.dart';
 import 'focus_timer.dart';
 
 enum FocusPhase { idle, focusing, completed, withered, onBreak }
@@ -193,6 +196,7 @@ class FocusController extends Notifier<FocusState> {
       session.id,
       focused: timer.elapsed(_now()),
     );
+    Analytics.send(Signal.sessionWithered, {'reason': reason.name});
     // Kesinti döngüyü sıfırlar.
     await _prefs.setInt(_kCycle, 0);
     await _savePause(null);
@@ -359,6 +363,12 @@ class FocusController extends Notifier<FocusState> {
     await _notify.cancelFocusDone();
     await _notify.cancelLeaveWarning();
     await ref.read(reminderServiceProvider).refresh();
+    Analytics.send(Signal.sessionCompleted, {
+      'mode': isPomodoro ? 'pomodoro' : 'stopwatch',
+      'minutes': focused.inMinutes,
+    });
+    // Her seans sonunda arka planda yedekle (girişliyse).
+    unawaited(ref.read(accountProvider.notifier).backupQuietly());
     state = state.copyWith(
       phase: FocusPhase.completed,
       session: () => null,

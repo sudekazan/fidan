@@ -2,12 +2,15 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../core/api/api.dart';
 import '../../core/notifications/notifications.dart';
 import '../../core/notifications/reminder_plan.dart';
+import '../../core/router.dart';
 import '../../core/settings/settings.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
@@ -16,8 +19,9 @@ import '../../core/widgets/cards.dart';
 import '../../core/widgets/sheet.dart';
 import '../../core/widgets/wheel_sheet.dart';
 import '../../data/database/app_database.dart';
-import '../../data/repositories/tag_repository.dart';
 import '../../l10n/l10n.dart';
+import '../account/account_controller.dart';
+import 'reset_data.dart';
 
 /// Ayarlar (belge 9, EK D 7). Bitiş sesi, orman sesleri, ekranı açık tut
 /// ve uygulama engelleme satırları, özellikleri hazır olunca eklenir.
@@ -250,6 +254,18 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ],
           ),
+          if (ref.watch(accountAvailableProvider))
+            _Group(
+              title: l10n.account,
+              children: [
+                _ValueRow(
+                  label: ref.watch(accountProvider).signedIn
+                      ? (ref.watch(accountProvider).name ?? l10n.appleAccount)
+                      : l10n.signInWithApple,
+                  onTap: () => context.go(AppRoutes.account),
+                ),
+              ],
+            ),
           _Group(
             title: l10n.settingsData,
             children: [
@@ -347,21 +363,7 @@ Future<void> _confirmDeleteAll(BuildContext context, WidgetRef ref) async {
     builder: (context) => const _DeleteAllDialog(),
   );
   if (ok != true) return;
-  await ref.read(appDatabaseProvider).resetAll();
-  // Başlangıç etiketleri yeniden eklenir; seçili etiket ilkine döner.
-  final firstTag = await ref.read(tagRepositoryProvider).ensureDefaults([
-    l10n.tagStudy,
-    l10n.tagWork,
-    l10n.tagReading,
-  ]);
-  final prefs = ref.read(sharedPreferencesProvider);
-  await prefs.remove('forest.seenCreatures');
-  await prefs.remove('forest.lastDropped');
-  final s = ref.read(settingsProvider);
-  await ref
-      .read(settingsProvider.notifier)
-      .update(s.copyWith(tagId: () => firstTag, speciesId: starterSpeciesId));
-  await ref.read(reminderServiceProvider).refresh();
+  await resetLocalData(ref, l10n);
   if (context.mounted) {
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(l10n.deleteAllDone)));

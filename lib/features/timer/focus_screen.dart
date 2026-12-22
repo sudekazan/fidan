@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/notifications/reminder_plan.dart';
 import '../../core/settings/settings.dart';
 import '../../data/repositories/tag_repository.dart';
+import '../account/account_controller.dart';
 import '../../l10n/l10n.dart';
 import 'focus_controller.dart';
 import 'views/active_view.dart';
@@ -42,6 +43,8 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
     }
     await ref.read(focusControllerProvider.notifier).restore();
     await ref.read(reminderServiceProvider).refresh();
+    // Açılışta bekleyen değişiklikleri gönder, diğer cihazdakileri al.
+    await ref.read(accountProvider.notifier).backupQuietly();
   }
 
   @override

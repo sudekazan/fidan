@@ -48,6 +48,10 @@ dependencies:
   timezone: ^0.11.2
   share_plus: ^13.3.1
   fl_chart: ^1.3.2
+  dio: ^5.11.1
+  sign_in_with_apple: ^8.2.0
+  flutter_secure_storage: ^11.2.0
+  telemetrydecksdk: ^5.1.2
 
 dev_dependencies:
   flutter_test:
@@ -68,6 +72,10 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   generate: true
+
+  # TelemetryDeck yalnızca Swift Package Manager ile kurulur (yalnız bu projede açık).
+  config:
+    enable-swift-package-manager: true
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

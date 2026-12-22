@@ -4,12 +4,16 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/api/api.dart';
 import '../../../core/rules/game_rules.dart';
 import '../../../core/settings/settings.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../data/repositories/session_repository.dart';
 import '../../../l10n/l10n.dart';
+import '../../account/account_controller.dart';
+import '../../account/account_widgets.dart';
 import '../../forest/leaf_burst.dart';
 import '../../forest/tree_view.dart';
 import '../../profile/names.dart';
@@ -46,6 +50,25 @@ class _CompletedViewState extends ConsumerState<CompletedView> {
         }
       });
     }
+    WidgetsBinding.instance.addPostFrameCallback((_) => _suggestSignIn());
+  }
+
+  /// 3. tamamlanan seanstan sonra bir kez giriş önerilir (belge 10).
+  Future<void> _suggestSignIn() async {
+    const key = 'account.suggested';
+    final prefs = ref.read(sharedPreferencesProvider);
+    if (!ref.read(accountAvailableProvider) ||
+        ref.read(accountProvider).signedIn ||
+        (prefs.getBool(key) ?? false)) {
+      return;
+    }
+    final count = await ref.read(sessionRepositoryProvider).completedCount();
+    if (count < 3 || !mounted) return;
+    await prefs.setBool(key, true);
+    // Öneri açıkken mola kendiliğinden başlamaz.
+    _countdown?.cancel();
+    setState(() => _secondsLeft = null);
+    if (mounted) await showSignInSuggestion(context);
   }
 
   @override
