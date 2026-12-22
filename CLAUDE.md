@@ -44,6 +44,10 @@ Belgede olmayan bir şeyi icat etme, sor.
 - 2026-12-20: Ağaçlar ve canlılar CustomPainter ile çizilir (flutter_svg/flutter_animate yok); EK A SVG'leri `tool/gen_art.py` ile Dart'a çevrilir, tüm animasyonlar EK B'ye göre.
 - 2026-12-22: Rozetler daire içinde ikon; günlük hatırlatmanın varsayılan saati yok, açılınca saat seçtirilir; tüm verileri silmek ayarları korur.
 - 2026-12-22: Sunucu Node.js + PostgreSQL, Docker ile kendi VPS'te (`~/fidan-server`, ayrı repo); paketler dio, sign_in_with_apple, flutter_secure_storage, telemetrydecksdk; SPM yalnız bu projede açık; Crashlytics 5. aşamada.
+- 2026-12-22: Pro türleri belgedeki dört tür (akcaagac, manolya, karlicam, morsalkim); Pro kullanıcı her seansta 2 kat coin alır.
+- 2026-12-22: Odak koçu Claude Haiku 5.5 (`claude-haiku-5-5`), yalnızca sunucuda; günde 20 istek.
+- 2026-12-22: RevenueCat yetki kimliği `pro`; planlar current offering'den okunur. Koşullar ve gizlilik bağlantıları sunucunun `/config` yanıtından gelir.
+- 2026-12-22: Sesler just_audio + audio_session ile, iOS "ambient" modunda (sessiz modda ses yok, müzik kesilmez, kilitlenince durur); ses dosyası eklenince görünür.
 
 ## Açık sorular (Sude'nin cevabı bekleniyor)
 - Ücretsiz arka plan sesi 1 mi, 2 mi (yağmur + orman)?
