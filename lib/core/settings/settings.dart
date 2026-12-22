@@ -35,6 +35,7 @@ class AppSettings {
     this.streakReminder = true,
     this.ambientSound,
     this.forestSounds = true,
+    this.blockDuringFocus = true,
   });
 
   /// Odak süresi (5–120 dk).
@@ -87,6 +88,9 @@ class AppSettings {
   /// Orman ekranında canlı sesleri (varsayılan açık).
   final bool forestSounds;
 
+  /// Uygulama engelleme modu: kapalı ya da yalnızca odak sırasında (varsayılan).
+  final bool blockDuringFocus;
+
   AppSettings copyWith({
     int? focusMinutes,
     int? shortBreakMinutes,
@@ -108,6 +112,7 @@ class AppSettings {
     bool? streakReminder,
     String? Function()? ambientSound,
     bool? forestSounds,
+    bool? blockDuringFocus,
   }) {
     return AppSettings(
       focusMinutes: focusMinutes ?? this.focusMinutes,
@@ -132,6 +137,7 @@ class AppSettings {
       streakReminder: streakReminder ?? this.streakReminder,
       ambientSound: ambientSound != null ? ambientSound() : this.ambientSound,
       forestSounds: forestSounds ?? this.forestSounds,
+      blockDuringFocus: blockDuringFocus ?? this.blockDuringFocus,
     );
   }
 }
@@ -164,6 +170,7 @@ class SettingsController extends Notifier<AppSettings> {
       streakReminder: p.getBool('streakReminder') ?? d.streakReminder,
       ambientSound: p.getString('ambientSound'),
       forestSounds: p.getBool('forestSounds') ?? d.forestSounds,
+      blockDuringFocus: p.getBool('blockDuringFocus') ?? d.blockDuringFocus,
     );
   }
 
@@ -198,6 +205,7 @@ class SettingsController extends Notifier<AppSettings> {
           ? _p.remove('ambientSound')
           : _p.setString('ambientSound', next.ambientSound!),
       _p.setBool('forestSounds', next.forestSounds),
+      _p.setBool('blockDuringFocus', next.blockDuringFocus),
     ]);
   }
 }

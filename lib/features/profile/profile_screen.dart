@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/blocking/app_blocking.dart';
 import '../../core/api/api.dart';
 import '../../core/router.dart';
 import '../../core/rules/game_rules.dart';
@@ -143,6 +144,14 @@ class ProfileScreen extends ConsumerWidget {
                   onTap: () => context.go(AppRoutes.coach),
                 ),
                 Divider(height: 1, color: c.line),
+                if (ref.watch(blockingAvailableProvider)) ...[
+                  _NavRow(
+                    icon: Icons.block_rounded,
+                    label: l10n.blockingTitle,
+                    onTap: () => context.go(AppRoutes.blocking),
+                  ),
+                  Divider(height: 1, color: c.line),
+                ],
                 _NavRow(
                   icon: Icons.sell_outlined,
                   label: l10n.myTags,

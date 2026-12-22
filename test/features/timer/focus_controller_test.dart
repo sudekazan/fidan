@@ -1,4 +1,5 @@
 import 'package:drift/native.dart';
+import 'package:fidan/core/blocking/app_blocking.dart';
 import 'package:fidan/core/notifications/notifications.dart';
 import 'package:fidan/core/settings/settings.dart';
 import 'package:fidan/data/database/app_database.dart';
@@ -8,11 +9,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helpers/fake_blocking.dart';
 import '../../helpers/fake_notifications.dart';
 
 void main() {
   late DateTime now;
   late FakeNotifications notes;
+  late FakeBlocking blocking;
   late AppDatabase db;
   late SharedPreferences prefs;
 
@@ -27,6 +30,8 @@ void main() {
         appDatabaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(() => now),
         focusNotificationsProvider.overrideWithValue(notes),
+        appBlockingProvider.overrideWithValue(blocking),
+        blockingAvailableProvider.overrideWithValue(true),
       ],
     );
     addTearDown(c.dispose);
@@ -35,6 +40,7 @@ void main() {
 
   setUp(() {
     notes = FakeNotifications();
+    blocking = FakeBlocking();
     now = DateTime(2026, 12, 21, 10);
     db = AppDatabase(NativeDatabase.memory());
   });
@@ -382,5 +388,59 @@ void main() {
         expect(notes.calls.last, 'cancelBreakDone');
       },
     );
+  });
+
+  group('uygulama engelleme', () {
+    test(
+      'seans başlayınca kalkan bitiş zamanına kadar açılır, bitince kalkar',
+      () async {
+        final c = await make();
+        await ctrl(c).start();
+        expect(blocking.shieldUntil, now.add(const Duration(minutes: 25)));
+        expect(st(c).session!.blockingUsed, isTrue);
+        now = now.add(const Duration(minutes: 25));
+        await ctrl(c).tick();
+        expect(st(c).phase, FocusPhase.completed);
+        expect(blocking.shieldOn, isFalse);
+      },
+    );
+
+    test('vazgeçince kalkan kalkar', () async {
+      final c = await make();
+      await ctrl(c).start();
+      await ctrl(c).wither(WitherReason.gaveUp);
+      expect(blocking.shieldOn, isFalse);
+    });
+
+    test('mod kapalıysa kalkan açılmaz', () async {
+      final c = await make(values: {'blockDuringFocus': false});
+      await ctrl(c).start();
+      expect(blocking.shieldOn, isFalse);
+      expect(st(c).session!.blockingUsed, isFalse);
+    });
+
+    test('kronometrede kalkan en geç 4 saat sonra kalkar', () async {
+      final c = await make(values: {'stopwatchMode': true});
+      await ctrl(c).start();
+      expect(blocking.shieldUntil, now.add(stopwatchShieldLimit));
+    });
+
+    test('açılışta süren seans yoksa kalmış kalkan kaldırılır', () async {
+      blocking.shieldUntil = now.add(const Duration(minutes: 5));
+      final c = await make();
+      await ctrl(c).restore();
+      expect(blocking.shieldOn, isFalse);
+    });
+
+    test('uygulama kapalıyken süre dolduysa açılışta kalkan kalkar', () async {
+      final c = await make();
+      await ctrl(c).start();
+      now = now.add(const Duration(minutes: 40));
+      final c2 = await make(values: {});
+      await ctrl(c2).restore();
+      await ctrl(c2).tick();
+      expect(st(c2).phase, isNot(FocusPhase.focusing));
+      expect(blocking.shieldOn, isFalse);
+    });
   });
 }

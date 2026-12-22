@@ -1289,4 +1289,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingForestSounds => 'Forest sounds';
+
+  @override
+  String get blockingTitle => 'App blocking';
+
+  @override
+  String get blockingIntro =>
+      'Block distracting apps while your tree grows. iOS will ask for Screen Time permission. Apple never tells Fidan which apps you choose.';
+
+  @override
+  String get blockingAllow => 'Allow Screen Time';
+
+  @override
+  String get blockingDenied =>
+      'Screen Time permission is off. You can turn it on in iPhone Settings > Screen Time.';
+
+  @override
+  String get blockingMode => 'Mode';
+
+  @override
+  String get blockingModeOff => 'Off';
+
+  @override
+  String get blockingModeFocus => 'During focus only';
+
+  @override
+  String get blockingChoose => 'Apps to block';
+
+  @override
+  String get blockingNone => 'None';
+
+  @override
+  String blockingCount(int apps, int categories) {
+    String _temp0 = intl.Intl.pluralLogic(
+      apps,
+      locale: localeName,
+      other: '$apps apps',
+      one: '1 app',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      categories,
+      locale: localeName,
+      other: '$categories categories',
+      one: '1 category',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get blockingFreeNote =>
+      'Free: up to 3 apps. Pro: unlimited apps and categories.';
+
+  @override
+  String get blockingLimitTitle => 'Up to 3 apps on the free plan';
+
+  @override
+  String get blockingLimitBody =>
+      'Fidan Pro blocks unlimited apps and whole categories like Social or Games.';
+
+  @override
+  String get blockingPickerTitle => 'Choose apps';
+
+  @override
+  String get blockingHowItWorks =>
+      'When a session starts, the apps you chose won\'t open. They open again when the session ends or you give up.';
+
+  @override
+  String get doneLabel => 'Done';
 }

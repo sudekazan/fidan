@@ -1274,4 +1274,59 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingForestSounds => 'Orman sesleri';
+
+  @override
+  String get blockingTitle => 'Uygulama engelleme';
+
+  @override
+  String get blockingIntro =>
+      'Ağacın büyürken dikkatini dağıtan uygulamaları engelle. iOS, Ekran Süresi izni isteyecek. Apple seçtiğin uygulamaları Fidan\'a hiçbir zaman söylemez.';
+
+  @override
+  String get blockingAllow => 'Ekran Süresi\'ne izin ver';
+
+  @override
+  String get blockingDenied =>
+      'Ekran Süresi izni kapalı. iPhone Ayarlar > Ekran Süresi\'nden açabilirsin.';
+
+  @override
+  String get blockingMode => 'Mod';
+
+  @override
+  String get blockingModeOff => 'Kapalı';
+
+  @override
+  String get blockingModeFocus => 'Yalnızca odak sırasında';
+
+  @override
+  String get blockingChoose => 'Engellenecekler';
+
+  @override
+  String get blockingNone => 'Yok';
+
+  @override
+  String blockingCount(int apps, int categories) {
+    return '$apps uygulama · $categories kategori';
+  }
+
+  @override
+  String get blockingFreeNote =>
+      'Ücretsiz: en fazla 3 uygulama. Pro: sınırsız uygulama ve kategori.';
+
+  @override
+  String get blockingLimitTitle => 'Ücretsiz planda en fazla 3 uygulama';
+
+  @override
+  String get blockingLimitBody =>
+      'Fidan Pro sınırsız uygulamayı ve Sosyal, Oyunlar gibi kategorilerin tamamını engeller.';
+
+  @override
+  String get blockingPickerTitle => 'Uygulama seç';
+
+  @override
+  String get blockingHowItWorks =>
+      'Seans başlayınca seçtiğin uygulamalar açılmaz. Seans bitince ya da vazgeçince yeniden açılır.';
+
+  @override
+  String get doneLabel => 'Bitti';
 }

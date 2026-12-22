@@ -363,5 +363,21 @@
   "soundPillOff": "Ses · Kapalı",
   "backgroundSound": "Arka plan sesi",
   "settingCompletionSound": "Bitiş sesi",
-  "settingForestSounds": "Orman sesleri"
+  "settingForestSounds": "Orman sesleri",
+  "blockingTitle": "Uygulama engelleme",
+  "blockingIntro": "Ağacın büyürken dikkatini dağıtan uygulamaları engelle. iOS, Ekran Süresi izni isteyecek. Apple seçtiğin uygulamaları Fidan'a hiçbir zaman söylemez.",
+  "blockingAllow": "Ekran Süresi'ne izin ver",
+  "blockingDenied": "Ekran Süresi izni kapalı. iPhone Ayarlar > Ekran Süresi'nden açabilirsin.",
+  "blockingMode": "Mod",
+  "blockingModeOff": "Kapalı",
+  "blockingModeFocus": "Yalnızca odak sırasında",
+  "blockingChoose": "Engellenecekler",
+  "blockingNone": "Yok",
+  "blockingCount": "{apps} uygulama · {categories} kategori",
+  "blockingFreeNote": "Ücretsiz: en fazla 3 uygulama. Pro: sınırsız uygulama ve kategori.",
+  "blockingLimitTitle": "Ücretsiz planda en fazla 3 uygulama",
+  "blockingLimitBody": "Fidan Pro sınırsız uygulamayı ve Sosyal, Oyunlar gibi kategorilerin tamamını engeller.",
+  "blockingPickerTitle": "Uygulama seç",
+  "blockingHowItWorks": "Seans başlayınca seçtiğin uygulamalar açılmaz. Seans bitince ya da vazgeçince yeniden açılır.",
+  "doneLabel": "Bitti"
 }

@@ -42,6 +42,7 @@ class SessionRepository {
     int? plannedSeconds,
     String? tagId,
     int cycleIndex = 0,
+    bool blockingUsed = false,
   }) async {
     final session = await _db
         .into(_db.sessions)
@@ -54,6 +55,7 @@ class SessionRepository {
             tagId: Value(tagId),
             speciesId: speciesId,
             cycleIndex: Value(cycleIndex),
+            blockingUsed: Value(blockingUsed),
           ),
         );
     await _db.enqueueSync('sessions', session.id, 'insert');

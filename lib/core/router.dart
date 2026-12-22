@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../features/forest/forest_screen.dart';
 import '../features/account/account_screen.dart';
 import '../features/coach/coach_screen.dart';
+import '../features/profile/blocking_screen.dart';
 import '../features/onboarding/onboarding.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/pro/paywall_screen.dart';
@@ -27,6 +28,7 @@ abstract final class AppRoutes {
   static const account = '/profile/account';
   static const pro = '/pro';
   static const coach = '/profile/coach';
+  static const blocking = '/profile/blocking';
 }
 
 GoRouter createRouter(SharedPreferences prefs) => GoRouter(
@@ -90,6 +92,10 @@ GoRouter createRouter(SharedPreferences prefs) => GoRouter(
                 GoRoute(
                   path: 'settings',
                   builder: (context, state) => const SettingsScreen(),
+                ),
+                GoRoute(
+                  path: 'blocking',
+                  builder: (context, state) => const BlockingScreen(),
                 ),
                 GoRoute(
                   path: 'coach',

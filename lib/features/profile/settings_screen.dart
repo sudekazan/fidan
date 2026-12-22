@@ -9,6 +9,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../core/api/api.dart';
 import '../../core/audio/sounds.dart';
+import '../../core/blocking/app_blocking.dart';
 import '../../core/notifications/notifications.dart';
 import '../../core/notifications/reminder_plan.dart';
 import '../../core/router.dart';
@@ -156,6 +157,14 @@ class SettingsScreen extends ConsumerWidget {
                   (v) => s.copyWith(graceSeconds: v),
                 ),
               ),
+              if (ref.watch(blockingAvailableProvider))
+                _ValueRow(
+                  label: l10n.blockingTitle,
+                  value: s.blockDuringFocus
+                      ? l10n.blockingModeFocus
+                      : l10n.blockingModeOff,
+                  onTap: () => context.go(AppRoutes.blocking),
+                ),
             ],
           ),
           _Group(

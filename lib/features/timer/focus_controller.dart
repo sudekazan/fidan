@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/analytics.dart';
 import '../../core/notifications/notifications.dart';
+import '../../core/blocking/app_blocking.dart';
 import '../../core/rules/game_rules.dart';
 import '../../core/notifications/reminder_plan.dart';
 import '../../core/settings/settings.dart';
@@ -122,8 +123,16 @@ class FocusController extends Notifier<FocusState> {
       );
       // Uygulama dışarıdayken kapanmış olabilir: çıkış kuralı uygulanır.
       await onAppResumed();
+      final t = state.timer;
+      if (state.phase == FocusPhase.focusing && t != null && !t.isPaused) {
+        await _shieldOn(
+          t.endsAt(_now()) ?? running.startedAt.add(stopwatchShieldLimit),
+        );
+      }
       return;
     }
+    // Süren seans yok: önceki çalıştırmadan kalkan kalmışsa kaldır.
+    await _shieldOff();
     final breakStart = _prefs.getInt(_kBreakStart);
     if (breakStart != null) {
       state = state.copyWith(
@@ -149,7 +158,11 @@ class FocusController extends Notifier<FocusState> {
     final planned = stopwatch
         ? null
         : Duration(minutes: minutes ?? s.focusMinutes);
+    final shielded = await _shieldOn(
+      _now().add(planned ?? stopwatchShieldLimit),
+    );
     final session = await _sessions.start(
+      blockingUsed: shielded,
       mode: stopwatch ? SessionMode.stopwatch : SessionMode.pomodoro,
       speciesId: speciesId,
       plannedSeconds: planned?.inSeconds,
@@ -202,6 +215,7 @@ class FocusController extends Notifier<FocusState> {
       session.id,
       focused: timer.elapsed(_now()),
     );
+    await _shieldOff();
     Analytics.send(Signal.sessionWithered, {'reason': reason.name});
     // Kesinti döngüyü sıfırlar.
     await _prefs.setInt(_kCycle, 0);
@@ -242,7 +256,10 @@ class FocusController extends Notifier<FocusState> {
     final resumed = timer.resume(_now());
     await _savePause(resumed);
     final end = resumed.endsAt(_now());
-    if (end != null) await _notify.scheduleFocusDone(end);
+    if (end != null) {
+      await _notify.scheduleFocusDone(end);
+      await _shieldOn(end);
+    }
     state = state.copyWith(timer: () => resumed);
     await tick();
   }
@@ -363,6 +380,7 @@ class FocusController extends Notifier<FocusState> {
       completesCycle: completesCycle,
       isPro: ref.read(isProProvider),
     );
+    await _shieldOff();
     final nextPosition = isPomodoro ? (position + 1) % every : position;
     await _prefs.setInt(_kCycle, nextPosition);
     await _savePause(null);
@@ -384,6 +402,23 @@ class FocusController extends Notifier<FocusState> {
       cyclePosition: nextPosition,
       isLongBreak: completesCycle,
     );
+  }
+
+  /// Engelleme açıksa kalkanı [until] zamanına kadar açar.
+  Future<bool> _shieldOn(DateTime until) async {
+    if (!ref.read(blockingActiveProvider)) return false;
+    try {
+      return await ref.read(appBlockingProvider).startShield(until);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Kalkan her durumda kalkar (özellik sonradan kapatılmış olsa bile).
+  Future<void> _shieldOff() async {
+    try {
+      await ref.read(appBlockingProvider).stopShield();
+    } catch (_) {}
   }
 
   Future<String> _resolveSpecies(String choice) async {

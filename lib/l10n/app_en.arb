@@ -104,7 +104,7 @@
   },
   "shieldText": "Your tree is growing. See you soon.",
   "@shieldText": {
-    "description": "Engel ekranı metni"
+    "description": "iOS shield screen text (EK E shield_text)"
   },
   "coachLimit": "Your coach will be ready again tomorrow.",
   "@coachLimit": {
@@ -1848,5 +1848,77 @@
   "settingForestSounds": "Forest sounds",
   "@settingForestSounds": {
     "description": "Settings row (EK D settings)"
+  },
+  "blockingTitle": "App blocking",
+  "@blockingTitle": {
+    "description": "Profile row and screen title"
+  },
+  "blockingIntro": "Block distracting apps while your tree grows. iOS will ask for Screen Time permission. Apple never tells Fidan which apps you choose.",
+  "@blockingIntro": {
+    "description": "Blocking intro before Screen Time permission"
+  },
+  "blockingAllow": "Allow Screen Time",
+  "@blockingAllow": {
+    "description": "Button that opens iOS Screen Time permission"
+  },
+  "blockingDenied": "Screen Time permission is off. You can turn it on in iPhone Settings > Screen Time.",
+  "@blockingDenied": {
+    "description": "Permission denied note"
+  },
+  "blockingMode": "Mode",
+  "@blockingMode": {
+    "description": "Blocking mode row"
+  },
+  "blockingModeOff": "Off",
+  "@blockingModeOff": {
+    "description": "Blocking mode option"
+  },
+  "blockingModeFocus": "During focus only",
+  "@blockingModeFocus": {
+    "description": "Blocking mode option (default)"
+  },
+  "blockingChoose": "Apps to block",
+  "@blockingChoose": {
+    "description": "Row that opens the iOS app picker"
+  },
+  "blockingNone": "None",
+  "@blockingNone": {
+    "description": "No apps selected"
+  },
+  "blockingCount": "{apps, plural, =1{1 app} other{{apps} apps}} · {categories, plural, =1{1 category} other{{categories} categories}}",
+  "@blockingCount": {
+    "description": "Selected count",
+    "placeholders": {
+      "apps": {
+        "type": "int"
+      },
+      "categories": {
+        "type": "int"
+      }
+    }
+  },
+  "blockingFreeNote": "Free: up to 3 apps. Pro: unlimited apps and categories.",
+  "@blockingFreeNote": {
+    "description": "Free limit note"
+  },
+  "blockingLimitTitle": "Up to 3 apps on the free plan",
+  "@blockingLimitTitle": {
+    "description": "Dialog title when selection is over the free limit"
+  },
+  "blockingLimitBody": "Fidan Pro blocks unlimited apps and whole categories like Social or Games.",
+  "@blockingLimitBody": {
+    "description": "Dialog body"
+  },
+  "blockingPickerTitle": "Choose apps",
+  "@blockingPickerTitle": {
+    "description": "iOS picker title"
+  },
+  "blockingHowItWorks": "When a session starts, the apps you chose won't open. They open again when the session ends or you give up.",
+  "@blockingHowItWorks": {
+    "description": "Explanation under settings"
+  },
+  "doneLabel": "Done",
+  "@doneLabel": {
+    "description": "Picker confirm button"
   }
 }

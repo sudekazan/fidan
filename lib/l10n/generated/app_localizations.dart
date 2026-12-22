@@ -233,7 +233,7 @@ abstract class AppLocalizations {
   /// **'A butterfly joined your forest!'**
   String get creatureNew;
 
-  /// Engel ekranı metni
+  /// iOS shield screen text (EK E shield_text)
   ///
   /// In en, this message translates to:
   /// **'Your tree is growing. See you soon.'**
@@ -2278,6 +2278,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Forest sounds'**
   String get settingForestSounds;
+
+  /// Profile row and screen title
+  ///
+  /// In en, this message translates to:
+  /// **'App blocking'**
+  String get blockingTitle;
+
+  /// Blocking intro before Screen Time permission
+  ///
+  /// In en, this message translates to:
+  /// **'Block distracting apps while your tree grows. iOS will ask for Screen Time permission. Apple never tells Fidan which apps you choose.'**
+  String get blockingIntro;
+
+  /// Button that opens iOS Screen Time permission
+  ///
+  /// In en, this message translates to:
+  /// **'Allow Screen Time'**
+  String get blockingAllow;
+
+  /// Permission denied note
+  ///
+  /// In en, this message translates to:
+  /// **'Screen Time permission is off. You can turn it on in iPhone Settings > Screen Time.'**
+  String get blockingDenied;
+
+  /// Blocking mode row
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get blockingMode;
+
+  /// Blocking mode option
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get blockingModeOff;
+
+  /// Blocking mode option (default)
+  ///
+  /// In en, this message translates to:
+  /// **'During focus only'**
+  String get blockingModeFocus;
+
+  /// Row that opens the iOS app picker
+  ///
+  /// In en, this message translates to:
+  /// **'Apps to block'**
+  String get blockingChoose;
+
+  /// No apps selected
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get blockingNone;
+
+  /// Selected count
+  ///
+  /// In en, this message translates to:
+  /// **'{apps, plural, =1{1 app} other{{apps} apps}} · {categories, plural, =1{1 category} other{{categories} categories}}'**
+  String blockingCount(int apps, int categories);
+
+  /// Free limit note
+  ///
+  /// In en, this message translates to:
+  /// **'Free: up to 3 apps. Pro: unlimited apps and categories.'**
+  String get blockingFreeNote;
+
+  /// Dialog title when selection is over the free limit
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 3 apps on the free plan'**
+  String get blockingLimitTitle;
+
+  /// Dialog body
+  ///
+  /// In en, this message translates to:
+  /// **'Fidan Pro blocks unlimited apps and whole categories like Social or Games.'**
+  String get blockingLimitBody;
+
+  /// iOS picker title
+  ///
+  /// In en, this message translates to:
+  /// **'Choose apps'**
+  String get blockingPickerTitle;
+
+  /// Explanation under settings
+  ///
+  /// In en, this message translates to:
+  /// **'When a session starts, the apps you chose won\'t open. They open again when the session ends or you give up.'**
+  String get blockingHowItWorks;
+
+  /// Picker confirm button
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get doneLabel;
 }
 
 class _AppLocalizationsDelegate

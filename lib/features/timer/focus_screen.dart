@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/theme/app_theme.dart';
+import '../../core/blocking/app_blocking.dart';
 import '../../core/api/remote_config.dart';
 import '../../core/notifications/reminder_plan.dart';
 import '../../core/settings/settings.dart';
@@ -34,6 +36,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
   /// İlk açılışta başlangıç etiketlerini ekler, yarım kalan seansı geri yükler.
   Future<void> _bootstrap() async {
     final l10n = context.l10n;
+    final c = context.colors;
     final firstTag = await ref.read(tagRepositoryProvider).ensureDefaults([
       l10n.tagStudy,
       l10n.tagWork,
@@ -45,6 +48,17 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
           .read(settingsProvider.notifier)
           .update(settings.copyWith(tagId: () => firstTag));
     }
+    // Engel ekranının metni ve renkleri (eklenti App Group'tan okur).
+    unawaited(
+      ref.read(appBlockingProvider).setShieldLook((
+        title: l10n.shieldText,
+        subtitle: '',
+        button: l10n.close,
+        background: c.background.toARGB32(),
+        text: c.text.toARGB32(),
+        accent: c.primary.toARGB32(),
+      )),
+    );
     await ref.read(focusControllerProvider.notifier).restore();
     await ref.read(reminderServiceProvider).refresh();
     // Abonelik ve uzaktan ayarlar ağdan gelir; seansı beklemeden yenilenir.
