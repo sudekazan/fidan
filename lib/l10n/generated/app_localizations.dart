@@ -2176,6 +2176,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your most productive hours were 10:00–12:00. Put your hardest topics there.'**
   String get coachSampleWeekly;
+
+  /// Background sound
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get soundRain;
+
+  /// Background sound
+  ///
+  /// In en, this message translates to:
+  /// **'Forest'**
+  String get soundForest;
+
+  /// Background sound
+  ///
+  /// In en, this message translates to:
+  /// **'Cafe'**
+  String get soundCafe;
+
+  /// Background sound
+  ///
+  /// In en, this message translates to:
+  /// **'Waves'**
+  String get soundWaves;
+
+  /// Background sound
+  ///
+  /// In en, this message translates to:
+  /// **'Fireplace'**
+  String get soundFireplace;
+
+  /// Background sound
+  ///
+  /// In en, this message translates to:
+  /// **'Wind'**
+  String get soundWind;
+
+  /// Background sound
+  ///
+  /// In en, this message translates to:
+  /// **'Brown noise'**
+  String get soundBrownNoise;
+
+  /// Background sound
+  ///
+  /// In en, this message translates to:
+  /// **'Night insects'**
+  String get soundNightInsects;
+
+  /// Completion sound
+  ///
+  /// In en, this message translates to:
+  /// **'Wind chimes'**
+  String get soundChimes;
+
+  /// Completion sound
+  ///
+  /// In en, this message translates to:
+  /// **'Bird song'**
+  String get soundBird;
+
+  /// Completion sound
+  ///
+  /// In en, this message translates to:
+  /// **'Soft gong'**
+  String get soundGong;
+
+  /// Sound off
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get soundOff;
+
+  /// Active session sound pill (EK: ♪ Rain · On)
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · On'**
+  String soundPillOn(String name);
+
+  /// Active session sound pill when off
+  ///
+  /// In en, this message translates to:
+  /// **'Sound · Off'**
+  String get soundPillOff;
+
+  /// Sound picker title
+  ///
+  /// In en, this message translates to:
+  /// **'Background sound'**
+  String get backgroundSound;
+
+  /// Settings row (EK D settings)
+  ///
+  /// In en, this message translates to:
+  /// **'Completion sound'**
+  String get settingCompletionSound;
+
+  /// Settings row (EK D settings)
+  ///
+  /// In en, this message translates to:
+  /// **'Forest sounds'**
+  String get settingForestSounds;
 }
 
 class _AppLocalizationsDelegate

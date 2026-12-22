@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/audio/sounds.dart';
 import '../../../core/format.dart';
 import '../../../core/settings/settings.dart';
 import '../../../core/theme/app_colors.dart';
@@ -17,6 +18,7 @@ import '../../forest/species.dart';
 import '../../forest/tree_view.dart';
 import '../focus_controller.dart';
 import '../sheets/give_up_sheet.dart';
+import '../sheets/sound_sheet.dart';
 
 /// Aktif odak seansı: yalnızca süre, halka, büyüyen ağaç ve vazgeç.
 class ActiveView extends ConsumerWidget {
@@ -34,6 +36,10 @@ class ActiveView extends ConsumerWidget {
     final tag = tags.where((t) => t.id == session.tagId).firstOrNull;
     final treeName = speciesName(l10n, session.speciesId);
     final total = settings.longBreakEvery;
+    final hasSounds =
+        (ref.watch(soundLibraryProvider).value?.ambientSounds ?? const [])
+            .isNotEmpty;
+    final ambient = ref.watch(activeAmbientProvider);
 
     Future<void> giveUp() async {
       if (await confirmGiveUp(context)) {
@@ -79,6 +85,22 @@ class ActiveView extends ConsumerWidget {
                       if (!timer.isStopwatch) ...[
                         const SizedBox(height: AppSpacing.m),
                         CycleDots(done: state.cyclePosition, total: total),
+                      ],
+                      if (hasSounds) ...[
+                        const SizedBox(height: AppSpacing.m),
+                        SelectPill(
+                          leading: Icon(
+                            Icons.music_note_rounded,
+                            size: 18,
+                            color: ambient == null
+                                ? c.textSecondary
+                                : c.primary,
+                          ),
+                          label: ambient == null
+                              ? l10n.soundPillOff
+                              : l10n.soundPillOn(ambientName(l10n, ambient)),
+                          onTap: () => showSoundSheet(context, ref),
+                        ),
                       ],
                     ],
                   ),

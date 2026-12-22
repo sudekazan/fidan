@@ -1775,5 +1775,78 @@
   "coachSampleWeekly": "Your most productive hours were 10:00–12:00. Put your hardest topics there.",
   "@coachSampleWeekly": {
     "description": "Sample weekly comment (from spec)"
+  },
+  "soundRain": "Rain",
+  "@soundRain": {
+    "description": "Background sound"
+  },
+  "soundForest": "Forest",
+  "@soundForest": {
+    "description": "Background sound"
+  },
+  "soundCafe": "Cafe",
+  "@soundCafe": {
+    "description": "Background sound"
+  },
+  "soundWaves": "Waves",
+  "@soundWaves": {
+    "description": "Background sound"
+  },
+  "soundFireplace": "Fireplace",
+  "@soundFireplace": {
+    "description": "Background sound"
+  },
+  "soundWind": "Wind",
+  "@soundWind": {
+    "description": "Background sound"
+  },
+  "soundBrownNoise": "Brown noise",
+  "@soundBrownNoise": {
+    "description": "Background sound"
+  },
+  "soundNightInsects": "Night insects",
+  "@soundNightInsects": {
+    "description": "Background sound"
+  },
+  "soundChimes": "Wind chimes",
+  "@soundChimes": {
+    "description": "Completion sound"
+  },
+  "soundBird": "Bird song",
+  "@soundBird": {
+    "description": "Completion sound"
+  },
+  "soundGong": "Soft gong",
+  "@soundGong": {
+    "description": "Completion sound"
+  },
+  "soundOff": "Off",
+  "@soundOff": {
+    "description": "Sound off"
+  },
+  "soundPillOn": "{name} · On",
+  "@soundPillOn": {
+    "description": "Active session sound pill (EK: ♪ Rain · On)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "soundPillOff": "Sound · Off",
+  "@soundPillOff": {
+    "description": "Active session sound pill when off"
+  },
+  "backgroundSound": "Background sound",
+  "@backgroundSound": {
+    "description": "Sound picker title"
+  },
+  "settingCompletionSound": "Completion sound",
+  "@settingCompletionSound": {
+    "description": "Settings row (EK D settings)"
+  },
+  "settingForestSounds": "Forest sounds",
+  "@settingForestSounds": {
+    "description": "Settings row (EK D settings)"
   }
 }

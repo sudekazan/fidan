@@ -346,5 +346,22 @@
   "coachSampleStep1": "3. haftanın slaytlarına göz at, önemli formülleri işaretle",
   "coachSampleStep2": "Formülleri tek sayfalık bir özete yeniden yaz",
   "coachSampleStep3": "Slaytlardaki iki alıştırma sorusunu çöz",
-  "coachSampleWeekly": "En verimli saatlerin 10:00–12:00. Zor dersleri bu saatlere koy."
+  "coachSampleWeekly": "En verimli saatlerin 10:00–12:00. Zor dersleri bu saatlere koy.",
+  "soundRain": "Yağmur",
+  "soundForest": "Orman",
+  "soundCafe": "Kafe",
+  "soundWaves": "Dalga",
+  "soundFireplace": "Şömine",
+  "soundWind": "Rüzgâr",
+  "soundBrownNoise": "Kahverengi gürültü",
+  "soundNightInsects": "Gece böcekleri",
+  "soundChimes": "Rüzgâr çanları",
+  "soundBird": "Kuş sesi",
+  "soundGong": "Yumuşak gong",
+  "soundOff": "Kapalı",
+  "soundPillOn": "{name} · Açık",
+  "soundPillOff": "Ses · Kapalı",
+  "backgroundSound": "Arka plan sesi",
+  "settingCompletionSound": "Bitiş sesi",
+  "settingForestSounds": "Orman sesleri"
 }

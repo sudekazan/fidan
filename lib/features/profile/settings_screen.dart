@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/api/api.dart';
+import '../../core/audio/sounds.dart';
 import '../../core/notifications/notifications.dart';
 import '../../core/notifications/reminder_plan.dart';
 import '../../core/router.dart';
@@ -21,6 +22,7 @@ import '../../core/widgets/wheel_sheet.dart';
 import '../../data/database/app_database.dart';
 import '../../l10n/l10n.dart';
 import '../account/account_controller.dart';
+import '../timer/sheets/sound_sheet.dart';
 import 'reset_data.dart';
 
 /// Ayarlar (belge 9, EK D 7). Bitiş sesi, orman sesleri, ekranı açık tut
@@ -33,6 +35,7 @@ class SettingsScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final c = context.colors;
     final s = ref.watch(settingsProvider);
+    final sounds = ref.watch(soundLibraryProvider).value ?? SoundLibrary.empty;
     final ctrl = ref.read(settingsProvider.notifier);
 
     Future<void> set(AppSettings next) => ctrl.update(next);
@@ -158,6 +161,34 @@ class SettingsScreen extends ConsumerWidget {
           _Group(
             title: l10n.settingsSoundHaptics,
             children: [
+              if (sounds.completionSounds.isNotEmpty)
+                _ValueRow(
+                  label: l10n.settingCompletionSound,
+                  value: completionName(l10n, s.completionSound),
+                  onTap: () async {
+                    final v = await _pickOption<int>(
+                      context,
+                      l10n.settingCompletionSound,
+                      [
+                        for (final i in sounds.completionSounds)
+                          (i, completionName(l10n, i)),
+                      ],
+                      s.completionSound,
+                    );
+                    if (v == null) return;
+                    await set(s.copyWith(completionSound: v.$1));
+                    final path = sounds.completion(v.$1);
+                    if (path != null) {
+                      await ref.read(soundPlayerProvider).once(path);
+                    }
+                  },
+                ),
+              if (sounds.forestBirds != null)
+                _SwitchRow(
+                  label: l10n.settingForestSounds,
+                  value: s.forestSounds,
+                  onChanged: (v) => set(s.copyWith(forestSounds: v)),
+                ),
               _SwitchRow(
                 label: l10n.settingHaptics,
                 value: s.haptics,

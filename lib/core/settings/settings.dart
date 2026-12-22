@@ -33,6 +33,8 @@ class AppSettings {
     this.dailyReminder = false,
     this.dailyReminderMinutes,
     this.streakReminder = true,
+    this.ambientSound,
+    this.forestSounds = true,
   });
 
   /// Odak süresi (5–120 dk).
@@ -79,6 +81,12 @@ class AppSettings {
   /// Seri hatırlatması (saat 20:00, varsayılan açık).
   final bool streakReminder;
 
+  /// Odakta çalan arka plan sesi; boşsa kapalı.
+  final String? ambientSound;
+
+  /// Orman ekranında canlı sesleri (varsayılan açık).
+  final bool forestSounds;
+
   AppSettings copyWith({
     int? focusMinutes,
     int? shortBreakMinutes,
@@ -98,6 +106,8 @@ class AppSettings {
     bool? dailyReminder,
     int? Function()? dailyReminderMinutes,
     bool? streakReminder,
+    String? Function()? ambientSound,
+    bool? forestSounds,
   }) {
     return AppSettings(
       focusMinutes: focusMinutes ?? this.focusMinutes,
@@ -120,6 +130,8 @@ class AppSettings {
           ? dailyReminderMinutes()
           : this.dailyReminderMinutes,
       streakReminder: streakReminder ?? this.streakReminder,
+      ambientSound: ambientSound != null ? ambientSound() : this.ambientSound,
+      forestSounds: forestSounds ?? this.forestSounds,
     );
   }
 }
@@ -150,6 +162,8 @@ class SettingsController extends Notifier<AppSettings> {
       dailyReminder: p.getBool('dailyReminder') ?? d.dailyReminder,
       dailyReminderMinutes: p.getInt('dailyReminderMinutes'),
       streakReminder: p.getBool('streakReminder') ?? d.streakReminder,
+      ambientSound: p.getString('ambientSound'),
+      forestSounds: p.getBool('forestSounds') ?? d.forestSounds,
     );
   }
 
@@ -180,6 +194,10 @@ class SettingsController extends Notifier<AppSettings> {
           ? _p.remove('dailyReminderMinutes')
           : _p.setInt('dailyReminderMinutes', next.dailyReminderMinutes!),
       _p.setBool('streakReminder', next.streakReminder),
+      next.ambientSound == null
+          ? _p.remove('ambientSound')
+          : _p.setString('ambientSound', next.ambientSound!),
+      _p.setBool('forestSounds', next.forestSounds),
     ]);
   }
 }

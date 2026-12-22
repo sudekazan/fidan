@@ -1221,4 +1221,57 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get coachSampleWeekly =>
       'En verimli saatlerin 10:00–12:00. Zor dersleri bu saatlere koy.';
+
+  @override
+  String get soundRain => 'Yağmur';
+
+  @override
+  String get soundForest => 'Orman';
+
+  @override
+  String get soundCafe => 'Kafe';
+
+  @override
+  String get soundWaves => 'Dalga';
+
+  @override
+  String get soundFireplace => 'Şömine';
+
+  @override
+  String get soundWind => 'Rüzgâr';
+
+  @override
+  String get soundBrownNoise => 'Kahverengi gürültü';
+
+  @override
+  String get soundNightInsects => 'Gece böcekleri';
+
+  @override
+  String get soundChimes => 'Rüzgâr çanları';
+
+  @override
+  String get soundBird => 'Kuş sesi';
+
+  @override
+  String get soundGong => 'Yumuşak gong';
+
+  @override
+  String get soundOff => 'Kapalı';
+
+  @override
+  String soundPillOn(String name) {
+    return '$name · Açık';
+  }
+
+  @override
+  String get soundPillOff => 'Ses · Kapalı';
+
+  @override
+  String get backgroundSound => 'Arka plan sesi';
+
+  @override
+  String get settingCompletionSound => 'Bitiş sesi';
+
+  @override
+  String get settingForestSounds => 'Orman sesleri';
 }

@@ -1236,4 +1236,57 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get coachSampleWeekly =>
       'Your most productive hours were 10:00–12:00. Put your hardest topics there.';
+
+  @override
+  String get soundRain => 'Rain';
+
+  @override
+  String get soundForest => 'Forest';
+
+  @override
+  String get soundCafe => 'Cafe';
+
+  @override
+  String get soundWaves => 'Waves';
+
+  @override
+  String get soundFireplace => 'Fireplace';
+
+  @override
+  String get soundWind => 'Wind';
+
+  @override
+  String get soundBrownNoise => 'Brown noise';
+
+  @override
+  String get soundNightInsects => 'Night insects';
+
+  @override
+  String get soundChimes => 'Wind chimes';
+
+  @override
+  String get soundBird => 'Bird song';
+
+  @override
+  String get soundGong => 'Soft gong';
+
+  @override
+  String get soundOff => 'Off';
+
+  @override
+  String soundPillOn(String name) {
+    return '$name · On';
+  }
+
+  @override
+  String get soundPillOff => 'Sound · Off';
+
+  @override
+  String get backgroundSound => 'Background sound';
+
+  @override
+  String get settingCompletionSound => 'Completion sound';
+
+  @override
+  String get settingForestSounds => 'Forest sounds';
 }

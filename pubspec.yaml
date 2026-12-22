@@ -97,6 +97,11 @@ flutter:
   # For details regarding adding assets from package dependencies, see
   # https://flutter.dev/to/asset-from-package
 
+  assets:
+    - assets/sounds/ambient/
+    - assets/sounds/done/
+    - assets/sounds/forest/
+
   fonts:
     - family: Nunito
       fonts:

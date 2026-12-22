@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../features/timer/focus_controller.dart';
+import 'audio/sound_director.dart';
 import '../l10n/l10n.dart';
 import 'theme/app_theme.dart';
 
@@ -19,7 +20,7 @@ class AppShell extends ConsumerWidget {
       focusControllerProvider.select((s) => s.phase == FocusPhase.focusing),
     );
     return Scaffold(
-      body: shell,
+      body: SoundDirector(onForestTab: shell.currentIndex == 1, child: shell),
       bottomNavigationBar: focusing
           ? null
           : DecoratedBox(
