@@ -18,6 +18,13 @@
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		9C93CF204C7C469E539D7835 /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97F28151E2FE3A33E4362FD3 /* Pods_RunnerTests.framework */; };
+		9E7D468B30DAAF7400E60C76 /* DeviceActivity.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9E7D468A30DAAF7400E60C76 /* DeviceActivity.framework */; };
+		9E7D469330DAAF7400E60C76 /* FidanActivityMonitor.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9E7D468930DAAF7300E60C76 /* FidanActivityMonitor.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		9E7D469F30DAB01E00E60C76 /* ManagedSettings.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9E7D469E30DAB01E00E60C76 /* ManagedSettings.framework */; };
+		9E7D46A130DAB01E00E60C76 /* ManagedSettingsUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9E7D46A030DAB01E00E60C76 /* ManagedSettingsUI.framework */; };
+		9E7D46A930DAB01E00E60C76 /* FidanShieldConfiguration.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9E7D469D30DAB01E00E60C76 /* FidanShieldConfiguration.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		9E7D46B430DAB05C00E60C76 /* ManagedSettings.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9E7D469E30DAB01E00E60C76 /* ManagedSettings.framework */; };
+		9E7D46BC30DAB05C00E60C76 /* FidanShieldAction.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9E7D46B330DAB05C00E60C76 /* FidanShieldAction.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		9E960B2D30D85D4A004FA63B /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9E960B2C30D85D49004FA63B /* WidgetKit.framework */; };
 		9E960B2F30D85D4A004FA63B /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9E960B2E30D85D4A004FA63B /* SwiftUI.framework */; };
 		9E960B3C30D85D4D004FA63B /* FidanLiveActivityExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9E960B2B30D85D49004FA63B /* FidanLiveActivityExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -30,6 +37,27 @@
 			proxyType = 1;
 			remoteGlobalIDString = 97C146ED1CF9000F007C117D;
 			remoteInfo = Runner;
+		};
+		9E7D469130DAAF7400E60C76 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9E7D468830DAAF7300E60C76;
+			remoteInfo = FidanActivityMonitor;
+		};
+		9E7D46A730DAB01E00E60C76 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9E7D469C30DAB01E00E60C76;
+			remoteInfo = FidanShieldConfiguration;
+		};
+		9E7D46BA30DAB05C00E60C76 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9E7D46B230DAB05C00E60C76;
+			remoteInfo = FidanShieldAction;
 		};
 		9E960B3A30D85D4D004FA63B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -57,7 +85,10 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
+				9E7D46BC30DAB05C00E60C76 /* FidanShieldAction.appex in Embed Foundation Extensions */,
 				9E960B3C30D85D4D004FA63B /* FidanLiveActivityExtension.appex in Embed Foundation Extensions */,
+				9E7D46A930DAB01E00E60C76 /* FidanShieldConfiguration.appex in Embed Foundation Extensions */,
+				9E7D469330DAAF7400E60C76 /* FidanActivityMonitor.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -86,6 +117,12 @@
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		97F28151E2FE3A33E4362FD3 /* Pods_RunnerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RunnerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		9E7D468930DAAF7300E60C76 /* FidanActivityMonitor.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FidanActivityMonitor.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		9E7D468A30DAAF7400E60C76 /* DeviceActivity.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = DeviceActivity.framework; path = System/Library/Frameworks/DeviceActivity.framework; sourceTree = SDKROOT; };
+		9E7D469D30DAB01E00E60C76 /* FidanShieldConfiguration.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FidanShieldConfiguration.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		9E7D469E30DAB01E00E60C76 /* ManagedSettings.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ManagedSettings.framework; path = System/Library/Frameworks/ManagedSettings.framework; sourceTree = SDKROOT; };
+		9E7D46A030DAB01E00E60C76 /* ManagedSettingsUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ManagedSettingsUI.framework; path = System/Library/Frameworks/ManagedSettingsUI.framework; sourceTree = SDKROOT; };
+		9E7D46B330DAB05C00E60C76 /* FidanShieldAction.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FidanShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		9E960B2B30D85D49004FA63B /* FidanLiveActivityExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FidanLiveActivityExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		9E960B2C30D85D49004FA63B /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		9E960B2E30D85D4A004FA63B /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
@@ -96,7 +133,28 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		9E960B4130D85D4D004FA63B /* Exceptions for "FidanLiveActivity" folder in "FidanLiveActivityExtension" target */ = {
+		9E7D469730DAAF7400E60C76 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 9E7D468830DAAF7300E60C76 /* FidanActivityMonitor */;
+		};
+		9E7D46AA30DAB01E00E60C76 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 9E7D469C30DAB01E00E60C76 /* FidanShieldConfiguration */;
+		};
+		9E7D46BD30DAB05C00E60C76 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 9E7D46B230DAB05C00E60C76 /* FidanShieldAction */;
+		};
+		9E960B4130D85D4D004FA63B /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -106,18 +164,10 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		9E960B3030D85D4A004FA63B /* FidanLiveActivity */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				9E960B4130D85D4D004FA63B /* Exceptions for "FidanLiveActivity" folder in "FidanLiveActivityExtension" target */,
-			);
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
-			path = FidanLiveActivity;
-			sourceTree = "<group>";
-		};
+		9E7D468C30DAAF7400E60C76 /* FidanActivityMonitor */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (9E7D469730DAAF7400E60C76 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = FidanActivityMonitor; sourceTree = "<group>"; };
+		9E7D46A230DAB01E00E60C76 /* FidanShieldConfiguration */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (9E7D46AA30DAB01E00E60C76 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = FidanShieldConfiguration; sourceTree = "<group>"; };
+		9E7D46B530DAB05C00E60C76 /* FidanShieldAction */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (9E7D46BD30DAB05C00E60C76 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = FidanShieldAction; sourceTree = "<group>"; };
+		9E960B3030D85D4A004FA63B /* FidanLiveActivity */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (9E960B4130D85D4D004FA63B /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = FidanLiveActivity; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -135,6 +185,31 @@
 			files = (
 				78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */,
 				1F251FAED2381D152420F8B7 /* Pods_Runner.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E7D468630DAAF7300E60C76 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9E7D468B30DAAF7400E60C76 /* DeviceActivity.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E7D469A30DAB01E00E60C76 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9E7D469F30DAB01E00E60C76 /* ManagedSettings.framework in Frameworks */,
+				9E7D46A130DAB01E00E60C76 /* ManagedSettingsUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E7D46B030DAB05C00E60C76 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9E7D46B430DAB05C00E60C76 /* ManagedSettings.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -189,6 +264,9 @@
 				9740EEB11CF90186004384FC /* Flutter */,
 				97C146F01CF9000F007C117D /* Runner */,
 				9E960B3030D85D4A004FA63B /* FidanLiveActivity */,
+				9E7D468C30DAAF7400E60C76 /* FidanActivityMonitor */,
+				9E7D46A230DAB01E00E60C76 /* FidanShieldConfiguration */,
+				9E7D46B530DAB05C00E60C76 /* FidanShieldAction */,
 				97C146EF1CF9000F007C117D /* Products */,
 				331C8082294A63A400263BE5 /* RunnerTests */,
 				08B0ED28837DA15692E08CB6 /* Pods */,
@@ -202,6 +280,9 @@
 				97C146EE1CF9000F007C117D /* Runner.app */,
 				331C8081294A63A400263BE5 /* RunnerTests.xctest */,
 				9E960B2B30D85D49004FA63B /* FidanLiveActivityExtension.appex */,
+				9E7D468930DAAF7300E60C76 /* FidanActivityMonitor.appex */,
+				9E7D469D30DAB01E00E60C76 /* FidanShieldConfiguration.appex */,
+				9E7D46B330DAB05C00E60C76 /* FidanShieldAction.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -229,6 +310,9 @@
 				97F28151E2FE3A33E4362FD3 /* Pods_RunnerTests.framework */,
 				9E960B2C30D85D49004FA63B /* WidgetKit.framework */,
 				9E960B2E30D85D4A004FA63B /* SwiftUI.framework */,
+				9E7D468A30DAAF7400E60C76 /* DeviceActivity.framework */,
+				9E7D469E30DAB01E00E60C76 /* ManagedSettings.framework */,
+				9E7D46A030DAB01E00E60C76 /* ManagedSettingsUI.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -272,6 +356,9 @@
 			);
 			dependencies = (
 				9E960B3B30D85D4D004FA63B /* PBXTargetDependency */,
+				9E7D469230DAAF7400E60C76 /* PBXTargetDependency */,
+				9E7D46A830DAB01E00E60C76 /* PBXTargetDependency */,
+				9E7D46BB30DAB05C00E60C76 /* PBXTargetDependency */,
 			);
 			name = Runner;
 			packageProductDependencies = (
@@ -280,6 +367,72 @@
 			productName = Runner;
 			productReference = 97C146EE1CF9000F007C117D /* Runner.app */;
 			productType = "com.apple.product-type.application";
+		};
+		9E7D468830DAAF7300E60C76 /* FidanActivityMonitor */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9E7D469830DAAF7400E60C76 /* Build configuration list for PBXNativeTarget "FidanActivityMonitor" */;
+			buildPhases = (
+				9E7D468530DAAF7300E60C76 /* Sources */,
+				9E7D468630DAAF7300E60C76 /* Frameworks */,
+				9E7D468730DAAF7300E60C76 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				9E7D468C30DAAF7400E60C76 /* FidanActivityMonitor */,
+			);
+			name = FidanActivityMonitor;
+			packageProductDependencies = (
+			);
+			productName = FidanActivityMonitor;
+			productReference = 9E7D468930DAAF7300E60C76 /* FidanActivityMonitor.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		9E7D469C30DAB01E00E60C76 /* FidanShieldConfiguration */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9E7D46AB30DAB01E00E60C76 /* Build configuration list for PBXNativeTarget "FidanShieldConfiguration" */;
+			buildPhases = (
+				9E7D469930DAB01E00E60C76 /* Sources */,
+				9E7D469A30DAB01E00E60C76 /* Frameworks */,
+				9E7D469B30DAB01E00E60C76 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				9E7D46A230DAB01E00E60C76 /* FidanShieldConfiguration */,
+			);
+			name = FidanShieldConfiguration;
+			packageProductDependencies = (
+			);
+			productName = FidanShieldConfiguration;
+			productReference = 9E7D469D30DAB01E00E60C76 /* FidanShieldConfiguration.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		9E7D46B230DAB05C00E60C76 /* FidanShieldAction */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9E7D46BE30DAB05C00E60C76 /* Build configuration list for PBXNativeTarget "FidanShieldAction" */;
+			buildPhases = (
+				9E7D46AF30DAB05C00E60C76 /* Sources */,
+				9E7D46B030DAB05C00E60C76 /* Frameworks */,
+				9E7D46B130DAB05C00E60C76 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				9E7D46B530DAB05C00E60C76 /* FidanShieldAction */,
+			);
+			name = FidanShieldAction;
+			packageProductDependencies = (
+			);
+			productName = FidanShieldAction;
+			productReference = 9E7D46B330DAB05C00E60C76 /* FidanShieldAction.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 		9E960B2A30D85D49004FA63B /* FidanLiveActivityExtension */ = {
 			isa = PBXNativeTarget;
@@ -320,6 +473,15 @@
 						CreatedOnToolsVersion = 7.3.1;
 						LastSwiftMigration = 1100;
 					};
+					9E7D468830DAAF7300E60C76 = {
+						CreatedOnToolsVersion = 26.2;
+					};
+					9E7D469C30DAB01E00E60C76 = {
+						CreatedOnToolsVersion = 26.2;
+					};
+					9E7D46B230DAB05C00E60C76 = {
+						CreatedOnToolsVersion = 26.2;
+					};
 					9E960B2A30D85D49004FA63B = {
 						CreatedOnToolsVersion = 26.2;
 					};
@@ -335,7 +497,7 @@
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
 			packageReferences = (
-				781AD8BC2B33823900A9FFBB /* XCLocalSwiftPackageReference "FlutterGeneratedPluginSwiftPackage" */,
+				781AD8BC2B33823900A9FFBB /* XCLocalSwiftPackageReference "Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage" */,
 			);
 			productRefGroup = 97C146EF1CF9000F007C117D /* Products */;
 			projectDirPath = "";
@@ -344,6 +506,9 @@
 				97C146ED1CF9000F007C117D /* Runner */,
 				331C8080294A63A400263BE5 /* RunnerTests */,
 				9E960B2A30D85D49004FA63B /* FidanLiveActivityExtension */,
+				9E7D468830DAAF7300E60C76 /* FidanActivityMonitor */,
+				9E7D469C30DAB01E00E60C76 /* FidanShieldConfiguration */,
+				9E7D46B230DAB05C00E60C76 /* FidanShieldAction */,
 			);
 		};
 /* End PBXProject section */
@@ -364,6 +529,27 @@
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E7D468730DAAF7300E60C76 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E7D469B30DAB01E00E60C76 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E7D46B130DAB05C00E60C76 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -473,6 +659,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9E7D468530DAAF7300E60C76 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E7D469930DAB01E00E60C76 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E7D46AF30DAB05C00E60C76 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		9E960B2730D85D49004FA63B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -487,6 +694,21 @@
 			isa = PBXTargetDependency;
 			target = 97C146ED1CF9000F007C117D /* Runner */;
 			targetProxy = 331C8085294A63A400263BE5 /* PBXContainerItemProxy */;
+		};
+		9E7D469230DAAF7400E60C76 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9E7D468830DAAF7300E60C76 /* FidanActivityMonitor */;
+			targetProxy = 9E7D469130DAAF7400E60C76 /* PBXContainerItemProxy */;
+		};
+		9E7D46A830DAB01E00E60C76 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9E7D469C30DAB01E00E60C76 /* FidanShieldConfiguration */;
+			targetProxy = 9E7D46A730DAB01E00E60C76 /* PBXContainerItemProxy */;
+		};
+		9E7D46BB30DAB05C00E60C76 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9E7D46B230DAB05C00E60C76 /* FidanShieldAction */;
+			targetProxy = 9E7D46BA30DAB05C00E60C76 /* PBXContainerItemProxy */;
 		};
 		9E960B3B30D85D4D004FA63B /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -801,6 +1023,375 @@
 			};
 			name = Release;
 		};
+		9E7D469430DAAF7400E60C76 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = FidanActivityMonitor/FidanActivityMonitor.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 75W22TJ5MZ;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FidanActivityMonitor/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FidanActivityMonitor;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sudekazan.fidan.FidanActivityMonitor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9E7D469530DAAF7400E60C76 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = FidanActivityMonitor/FidanActivityMonitor.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 75W22TJ5MZ;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FidanActivityMonitor/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FidanActivityMonitor;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sudekazan.fidan.FidanActivityMonitor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9E7D469630DAAF7400E60C76 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = FidanActivityMonitor/FidanActivityMonitor.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 75W22TJ5MZ;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FidanActivityMonitor/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FidanActivityMonitor;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sudekazan.fidan.FidanActivityMonitor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Profile;
+		};
+		9E7D46AC30DAB01E00E60C76 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = FidanShieldConfiguration/FidanShieldConfiguration.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 75W22TJ5MZ;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FidanShieldConfiguration/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FidanShieldConfiguration;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sudekazan.fidan.FidanShieldConfiguration;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9E7D46AD30DAB01E00E60C76 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = FidanShieldConfiguration/FidanShieldConfiguration.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 75W22TJ5MZ;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FidanShieldConfiguration/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FidanShieldConfiguration;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sudekazan.fidan.FidanShieldConfiguration;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9E7D46AE30DAB01E00E60C76 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = FidanShieldConfiguration/FidanShieldConfiguration.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 75W22TJ5MZ;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FidanShieldConfiguration/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FidanShieldConfiguration;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sudekazan.fidan.FidanShieldConfiguration;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Profile;
+		};
+		9E7D46BF30DAB05C00E60C76 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = FidanShieldAction/FidanShieldAction.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 75W22TJ5MZ;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FidanShieldAction/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FidanShieldAction;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sudekazan.fidan.FidanShieldAction;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9E7D46C030DAB05C00E60C76 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = FidanShieldAction/FidanShieldAction.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 75W22TJ5MZ;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FidanShieldAction/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FidanShieldAction;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sudekazan.fidan.FidanShieldAction;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9E7D46C130DAB05C00E60C76 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = FidanShieldAction/FidanShieldAction.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 75W22TJ5MZ;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FidanShieldAction/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FidanShieldAction;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sudekazan.fidan.FidanShieldAction;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Profile;
+		};
 		9E960B3E30D85D4D004FA63B /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -960,6 +1551,36 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		9E7D469830DAAF7400E60C76 /* Build configuration list for PBXNativeTarget "FidanActivityMonitor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9E7D469430DAAF7400E60C76 /* Debug */,
+				9E7D469530DAAF7400E60C76 /* Release */,
+				9E7D469630DAAF7400E60C76 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9E7D46AB30DAB01E00E60C76 /* Build configuration list for PBXNativeTarget "FidanShieldConfiguration" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9E7D46AC30DAB01E00E60C76 /* Debug */,
+				9E7D46AD30DAB01E00E60C76 /* Release */,
+				9E7D46AE30DAB01E00E60C76 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9E7D46BE30DAB05C00E60C76 /* Build configuration list for PBXNativeTarget "FidanShieldAction" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9E7D46BF30DAB05C00E60C76 /* Debug */,
+				9E7D46C030DAB05C00E60C76 /* Release */,
+				9E7D46C130DAB05C00E60C76 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		9E960B4230D85D4D004FA63B /* Build configuration list for PBXNativeTarget "FidanLiveActivityExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -973,7 +1594,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		781AD8BC2B33823900A9FFBB /* XCLocalSwiftPackageReference "FlutterGeneratedPluginSwiftPackage" */ = {
+		781AD8BC2B33823900A9FFBB /* XCLocalSwiftPackageReference "Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage;
 		};

@@ -4,7 +4,7 @@
 
 Ana uygulamanın kodu hazır (`ios/Runner/AppDelegate.swift`, kanal `fidan/app_blocking`) ve
 `Runner.entitlements` dosyasına Family Controls ile App Group (`group.com.sudekazan.fidan`)
-eklendi. Eklentilerin kodu `ios/BlockingExtensions/` altında bekliyor.
+eklendi. Eklentilerin kodu kendi klasörlerinde (`ios/FidanActivityMonitor/` vb.).
 
 `ios/Runner.xcworkspace` dosyasını Xcode'da aç ve her biri için **File > New > Target**:
 
@@ -24,8 +24,7 @@ Her hedef için:
 4. Runner hedefinde de **Signing & Capabilities**'te Family Controls ve App Groups'un
    göründüğünü, grubun işaretli olduğunu kontrol et.
 
-Hedefleri ekleyince bana "ekledim" de: Xcode'un oluşturduğu şablon dosyalarını
-`ios/BlockingExtensions/` altındaki kodla ben değiştiririm ve derlemeyi denerim.
+Hedefler eklendi ve kodları yerleştirildi (22 Aralık 2026).
 
 İsteğe bağlı: engel ekranında simge görünsün istersen `FidanShieldConfiguration`
 hedefinin Assets'ine `ShieldIcon` adında bir görsel ekle.
