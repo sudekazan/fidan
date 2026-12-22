@@ -158,11 +158,11 @@ class NativeAppBlocking implements AppBlocking {
 final appBlockingProvider = Provider<AppBlocking>((ref) => NativeAppBlocking());
 
 /// Özellik görünür mü? Sunucudaki anahtar açıksa (Apple izni gelince).
-/// Geliştirme derlemesinde Apple izni olmadan denemek için her zaman görünür.
+/// Geliştirme ve profil derlemesinde (iPhone'da deneme) her zaman görünür.
 final blockingAvailableProvider = Provider<bool>(
   (ref) =>
       ref.watch(appBlockingProvider).supported &&
-      (kDebugMode || ref.watch(remoteConfigProvider).blockingEnabled),
+      (!kReleaseMode || ref.watch(remoteConfigProvider).blockingEnabled),
 );
 
 /// Odakta kalkan açılsın mı? (Seçim ve izin yerel kodda ayrıca denetlenir.)
