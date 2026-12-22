@@ -625,8 +625,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String streakFreezes(int n) {
-    return 'Freezes $n/2';
+  String streakFreezes(int n, int max) {
+    return 'Freezes $n/$max';
   }
 
   @override
@@ -964,4 +964,276 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInSuggestTitle => 'Don\'t lose your forest. Back it up.';
+
+  @override
+  String get treeMaple => 'Maple';
+
+  @override
+  String get treeMagnolia => 'Magnolia';
+
+  @override
+  String get treeSnowPine => 'Snow Pine';
+
+  @override
+  String get treeWisteria => 'Wisteria';
+
+  @override
+  String get storyMaple =>
+      'Anatolian maples paint mountain slopes red and orange every autumn.';
+
+  @override
+  String get storyMagnolia =>
+      'Magnolias bloomed before bees existed; beetles were their first visitors.';
+
+  @override
+  String get storySnowPine =>
+      'On winter peaks, pines carry snow on their branches and stay green all year.';
+
+  @override
+  String get storyWisteria =>
+      'Wisteria climbs old garden walls and fills spring streets with purple clusters.';
+
+  @override
+  String get proBadge => 'PRO';
+
+  @override
+  String get proIncluded => 'Included with Pro';
+
+  @override
+  String get proTitle => 'Fidan Pro';
+
+  @override
+  String get proSubtitle => 'Grow a richer forest, focus deeper.';
+
+  @override
+  String get proBenefitCoach => 'Focus Coach';
+
+  @override
+  String get proBenefitBlocking => 'Unlimited app blocking';
+
+  @override
+  String get proBenefitTrees => 'Exclusive trees & 2× coins';
+
+  @override
+  String get proBenefitStats => 'Full stats & 8 sounds';
+
+  @override
+  String get planYearly => 'Yearly';
+
+  @override
+  String get planMonthly => 'Monthly';
+
+  @override
+  String get planLifetime => 'Lifetime';
+
+  @override
+  String planPerMonth(String price) {
+    return '$price / month';
+  }
+
+  @override
+  String planTrial(int days) {
+    return '$days-day free trial';
+  }
+
+  @override
+  String get planOneTime => 'One-time payment';
+
+  @override
+  String planSave(int percent) {
+    return 'Save $percent%';
+  }
+
+  @override
+  String startTrial(int days) {
+    return 'Start $days-day free trial';
+  }
+
+  @override
+  String get subscribeNow => 'Subscribe';
+
+  @override
+  String get buyLifetime => 'Buy lifetime';
+
+  @override
+  String trialTerms(String date, String price) {
+    return 'Free until $date, then $price/year. Cancel anytime in Settings.';
+  }
+
+  @override
+  String yearlyTerms(String price) {
+    return '$price/year, renews automatically. Cancel anytime in Settings.';
+  }
+
+  @override
+  String monthlyTerms(String price) {
+    return '$price/month, renews automatically. Cancel anytime in Settings.';
+  }
+
+  @override
+  String lifetimeTerms(String price) {
+    return '$price once. Yours forever.';
+  }
+
+  @override
+  String get restorePurchases => 'Restore purchases';
+
+  @override
+  String get termsOfUse => 'Terms';
+
+  @override
+  String get privacyPolicy => 'Privacy';
+
+  @override
+  String get purchaseFailed =>
+      'Payment couldn\'t be completed. You haven\'t been charged.';
+
+  @override
+  String get purchasesUnavailable =>
+      'Purchases aren\'t available right now. Please try again later.';
+
+  @override
+  String get restoreDone => 'Your Pro is back.';
+
+  @override
+  String get restoreNone => 'No purchases found to restore.';
+
+  @override
+  String get restoreFailed =>
+      'Couldn\'t restore purchases. Check your connection and try again.';
+
+  @override
+  String get proThanksTitle => 'Welcome to Fidan Pro!';
+
+  @override
+  String get proThanksBody =>
+      'Thanks for supporting Fidan. Your forest just got richer.';
+
+  @override
+  String get proThanksButton => 'Let\'s focus';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get tryPro => 'Try Fidan Pro';
+
+  @override
+  String get tryProBody => 'Exclusive trees, full stats, coach and more.';
+
+  @override
+  String proPlanLabel(String plan) {
+    return 'Fidan Pro · $plan';
+  }
+
+  @override
+  String proRenews(String date) {
+    return 'Renews on $date';
+  }
+
+  @override
+  String proEnds(String date) {
+    return 'Ends on $date';
+  }
+
+  @override
+  String get proForever => 'Yours forever';
+
+  @override
+  String get statsProLocked =>
+      'Free plan shows the last 30 days. Get Pro for your full history.';
+
+  @override
+  String get statsHoursLocked => 'See your most productive hours with Pro.';
+
+  @override
+  String get getPro => 'Get Pro';
+
+  @override
+  String get exportCsv => 'Export CSV';
+
+  @override
+  String tagLimit(int n) {
+    return 'The free plan includes $n tags. Get Pro for unlimited tags.';
+  }
+
+  @override
+  String get coachTitle => 'Focus Coach';
+
+  @override
+  String get coachSplitTitle => 'Split a task';
+
+  @override
+  String get coachSplitBody =>
+      'Write what you need to do. Your coach splits it into 25-minute steps.';
+
+  @override
+  String get coachTaskLabel => 'Your task';
+
+  @override
+  String get coachTaskHint =>
+      'e.g. Study for the optimization final, week 3 slides';
+
+  @override
+  String get coachSplit => 'Split into steps';
+
+  @override
+  String get coachThinking => 'Your coach is thinking…';
+
+  @override
+  String coachStepLabel(int n) {
+    return 'Step $n';
+  }
+
+  @override
+  String get coachStartFirst => 'Start the first step';
+
+  @override
+  String get coachNewTask => 'New task';
+
+  @override
+  String get coachPrivacy =>
+      'Only your task text and summary stats are sent to the coach.';
+
+  @override
+  String get coachFailed => 'Your coach couldn\'t answer. Please try again.';
+
+  @override
+  String get coachUnavailable => 'The coach isn\'t available right now.';
+
+  @override
+  String get coachSignIn =>
+      'Sign in to use your coach. It keeps your plans with your backup.';
+
+  @override
+  String get coachWeeklyTitle => 'Last week';
+
+  @override
+  String coachWeeklyTip(String tip) {
+    return 'Try this: $tip';
+  }
+
+  @override
+  String get coachWeeklyEmpty =>
+      'Finish a few sessions this week and your coach will review them next Monday.';
+
+  @override
+  String get coachSample => 'Example';
+
+  @override
+  String get coachSampleTask =>
+      'Study for the optimization final, week 3 slides';
+
+  @override
+  String get coachSampleStep1 => 'Skim week 3 slides and mark key formulas';
+
+  @override
+  String get coachSampleStep2 => 'Rewrite the formulas on one summary page';
+
+  @override
+  String get coachSampleStep3 => 'Solve two practice problems from the slides';
+
+  @override
+  String get coachSampleWeekly =>
+      'Your most productive hours were 10:00–12:00. Put your hardest topics there.';
 }

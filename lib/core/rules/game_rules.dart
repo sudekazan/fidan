@@ -4,9 +4,12 @@ library;
 
 /// Ağaç türü ve coin fiyatı (fiyat sırasıyla).
 class SpeciesInfo {
-  const SpeciesInfo(this.id, this.price);
+  const SpeciesInfo(this.id, this.price, {this.pro = false});
   final String id;
   final int price;
+
+  /// Pro'ya özel tür: coin'le açılmaz, Pro'yla gelir.
+  final bool pro;
 }
 
 const speciesCatalog = [
@@ -18,7 +21,21 @@ const speciesCatalog = [
   SpeciesInfo('mese', 220),
   SpeciesInfo('kiraz', 300),
   SpeciesInfo('erguvan', 400),
+  // Pro'ya özel (EK A.3).
+  SpeciesInfo('akcaagac', 0, pro: true),
+  SpeciesInfo('manolya', 0, pro: true),
+  SpeciesInfo('karlicam', 0, pro: true),
+  SpeciesInfo('morsalkim', 0, pro: true),
 ];
+
+/// Coin'le açılan 8 temel tür (Koleksiyoncu rozeti bunlara bakar).
+final baseSpecies = [
+  for (final s in speciesCatalog)
+    if (!s.pro) s,
+];
+
+SpeciesInfo? speciesInfo(String id) =>
+    speciesCatalog.where((s) => s.id == id).firstOrNull;
 
 /// Kronometrede ağaç dikmek için gereken en kısa süre.
 const minStopwatchTree = Duration(minutes: 10);
@@ -278,5 +295,5 @@ Set<BadgeId> earnedBadges(BadgeStats s) => {
   if (s.totalFocus >= const Duration(hours: 10)) BadgeId.hours10,
   if (s.totalFocus >= const Duration(hours: 100)) BadgeId.hours100,
   if (s.treesPlanted >= 100) BadgeId.grove,
-  if (s.unlockedSpecies >= speciesCatalog.length) BadgeId.collector,
+  if (s.unlockedSpecies >= baseSpecies.length) BadgeId.collector,
 };

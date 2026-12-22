@@ -614,8 +614,8 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String streakFreezes(int n) {
-    return 'Koruyucu $n/2';
+  String streakFreezes(int n, int max) {
+    return 'Koruyucu $n/$max';
   }
 
   @override
@@ -947,4 +947,278 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get signInSuggestTitle => 'Ormanın kaybolmasın, yedekle.';
+
+  @override
+  String get treeMaple => 'Akçaağaç';
+
+  @override
+  String get treeMagnolia => 'Manolya';
+
+  @override
+  String get treeSnowPine => 'Karlı Çam';
+
+  @override
+  String get treeWisteria => 'Mor Salkım';
+
+  @override
+  String get storyMaple =>
+      'Anadolu akçaağaçları her sonbahar dağ yamaçlarını kızıla ve turuncuya boyar.';
+
+  @override
+  String get storyMagnolia =>
+      'Manolyalar arılardan bile önce çiçek açtı; ilk ziyaretçileri böceklerdi.';
+
+  @override
+  String get storySnowPine =>
+      'Kış zirvelerinde çamlar karı dallarında taşır, yıl boyu yeşil kalır.';
+
+  @override
+  String get storyWisteria =>
+      'Mor salkım eski bahçe duvarlarına tırmanır, baharda sokakları mor salkımlarla doldurur.';
+
+  @override
+  String get proBadge => 'PRO';
+
+  @override
+  String get proIncluded => 'Pro ile gelir';
+
+  @override
+  String get proTitle => 'Fidan Pro';
+
+  @override
+  String get proSubtitle => 'Ormanını zenginleştir, daha derin odaklan.';
+
+  @override
+  String get proBenefitCoach => 'Odak koçu';
+
+  @override
+  String get proBenefitBlocking => 'Sınırsız uygulama engelleme';
+
+  @override
+  String get proBenefitTrees => 'Özel ağaçlar ve 2 kat coin';
+
+  @override
+  String get proBenefitStats => 'Tüm istatistikler ve 8 ses';
+
+  @override
+  String get planYearly => 'Yıllık';
+
+  @override
+  String get planMonthly => 'Aylık';
+
+  @override
+  String get planLifetime => 'Ömür boyu';
+
+  @override
+  String planPerMonth(String price) {
+    return '$price / ay';
+  }
+
+  @override
+  String planTrial(int days) {
+    return '$days gün ücretsiz deneme';
+  }
+
+  @override
+  String get planOneTime => 'Tek seferlik ödeme';
+
+  @override
+  String planSave(int percent) {
+    return '%$percent indirim';
+  }
+
+  @override
+  String startTrial(int days) {
+    return '$days gün ücretsiz dene';
+  }
+
+  @override
+  String get subscribeNow => 'Abone ol';
+
+  @override
+  String get buyLifetime => 'Ömür boyu satın al';
+
+  @override
+  String trialTerms(String date, String price) {
+    return '$date tarihine kadar ücretsiz, sonra yılda $price. İstediğin zaman Ayarlar\'dan iptal edebilirsin.';
+  }
+
+  @override
+  String yearlyTerms(String price) {
+    return 'Yılda $price, kendiliğinden yenilenir. İstediğin zaman Ayarlar\'dan iptal edebilirsin.';
+  }
+
+  @override
+  String monthlyTerms(String price) {
+    return 'Ayda $price, kendiliğinden yenilenir. İstediğin zaman Ayarlar\'dan iptal edebilirsin.';
+  }
+
+  @override
+  String lifetimeTerms(String price) {
+    return 'Bir kez $price. Sonsuza kadar senin.';
+  }
+
+  @override
+  String get restorePurchases => 'Satın alımları geri yükle';
+
+  @override
+  String get termsOfUse => 'Kullanım koşulları';
+
+  @override
+  String get privacyPolicy => 'Gizlilik politikası';
+
+  @override
+  String get purchaseFailed =>
+      'Ödeme tamamlanamadı, hesabından ücret alınmadı.';
+
+  @override
+  String get purchasesUnavailable =>
+      'Satın alma şu an kullanılamıyor. Lütfen daha sonra tekrar dene.';
+
+  @override
+  String get restoreDone => 'Pro\'n geri geldi.';
+
+  @override
+  String get restoreNone => 'Geri yüklenecek satın alım bulunamadı.';
+
+  @override
+  String get restoreFailed =>
+      'Satın alımlar geri yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.';
+
+  @override
+  String get proThanksTitle => 'Fidan Pro\'ya hoş geldin!';
+
+  @override
+  String get proThanksBody =>
+      'Fidan\'ı desteklediğin için teşekkürler. Ormanın artık daha zengin.';
+
+  @override
+  String get proThanksButton => 'Hadi odaklanalım';
+
+  @override
+  String get close => 'Kapat';
+
+  @override
+  String get tryPro => 'Fidan Pro\'yu dene';
+
+  @override
+  String get tryProBody => 'Özel ağaçlar, tüm istatistikler, koç ve fazlası.';
+
+  @override
+  String proPlanLabel(String plan) {
+    return 'Fidan Pro · $plan';
+  }
+
+  @override
+  String proRenews(String date) {
+    return '$date tarihinde yenilenir';
+  }
+
+  @override
+  String proEnds(String date) {
+    return '$date tarihinde biter';
+  }
+
+  @override
+  String get proForever => 'Sonsuza kadar senin';
+
+  @override
+  String get statsProLocked =>
+      'Ücretsiz sürüm son 30 günü gösterir. Tüm geçmişin için Pro\'ya geç.';
+
+  @override
+  String get statsHoursLocked => 'En verimli saatlerini Pro ile gör.';
+
+  @override
+  String get getPro => 'Pro\'ya geç';
+
+  @override
+  String get exportCsv => 'CSV olarak dışa aktar';
+
+  @override
+  String tagLimit(int n) {
+    return 'Ücretsiz sürümde $n etiket var. Sınırsız etiket için Pro\'ya geç.';
+  }
+
+  @override
+  String get coachTitle => 'Odak koçu';
+
+  @override
+  String get coachSplitTitle => 'Görevi böl';
+
+  @override
+  String get coachSplitBody =>
+      'Yapman gerekeni yaz. Koçun onu 25 dakikalık adımlara bölsün.';
+
+  @override
+  String get coachTaskLabel => 'Görevin';
+
+  @override
+  String get coachTaskHint =>
+      'örn. Optimizasyon finaline çalış, 3. haftanın slaytları';
+
+  @override
+  String get coachSplit => 'Adımlara böl';
+
+  @override
+  String get coachThinking => 'Koçun düşünüyor…';
+
+  @override
+  String coachStepLabel(int n) {
+    return '$n. adım';
+  }
+
+  @override
+  String get coachStartFirst => 'İlk adımı başlat';
+
+  @override
+  String get coachNewTask => 'Yeni görev';
+
+  @override
+  String get coachPrivacy =>
+      'Koça yalnızca yazdığın görev ve özet istatistikler gönderilir.';
+
+  @override
+  String get coachFailed => 'Koç yanıt veremedi. Lütfen tekrar dene.';
+
+  @override
+  String get coachUnavailable => 'Koç şu an kullanılamıyor.';
+
+  @override
+  String get coachSignIn =>
+      'Koçu kullanmak için giriş yap. Planların yedeğinle birlikte saklanır.';
+
+  @override
+  String get coachWeeklyTitle => 'Geçen hafta';
+
+  @override
+  String coachWeeklyTip(String tip) {
+    return 'Şunu dene: $tip';
+  }
+
+  @override
+  String get coachWeeklyEmpty =>
+      'Bu hafta birkaç seans tamamla, koçun gelecek pazartesi onlara bakacak.';
+
+  @override
+  String get coachSample => 'Örnek';
+
+  @override
+  String get coachSampleTask =>
+      'Optimizasyon finaline çalış, 3. haftanın slaytları';
+
+  @override
+  String get coachSampleStep1 =>
+      '3. haftanın slaytlarına göz at, önemli formülleri işaretle';
+
+  @override
+  String get coachSampleStep2 =>
+      'Formülleri tek sayfalık bir özete yeniden yaz';
+
+  @override
+  String get coachSampleStep3 => 'Slaytlardaki iki alıştırma sorusunu çöz';
+
+  @override
+  String get coachSampleWeekly =>
+      'En verimli saatlerin 10:00–12:00. Zor dersleri bu saatlere koy.';
 }

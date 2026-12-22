@@ -1,10 +1,13 @@
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../features/forest/forest_screen.dart';
 import '../features/account/account_screen.dart';
+import '../features/coach/coach_screen.dart';
 import '../features/onboarding/onboarding.dart';
 import '../features/onboarding/onboarding_screen.dart';
+import '../features/pro/paywall_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/profile/settings_screen.dart';
 import '../features/profile/tags_screen.dart';
@@ -22,6 +25,8 @@ abstract final class AppRoutes {
   static const tags = '/profile/tags';
   static const settings = '/profile/settings';
   static const account = '/profile/account';
+  static const pro = '/pro';
+  static const coach = '/profile/coach';
 }
 
 GoRouter createRouter(SharedPreferences prefs) => GoRouter(
@@ -38,6 +43,11 @@ GoRouter createRouter(SharedPreferences prefs) => GoRouter(
     GoRoute(
       path: AppRoutes.welcome,
       builder: (context, state) => const OnboardingScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.pro,
+      pageBuilder: (context, state) =>
+          const MaterialPage(fullscreenDialog: true, child: PaywallScreen()),
     ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) =>
@@ -80,6 +90,10 @@ GoRouter createRouter(SharedPreferences prefs) => GoRouter(
                 GoRoute(
                   path: 'settings',
                   builder: (context, state) => const SettingsScreen(),
+                ),
+                GoRoute(
+                  path: 'coach',
+                  builder: (context, state) => const CoachScreen(),
                 ),
                 GoRoute(
                   path: 'account',

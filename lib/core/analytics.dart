@@ -12,7 +12,9 @@ enum Signal {
   onboardingCompleted('Onboarding.completed'),
   sessionCompleted('Session.completed'),
   sessionWithered('Session.withered'),
-  signedIn('Account.signedIn');
+  signedIn('Account.signedIn'),
+  paywallShown('Pro.paywallShown'),
+  purchased('Pro.purchased');
 
   const Signal(this.type);
   final String type;

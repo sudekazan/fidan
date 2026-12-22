@@ -239,7 +239,7 @@ abstract class AppLocalizations {
   /// **'Your tree is growing. See you soon.'**
   String get shieldText;
 
-  /// Koç günlük sınırı
+  /// Daily limit reached (EK E)
   ///
   /// In en, this message translates to:
   /// **'Your coach will be ready again tomorrow.'**
@@ -1139,11 +1139,11 @@ abstract class AppLocalizations {
   /// **'{n, plural, =1{1 day} other{{n} days}}'**
   String daysCount(int n);
 
-  /// Profile: saved streak freezes (max 2)
+  /// Profile: saved streak freezes (max 2, Pro 3)
   ///
   /// In en, this message translates to:
-  /// **'Freezes {n}/2'**
-  String streakFreezes(int n);
+  /// **'Freezes {n}/{max}'**
+  String streakFreezes(int n, int max);
 
   /// Profile: badges header
   ///
@@ -1720,6 +1720,462 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Don\'t lose your forest. Back it up.'**
   String get signInSuggestTitle;
+
+  /// Pro tree name
+  ///
+  /// In en, this message translates to:
+  /// **'Maple'**
+  String get treeMaple;
+
+  /// Pro tree name
+  ///
+  /// In en, this message translates to:
+  /// **'Magnolia'**
+  String get treeMagnolia;
+
+  /// Pro tree name
+  ///
+  /// In en, this message translates to:
+  /// **'Snow Pine'**
+  String get treeSnowPine;
+
+  /// Pro tree name
+  ///
+  /// In en, this message translates to:
+  /// **'Wisteria'**
+  String get treeWisteria;
+
+  /// Collection story
+  ///
+  /// In en, this message translates to:
+  /// **'Anatolian maples paint mountain slopes red and orange every autumn.'**
+  String get storyMaple;
+
+  /// Collection story
+  ///
+  /// In en, this message translates to:
+  /// **'Magnolias bloomed before bees existed; beetles were their first visitors.'**
+  String get storyMagnolia;
+
+  /// Collection story
+  ///
+  /// In en, this message translates to:
+  /// **'On winter peaks, pines carry snow on their branches and stay green all year.'**
+  String get storySnowPine;
+
+  /// Collection story
+  ///
+  /// In en, this message translates to:
+  /// **'Wisteria climbs old garden walls and fills spring streets with purple clusters.'**
+  String get storyWisteria;
+
+  /// Small badge on Pro features
+  ///
+  /// In en, this message translates to:
+  /// **'PRO'**
+  String get proBadge;
+
+  /// Collection: Pro tree unlocked
+  ///
+  /// In en, this message translates to:
+  /// **'Included with Pro'**
+  String get proIncluded;
+
+  /// Paywall title
+  ///
+  /// In en, this message translates to:
+  /// **'Fidan Pro'**
+  String get proTitle;
+
+  /// Paywall subtitle (EK D)
+  ///
+  /// In en, this message translates to:
+  /// **'Grow a richer forest, focus deeper.'**
+  String get proSubtitle;
+
+  /// Paywall benefit
+  ///
+  /// In en, this message translates to:
+  /// **'Focus Coach'**
+  String get proBenefitCoach;
+
+  /// Paywall benefit
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited app blocking'**
+  String get proBenefitBlocking;
+
+  /// Paywall benefit
+  ///
+  /// In en, this message translates to:
+  /// **'Exclusive trees & 2× coins'**
+  String get proBenefitTrees;
+
+  /// Paywall benefit
+  ///
+  /// In en, this message translates to:
+  /// **'Full stats & 8 sounds'**
+  String get proBenefitStats;
+
+  /// Plan card
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get planYearly;
+
+  /// Plan card
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get planMonthly;
+
+  /// Plan card
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime'**
+  String get planLifetime;
+
+  /// Yearly plan: price per month
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / month'**
+  String planPerMonth(String price);
+
+  /// Plan card trial note
+  ///
+  /// In en, this message translates to:
+  /// **'{days}-day free trial'**
+  String planTrial(int days);
+
+  /// Lifetime plan note
+  ///
+  /// In en, this message translates to:
+  /// **'One-time payment'**
+  String get planOneTime;
+
+  /// Yearly plan discount tag
+  ///
+  /// In en, this message translates to:
+  /// **'Save {percent}%'**
+  String planSave(int percent);
+
+  /// Paywall main button with trial
+  ///
+  /// In en, this message translates to:
+  /// **'Start {days}-day free trial'**
+  String startTrial(int days);
+
+  /// Paywall main button without trial
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe'**
+  String get subscribeNow;
+
+  /// Paywall main button for lifetime
+  ///
+  /// In en, this message translates to:
+  /// **'Buy lifetime'**
+  String get buyLifetime;
+
+  /// Under the trial button
+  ///
+  /// In en, this message translates to:
+  /// **'Free until {date}, then {price}/year. Cancel anytime in Settings.'**
+  String trialTerms(String date, String price);
+
+  /// Under the button (yearly, no trial)
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/year, renews automatically. Cancel anytime in Settings.'**
+  String yearlyTerms(String price);
+
+  /// Under the button (monthly)
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/month, renews automatically. Cancel anytime in Settings.'**
+  String monthlyTerms(String price);
+
+  /// Under the button (lifetime)
+  ///
+  /// In en, this message translates to:
+  /// **'{price} once. Yours forever.'**
+  String lifetimeTerms(String price);
+
+  /// Paywall link
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get restorePurchases;
+
+  /// Paywall link
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get termsOfUse;
+
+  /// Paywall link
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get privacyPolicy;
+
+  /// Purchase error (from spec)
+  ///
+  /// In en, this message translates to:
+  /// **'Payment couldn\'t be completed. You haven\'t been charged.'**
+  String get purchaseFailed;
+
+  /// Paywall when store is unreachable
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases aren\'t available right now. Please try again later.'**
+  String get purchasesUnavailable;
+
+  /// Restore success
+  ///
+  /// In en, this message translates to:
+  /// **'Your Pro is back.'**
+  String get restoreDone;
+
+  /// Restore: nothing found
+  ///
+  /// In en, this message translates to:
+  /// **'No purchases found to restore.'**
+  String get restoreNone;
+
+  /// Restore error
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t restore purchases. Check your connection and try again.'**
+  String get restoreFailed;
+
+  /// Thank-you screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Fidan Pro!'**
+  String get proThanksTitle;
+
+  /// Thank-you screen body
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for supporting Fidan. Your forest just got richer.'**
+  String get proThanksBody;
+
+  /// Thank-you screen button
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s focus'**
+  String get proThanksButton;
+
+  /// Close button a11y label
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// Profile card (not Pro)
+  ///
+  /// In en, this message translates to:
+  /// **'Try Fidan Pro'**
+  String get tryPro;
+
+  /// Profile card (not Pro)
+  ///
+  /// In en, this message translates to:
+  /// **'Exclusive trees, full stats, coach and more.'**
+  String get tryProBody;
+
+  /// Profile card (Pro)
+  ///
+  /// In en, this message translates to:
+  /// **'Fidan Pro · {plan}'**
+  String proPlanLabel(String plan);
+
+  /// Profile card (Pro)
+  ///
+  /// In en, this message translates to:
+  /// **'Renews on {date}'**
+  String proRenews(String date);
+
+  /// Profile card (Pro, renewal off)
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on {date}'**
+  String proEnds(String date);
+
+  /// Profile card (lifetime)
+  ///
+  /// In en, this message translates to:
+  /// **'Yours forever'**
+  String get proForever;
+
+  /// Stats: period older than 30 days
+  ///
+  /// In en, this message translates to:
+  /// **'Free plan shows the last 30 days. Get Pro for your full history.'**
+  String get statsProLocked;
+
+  /// Stats heatmap locked
+  ///
+  /// In en, this message translates to:
+  /// **'See your most productive hours with Pro.'**
+  String get statsHoursLocked;
+
+  /// Button opening paywall
+  ///
+  /// In en, this message translates to:
+  /// **'Get Pro'**
+  String get getPro;
+
+  /// Stats: export sessions (Pro)
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get exportCsv;
+
+  /// Tag limit reached
+  ///
+  /// In en, this message translates to:
+  /// **'The free plan includes {n} tags. Get Pro for unlimited tags.'**
+  String tagLimit(int n);
+
+  /// Profile row and screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Focus Coach'**
+  String get coachTitle;
+
+  /// Coach card title
+  ///
+  /// In en, this message translates to:
+  /// **'Split a task'**
+  String get coachSplitTitle;
+
+  /// Coach card hint
+  ///
+  /// In en, this message translates to:
+  /// **'Write what you need to do. Your coach splits it into 25-minute steps.'**
+  String get coachSplitBody;
+
+  /// Task text field label
+  ///
+  /// In en, this message translates to:
+  /// **'Your task'**
+  String get coachTaskLabel;
+
+  /// Task field format hint
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Study for the optimization final, week 3 slides'**
+  String get coachTaskHint;
+
+  /// Coach button
+  ///
+  /// In en, this message translates to:
+  /// **'Split into steps'**
+  String get coachSplit;
+
+  /// Coach loading
+  ///
+  /// In en, this message translates to:
+  /// **'Your coach is thinking…'**
+  String get coachThinking;
+
+  /// Step field label
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n}'**
+  String coachStepLabel(int n);
+
+  /// Coach button: start 25-min session
+  ///
+  /// In en, this message translates to:
+  /// **'Start the first step'**
+  String get coachStartFirst;
+
+  /// Coach button: clear plan
+  ///
+  /// In en, this message translates to:
+  /// **'New task'**
+  String get coachNewTask;
+
+  /// Coach privacy line (from spec)
+  ///
+  /// In en, this message translates to:
+  /// **'Only your task text and summary stats are sent to the coach.'**
+  String get coachPrivacy;
+
+  /// Coach error
+  ///
+  /// In en, this message translates to:
+  /// **'Your coach couldn\'t answer. Please try again.'**
+  String get coachFailed;
+
+  /// Coach disabled or no server
+  ///
+  /// In en, this message translates to:
+  /// **'The coach isn\'t available right now.'**
+  String get coachUnavailable;
+
+  /// Coach: needs sign in
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to use your coach. It keeps your plans with your backup.'**
+  String get coachSignIn;
+
+  /// Weekly review card title
+  ///
+  /// In en, this message translates to:
+  /// **'Last week'**
+  String get coachWeeklyTitle;
+
+  /// Weekly review suggestion
+  ///
+  /// In en, this message translates to:
+  /// **'Try this: {tip}'**
+  String coachWeeklyTip(String tip);
+
+  /// Weekly review: no data last week
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a few sessions this week and your coach will review them next Monday.'**
+  String get coachWeeklyEmpty;
+
+  /// Coach preview for non-Pro users
+  ///
+  /// In en, this message translates to:
+  /// **'Example'**
+  String get coachSample;
+
+  /// Sample task (from spec)
+  ///
+  /// In en, this message translates to:
+  /// **'Study for the optimization final, week 3 slides'**
+  String get coachSampleTask;
+
+  /// Sample step
+  ///
+  /// In en, this message translates to:
+  /// **'Skim week 3 slides and mark key formulas'**
+  String get coachSampleStep1;
+
+  /// Sample step
+  ///
+  /// In en, this message translates to:
+  /// **'Rewrite the formulas on one summary page'**
+  String get coachSampleStep2;
+
+  /// Sample step
+  ///
+  /// In en, this message translates to:
+  /// **'Solve two practice problems from the slides'**
+  String get coachSampleStep3;
+
+  /// Sample weekly comment (from spec)
+  ///
+  /// In en, this message translates to:
+  /// **'Your most productive hours were 10:00–12:00. Put your hardest topics there.'**
+  String get coachSampleWeekly;
 }
 
 class _AppLocalizationsDelegate

@@ -108,7 +108,7 @@
   },
   "coachLimit": "Your coach will be ready again tomorrow.",
   "@coachLimit": {
-    "description": "Koç günlük sınırı"
+    "description": "Daily limit reached (EK E)"
   },
   "saveError": "We couldn't save your session. Retrying — your data is safe.",
   "@saveError": {
@@ -911,11 +911,14 @@
       }
     }
   },
-  "streakFreezes": "Freezes {n}/2",
+  "streakFreezes": "Freezes {n}/{max}",
   "@streakFreezes": {
-    "description": "Profile: saved streak freezes (max 2)",
+    "description": "Profile: saved streak freezes (max 2, Pro 3)",
     "placeholders": {
       "n": {
+        "type": "int"
+      },
+      "max": {
         "type": "int"
       }
     }
@@ -1395,5 +1398,382 @@
   "signInSuggestTitle": "Don't lose your forest. Back it up.",
   "@signInSuggestTitle": {
     "description": "Sign-in suggestion after the 3rd session (from spec)"
+  },
+  "treeMaple": "Maple",
+  "@treeMaple": {
+    "description": "Pro tree name"
+  },
+  "treeMagnolia": "Magnolia",
+  "@treeMagnolia": {
+    "description": "Pro tree name"
+  },
+  "treeSnowPine": "Snow Pine",
+  "@treeSnowPine": {
+    "description": "Pro tree name"
+  },
+  "treeWisteria": "Wisteria",
+  "@treeWisteria": {
+    "description": "Pro tree name"
+  },
+  "storyMaple": "Anatolian maples paint mountain slopes red and orange every autumn.",
+  "@storyMaple": {
+    "description": "Collection story"
+  },
+  "storyMagnolia": "Magnolias bloomed before bees existed; beetles were their first visitors.",
+  "@storyMagnolia": {
+    "description": "Collection story"
+  },
+  "storySnowPine": "On winter peaks, pines carry snow on their branches and stay green all year.",
+  "@storySnowPine": {
+    "description": "Collection story"
+  },
+  "storyWisteria": "Wisteria climbs old garden walls and fills spring streets with purple clusters.",
+  "@storyWisteria": {
+    "description": "Collection story"
+  },
+  "proBadge": "PRO",
+  "@proBadge": {
+    "description": "Small badge on Pro features"
+  },
+  "proIncluded": "Included with Pro",
+  "@proIncluded": {
+    "description": "Collection: Pro tree unlocked"
+  },
+  "proTitle": "Fidan Pro",
+  "@proTitle": {
+    "description": "Paywall title"
+  },
+  "proSubtitle": "Grow a richer forest, focus deeper.",
+  "@proSubtitle": {
+    "description": "Paywall subtitle (EK D)"
+  },
+  "proBenefitCoach": "Focus Coach",
+  "@proBenefitCoach": {
+    "description": "Paywall benefit"
+  },
+  "proBenefitBlocking": "Unlimited app blocking",
+  "@proBenefitBlocking": {
+    "description": "Paywall benefit"
+  },
+  "proBenefitTrees": "Exclusive trees & 2× coins",
+  "@proBenefitTrees": {
+    "description": "Paywall benefit"
+  },
+  "proBenefitStats": "Full stats & 8 sounds",
+  "@proBenefitStats": {
+    "description": "Paywall benefit"
+  },
+  "planYearly": "Yearly",
+  "@planYearly": {
+    "description": "Plan card"
+  },
+  "planMonthly": "Monthly",
+  "@planMonthly": {
+    "description": "Plan card"
+  },
+  "planLifetime": "Lifetime",
+  "@planLifetime": {
+    "description": "Plan card"
+  },
+  "planPerMonth": "{price} / month",
+  "@planPerMonth": {
+    "description": "Yearly plan: price per month",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "planTrial": "{days}-day free trial",
+  "@planTrial": {
+    "description": "Plan card trial note",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "planOneTime": "One-time payment",
+  "@planOneTime": {
+    "description": "Lifetime plan note"
+  },
+  "planSave": "Save {percent}%",
+  "@planSave": {
+    "description": "Yearly plan discount tag",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "startTrial": "Start {days}-day free trial",
+  "@startTrial": {
+    "description": "Paywall main button with trial",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "subscribeNow": "Subscribe",
+  "@subscribeNow": {
+    "description": "Paywall main button without trial"
+  },
+  "buyLifetime": "Buy lifetime",
+  "@buyLifetime": {
+    "description": "Paywall main button for lifetime"
+  },
+  "trialTerms": "Free until {date}, then {price}/year. Cancel anytime in Settings.",
+  "@trialTerms": {
+    "description": "Under the trial button",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "yearlyTerms": "{price}/year, renews automatically. Cancel anytime in Settings.",
+  "@yearlyTerms": {
+    "description": "Under the button (yearly, no trial)",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "monthlyTerms": "{price}/month, renews automatically. Cancel anytime in Settings.",
+  "@monthlyTerms": {
+    "description": "Under the button (monthly)",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "lifetimeTerms": "{price} once. Yours forever.",
+  "@lifetimeTerms": {
+    "description": "Under the button (lifetime)",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "restorePurchases": "Restore purchases",
+  "@restorePurchases": {
+    "description": "Paywall link"
+  },
+  "termsOfUse": "Terms",
+  "@termsOfUse": {
+    "description": "Paywall link"
+  },
+  "privacyPolicy": "Privacy",
+  "@privacyPolicy": {
+    "description": "Paywall link"
+  },
+  "purchaseFailed": "Payment couldn't be completed. You haven't been charged.",
+  "@purchaseFailed": {
+    "description": "Purchase error (from spec)"
+  },
+  "purchasesUnavailable": "Purchases aren't available right now. Please try again later.",
+  "@purchasesUnavailable": {
+    "description": "Paywall when store is unreachable"
+  },
+  "restoreDone": "Your Pro is back.",
+  "@restoreDone": {
+    "description": "Restore success"
+  },
+  "restoreNone": "No purchases found to restore.",
+  "@restoreNone": {
+    "description": "Restore: nothing found"
+  },
+  "restoreFailed": "Couldn't restore purchases. Check your connection and try again.",
+  "@restoreFailed": {
+    "description": "Restore error"
+  },
+  "proThanksTitle": "Welcome to Fidan Pro!",
+  "@proThanksTitle": {
+    "description": "Thank-you screen title"
+  },
+  "proThanksBody": "Thanks for supporting Fidan. Your forest just got richer.",
+  "@proThanksBody": {
+    "description": "Thank-you screen body"
+  },
+  "proThanksButton": "Let's focus",
+  "@proThanksButton": {
+    "description": "Thank-you screen button"
+  },
+  "close": "Close",
+  "@close": {
+    "description": "Close button a11y label"
+  },
+  "tryPro": "Try Fidan Pro",
+  "@tryPro": {
+    "description": "Profile card (not Pro)"
+  },
+  "tryProBody": "Exclusive trees, full stats, coach and more.",
+  "@tryProBody": {
+    "description": "Profile card (not Pro)"
+  },
+  "proPlanLabel": "Fidan Pro · {plan}",
+  "@proPlanLabel": {
+    "description": "Profile card (Pro)",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "proRenews": "Renews on {date}",
+  "@proRenews": {
+    "description": "Profile card (Pro)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "proEnds": "Ends on {date}",
+  "@proEnds": {
+    "description": "Profile card (Pro, renewal off)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "proForever": "Yours forever",
+  "@proForever": {
+    "description": "Profile card (lifetime)"
+  },
+  "statsProLocked": "Free plan shows the last 30 days. Get Pro for your full history.",
+  "@statsProLocked": {
+    "description": "Stats: period older than 30 days"
+  },
+  "statsHoursLocked": "See your most productive hours with Pro.",
+  "@statsHoursLocked": {
+    "description": "Stats heatmap locked"
+  },
+  "getPro": "Get Pro",
+  "@getPro": {
+    "description": "Button opening paywall"
+  },
+  "exportCsv": "Export CSV",
+  "@exportCsv": {
+    "description": "Stats: export sessions (Pro)"
+  },
+  "tagLimit": "The free plan includes {n} tags. Get Pro for unlimited tags.",
+  "@tagLimit": {
+    "description": "Tag limit reached",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "coachTitle": "Focus Coach",
+  "@coachTitle": {
+    "description": "Profile row and screen title"
+  },
+  "coachSplitTitle": "Split a task",
+  "@coachSplitTitle": {
+    "description": "Coach card title"
+  },
+  "coachSplitBody": "Write what you need to do. Your coach splits it into 25-minute steps.",
+  "@coachSplitBody": {
+    "description": "Coach card hint"
+  },
+  "coachTaskLabel": "Your task",
+  "@coachTaskLabel": {
+    "description": "Task text field label"
+  },
+  "coachTaskHint": "e.g. Study for the optimization final, week 3 slides",
+  "@coachTaskHint": {
+    "description": "Task field format hint"
+  },
+  "coachSplit": "Split into steps",
+  "@coachSplit": {
+    "description": "Coach button"
+  },
+  "coachThinking": "Your coach is thinking…",
+  "@coachThinking": {
+    "description": "Coach loading"
+  },
+  "coachStepLabel": "Step {n}",
+  "@coachStepLabel": {
+    "description": "Step field label",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "coachStartFirst": "Start the first step",
+  "@coachStartFirst": {
+    "description": "Coach button: start 25-min session"
+  },
+  "coachNewTask": "New task",
+  "@coachNewTask": {
+    "description": "Coach button: clear plan"
+  },
+  "coachPrivacy": "Only your task text and summary stats are sent to the coach.",
+  "@coachPrivacy": {
+    "description": "Coach privacy line (from spec)"
+  },
+  "coachFailed": "Your coach couldn't answer. Please try again.",
+  "@coachFailed": {
+    "description": "Coach error"
+  },
+  "coachUnavailable": "The coach isn't available right now.",
+  "@coachUnavailable": {
+    "description": "Coach disabled or no server"
+  },
+  "coachSignIn": "Sign in to use your coach. It keeps your plans with your backup.",
+  "@coachSignIn": {
+    "description": "Coach: needs sign in"
+  },
+  "coachWeeklyTitle": "Last week",
+  "@coachWeeklyTitle": {
+    "description": "Weekly review card title"
+  },
+  "coachWeeklyTip": "Try this: {tip}",
+  "@coachWeeklyTip": {
+    "description": "Weekly review suggestion",
+    "placeholders": {
+      "tip": {
+        "type": "String"
+      }
+    }
+  },
+  "coachWeeklyEmpty": "Finish a few sessions this week and your coach will review them next Monday.",
+  "@coachWeeklyEmpty": {
+    "description": "Weekly review: no data last week"
+  },
+  "coachSample": "Example",
+  "@coachSample": {
+    "description": "Coach preview for non-Pro users"
+  },
+  "coachSampleTask": "Study for the optimization final, week 3 slides",
+  "@coachSampleTask": {
+    "description": "Sample task (from spec)"
+  },
+  "coachSampleStep1": "Skim week 3 slides and mark key formulas",
+  "@coachSampleStep1": {
+    "description": "Sample step"
+  },
+  "coachSampleStep2": "Rewrite the formulas on one summary page",
+  "@coachSampleStep2": {
+    "description": "Sample step"
+  },
+  "coachSampleStep3": "Solve two practice problems from the slides",
+  "@coachSampleStep3": {
+    "description": "Sample step"
+  },
+  "coachSampleWeekly": "Your most productive hours were 10:00–12:00. Put your hardest topics there.",
+  "@coachSampleWeekly": {
+    "description": "Sample weekly comment (from spec)"
   }
 }

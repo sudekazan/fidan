@@ -16,13 +16,13 @@ class FakeApi extends FakeServer {
   var deleted = false;
 
   @override
-  Future<AuthTokens> signInWithApple({
+  Future<String> signInWithApple({
     required String identityToken,
     String? authorizationCode,
   }) async {
     final t = (accessToken: 'a', refreshToken: 'r');
     await tokens.save(t);
-    return t;
+    return 'user-1';
   }
 
   @override

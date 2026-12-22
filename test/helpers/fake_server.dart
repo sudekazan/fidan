@@ -34,11 +34,37 @@ class FakeServer implements FidanApi {
   }
 
   @override
-  Future<AuthTokens> signInWithApple({
+  Future<String> signInWithApple({
     required String identityToken,
     String? authorizationCode,
   }) => throw UnimplementedError();
 
   @override
   Future<void> deleteAccount() => throw UnimplementedError();
+
+  Map<String, dynamic> remoteConfig = {};
+
+  @override
+  Future<Map<String, dynamic>> config() async => remoteConfig;
+
+  List<String> planSteps = ['Read the slides', 'Summarize', 'Solve problems'];
+  CoachError? coachError;
+  String? lastTask;
+
+  @override
+  Future<List<String>> coachPlan(String task, String lang) async {
+    if (coachError != null) throw CoachException(coachError!);
+    lastTask = task;
+    return planSteps;
+  }
+
+  @override
+  Future<WeeklyReview> coachWeekly(
+    DateTime weekStart,
+    String lang,
+    Map<String, Object?> stats,
+  ) async {
+    if (coachError != null) throw CoachException(coachError!);
+    return (comment: 'Good week.', tip: 'Study in the morning.');
+  }
 }

@@ -12,6 +12,9 @@ import '../../../l10n/l10n.dart';
 import '../../forest/species.dart';
 import '../../forest/tree_view.dart';
 import '../../forest/unlock_species.dart';
+import '../../pro/paywall_screen.dart';
+import '../../pro/pro_badge.dart';
+import '../../pro/pro_controller.dart';
 import '../focus_timer.dart';
 
 /// Ağaç seç: açık türler seçilir, kilitliler coin ile açılır.
@@ -25,9 +28,10 @@ class _TreePickerSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final species = ref.watch(speciesProvider).value ?? const [];
+    final isPro = ref.watch(isProProvider);
     final unlocked = {
       for (final s in species)
-        if (s.isUnlocked) s.id,
+        if (speciesAvailable(s, isPro)) s.id,
     };
     final selected = ref.watch(settingsProvider).speciesId;
 
@@ -52,6 +56,7 @@ class _TreePickerSheet extends ConsumerWidget {
               label: speciesName(l10n, info.id),
               selected: selected == info.id,
               locked: !unlocked.contains(info.id),
+              pro: info.pro,
               price: info.price,
               tree: TreeView(
                 speciesId: info.id,
@@ -60,6 +65,8 @@ class _TreePickerSheet extends ConsumerWidget {
               ),
               onTap: unlocked.contains(info.id)
                   ? () => select(info.id)
+                  : info.pro
+                  ? () => _openPro(context, ref, info)
                   : () => _confirmUnlock(context, ref, info),
             ),
           _TreeCell(
@@ -75,6 +82,19 @@ class _TreePickerSheet extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  /// Pro türü: Pro ekranı açılır; satın alınırsa tür seçilir.
+  Future<void> _openPro(
+    BuildContext context,
+    WidgetRef ref,
+    SpeciesInfo info,
+  ) async {
+    if (!await showPaywall(context)) return;
+    await ref
+        .read(settingsProvider.notifier)
+        .update(ref.read(settingsProvider).copyWith(speciesId: info.id));
+    if (context.mounted) Navigator.pop(context);
   }
 
   Future<void> _confirmUnlock(
@@ -97,6 +117,7 @@ class _TreeCell extends StatelessWidget {
     required this.onTap,
     this.selected = false,
     this.locked = false,
+    this.pro = false,
     this.price = 0,
   });
 
@@ -105,6 +126,7 @@ class _TreeCell extends StatelessWidget {
   final VoidCallback onTap;
   final bool selected;
   final bool locked;
+  final bool pro;
   final int price;
 
   @override
@@ -113,7 +135,11 @@ class _TreeCell extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: locked ? '$label, ${context.l10n.coinsA11y(price)}' : label,
+      label: pro
+          ? '$label, ${context.l10n.proBadge}'
+          : locked
+          ? '$label, ${context.l10n.coinsA11y(price)}'
+          : label,
       excludeSemantics: true,
       child: Material(
         color: selected ? c.primaryContainer : c.surface,
@@ -143,7 +169,9 @@ class _TreeCell extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  if (locked)
+                  if (pro)
+                    const ProBadge()
+                  else if (locked)
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [

@@ -99,6 +99,39 @@ const _palettes = {
     trunkShade: 0xFF4F3626,
     particle: 0xFFCE6F9B,
   ),
+  'akcaagac': _Palette(
+    dark: 0xFFC2502E,
+    mid: 0xFFE07A4F,
+    light: 0xFFF2A15F,
+    highlight: 0xFFF8C98A,
+    trunk: 0xFF6E5038,
+    trunkShade: 0xFF523A28,
+    particle: 0xFFF2A15F,
+  ),
+  'manolya': _Palette(
+    dark: 0xFFD9A3C8,
+    mid: 0xFFEBC1DC,
+    light: 0xFFF6DDEB,
+    highlight: 0xFFFFFFFF,
+    trunk: 0xFF7A5A3C,
+    trunkShade: 0xFF5C432C,
+  ),
+  'karlicam': _Palette(
+    dark: 0xFF24573F,
+    light: 0xFF3E7D5C,
+    highlight: 0xFF5E9C78,
+    trunk: 0xFF7A5A3C,
+    trunkShade: 0xFF5C432C,
+    extra: 0xFFFFFFFF,
+  ),
+  'morsalkim': _Palette(
+    dark: 0xFF7E6BB5,
+    mid: 0xFF9C8BD0,
+    light: 0xFFBBAEE3,
+    highlight: 0xFFDDD5F4,
+    trunk: 0xFF6B4A34,
+    trunkShade: 0xFF4F3626,
+  ),
 };
 
 /// Kuru ağaç paleti (EK A.3).
@@ -121,6 +154,10 @@ final _art = <String, ArtGroup>{
   'mese': artOak,
   'kiraz': artCherry,
   'erguvan': artJudas,
+  'akcaagac': artMaple,
+  'manolya': artMagnolia,
+  'karlicam': artSnowPine,
+  'morsalkim': artWisteria,
 };
 
 /// Türün olgun çizimi.

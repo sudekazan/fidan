@@ -21,10 +21,14 @@ import '../../data/repositories/tag_repository.dart';
 import '../../l10n/l10n.dart';
 import '../forest/forest_model.dart';
 import '../timer/focus_timer.dart';
+import '../pro/paywall_screen.dart';
+import '../pro/pro_badge.dart';
+import '../pro/pro_controller.dart';
+import 'csv_export.dart';
 import 'stats_model.dart';
 
 /// İstatistik (belge 7): ne kadar, neye, ne zaman odaklandım?
-/// Pro sınırı (son 30 gün, ısı haritası) 4. aşamada eklenir.
+/// Ücretsiz sürüm son 30 günü gösterir; tüm geçmiş, ısı haritası ve CSV Pro.
 class StatsScreen extends ConsumerStatefulWidget {
   const StatsScreen({super.key});
 
@@ -48,10 +52,17 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
     final period = _current(now);
     final first = firstWeekdayOf(context);
     final hasAny = ref.watch(hasSessionsProvider).value ?? true;
+    final isPro = ref.watch(isProProvider);
+    final today = DateTime(now.year, now.month, now.day);
+    // Ücretsiz sürümün gördüğü ilk gün (bugünle birlikte 30 gün).
+    final cutoff = today.subtract(const Duration(days: freeStatsDays - 1));
 
-    List<Session> sessionsIn(DateTime from, DateTime to) =>
-        ref.watch(sessionsInRangeProvider((from: from, to: to))).value ??
-        const [];
+    List<Session> sessionsIn(DateTime from, DateTime to) {
+      if (!isPro && from.isBefore(cutoff)) from = cutoff;
+      if (!to.isAfter(from)) return const [];
+      return ref.watch(sessionsInRangeProvider((from: from, to: to))).value ??
+          const [];
+    }
 
     final stats = PeriodStats.from(
       period,
@@ -61,7 +72,6 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
       period.previous,
       sessionsIn(period.previous.start, period.previous.end),
     );
-    final today = DateTime(now.year, now.month, now.day);
     final hours = productiveHours(
       sessionsIn(
         today.subtract(const Duration(days: 29)),
@@ -87,7 +97,11 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
             now,
           );
 
-    final change = changePercent(stats.focusMinutes, previous.focusMinutes);
+    // Önceki dönem kısmen 30 günün dışındaysa kıyas yanıltır: gösterilmez.
+    final locked = !isPro && period.start.isBefore(cutoff);
+    final change = !isPro && period.previous.start.isBefore(cutoff)
+        ? null
+        : changePercent(stats.focusMinutes, previous.focusMinutes);
     final rate = stats.completionRate;
 
     return SafeArea(
@@ -123,6 +137,10 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
               ),
             )
           else ...[
+            if (locked) ...[
+              _ProLock(text: l10n.statsProLocked),
+              const SizedBox(height: AppSpacing.cardGap),
+            ],
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -173,7 +191,14 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                 ),
               ),
             ],
-            if (hours != null) ...[
+            if (!isPro) ...[
+              const SizedBox(height: AppSpacing.cardGap),
+              _Section(
+                title: l10n.statsHours,
+                pro: true,
+                child: _ProLock(text: l10n.statsHoursLocked, flat: true),
+              ),
+            ] else if (hours != null) ...[
               const SizedBox(height: AppSpacing.cardGap),
               _Section(
                 title: l10n.statsHours,
@@ -181,6 +206,28 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                 child: _Heatmap(grid: hours, firstWeekday: first),
               ),
             ],
+            const SizedBox(height: AppSpacing.l),
+            Center(
+              child: Builder(
+                builder: (context) => OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(48, 48),
+                  ),
+                  onPressed: () => _export(context, isPro),
+                  icon: const Icon(Icons.ios_share_rounded, size: 18),
+                  label: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(l10n.exportCsv),
+                      if (!isPro) ...[
+                        const SizedBox(width: AppSpacing.s),
+                        const ProBadge(),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ],
         ],
       ),
@@ -188,12 +235,37 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
   }
 }
 
+extension on _StatsScreenState {
+  Future<void> _export(BuildContext context, bool isPro) async {
+    if (!isPro) {
+      await showPaywall(context);
+      return;
+    }
+    final now = ref.read(clockProvider)();
+    final sessions = await ref
+        .read(forestRepositoryProvider)
+        .watchSessions(DateTime(2000), now.add(const Duration(days: 1)))
+        .first;
+    final tags = {
+      for (final t in ref.read(allTagsProvider).value ?? const <Tag>[]) t.id: t,
+    };
+    if (!context.mounted) return;
+    await shareCsv(context, sessionsCsv(sessions, tags));
+  }
+}
+
 class _Section extends StatelessWidget {
-  const _Section({required this.title, required this.child, this.subtitle});
+  const _Section({
+    required this.title,
+    required this.child,
+    this.subtitle,
+    this.pro = false,
+  });
 
   final String title;
   final String? subtitle;
   final Widget child;
+  final bool pro;
 
   @override
   Widget build(BuildContext context) {
@@ -202,9 +274,19 @@ class _Section extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Semantics(
-            header: true,
-            child: Text(title, style: AppTypography.titleMedium),
+          Row(
+            children: [
+              Flexible(
+                child: Semantics(
+                  header: true,
+                  child: Text(title, style: AppTypography.titleMedium),
+                ),
+              ),
+              if (pro) ...[
+                const SizedBox(width: AppSpacing.s),
+                const ProBadge(),
+              ],
+            ],
           ),
           if (subtitle != null)
             Text(
@@ -216,6 +298,39 @@ class _Section extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+/// Pro'ya yönlendiren kilit kartı (ücretsiz sınırın dışı).
+class _ProLock extends StatelessWidget {
+  const _ProLock({required this.text, this.flat = false});
+
+  final String text;
+
+  /// Bir bölümün içindeyse kart çerçevesi çizilmez.
+  final bool flat;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final body = Row(
+      children: [
+        Icon(Icons.lock_outline_rounded, color: c.textSecondary),
+        const SizedBox(width: AppSpacing.m),
+        Expanded(
+          child: Text(
+            text,
+            style: AppTypography.small.copyWith(color: c.textSecondary),
+          ),
+        ),
+        const SizedBox(width: AppSpacing.s),
+        TextButton(
+          onPressed: () => showPaywall(context),
+          child: Text(context.l10n.getPro),
+        ),
+      ],
+    );
+    return flat ? body : FidanCard(child: body);
   }
 }
 

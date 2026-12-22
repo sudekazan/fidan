@@ -5,10 +5,12 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import '../../core/analytics.dart';
 import '../../core/api/api.dart';
 import '../../core/settings/settings.dart';
+import '../pro/pro_controller.dart';
 import 'sync_service.dart';
 
 const _signedInKey = 'account.signedIn';
 const _nameKey = 'account.name';
+const _userIdKey = 'account.userId';
 
 typedef AppleCredential = ({
   String identityToken,
@@ -111,8 +113,9 @@ class AccountController extends Notifier<AccountState> {
     }
     if (cred == null) return SignInResult.canceled;
     state = state.copyWith(busy: true);
+    final String userId;
     try {
-      await ref
+      userId = await ref
           .read(fidanApiProvider)
           .signInWithApple(
             identityToken: cred.identityToken,
@@ -124,6 +127,12 @@ class AccountController extends Notifier<AccountState> {
     }
     final prefs = ref.read(sharedPreferencesProvider);
     await prefs.setBool(_signedInKey, true);
+    await prefs.setString(_userIdKey, userId);
+    // Abonelik sunucudaki kullanıcıya bağlanır (webhook bu kimliği görür).
+    try {
+      await ref.read(purchaseGatewayProvider).logIn(userId);
+      await ref.read(proProvider.notifier).refresh();
+    } catch (_) {}
     if (cred.name != null) await prefs.setString(_nameKey, cred.name!);
     state = state.copyWith(
       signedIn: true,
@@ -189,6 +198,10 @@ class AccountController extends Notifier<AccountState> {
     final prefs = ref.read(sharedPreferencesProvider);
     await prefs.remove(_signedInKey);
     await prefs.remove(_nameKey);
+    await prefs.remove(_userIdKey);
+    try {
+      await ref.read(purchaseGatewayProvider).logOut();
+    } catch (_) {}
     state = const AccountState();
   }
 }

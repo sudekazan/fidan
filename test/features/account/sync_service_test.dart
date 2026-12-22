@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
+import 'package:fidan/core/rules/game_rules.dart';
 import 'package:fidan/data/database/app_database.dart';
 import 'package:fidan/features/account/sync_service.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -59,7 +60,7 @@ void main() {
     expect(server.rows.keys, contains('user_progress/progress'));
     expect(
       server.rows.keys.where((k) => k.startsWith('species/')),
-      hasLength(8),
+      hasLength(speciesCatalog.length),
     );
     expect(await a.db.select(a.db.syncQueue).get(), isEmpty);
     expect(a.sync.lastBackupAt, clock);

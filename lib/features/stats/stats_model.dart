@@ -1,6 +1,9 @@
 import '../../data/database/app_database.dart';
 import '../forest/forest_model.dart';
 
+/// Ücretsiz sürümde istatistiklerin kapsadığı gün sayısı (bugün dahil).
+const freeStatsDays = 30;
+
 /// Grafikteki bir sütun: dakika ve seans sayısı.
 typedef StatBucket = ({int minutes, int sessions});
 

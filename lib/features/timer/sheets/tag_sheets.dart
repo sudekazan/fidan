@@ -10,6 +10,8 @@ import '../../../core/widgets/sheet.dart';
 import '../../../data/database/app_database.dart';
 import '../../../data/repositories/tag_repository.dart';
 import '../../../l10n/l10n.dart';
+import '../../pro/paywall_screen.dart';
+import '../../pro/pro_controller.dart';
 
 /// Etiket seç: listeden seçilince kapanır; en altta "Yeni etiket".
 Future<void> showTagPicker(BuildContext context) =>
@@ -46,7 +48,7 @@ class _TagPickerSheet extends ConsumerWidget {
             leading: Icon(Icons.add_rounded, color: context.colors.primary),
             label: l10n.newTag,
             onTap: () async {
-              final created = await showTagEditor(context);
+              final created = await createTag(context, ref);
               if (created != null && context.mounted) select(created.id);
             },
           ),
@@ -86,6 +88,34 @@ class _Row extends StatelessWidget {
 }
 
 /// Etiket düzenle: isim (en fazla 20), 8 renk, sil. Yeni etiketi döner.
+/// Yeni etiket: ücretsiz sürümde 5 etiket dolduysa önce Pro önerilir.
+Future<Tag?> createTag(BuildContext context, WidgetRef ref) async {
+  final count = ref.read(activeTagsProvider).value?.length ?? 0;
+  if (!ref.read(isProProvider) && count >= freeTagLimit) {
+    final l10n = context.l10n;
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        content: Text(l10n.tagLimit(freeTagLimit)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.notNow),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.getPro),
+          ),
+        ],
+      ),
+    );
+    if (go != true || !context.mounted) return null;
+    if (!await showPaywall(context) || !context.mounted) return null;
+  }
+  return showTagEditor(context);
+}
+
 Future<Tag?> showTagEditor(BuildContext context, {Tag? tag}) =>
     showFidanSheet<Tag>(context, (context) => _TagEditor(tag: tag));
 

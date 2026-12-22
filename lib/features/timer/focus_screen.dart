@@ -1,10 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/api/remote_config.dart';
 import '../../core/notifications/reminder_plan.dart';
 import '../../core/settings/settings.dart';
 import '../../data/repositories/tag_repository.dart';
 import '../account/account_controller.dart';
+import '../pro/pro_controller.dart';
 import '../../l10n/l10n.dart';
 import 'focus_controller.dart';
 import 'views/active_view.dart';
@@ -43,6 +47,9 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
     }
     await ref.read(focusControllerProvider.notifier).restore();
     await ref.read(reminderServiceProvider).refresh();
+    // Abonelik ve uzaktan ayarlar ağdan gelir; seansı beklemeden yenilenir.
+    unawaited(ref.read(proProvider.notifier).refresh());
+    unawaited(ref.read(remoteConfigProvider.notifier).refresh());
     // Açılışta bekleyen değişiklikleri gönder, diğer cihazdakileri al.
     await ref.read(accountProvider.notifier).backupQuietly();
   }

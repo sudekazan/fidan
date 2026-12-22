@@ -20,9 +20,20 @@ typedef PullPage = ({
 /// Sunucunun 401 dönmesi: oturum geçersiz (yeniden giriş gerekir).
 class SignedOutException implements Exception {}
 
+enum CoachError { limit, proRequired, disabled, failed }
+
+/// Koç isteği yapılamadı.
+class CoachException implements Exception {
+  const CoachException(this.error);
+  final CoachError error;
+}
+
+typedef WeeklyReview = ({String comment, String tip});
+
 /// Fidan sunucusu (fidan-server). Testlerde sahtesi kullanılır.
 abstract class FidanApi {
-  Future<AuthTokens> signInWithApple({
+  /// Girişi yapar, anahtarları saklar; sunucudaki kullanıcı kimliğini döner.
+  Future<String> signInWithApple({
     required String identityToken,
     String? authorizationCode,
   });
@@ -31,6 +42,19 @@ abstract class FidanApi {
   /// Kayıtları gönderir: `{table, id, data, updatedAt, deletedAt}`.
   Future<void> push(List<Map<String, dynamic>> changes);
   Future<void> deleteAccount();
+
+  /// Uzaktan ayarlar (`GET /config`, giriş gerekmez).
+  Future<Map<String, dynamic>> config();
+
+  /// Görevi 25 dakikalık adımlara böler (Pro).
+  Future<List<String>> coachPlan(String task, String lang);
+
+  /// Geçen haftanın yorumu (Pro); haftada bir üretilir.
+  Future<WeeklyReview> coachWeekly(
+    DateTime weekStart,
+    String lang,
+    Map<String, Object?> stats,
+  );
 }
 
 class DioFidanApi implements FidanApi {
@@ -50,7 +74,7 @@ class DioFidanApi implements FidanApi {
   final Dio _dio;
 
   @override
-  Future<AuthTokens> signInWithApple({
+  Future<String> signInWithApple({
     required String identityToken,
     String? authorizationCode,
   }) async {
@@ -61,9 +85,8 @@ class DioFidanApi implements FidanApi {
         'authorizationCode': ?authorizationCode,
       },
     );
-    final tokens = _parse(r.data!);
-    await _tokens.save(tokens);
-    return tokens;
+    await _tokens.save(_parse(r.data!));
+    return r.data!['userId'] as String;
   }
 
   AuthTokens _parse(Map<String, dynamic> j) => (
@@ -138,6 +161,59 @@ class DioFidanApi implements FidanApi {
         options: o,
       ),
     );
+  }
+
+  Future<T> _coach<T>(Future<T> Function() send) async {
+    try {
+      return await send();
+    } on DioException catch (e) {
+      throw CoachException(switch (e.response?.statusCode) {
+        429 => CoachError.limit,
+        403 => CoachError.proRequired,
+        503 => CoachError.disabled,
+        _ => CoachError.failed,
+      });
+    }
+  }
+
+  @override
+  Future<List<String>> coachPlan(String task, String lang) => _coach(() async {
+    final r = await _authed(
+      (o) => _dio.post<Map<String, dynamic>>(
+        '/coach/plan',
+        data: {'task': task, 'lang': lang},
+        options: o,
+      ),
+    );
+    return [for (final s in r.data!['steps'] as List) s as String];
+  });
+
+  @override
+  Future<WeeklyReview> coachWeekly(
+    DateTime weekStart,
+    String lang,
+    Map<String, Object?> stats,
+  ) => _coach(() async {
+    final d = weekStart;
+    final day =
+        '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+    final r = await _authed(
+      (o) => _dio.post<Map<String, dynamic>>(
+        '/coach/weekly',
+        data: {'weekStart': day, 'lang': lang, 'stats': stats},
+        options: o,
+      ),
+    );
+    return (
+      comment: r.data!['comment'] as String,
+      tip: r.data!['tip'] as String,
+    );
+  });
+
+  @override
+  Future<Map<String, dynamic>> config() async {
+    final r = await _dio.get<Map<String, dynamic>>('/config');
+    return r.data!;
   }
 
   @override

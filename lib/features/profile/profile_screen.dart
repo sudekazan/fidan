@@ -13,6 +13,8 @@ import '../../core/widgets/pills.dart';
 import '../../data/repositories/progress_repository.dart';
 import '../../l10n/l10n.dart';
 import '../account/account_widgets.dart';
+import '../pro/pro_card.dart';
+import '../pro/pro_controller.dart';
 import '../timer/focus_timer.dart';
 import 'badges.dart';
 import 'names.dart';
@@ -73,6 +75,8 @@ class ProfileScreen extends ConsumerWidget {
             AccountCard(onOpen: () => context.go(AppRoutes.account)),
             const SizedBox(height: AppSpacing.cardGap),
           ],
+          const ProCard(),
+          const SizedBox(height: AppSpacing.cardGap),
           _LevelCard(level: level),
           const SizedBox(height: AppSpacing.cardGap),
           Row(
@@ -82,7 +86,12 @@ class ProfileScreen extends ConsumerWidget {
               StatCard(
                 value: l10n.daysCount(streak),
                 label: l10n.statStreak,
-                detail: l10n.streakFreezes(progress?.streakFreezes ?? 0),
+                detail: l10n.streakFreezes(
+                  progress?.streakFreezes ?? 0,
+                  ref.watch(isProProvider)
+                      ? FreezeRule.pro.max
+                      : FreezeRule.free.max,
+                ),
               ),
               const SizedBox(width: AppSpacing.cardGap),
               StatCard(
@@ -128,6 +137,12 @@ class ProfileScreen extends ConsumerWidget {
             padding: EdgeInsets.zero,
             child: Column(
               children: [
+                _NavRow(
+                  icon: Icons.psychology_outlined,
+                  label: l10n.coachTitle,
+                  onTap: () => context.go(AppRoutes.coach),
+                ),
+                Divider(height: 1, color: c.line),
                 _NavRow(
                   icon: Icons.sell_outlined,
                   label: l10n.myTags,

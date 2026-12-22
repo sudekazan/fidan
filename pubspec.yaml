@@ -52,6 +52,10 @@ dependencies:
   sign_in_with_apple: ^8.2.0
   flutter_secure_storage: ^11.2.0
   telemetrydecksdk: ^5.1.2
+  purchases_flutter: ^12.6.0
+  just_audio: ^0.10.6
+  audio_session: ^0.2.4
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:

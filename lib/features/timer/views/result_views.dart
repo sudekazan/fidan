@@ -14,6 +14,8 @@ import '../../../data/repositories/session_repository.dart';
 import '../../../l10n/l10n.dart';
 import '../../account/account_controller.dart';
 import '../../account/account_widgets.dart';
+import '../../pro/paywall_screen.dart';
+import '../../pro/pro_controller.dart';
 import '../../forest/leaf_burst.dart';
 import '../../forest/tree_view.dart';
 import '../../profile/names.dart';
@@ -50,25 +52,53 @@ class _CompletedViewState extends ConsumerState<CompletedView> {
         }
       });
     }
-    WidgetsBinding.instance.addPostFrameCallback((_) => _suggestSignIn());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _suggest());
+  }
+
+  /// Seans sonunda en fazla bir öneri: önce giriş, sonra Pro.
+  Future<void> _suggest() async {
+    if (await _suggestSignIn()) return;
+    await _suggestPro();
+  }
+
+  void _holdBreak() {
+    // Öneri açıkken mola kendiliğinden başlamaz.
+    _countdown?.cancel();
+    setState(() => _secondsLeft = null);
   }
 
   /// 3. tamamlanan seanstan sonra bir kez giriş önerilir (belge 10).
-  Future<void> _suggestSignIn() async {
+  Future<bool> _suggestSignIn() async {
     const key = 'account.suggested';
     final prefs = ref.read(sharedPreferencesProvider);
     if (!ref.read(accountAvailableProvider) ||
         ref.read(accountProvider).signedIn ||
         (prefs.getBool(key) ?? false)) {
-      return;
+      return false;
     }
     final count = await ref.read(sessionRepositoryProvider).completedCount();
-    if (count < 3 || !mounted) return;
+    if (count < 3 || !mounted) return false;
     await prefs.setBool(key, true);
-    // Öneri açıkken mola kendiliğinden başlamaz.
-    _countdown?.cancel();
-    setState(() => _secondsLeft = null);
+    _holdBreak();
     if (mounted) await showSignInSuggestion(context);
+    return true;
+  }
+
+  /// 7 günlük seriye ulaşınca Pro bir kez önerilir (belge: Ücretsiz ve Pro).
+  Future<void> _suggestPro() async {
+    const key = 'pro.streakOffered';
+    final prefs = ref.read(sharedPreferencesProvider);
+    final streak = ref.read(focusControllerProvider).result?.streak ?? 0;
+    if (streak < 7 ||
+        ref.read(isProProvider) ||
+        !ref.read(purchasesAvailableProvider) ||
+        (prefs.getBool(key) ?? false)) {
+      return;
+    }
+    await prefs.setBool(key, true);
+    if (!mounted) return;
+    _holdBreak();
+    await showPaywall(context);
   }
 
   @override

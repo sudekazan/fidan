@@ -252,8 +252,14 @@ void main() {
     });
   });
 
-  test('8 tür ve fiyatlar belgedeki gibi', () {
-    expect(speciesCatalog.map((s) => s.price), [
+  test('8 tür ve fiyatlar belgedeki gibi, 4 Pro tür', () {
+    expect(speciesCatalog.where((s) => s.pro).map((s) => s.id), [
+      'akcaagac',
+      'manolya',
+      'karlicam',
+      'morsalkim',
+    ]);
+    expect(baseSpecies.map((s) => s.price), [
       0,
       30,
       60,

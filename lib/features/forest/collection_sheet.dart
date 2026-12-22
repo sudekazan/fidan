@@ -11,6 +11,9 @@ import '../../l10n/l10n.dart';
 import '../timer/focus_timer.dart';
 import 'species.dart';
 import 'tree_view.dart';
+import '../pro/paywall_screen.dart';
+import '../pro/pro_badge.dart';
+import '../pro/pro_controller.dart';
 import 'unlock_species.dart';
 
 /// Ağaç koleksiyonu: tüm türler, hikâyeleri, açık olanlar ve coin fiyatları.
@@ -25,9 +28,10 @@ class _CollectionSheet extends ConsumerWidget {
     final l10n = context.l10n;
     final c = context.colors;
     final species = ref.watch(speciesProvider).value ?? const [];
+    final isPro = ref.watch(isProProvider);
     final unlocked = {
       for (final s in species)
-        if (s.isUnlocked) s.id,
+        if (speciesAvailable(s, isPro)) s.id,
     };
     return SheetBody(
       title: l10n.treeCollection,
@@ -58,11 +62,21 @@ class _CollectionSheet extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            speciesName(l10n, info.id),
-                            style: AppTypography.body.copyWith(
-                              fontWeight: FontWeight.w800,
-                            ),
+                          Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  speciesName(l10n, info.id),
+                                  style: AppTypography.body.copyWith(
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ),
+                              if (info.pro) ...[
+                                const SizedBox(width: AppSpacing.s),
+                                const ProBadge(),
+                              ],
+                            ],
                           ),
                           const SizedBox(height: AppSpacing.xs),
                           Text(
@@ -82,12 +96,20 @@ class _CollectionSheet extends ConsumerWidget {
                                 ),
                                 const SizedBox(width: AppSpacing.xs),
                                 Text(
-                                  l10n.unlocked,
+                                  info.pro ? l10n.proIncluded : l10n.unlocked,
                                   style: AppTypography.small.copyWith(
                                     color: c.primary,
                                   ),
                                 ),
                               ],
+                            )
+                          else if (info.pro)
+                            OutlinedButton(
+                              style: OutlinedButton.styleFrom(
+                                minimumSize: const Size(48, 44),
+                              ),
+                              onPressed: () => showPaywall(context),
+                              child: Text(l10n.getPro),
                             )
                           else
                             OutlinedButton.icon(

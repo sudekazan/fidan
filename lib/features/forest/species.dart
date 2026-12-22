@@ -10,6 +10,10 @@ String speciesName(AppLocalizations l10n, String id) => switch (id) {
   'mese' => l10n.treeOak,
   'kiraz' => l10n.treeCherry,
   'erguvan' => l10n.treeJudas,
+  'akcaagac' => l10n.treeMaple,
+  'manolya' => l10n.treeMagnolia,
+  'karlicam' => l10n.treeSnowPine,
+  'morsalkim' => l10n.treeWisteria,
   _ => id,
 };
 
@@ -23,5 +27,9 @@ String speciesStory(AppLocalizations l10n, String id) => switch (id) {
   'mese' => l10n.storyOak,
   'kiraz' => l10n.storyCherry,
   'erguvan' => l10n.storyJudas,
+  'akcaagac' => l10n.storyMaple,
+  'manolya' => l10n.storyMagnolia,
+  'karlicam' => l10n.storySnowPine,
+  'morsalkim' => l10n.storyWisteria,
   _ => '',
 };

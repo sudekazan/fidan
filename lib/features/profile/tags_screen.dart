@@ -68,7 +68,7 @@ class TagsScreen extends ConsumerWidget {
                     child: Icon(Icons.add_rounded, color: c.primary),
                   ),
                   title: Text(l10n.newTag, style: TextStyle(color: c.primary)),
-                  onTap: () => showTagEditor(context),
+                  onTap: () => createTag(context, ref),
                 ),
               ],
             ),

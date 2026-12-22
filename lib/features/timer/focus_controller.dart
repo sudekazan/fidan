@@ -7,12 +7,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/analytics.dart';
 import '../../core/notifications/notifications.dart';
+import '../../core/rules/game_rules.dart';
 import '../../core/notifications/reminder_plan.dart';
 import '../../core/settings/settings.dart';
 import '../../data/database/app_database.dart';
 import '../../data/repositories/progress_repository.dart';
 import '../../data/repositories/session_repository.dart';
 import '../account/account_controller.dart';
+import '../pro/pro_controller.dart';
 import 'focus_timer.dart';
 
 enum FocusPhase { idle, focusing, completed, withered, onBreak }
@@ -138,13 +140,17 @@ class FocusController extends Notifier<FocusState> {
   }
 
   /// Odak seansını başlatır.
-  Future<void> start() async {
+  /// [minutes] verilirse (koç adımı) ayardaki süre yerine o kadar Pomodoro.
+  Future<void> start({int? minutes}) async {
     if (state.phase == FocusPhase.focusing) return;
     final s = _settings;
     final speciesId = await _resolveSpecies(s.speciesId);
-    final planned = s.stopwatchMode ? null : Duration(minutes: s.focusMinutes);
+    final stopwatch = minutes == null && s.stopwatchMode;
+    final planned = stopwatch
+        ? null
+        : Duration(minutes: minutes ?? s.focusMinutes);
     final session = await _sessions.start(
-      mode: s.stopwatchMode ? SessionMode.stopwatch : SessionMode.pomodoro,
+      mode: stopwatch ? SessionMode.stopwatch : SessionMode.pomodoro,
       speciesId: speciesId,
       plannedSeconds: planned?.inSeconds,
       tagId: s.tagId,
@@ -355,6 +361,7 @@ class FocusController extends Notifier<FocusState> {
       session.id,
       focused: focused,
       completesCycle: completesCycle,
+      isPro: ref.read(isProProvider),
     );
     final nextPosition = isPomodoro ? (position + 1) % every : position;
     await _prefs.setInt(_kCycle, nextPosition);
@@ -380,9 +387,14 @@ class FocusController extends Notifier<FocusState> {
   }
 
   Future<String> _resolveSpecies(String choice) async {
-    if (choice != randomSpecies) return choice;
+    final isPro = ref.read(isProProvider);
+    if (choice != randomSpecies) {
+      // Pro bittiyse Pro türü yerine başlangıç ağacı dikilir.
+      final info = speciesInfo(choice);
+      return info != null && info.pro && !isPro ? starterSpeciesId : choice;
+    }
     final all = await ref.read(progressRepositoryProvider).watchSpecies().first;
-    final unlocked = all.where((s) => s.isUnlocked).toList();
+    final unlocked = all.where((s) => speciesAvailable(s, isPro)).toList();
     return unlocked[_random.nextInt(unlocked.length)].id;
   }
 

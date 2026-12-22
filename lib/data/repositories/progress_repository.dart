@@ -53,7 +53,7 @@ class ProgressRepository {
       final unlocked = await (_db.select(
         _db.species,
       )..where((s) => s.isUnlocked)).get();
-      if (unlocked.length >= speciesCatalog.length) {
+      if (unlocked.length >= baseSpecies.length) {
         final exists = await (_db.select(
           _db.badges,
         )..where((b) => b.id.equals(BadgeId.collector.id))).getSingleOrNull();
@@ -70,6 +70,10 @@ class ProgressRepository {
     });
   }
 }
+
+/// Tür kullanılabilir mi: coin'le açılmış ya da Pro türü ve kullanıcı Pro.
+bool speciesAvailable(SpeciesData s, bool isPro) =>
+    s.isUnlocked || (isPro && (speciesInfo(s.id)?.pro ?? false));
 
 final progressRepositoryProvider = Provider<ProgressRepository>(
   (ref) => ProgressRepository(

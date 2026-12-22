@@ -3546,3 +3546,1457 @@ final artFlower = ArtGroup(
     ),
   ],
 );
+
+/// viewBox -65 -146 130 160
+final artMaple = ArtGroup(
+  children: [
+    ArtShape(
+      path: Path()
+        ..addOval(
+          Rect.fromCenter(center: const Offset(0, 0), width: 76, height: 12),
+        ),
+      fill: Color(0xFF1C2621),
+      fillOpacity: 0.12,
+    ),
+    ArtShape(
+      path: Path()
+        ..moveTo(-6, 0)
+        ..cubicTo(-5, -18, -4, -32, -3, -48)
+        ..lineTo(3, -48)
+        ..cubicTo(4, -32, 5, -18, 6, 0)
+        ..close(),
+      fill: Color(0xFF6E5038),
+    ),
+    ArtShape(
+      path: Path()
+        ..moveTo(1.5, 0)
+        ..cubicTo(2.5, -18, 2.6, -32, 3, -48)
+        ..lineTo(3, -48)
+        ..cubicTo(4, -32, 5, -18, 6, 0)
+        ..close(),
+      fill: Color(0xFF523A28),
+    ),
+    ArtShape(
+      path: Path()
+        ..moveTo(-2, -38)
+        ..cubicTo(-9, -45, -14, -49, -19, -56),
+      stroke: Color(0xFF6E5038),
+      strokeWidth: 3,
+      roundCap: true,
+    ),
+    ArtShape(
+      path: Path()
+        ..moveTo(2, -42)
+        ..cubicTo(9, -49, 13, -55, 17, -62),
+      stroke: Color(0xFF6E5038),
+      strokeWidth: 3,
+      roundCap: true,
+    ),
+    ArtGroup(
+      anim: ArtAnim.sw,
+      children: [
+        ArtGroup(
+          children: [
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-22, -66), radius: 20),
+                ),
+              fill: Color(0xFFC2502E),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(21, -70), radius: 20),
+                ),
+              fill: Color(0xFFC2502E),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(0, -92), radius: 24),
+                ),
+              fill: Color(0xFFC2502E),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-8, -56), radius: 17),
+                ),
+              fill: Color(0xFFC2502E),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(15, -55), radius: 17),
+                ),
+              fill: Color(0xFFC2502E),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-28, -84), radius: 15),
+                ),
+              fill: Color(0xFFC2502E),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(28, -88), radius: 15),
+                ),
+              fill: Color(0xFFC2502E),
+            ),
+          ],
+        ),
+        ArtGroup(
+          anim: ArtAnim.bob,
+          delay: -0.4,
+          children: [
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-15, -77), radius: 18),
+                ),
+              fill: Color(0xFFE07A4F),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(14, -82), radius: 19),
+                ),
+              fill: Color(0xFFE07A4F),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(0, -63), radius: 19),
+                ),
+              fill: Color(0xFFE07A4F),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-4, -100), radius: 15),
+                ),
+              fill: Color(0xFFE07A4F),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(24, -70), radius: 12),
+                ),
+              fill: Color(0xFFE07A4F),
+            ),
+          ],
+        ),
+        ArtGroup(
+          anim: ArtAnim.bob,
+          delay: -1.3,
+          children: [
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-11, -90), radius: 11),
+                ),
+              fill: Color(0xFFF2A15F),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(10, -96), radius: 9),
+                ),
+              fill: Color(0xFFF2A15F),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-21, -73), radius: 9),
+                ),
+              fill: Color(0xFFF2A15F),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(4, -74), radius: 10),
+                ),
+              fill: Color(0xFFF2A15F),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(18, -82), radius: 7),
+                ),
+              fill: Color(0xFFF2A15F),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-14, -96), radius: 2.4),
+                ),
+              fill: Color(0xFFF8C98A),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(6, -104), radius: 2),
+                ),
+              fill: Color(0xFFF8C98A),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-24, -80), radius: 2),
+                ),
+              fill: Color(0xFFF8C98A),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(14, -88), radius: 2.2),
+                ),
+              fill: Color(0xFFF8C98A),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-2, -80), radius: 2),
+                ),
+              fill: Color(0xFFF8C98A),
+            ),
+          ],
+        ),
+      ],
+    ),
+    ArtGroup(
+      anim: ArtAnim.fall,
+      duration: 6,
+      children: [
+        ArtShape(
+          path: Path()
+            ..moveTo(18, -60)
+            ..cubicTo(21, -63, 25, -62, 25, -60)
+            ..cubicTo(23, -57, 20, -57, 18, -60)
+            ..close(),
+          fill: Color(0xFFF2A15F),
+        ),
+      ],
+    ),
+    ArtGroup(
+      anim: ArtAnim.fall,
+      delay: -3,
+      duration: 8.5,
+      children: [
+        ArtShape(
+          path: Path()
+            ..moveTo(-16, -68)
+            ..cubicTo(-13, -71, -9, -70, -9, -68)
+            ..cubicTo(-11, -65, -14, -65, -16, -68)
+            ..close(),
+          fill: Color(0xFFF2A15F),
+        ),
+      ],
+    ),
+  ],
+);
+
+/// viewBox -65 -146 130 160
+final artMagnolia = ArtGroup(
+  children: [
+    ArtShape(
+      path: Path()
+        ..addOval(
+          Rect.fromCenter(center: const Offset(0, 0), width: 68, height: 12),
+        ),
+      fill: Color(0xFF1C2621),
+      fillOpacity: 0.12,
+    ),
+    ArtShape(
+      path: Path()
+        ..moveTo(-6, 0)
+        ..cubicTo(-5, -18, -4, -32, -3, -48)
+        ..lineTo(3, -48)
+        ..cubicTo(4, -32, 5, -18, 6, 0)
+        ..close(),
+      fill: Color(0xFF7A5A3C),
+    ),
+    ArtShape(
+      path: Path()
+        ..moveTo(1.5, 0)
+        ..cubicTo(2.5, -18, 2.6, -32, 3, -48)
+        ..lineTo(3, -48)
+        ..cubicTo(4, -32, 5, -18, 6, 0)
+        ..close(),
+      fill: Color(0xFF5C432C),
+    ),
+    ArtShape(
+      path: Path()
+        ..moveTo(-2, -38)
+        ..cubicTo(-9, -45, -14, -49, -19, -56),
+      stroke: Color(0xFF7A5A3C),
+      strokeWidth: 3,
+      roundCap: true,
+    ),
+    ArtShape(
+      path: Path()
+        ..moveTo(2, -42)
+        ..cubicTo(9, -49, 13, -55, 17, -62),
+      stroke: Color(0xFF7A5A3C),
+      strokeWidth: 3,
+      roundCap: true,
+    ),
+    ArtGroup(
+      anim: ArtAnim.sw,
+      children: [
+        ArtGroup(
+          children: [
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-22, -73.9), radius: 20),
+                ),
+              fill: Color(0xFFD9A3C8),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(21, -78.4), radius: 20),
+                ),
+              fill: Color(0xFFD9A3C8),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(0, -103), radius: 24),
+                ),
+              fill: Color(0xFFD9A3C8),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-8, -62.7), radius: 17),
+                ),
+              fill: Color(0xFFD9A3C8),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(15, -61.6), radius: 17),
+                ),
+              fill: Color(0xFFD9A3C8),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-28, -94.1), radius: 15),
+                ),
+              fill: Color(0xFFD9A3C8),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(28, -98.6), radius: 15),
+                ),
+              fill: Color(0xFFD9A3C8),
+            ),
+          ],
+        ),
+        ArtGroup(
+          anim: ArtAnim.bob,
+          delay: -0.4,
+          children: [
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-15, -86.2), radius: 18),
+                ),
+              fill: Color(0xFFEBC1DC),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(14, -91.8), radius: 19),
+                ),
+              fill: Color(0xFFEBC1DC),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(0, -70.6), radius: 19),
+                ),
+              fill: Color(0xFFEBC1DC),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-4, -112), radius: 15),
+                ),
+              fill: Color(0xFFEBC1DC),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(24, -78.4), radius: 12),
+                ),
+              fill: Color(0xFFEBC1DC),
+            ),
+          ],
+        ),
+        ArtGroup(
+          anim: ArtAnim.bob,
+          delay: -1.3,
+          children: [
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(-11, -100.8),
+                    radius: 11,
+                  ),
+                ),
+              fill: Color(0xFFF6DDEB),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(10, -107.5), radius: 9),
+                ),
+              fill: Color(0xFFF6DDEB),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-21, -81.8), radius: 9),
+                ),
+              fill: Color(0xFFF6DDEB),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(4, -82.9), radius: 10),
+                ),
+              fill: Color(0xFFF6DDEB),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(18, -91.8), radius: 7),
+                ),
+              fill: Color(0xFFF6DDEB),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(-14, -107.5),
+                    radius: 2.4,
+                  ),
+                ),
+              fill: Color(0xFFFFFFFF),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(6, -116.5), radius: 2),
+                ),
+              fill: Color(0xFFFFFFFF),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-24, -89.6), radius: 2),
+                ),
+              fill: Color(0xFFFFFFFF),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(14, -98.6), radius: 2.2),
+                ),
+              fill: Color(0xFFFFFFFF),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-2, -89.6), radius: 2),
+                ),
+              fill: Color(0xFFFFFFFF),
+            ),
+          ],
+        ),
+        ArtGroup(
+          anim: ArtAnim.tw,
+          children: [
+            ArtShape(
+              path: Path()
+                ..moveTo(-18, -75)
+                ..cubicTo(-24, -77, -24, -83, -21, -85)
+                ..cubicTo(-19, -82, -17, -82, -15, -85)
+                ..cubicTo(-12, -83, -12, -77, -18, -75)
+                ..close(),
+              fill: Color(0xFFFFFFFF),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-18, -79), radius: 1.6),
+                ),
+              fill: Color(0xFFD9A3C8),
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(12, -69)
+                ..cubicTo(6, -71, 6, -77, 9, -79)
+                ..cubicTo(11, -76, 13, -76, 15, -79)
+                ..cubicTo(18, -77, 18, -71, 12, -69)
+                ..close(),
+              fill: Color(0xFFFFFFFF),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(12, -73), radius: 1.6),
+                ),
+              fill: Color(0xFFD9A3C8),
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(20, -98)
+                ..cubicTo(14, -100, 14, -106, 17, -108)
+                ..cubicTo(19, -105, 21, -105, 23, -108)
+                ..cubicTo(26, -106, 26, -100, 20, -98)
+                ..close(),
+              fill: Color(0xFFFFFFFF),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(20, -102), radius: 1.6),
+                ),
+              fill: Color(0xFFD9A3C8),
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(-6, -93)
+                ..cubicTo(-12, -95, -12, -101, -9, -103)
+                ..cubicTo(-7, -100, -5, -100, -3, -103)
+                ..cubicTo(0, -101, 0, -95, -6, -93)
+                ..close(),
+              fill: Color(0xFFFFFFFF),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-6, -97), radius: 1.6),
+                ),
+              fill: Color(0xFFD9A3C8),
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(2, -62)
+                ..cubicTo(-4, -64, -4, -70, -1, -72)
+                ..cubicTo(1, -69, 3, -69, 5, -72)
+                ..cubicTo(8, -70, 8, -64, 2, -62)
+                ..close(),
+              fill: Color(0xFFFFFFFF),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(2, -66), radius: 1.6),
+                ),
+              fill: Color(0xFFD9A3C8),
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(-26, -64)
+                ..cubicTo(-32, -66, -32, -72, -29, -74)
+                ..cubicTo(-27, -71, -25, -71, -23, -74)
+                ..cubicTo(-20, -72, -20, -66, -26, -64)
+                ..close(),
+              fill: Color(0xFFFFFFFF),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-26, -68), radius: 1.6),
+                ),
+              fill: Color(0xFFD9A3C8),
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(8, -109)
+                ..cubicTo(2, -111, 2, -117, 5, -119)
+                ..cubicTo(7, -116, 9, -116, 11, -119)
+                ..cubicTo(14, -117, 14, -111, 8, -109)
+                ..close(),
+              fill: Color(0xFFFFFFFF),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(8, -113), radius: 1.6),
+                ),
+              fill: Color(0xFFD9A3C8),
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(-30, -89)
+                ..cubicTo(-36, -91, -36, -97, -33, -99)
+                ..cubicTo(-31, -96, -29, -96, -27, -99)
+                ..cubicTo(-24, -97, -24, -91, -30, -89)
+                ..close(),
+              fill: Color(0xFFFFFFFF),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-30, -93), radius: 1.6),
+                ),
+              fill: Color(0xFFD9A3C8),
+            ),
+          ],
+        ),
+      ],
+    ),
+    ArtGroup(
+      anim: ArtAnim.fall,
+      duration: 6,
+      children: [
+        ArtShape(
+          path: Path()
+            ..addOval(
+              Rect.fromCenter(
+                center: const Offset(18, -67.2),
+                width: 6,
+                height: 4,
+              ),
+            ),
+          fill: Color(0xFFF6DDEB),
+        ),
+      ],
+    ),
+    ArtGroup(
+      anim: ArtAnim.fall,
+      delay: -3,
+      duration: 8.5,
+      children: [
+        ArtShape(
+          path: Path()
+            ..addOval(
+              Rect.fromCenter(
+                center: const Offset(-16, -76.2),
+                width: 6,
+                height: 4,
+              ),
+            ),
+          fill: Color(0xFFF6DDEB),
+        ),
+      ],
+    ),
+  ],
+);
+
+/// viewBox -65 -146 130 160
+final artSnowPine = ArtGroup(
+  children: [
+    ArtShape(
+      path: Path()
+        ..addOval(
+          Rect.fromCenter(center: const Offset(0, 0), width: 60, height: 12),
+        ),
+      fill: Color(0xFF1C2621),
+      fillOpacity: 0.12,
+    ),
+    ArtShape(
+      path: Path()
+        ..addRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(-4, -36, 8, 36),
+            const Radius.circular(2),
+          ),
+        ),
+      fill: Color(0xFF7A5A3C),
+    ),
+    ArtShape(
+      path: Path()..addRect(Rect.fromLTWH(0, -36, 4, 36)),
+      fill: Color(0xFF5C432C),
+    ),
+    ArtGroup(
+      anim: ArtAnim.sw,
+      children: [
+        ArtGroup(
+          anim: ArtAnim.bob,
+          children: [
+            ArtShape(
+              path: Path()
+                ..moveTo(0, -74)
+                ..lineTo(37, -34)
+                ..quadraticBezierTo(0, -27, -37, -34)
+                ..close(),
+              fill: Color(0xFF24573F),
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(0, -74)
+                ..lineTo(-37, -34)
+                ..quadraticBezierTo(-17, -30, 0, -28)
+                ..close(),
+              fill: Color(0xFF3E7D5C),
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(0, -74)
+                ..lineTo(-15, -56),
+              fill: Color(0xFF000000),
+              stroke: Color(0xFF5E9C78),
+              strokeWidth: 2,
+              roundCap: true,
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(0, -74)
+                ..lineTo(11.1, -62)
+                ..quadraticBezierTo(0, -65.2, -11.1, -62)
+                ..close(),
+              fill: Color(0xFFFFFFFF),
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(-37, -34)
+                ..quadraticBezierTo(0, -27, 37, -34)
+                ..quadraticBezierTo(18.5, -32, 0, -25)
+                ..quadraticBezierTo(-18.5, -32, -37, -34)
+                ..close(),
+              fill: Color(0xFFFFFFFF),
+            ),
+          ],
+        ),
+        ArtGroup(
+          anim: ArtAnim.bob,
+          delay: -0.5,
+          children: [
+            ArtShape(
+              path: Path()
+                ..moveTo(0, -92)
+                ..lineTo(29, -56)
+                ..quadraticBezierTo(0, -49, -29, -56)
+                ..close(),
+              fill: Color(0xFF24573F),
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(0, -92)
+                ..lineTo(-29, -56)
+                ..quadraticBezierTo(-13, -52, 0, -50)
+                ..close(),
+              fill: Color(0xFF3E7D5C),
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(0, -92)
+                ..lineTo(-12, -76),
+              fill: Color(0xFF000000),
+              stroke: Color(0xFF5E9C78),
+              strokeWidth: 2,
+              roundCap: true,
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(0, -92)
+                ..lineTo(8.7, -81.2)
+                ..quadraticBezierTo(0, -84.1, -8.7, -81.2)
+                ..close(),
+              fill: Color(0xFFFFFFFF),
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(-29, -56)
+                ..quadraticBezierTo(0, -49, 29, -56)
+                ..quadraticBezierTo(14.5, -54, 0, -47)
+                ..quadraticBezierTo(-14.5, -54, -29, -56)
+                ..close(),
+              fill: Color(0xFFFFFFFF),
+            ),
+          ],
+        ),
+        ArtGroup(
+          anim: ArtAnim.bob,
+          delay: -1,
+          children: [
+            ArtShape(
+              path: Path()
+                ..moveTo(0, -108)
+                ..lineTo(21, -76)
+                ..quadraticBezierTo(0, -69, -21, -76)
+                ..close(),
+              fill: Color(0xFF24573F),
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(0, -108)
+                ..lineTo(-21, -76)
+                ..quadraticBezierTo(-9, -72, 0, -70)
+                ..close(),
+              fill: Color(0xFF3E7D5C),
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(0, -108)
+                ..lineTo(-8, -94),
+              fill: Color(0xFF000000),
+              stroke: Color(0xFF5E9C78),
+              strokeWidth: 2,
+              roundCap: true,
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(0, -108)
+                ..lineTo(6.3, -98.4)
+                ..quadraticBezierTo(0, -101, -6.3, -98.4)
+                ..close(),
+              fill: Color(0xFFFFFFFF),
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(-21, -76)
+                ..quadraticBezierTo(0, -69, 21, -76)
+                ..quadraticBezierTo(10.5, -74, 0, -67)
+                ..quadraticBezierTo(-10.5, -74, -21, -76)
+                ..close(),
+              fill: Color(0xFFFFFFFF),
+            ),
+          ],
+        ),
+        ArtGroup(
+          anim: ArtAnim.bob,
+          delay: -1.5,
+          children: [
+            ArtShape(
+              path: Path()
+                ..moveTo(0, -122)
+                ..lineTo(13, -94)
+                ..quadraticBezierTo(0, -87, -13, -94)
+                ..close(),
+              fill: Color(0xFF24573F),
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(0, -122)
+                ..lineTo(-13, -94)
+                ..quadraticBezierTo(-6, -90, 0, -88)
+                ..close(),
+              fill: Color(0xFF3E7D5C),
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(0, -122)
+                ..lineTo(-5, -109),
+              fill: Color(0xFF000000),
+              stroke: Color(0xFF5E9C78),
+              strokeWidth: 2,
+              roundCap: true,
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(0, -122)
+                ..lineTo(3.9, -113.6)
+                ..quadraticBezierTo(0, -115.8, -3.9, -113.6)
+                ..close(),
+              fill: Color(0xFFFFFFFF),
+            ),
+            ArtShape(
+              path: Path()
+                ..moveTo(-13, -94)
+                ..quadraticBezierTo(0, -87, 13, -94)
+                ..quadraticBezierTo(6.5, -92, 0, -85)
+                ..quadraticBezierTo(-6.5, -92, -13, -94)
+                ..close(),
+              fill: Color(0xFFFFFFFF),
+            ),
+          ],
+        ),
+        ArtGroup(
+          anim: ArtAnim.fall,
+          duration: 7,
+          children: [
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(14, -70), radius: 1.6),
+                ),
+              fill: Color(0xFFFFFFFF),
+            ),
+          ],
+        ),
+        ArtGroup(
+          anim: ArtAnim.fall,
+          delay: -3.5,
+          duration: 9,
+          children: [
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-18, -88), radius: 1.4),
+                ),
+              fill: Color(0xFFFFFFFF),
+            ),
+          ],
+        ),
+      ],
+    ),
+  ],
+);
+
+/// viewBox -65 -146 130 160
+final artWisteria = ArtGroup(
+  children: [
+    ArtShape(
+      path: Path()
+        ..addOval(
+          Rect.fromCenter(center: const Offset(0, 0), width: 68, height: 12),
+        ),
+      fill: Color(0xFF1C2621),
+      fillOpacity: 0.12,
+    ),
+    ArtShape(
+      path: Path()
+        ..moveTo(-6, 0)
+        ..cubicTo(-5, -18, -4, -32, -3, -48)
+        ..lineTo(3, -48)
+        ..cubicTo(4, -32, 5, -18, 6, 0)
+        ..close(),
+      fill: Color(0xFF6B4A34),
+    ),
+    ArtShape(
+      path: Path()
+        ..moveTo(1.5, 0)
+        ..cubicTo(2.5, -18, 2.6, -32, 3, -48)
+        ..lineTo(3, -48)
+        ..cubicTo(4, -32, 5, -18, 6, 0)
+        ..close(),
+      fill: Color(0xFF4F3626),
+    ),
+    ArtShape(
+      path: Path()
+        ..moveTo(-2, -38)
+        ..cubicTo(-9, -45, -14, -49, -19, -56),
+      stroke: Color(0xFF6B4A34),
+      strokeWidth: 3,
+      roundCap: true,
+    ),
+    ArtShape(
+      path: Path()
+        ..moveTo(2, -42)
+        ..cubicTo(9, -49, 13, -55, 17, -62),
+      stroke: Color(0xFF6B4A34),
+      strokeWidth: 3,
+      roundCap: true,
+    ),
+    ArtGroup(
+      anim: ArtAnim.sw,
+      children: [
+        ArtGroup(
+          children: [
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-22, -58.1), radius: 20),
+                ),
+              fill: Color(0xFF7E6BB5),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(21, -61.6), radius: 20),
+                ),
+              fill: Color(0xFF7E6BB5),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(0, -81), radius: 24),
+                ),
+              fill: Color(0xFF7E6BB5),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-8, -49.3), radius: 17),
+                ),
+              fill: Color(0xFF7E6BB5),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(15, -48.4), radius: 17),
+                ),
+              fill: Color(0xFF7E6BB5),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-28, -73.9), radius: 15),
+                ),
+              fill: Color(0xFF7E6BB5),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(28, -77.4), radius: 15),
+                ),
+              fill: Color(0xFF7E6BB5),
+            ),
+          ],
+        ),
+        ArtGroup(
+          anim: ArtAnim.bob,
+          delay: -0.4,
+          children: [
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-15, -67.8), radius: 18),
+                ),
+              fill: Color(0xFF9C8BD0),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(14, -72.2), radius: 19),
+                ),
+              fill: Color(0xFF9C8BD0),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(0, -55.4), radius: 19),
+                ),
+              fill: Color(0xFF9C8BD0),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-4, -88), radius: 15),
+                ),
+              fill: Color(0xFF9C8BD0),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(24, -61.6), radius: 12),
+                ),
+              fill: Color(0xFF9C8BD0),
+            ),
+          ],
+        ),
+        ArtGroup(
+          anim: ArtAnim.bob,
+          delay: -1.3,
+          children: [
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-11, -79.2), radius: 11),
+                ),
+              fill: Color(0xFFBBAEE3),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(10, -84.5), radius: 9),
+                ),
+              fill: Color(0xFFBBAEE3),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-21, -64.2), radius: 9),
+                ),
+              fill: Color(0xFFBBAEE3),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(4, -65.1), radius: 10),
+                ),
+              fill: Color(0xFFBBAEE3),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(18, -72.2), radius: 7),
+                ),
+              fill: Color(0xFFBBAEE3),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(-14, -84.5),
+                    radius: 2.4,
+                  ),
+                ),
+              fill: Color(0xFFDDD5F4),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(6, -91.5), radius: 2),
+                ),
+              fill: Color(0xFFDDD5F4),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-24, -70.4), radius: 2),
+                ),
+              fill: Color(0xFFDDD5F4),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(14, -77.4), radius: 2.2),
+                ),
+              fill: Color(0xFFDDD5F4),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-2, -70.4), radius: 2),
+                ),
+              fill: Color(0xFFDDD5F4),
+            ),
+          ],
+        ),
+        ArtGroup(
+          anim: ArtAnim.bob,
+          delay: -0.8,
+          children: [
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-34, -58), radius: 4.2),
+                ),
+              fill: Color(0xFF9C8BD0),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(-33.2, -52.8),
+                    radius: 3.5,
+                  ),
+                ),
+              fill: Color(0xFF9C8BD0),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(-34, -47.6),
+                    radius: 2.8,
+                  ),
+                ),
+              fill: Color(0xFF9C8BD0),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(-33.2, -42.4),
+                    radius: 2.1,
+                  ),
+                ),
+              fill: Color(0xFF9C8BD0),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(-35.2, -58.8),
+                    radius: 1.3,
+                  ),
+                ),
+              fill: Color(0xFFDDD5F4),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-22, -46), radius: 4.2),
+                ),
+              fill: Color(0xFFBBAEE3),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(-21.2, -40.8),
+                    radius: 3.5,
+                  ),
+                ),
+              fill: Color(0xFFBBAEE3),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(-22, -35.6),
+                    radius: 2.8,
+                  ),
+                ),
+              fill: Color(0xFFBBAEE3),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(-21.2, -30.4),
+                    radius: 2.1,
+                  ),
+                ),
+              fill: Color(0xFFBBAEE3),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(-22, -25.2),
+                    radius: 1.4,
+                  ),
+                ),
+              fill: Color(0xFFBBAEE3),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(-23.2, -46.8),
+                    radius: 1.3,
+                  ),
+                ),
+              fill: Color(0xFFDDD5F4),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-8, -42), radius: 4.2),
+                ),
+              fill: Color(0xFF9C8BD0),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(-7.2, -36.8),
+                    radius: 3.5,
+                  ),
+                ),
+              fill: Color(0xFF9C8BD0),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(-8, -31.6), radius: 2.8),
+                ),
+              fill: Color(0xFF9C8BD0),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(-7.2, -26.4),
+                    radius: 2.1,
+                  ),
+                ),
+              fill: Color(0xFF9C8BD0),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(-9.2, -42.8),
+                    radius: 1.3,
+                  ),
+                ),
+              fill: Color(0xFFDDD5F4),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(8, -42), radius: 4.2),
+                ),
+              fill: Color(0xFFBBAEE3),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(8.8, -36.8),
+                    radius: 3.5,
+                  ),
+                ),
+              fill: Color(0xFFBBAEE3),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(8, -31.6), radius: 2.8),
+                ),
+              fill: Color(0xFFBBAEE3),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(8.8, -26.4),
+                    radius: 2.1,
+                  ),
+                ),
+              fill: Color(0xFFBBAEE3),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(8, -21.2), radius: 1.4),
+                ),
+              fill: Color(0xFFBBAEE3),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(6.8, -42.8),
+                    radius: 1.3,
+                  ),
+                ),
+              fill: Color(0xFFDDD5F4),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(22, -47), radius: 4.2),
+                ),
+              fill: Color(0xFF9C8BD0),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(22.8, -41.8),
+                    radius: 3.5,
+                  ),
+                ),
+              fill: Color(0xFF9C8BD0),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(22, -36.6), radius: 2.8),
+                ),
+              fill: Color(0xFF9C8BD0),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(22.8, -31.4),
+                    radius: 2.1,
+                  ),
+                ),
+              fill: Color(0xFF9C8BD0),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(20.8, -47.8),
+                    radius: 1.3,
+                  ),
+                ),
+              fill: Color(0xFFDDD5F4),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(35, -58), radius: 4.2),
+                ),
+              fill: Color(0xFFBBAEE3),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(35.8, -52.8),
+                    radius: 3.5,
+                  ),
+                ),
+              fill: Color(0xFFBBAEE3),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(center: const Offset(35, -47.6), radius: 2.8),
+                ),
+              fill: Color(0xFFBBAEE3),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(35.8, -42.4),
+                    radius: 2.1,
+                  ),
+                ),
+              fill: Color(0xFFBBAEE3),
+            ),
+            ArtShape(
+              path: Path()
+                ..addOval(
+                  Rect.fromCircle(
+                    center: const Offset(33.8, -58.8),
+                    radius: 1.3,
+                  ),
+                ),
+              fill: Color(0xFFDDD5F4),
+            ),
+          ],
+        ),
+      ],
+    ),
+    ArtGroup(
+      anim: ArtAnim.fall,
+      duration: 6,
+      children: [
+        ArtShape(
+          path: Path()
+            ..addOval(
+              Rect.fromCenter(
+                center: const Offset(18, -40),
+                width: 4.8,
+                height: 3.2,
+              ),
+            ),
+          fill: Color(0xFFBBAEE3),
+        ),
+      ],
+    ),
+    ArtGroup(
+      anim: ArtAnim.fall,
+      delay: -3,
+      duration: 8.5,
+      children: [
+        ArtShape(
+          path: Path()
+            ..addOval(
+              Rect.fromCenter(
+                center: const Offset(-16, -44),
+                width: 4.8,
+                height: 3.2,
+              ),
+            ),
+          fill: Color(0xFFBBAEE3),
+        ),
+      ],
+    ),
+  ],
+);

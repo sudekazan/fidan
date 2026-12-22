@@ -12,7 +12,7 @@ part 'app_database.g.dart';
 /// Başlangıç ağacı: ücretsiz ve ilk açılışta açık.
 const starterSpeciesId = 'cam';
 
-/// 8 ağaç türünün kimlikleri (fiyat sırasıyla).
+/// Tüm ağaç türlerinin kimlikleri (8 temel tür fiyat sırasıyla, sonra Pro).
 final speciesIds = [for (final s in speciesCatalog) s.id];
 
 @DriftDatabase(
@@ -44,6 +44,14 @@ class AppDatabase extends _$AppDatabase {
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
+      // Sonradan eklenen türlerin (Pro) satırı eski kurulumlarda yok.
+      if (!details.wasCreated) {
+        await batch((b) {
+          b.insertAll(species, [
+            for (final id in speciesIds) SpeciesCompanion.insert(id: id),
+          ], mode: InsertMode.insertOrIgnore);
+        });
+      }
     },
   );
 

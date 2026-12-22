@@ -15,6 +15,10 @@ NAMES = [
     "butterfly", "bee", "bird", "flower",
 ]
 
+# Pro türleri belgede değil, repodaki tool/pro_trees.md içinde.
+PRO_FILE = "tool/pro_trees.md"
+PRO_NAMES = ["maple", "magnolia", "snowPine", "wisteria"]
+
 
 def num(v):
     return float(v)
@@ -170,7 +174,9 @@ def main(doc_path):
         "import 'art.dart';",
         "",
     ]
-    for name, svg in zip(NAMES, blocks):
+    pro = re.findall(r"```svg\n(.*?)```", open(PRO_FILE, encoding="utf-8").read(), re.S)
+    assert len(pro) == len(PRO_NAMES), f"{len(pro)} Pro SVG bulundu"
+    for name, svg in list(zip(NAMES, blocks)) + list(zip(PRO_NAMES, pro)):
         if name is None:
             continue
         root = ET.fromstring(svg.strip())
@@ -179,7 +185,7 @@ def main(doc_path):
         out.append(f"final art{name[0].upper()}{name[1:]} = " + group(root) + ";")
         out.append("")
     open("lib/features/forest/art/art_data.g.dart", "w", encoding="utf-8").write("\n".join(out))
-    print("yazıldı:", len([n for n in NAMES if n]), "çizim")
+    print("yazıldı:", len([n for n in NAMES if n]) + len(PRO_NAMES), "çizim")
 
 
 if __name__ == "__main__":
