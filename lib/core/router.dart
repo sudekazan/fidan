@@ -7,11 +7,10 @@ import '../features/onboarding/onboarding_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/profile/settings_screen.dart';
 import '../features/profile/tags_screen.dart';
+import '../features/stats/stats_screen.dart';
 import '../features/timer/focus_guard.dart';
 import '../features/timer/focus_screen.dart';
-import '../l10n/l10n.dart';
 import 'shell.dart';
-import 'widgets/placeholder_screen.dart';
 
 abstract final class AppRoutes {
   static const focus = '/';
@@ -22,13 +21,6 @@ abstract final class AppRoutes {
   static const tags = '/profile/tags';
   static const settings = '/profile/settings';
 }
-
-GoRoute _placeholder(String path, String Function(AppLocalizations) title) =>
-    GoRoute(
-      path: path,
-      builder: (context, state) =>
-          PlaceholderScreen(title: title(context.l10n)),
-    );
 
 GoRouter createRouter(SharedPreferences prefs) => GoRouter(
   initialLocation: AppRoutes.focus,
@@ -66,7 +58,12 @@ GoRouter createRouter(SharedPreferences prefs) => GoRouter(
           ],
         ),
         StatefulShellBranch(
-          routes: [_placeholder(AppRoutes.stats, (l) => l.tabStats)],
+          routes: [
+            GoRoute(
+              path: AppRoutes.stats,
+              builder: (context, state) => const StatsScreen(),
+            ),
+          ],
         ),
         StatefulShellBranch(
           routes: [

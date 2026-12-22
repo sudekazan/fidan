@@ -1510,6 +1510,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get cancel;
+
+  /// Stats: empty state (from spec)
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your first session to see your stats here.'**
+  String get statsEmpty;
+
+  /// Stats summary card
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get statCompleted;
+
+  /// Stats: change vs previous period (increase)
+  ///
+  /// In en, this message translates to:
+  /// **'+{n}% vs before'**
+  String changeUp(int n);
+
+  /// Stats: change vs previous period (decrease)
+  ///
+  /// In en, this message translates to:
+  /// **'−{n}% vs before'**
+  String changeDown(int n);
+
+  /// Stats: completion rate
+  ///
+  /// In en, this message translates to:
+  /// **'{n}% finished'**
+  String completionRate(int n);
+
+  /// Stats: current streak under best streak
+  ///
+  /// In en, this message translates to:
+  /// **'Now {days}'**
+  String streakNow(String days);
+
+  /// Stats: bar chart title
+  ///
+  /// In en, this message translates to:
+  /// **'Focus over time'**
+  String get statsTimeline;
+
+  /// Stats: tag distribution title
+  ///
+  /// In en, this message translates to:
+  /// **'By tag'**
+  String get statsByTag;
+
+  /// Stats: heatmap title
+  ///
+  /// In en, this message translates to:
+  /// **'Most productive hours'**
+  String get statsHours;
+
+  /// Stats: heatmap subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get statsHoursHint;
+
+  /// Stats: bar tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'{time} · {n, plural, =1{1 session} other{{n} sessions}}'**
+  String barTooltip(int n, String time);
+
+  /// Stats: tag row value
+  ///
+  /// In en, this message translates to:
+  /// **'{time} · {percent}%'**
+  String tagShare(int percent, String time);
+
+  /// Stats: chart (screen reader)
+  ///
+  /// In en, this message translates to:
+  /// **'{total} of focus in this period'**
+  String statsChartA11y(String total);
+
+  /// Stats: heatmap (screen reader)
+  ///
+  /// In en, this message translates to:
+  /// **'Most focus on {day} around {hour}'**
+  String statsHoursA11y(String day, String hour);
 }
 
 class _AppLocalizationsDelegate

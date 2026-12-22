@@ -819,4 +819,63 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cancel => 'İptal';
+
+  @override
+  String get statsEmpty =>
+      'İlk seansını tamamlayınca istatistiklerin burada görünecek.';
+
+  @override
+  String get statCompleted => 'Tamamlanan seans';
+
+  @override
+  String changeUp(int n) {
+    return 'Öncekine göre +%$n';
+  }
+
+  @override
+  String changeDown(int n) {
+    return 'Öncekine göre −%$n';
+  }
+
+  @override
+  String completionRate(int n) {
+    return '%$n tamamlandı';
+  }
+
+  @override
+  String streakNow(String days) {
+    return 'Şu an $days';
+  }
+
+  @override
+  String get statsTimeline => 'Odak zaman çizelgesi';
+
+  @override
+  String get statsByTag => 'Etiketlere göre';
+
+  @override
+  String get statsHours => 'En verimli saatler';
+
+  @override
+  String get statsHoursHint => 'Son 30 gün';
+
+  @override
+  String barTooltip(int n, String time) {
+    return '$time · $n seans';
+  }
+
+  @override
+  String tagShare(int percent, String time) {
+    return '$time · %$percent';
+  }
+
+  @override
+  String statsChartA11y(String total) {
+    return 'Bu dönemde $total odak';
+  }
+
+  @override
+  String statsHoursA11y(String day, String hour) {
+    return 'En çok $day günü saat $hour civarında odaklandın';
+  }
 }

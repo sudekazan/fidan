@@ -120,3 +120,11 @@ final forestRepositoryProvider = Provider<ForestRepository>(
     ref.watch(clockProvider),
   ),
 );
+
+/// Tarih aralığı: [from] dahil, [to] hariç.
+typedef DateRange = ({DateTime from, DateTime to});
+
+/// Aralıktaki bitmiş seanslar (Orman ve İstatistik).
+final sessionsInRangeProvider = StreamProvider.family<List<Session>, DateRange>(
+  (ref, r) => ref.watch(forestRepositoryProvider).watchSessions(r.from, r.to),
+);

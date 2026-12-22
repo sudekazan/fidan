@@ -1,0 +1,99 @@
+import 'package:drift/drift.dart' hide isNull, isNotNull;
+import 'package:drift/native.dart';
+import 'package:fidan/core/settings/settings.dart';
+import 'package:fidan/core/theme/app_theme.dart';
+import 'package:fidan/data/database/app_database.dart';
+import 'package:fidan/features/stats/stats_screen.dart';
+import 'package:fidan/features/timer/focus_timer.dart';
+import 'package:fidan/l10n/generated/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  final now = DateTime(2026, 12, 17, 15);
+  late AppDatabase db;
+  late SharedPreferences prefs;
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    prefs = await SharedPreferences.getInstance();
+    db = AppDatabase(NativeDatabase.memory());
+  });
+
+  Widget app() => ProviderScope(
+    overrides: [
+      sharedPreferencesProvider.overrideWithValue(prefs),
+      appDatabaseProvider.overrideWithValue(db),
+      clockProvider.overrideWithValue(() => now),
+    ],
+    child: MaterialApp(
+      theme: AppTheme.light,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: const Scaffold(body: StatsScreen()),
+    ),
+  );
+
+  Future<void> settle(WidgetTester tester) async {
+    for (var i = 0; i < 4; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+  }
+
+  Future<void> close(WidgetTester tester) async {
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
+    await tester.runAsync(db.close);
+  }
+
+  testWidgets('hiç seans yoksa boş durum', (tester) async {
+    await tester.pumpWidget(app());
+    await settle(tester);
+    expect(
+      find.text('Complete your first session to see your stats here.'),
+      findsOneWidget,
+    );
+    await close(tester);
+  });
+
+  testWidgets('özet kartları ve grafik başlıkları', (tester) async {
+    await tester.runAsync(() async {
+      for (var i = 0; i < 6; i++) {
+        await db
+            .into(db.sessions)
+            .insert(
+              SessionsCompanion.insert(
+                startedAt: DateTime(2026, 12, 13 + i % 5, 9),
+                endedAt: Value(DateTime(2026, 12, 13 + i % 5, 9, 30)),
+                mode: SessionMode.pomodoro,
+                status: i == 5
+                    ? SessionStatus.withered
+                    : SessionStatus.completed,
+                speciesId: 'cam',
+                actualSeconds: const Value(1800),
+              ),
+            );
+      }
+    });
+    await tester.pumpWidget(app());
+    await settle(tester);
+    // Hafta 13–19 Aralık: 5 tamamlanan × 30 dk.
+    expect(find.text('2 h 30 min'), findsOneWidget);
+    expect(find.text('5'), findsOneWidget);
+    expect(find.text('83% finished'), findsOneWidget);
+    expect(find.text('Focus over time'), findsOneWidget);
+    expect(find.text('By tag'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Most productive hours'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Most productive hours'), findsOneWidget);
+    await close(tester);
+  });
+}

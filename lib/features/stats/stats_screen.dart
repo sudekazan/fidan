@@ -1,0 +1,443 @@
+import 'dart:math' as math;
+
+import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/format.dart';
+import '../../core/rules/game_rules.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/theme/app_typography.dart';
+import '../../core/widgets/cards.dart';
+import '../../core/widgets/period_selector.dart';
+import '../../data/database/app_database.dart';
+import '../../data/repositories/forest_repository.dart';
+import '../../data/repositories/progress_repository.dart';
+import '../../data/repositories/session_repository.dart';
+import '../../data/repositories/tag_repository.dart';
+import '../../l10n/l10n.dart';
+import '../forest/forest_model.dart';
+import '../timer/focus_timer.dart';
+import 'stats_model.dart';
+
+/// İstatistik (belge 7): ne kadar, neye, ne zaman odaklandım?
+/// Pro sınırı (son 30 gün, ısı haritası) 4. aşamada eklenir.
+class StatsScreen extends ConsumerStatefulWidget {
+  const StatsScreen({super.key});
+
+  @override
+  ConsumerState<StatsScreen> createState() => _StatsScreenState();
+}
+
+class _StatsScreenState extends ConsumerState<StatsScreen> {
+  PeriodKind _kind = PeriodKind.week;
+  Period? _period;
+
+  Period _current(DateTime now) =>
+      _period ??
+      Period.containing(_kind, now, firstWeekday: firstWeekdayOf(context));
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final c = context.colors;
+    final now = ref.watch(clockProvider)();
+    final period = _current(now);
+    final first = firstWeekdayOf(context);
+    final hasAny = ref.watch(hasSessionsProvider).value ?? true;
+
+    List<Session> sessionsIn(DateTime from, DateTime to) =>
+        ref.watch(sessionsInRangeProvider((from: from, to: to))).value ??
+        const [];
+
+    final stats = PeriodStats.from(
+      period,
+      sessionsIn(period.start, period.end),
+    );
+    final previous = PeriodStats.from(
+      period.previous,
+      sessionsIn(period.previous.start, period.previous.end),
+    );
+    final today = DateTime(now.year, now.month, now.day);
+    final hours = productiveHours(
+      sessionsIn(
+        today.subtract(const Duration(days: 29)),
+        today.add(const Duration(days: 1)),
+      ),
+      now,
+      firstWeekday: first,
+    );
+    final tags = {
+      for (final t in ref.watch(allTagsProvider).value ?? const <Tag>[])
+        t.id: t,
+    };
+    final progress = ref.watch(progressProvider).value;
+    final current = progress == null
+        ? 0
+        : visibleStreak(
+            StreakState(
+              current: progress.currentStreak,
+              best: progress.bestStreak,
+              freezes: progress.streakFreezes,
+              lastFocusDate: progress.lastFocusDate,
+            ),
+            now,
+          );
+
+    final change = changePercent(stats.focusMinutes, previous.focusMinutes);
+    final rate = stats.completionRate;
+
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.screen,
+          AppSpacing.l,
+          AppSpacing.screen,
+          AppSpacing.xl,
+        ),
+        children: [
+          Semantics(
+            header: true,
+            child: Text(l10n.tabStats, style: AppTypography.titleLarge),
+          ),
+          const SizedBox(height: AppSpacing.l),
+          PeriodSelector(
+            period: period,
+            now: now,
+            onKind: (k) => setState(() {
+              _kind = k;
+              _period = Period.containing(k, now, firstWeekday: first);
+            }),
+            onPeriod: (p) => setState(() => _period = p),
+          ),
+          const SizedBox(height: AppSpacing.m),
+          if (!hasAny)
+            FidanCard(
+              child: Text(
+                l10n.statsEmpty,
+                textAlign: TextAlign.center,
+                style: AppTypography.body.copyWith(color: c.textSecondary),
+              ),
+            )
+          else ...[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                StatCard(
+                  value: formatMinutes(l10n, stats.focusMinutes),
+                  label: l10n.statFocusTime,
+                  detail: change == null
+                      ? null
+                      : change >= 0
+                      ? l10n.changeUp(change)
+                      : l10n.changeDown(-change),
+                ),
+                const SizedBox(width: AppSpacing.cardGap),
+                StatCard(
+                  value: '${stats.completed}',
+                  label: l10n.statCompleted,
+                  detail: rate == null
+                      ? null
+                      : l10n.completionRate((rate * 100).round()),
+                ),
+                const SizedBox(width: AppSpacing.cardGap),
+                StatCard(
+                  value: l10n.daysCount(progress?.bestStreak ?? 0),
+                  label: l10n.statBestStreak,
+                  detail: l10n.streakNow(l10n.daysCount(current)),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.cardGap),
+            _Section(
+              title: l10n.statsTimeline,
+              child: Semantics(
+                label: l10n.statsChartA11y(
+                  formatMinutes(l10n, stats.focusMinutes),
+                ),
+                child: _Timeline(period: period, stats: stats),
+              ),
+            ),
+            if (stats.tags.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.cardGap),
+              _Section(
+                title: l10n.statsByTag,
+                child: Column(
+                  children: [
+                    for (final t in stats.tags)
+                      _TagRow(share: t, tag: tags[t.tagId]),
+                  ],
+                ),
+              ),
+            ],
+            if (hours != null) ...[
+              const SizedBox(height: AppSpacing.cardGap),
+              _Section(
+                title: l10n.statsHours,
+                subtitle: l10n.statsHoursHint,
+                child: _Heatmap(grid: hours, firstWeekday: first),
+              ),
+            ],
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _Section extends StatelessWidget {
+  const _Section({required this.title, required this.child, this.subtitle});
+
+  final String title;
+  final String? subtitle;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return FidanCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(title, style: AppTypography.titleMedium),
+          ),
+          if (subtitle != null)
+            Text(
+              subtitle!,
+              style: AppTypography.small.copyWith(color: c.textSecondary),
+            ),
+          const SizedBox(height: AppSpacing.l),
+          child,
+        ],
+      ),
+    );
+  }
+}
+
+/// Odak zaman çizelgesi: sütun grafik; dokununca dakika ve seans sayısı.
+class _Timeline extends StatelessWidget {
+  const _Timeline({required this.period, required this.stats});
+
+  final Period period;
+  final PeriodStats stats;
+
+  String _label(BuildContext context, int i) {
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final s = period.start;
+    return switch (period.kind) {
+      PeriodKind.day => i % 6 == 0 ? '$i' : '',
+      PeriodKind.week => DateFormat.E(
+        locale,
+      ).format(DateTime(s.year, s.month, s.day + i)),
+      PeriodKind.month => i % 7 == 0 ? '${i + 1}' : '',
+      PeriodKind.year => DateFormat.MMM(
+        locale,
+      ).dateSymbols.STANDALONENARROWMONTHS[i],
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final c = context.colors;
+    final maxMinutes = stats.buckets.fold(0, (m, b) => math.max(m, b.minutes));
+    final top = math.max(30, (maxMinutes * 1.15).ceil()).toDouble();
+    final n = stats.buckets.length;
+    final width = n > 12 ? 6.0 : (n > 7 ? 12.0 : 18.0);
+    final small = AppTypography.small.copyWith(
+      color: c.textSecondary,
+      fontSize: 11,
+    );
+    return SizedBox(
+      height: 180,
+      child: BarChart(
+        BarChartData(
+          maxY: top,
+          alignment: BarChartAlignment.spaceAround,
+          borderData: FlBorderData(show: false),
+          gridData: FlGridData(
+            drawVerticalLine: false,
+            horizontalInterval: top / 3,
+            getDrawingHorizontalLine: (_) =>
+                FlLine(color: c.line, strokeWidth: 1),
+          ),
+          titlesData: FlTitlesData(
+            leftTitles: const AxisTitles(),
+            rightTitles: const AxisTitles(),
+            topTitles: const AxisTitles(),
+            bottomTitles: AxisTitles(
+              sideTitles: SideTitles(
+                showTitles: true,
+                reservedSize: 22,
+                getTitlesWidget: (v, meta) => SideTitleWidget(
+                  meta: meta,
+                  child: Text(_label(context, v.toInt()), style: small),
+                ),
+              ),
+            ),
+          ),
+          barTouchData: BarTouchData(
+            touchTooltipData: BarTouchTooltipData(
+              getTooltipColor: (_) => c.text,
+              getTooltipItem: (group, _, rod, _) {
+                final b = stats.buckets[group.x];
+                return BarTooltipItem(
+                  l10n.barTooltip(b.sessions, formatMinutes(l10n, b.minutes)),
+                  AppTypography.small.copyWith(color: c.background),
+                );
+              },
+            ),
+          ),
+          barGroups: [
+            for (var i = 0; i < n; i++)
+              BarChartGroupData(
+                x: i,
+                barRods: [
+                  BarChartRodData(
+                    toY: stats.buckets[i].minutes.toDouble(),
+                    width: width,
+                    color: c.primary,
+                    borderRadius: BorderRadius.circular(width / 3),
+                  ),
+                ],
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Etiket dağılımı: etiket renginde yatay çubuk, dakika ve yüzde.
+class _TagRow extends StatelessWidget {
+  const _TagRow({required this.share, required this.tag});
+
+  final TagShare share;
+  final Tag? tag;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final c = context.colors;
+    final color = tag == null ? c.textSecondary : tagColors[tag!.colorIndex];
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.m),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  tag?.name ?? l10n.noTag,
+                  style: AppTypography.body.copyWith(color: c.text),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              Text(
+                l10n.tagShare(
+                  (share.fraction * 100).round(),
+                  formatMinutes(l10n, share.minutes),
+                ),
+                style: AppTypography.small.copyWith(color: c.textSecondary),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: share.fraction,
+              minHeight: 8,
+              color: color,
+              backgroundColor: c.line,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Haftanın günü × saat ısı haritası (7×24).
+class _Heatmap extends StatelessWidget {
+  const _Heatmap({required this.grid, required this.firstWeekday});
+
+  final List<List<int>> grid;
+  final int firstWeekday;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final c = context.colors;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final symbols = DateFormat.E(locale).dateSymbols;
+    // DateSymbols: 0 = pazar.
+    String dayName(int row, {bool narrow = true}) {
+      final weekday = (firstWeekday - 1 + row) % 7 + 1;
+      final i = weekday % 7;
+      return narrow ? symbols.STANDALONENARROWWEEKDAYS[i] : symbols.WEEKDAYS[i];
+    }
+
+    var best = (0, 0, 0);
+    for (var r = 0; r < 7; r++) {
+      for (var h = 0; h < 24; h++) {
+        if (grid[r][h] > best.$3) best = (r, h, grid[r][h]);
+      }
+    }
+    final max = math.max(1, best.$3);
+    final small = AppTypography.small.copyWith(
+      color: c.textSecondary,
+      fontSize: 11,
+    );
+    return Semantics(
+      label: l10n.statsHoursA11y(
+        dayName(best.$1, narrow: false),
+        '${best.$2.toString().padLeft(2, '0')}:00',
+      ),
+      excludeSemantics: true,
+      child: Column(
+        children: [
+          for (var r = 0; r < 7; r++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 3),
+              child: Row(
+                children: [
+                  SizedBox(width: 18, child: Text(dayName(r), style: small)),
+                  for (var h = 0; h < 24; h++)
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1,
+                        child: Container(
+                          margin: const EdgeInsets.all(1),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(2),
+                            color: grid[r][h] == 0
+                                ? c.line.withValues(alpha: 0.5)
+                                : c.primary.withValues(
+                                    alpha: 0.2 + 0.8 * grid[r][h] / max,
+                                  ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          Row(
+            children: [
+              const SizedBox(width: 18),
+              for (final h in [0, 6, 12, 18])
+                Expanded(child: Text('$h', style: small)),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

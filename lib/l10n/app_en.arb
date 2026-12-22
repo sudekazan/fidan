@@ -1201,5 +1201,110 @@
   "cancel": "Cancel",
   "@cancel": {
     "description": "Generic cancel button"
+  },
+  "statsEmpty": "Complete your first session to see your stats here.",
+  "@statsEmpty": {
+    "description": "Stats: empty state (from spec)"
+  },
+  "statCompleted": "Completed",
+  "@statCompleted": {
+    "description": "Stats summary card"
+  },
+  "changeUp": "+{n}% vs before",
+  "@changeUp": {
+    "description": "Stats: change vs previous period (increase)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "changeDown": "−{n}% vs before",
+  "@changeDown": {
+    "description": "Stats: change vs previous period (decrease)",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "completionRate": "{n}% finished",
+  "@completionRate": {
+    "description": "Stats: completion rate",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "streakNow": "Now {days}",
+  "@streakNow": {
+    "description": "Stats: current streak under best streak",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "statsTimeline": "Focus over time",
+  "@statsTimeline": {
+    "description": "Stats: bar chart title"
+  },
+  "statsByTag": "By tag",
+  "@statsByTag": {
+    "description": "Stats: tag distribution title"
+  },
+  "statsHours": "Most productive hours",
+  "@statsHours": {
+    "description": "Stats: heatmap title"
+  },
+  "statsHoursHint": "Last 30 days",
+  "@statsHoursHint": {
+    "description": "Stats: heatmap subtitle"
+  },
+  "barTooltip": "{time} · {n, plural, =1{1 session} other{{n} sessions}}",
+  "@barTooltip": {
+    "description": "Stats: bar tooltip",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tagShare": "{time} · {percent}%",
+  "@tagShare": {
+    "description": "Stats: tag row value",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "statsChartA11y": "{total} of focus in this period",
+  "@statsChartA11y": {
+    "description": "Stats: chart (screen reader)",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "statsHoursA11y": "Most focus on {day} around {hour}",
+  "@statsHoursA11y": {
+    "description": "Stats: heatmap (screen reader)",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "hour": {
+        "type": "String"
+      }
+    }
   }
 }

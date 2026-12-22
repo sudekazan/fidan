@@ -235,5 +235,19 @@
   "deleteWord": "SİL",
   "deleteAllConfirm": "Her şeyi sil",
   "deleteAllDone": "Tüm veriler silindi",
-  "cancel": "İptal"
+  "cancel": "İptal",
+  "statsEmpty": "İlk seansını tamamlayınca istatistiklerin burada görünecek.",
+  "statCompleted": "Tamamlanan seans",
+  "changeUp": "Öncekine göre +%{n}",
+  "changeDown": "Öncekine göre −%{n}",
+  "completionRate": "%{n} tamamlandı",
+  "streakNow": "Şu an {days}",
+  "statsTimeline": "Odak zaman çizelgesi",
+  "statsByTag": "Etiketlere göre",
+  "statsHours": "En verimli saatler",
+  "statsHoursHint": "Son 30 gün",
+  "barTooltip": "{time} · {n} seans",
+  "tagShare": "{time} · %{percent}",
+  "statsChartA11y": "Bu dönemde {total} odak",
+  "statsHoursA11y": "En çok {day} günü saat {hour} civarında odaklandın"
 }

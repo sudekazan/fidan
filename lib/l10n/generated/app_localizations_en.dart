@@ -830,4 +830,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancel => 'Cancel';
+
+  @override
+  String get statsEmpty =>
+      'Complete your first session to see your stats here.';
+
+  @override
+  String get statCompleted => 'Completed';
+
+  @override
+  String changeUp(int n) {
+    return '+$n% vs before';
+  }
+
+  @override
+  String changeDown(int n) {
+    return '−$n% vs before';
+  }
+
+  @override
+  String completionRate(int n) {
+    return '$n% finished';
+  }
+
+  @override
+  String streakNow(String days) {
+    return 'Now $days';
+  }
+
+  @override
+  String get statsTimeline => 'Focus over time';
+
+  @override
+  String get statsByTag => 'By tag';
+
+  @override
+  String get statsHours => 'Most productive hours';
+
+  @override
+  String get statsHoursHint => 'Last 30 days';
+
+  @override
+  String barTooltip(int n, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n sessions',
+      one: '1 session',
+    );
+    return '$time · $_temp0';
+  }
+
+  @override
+  String tagShare(int percent, String time) {
+    return '$time · $percent%';
+  }
+
+  @override
+  String statsChartA11y(String total) {
+    return '$total of focus in this period';
+  }
+
+  @override
+  String statsHoursA11y(String day, String hour) {
+    return 'Most focus on $day around $hour';
+  }
 }
