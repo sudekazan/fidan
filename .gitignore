@@ -59,6 +59,7 @@ GoogleService-Info.plist
 
 # Yapım belgesi yalnızca yerelde (repo herkese açık)
 docs/fidan-yapim-belgesi.md
+docs/ciftlik/
 
 # Firebase ayar dosyaları (repo herkese açık)
 lib/firebase_options.dart
