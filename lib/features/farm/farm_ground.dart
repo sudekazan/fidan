@@ -429,24 +429,37 @@ void paintFence(Canvas canvas, Offset c, Size half, {required bool front}) {
   }
 }
 
-/// Parsel çitinin bir karelik parçası.
+/// Parsel çitinin bir karelik parçası: kalın, koyu kazıklar ve tek sıra
+/// kiriş. Ağılın ince, açık renk çitiyle karışmaz.
 void paintParcelFence(
   Canvas canvas,
   Offset a,
   Offset b, {
   required bool endPost,
 }) {
-  final rail = Paint()
-    ..color = FarmPalette.fenceRail
-    ..strokeWidth = 3;
+  const lift = Offset(0, 9);
+  canvas.drawLine(
+    a - lift,
+    b - lift,
+    Paint()
+      ..color = FarmPalette.parcelRail
+      ..strokeWidth = 4.5,
+  );
   final post = Paint()
-    ..color = FarmPalette.fencePost
-    ..strokeWidth = 4
+    ..color = FarmPalette.parcelPost
+    ..strokeWidth = 7
     ..strokeCap = StrokeCap.round;
-  for (final lift in const [13.0, 7.0]) {
-    canvas.drawLine(a - Offset(0, lift), b - Offset(0, lift), rail);
-  }
+  final top = Paint()..color = FarmPalette.parcelTop;
   for (final p in [a, if (endPost) b]) {
-    canvas.drawLine(p + const Offset(0, 1), p - const Offset(0, 17), post);
+    canvas
+      ..drawLine(p - const Offset(0, 1), p - const Offset(0, 14), post)
+      ..drawOval(
+        Rect.fromCenter(
+          center: p - const Offset(0, 15.5),
+          width: 6,
+          height: 3.6,
+        ),
+        top,
+      );
   }
 }

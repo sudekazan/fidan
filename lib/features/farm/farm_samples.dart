@@ -75,10 +75,10 @@ FarmState sampleFarm(FarmSample sample) {
   }
   if (farm.barnTier > 0) {
     thing(FarmThing.barn, const Offset(292, 240));
-    thing(FarmThing.cowPen, const Offset(364, 378));
+    thing(FarmThing.cowPen, const Offset(364, 353));
     thing(FarmThing.bale, const Offset(266, 318));
   }
-  if (farm.coopTier > 0) thing(FarmThing.henPen, const Offset(348, 526));
+  if (farm.coopTier > 0) thing(FarmThing.henPen, const Offset(325, 538));
 
   final trees = switch (sample) {
     FarmSample.start => const <String>[],

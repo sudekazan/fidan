@@ -51,11 +51,11 @@ enum FarmThing {
 }
 
 /// Haritanın bölümleri; her biri birkaç parselden oluşur.
-enum FarmZone { home, leftMeadow, rightMeadow, forestEdge, deepForest, farBank }
+enum FarmZone { home, leftMeadow, rightMeadow, upperMeadow, topMeadow, farBank }
 
 /// Tek tek satın alınan arazi parçaları; [home] baştan kullanıcınındır.
 /// Yalnızca kendi arazisine bitişik parsel alınır; karşı kıyı için
-/// üstteki ormanın tamamı gerekir.
+/// yukarıdaki parsellerin tamamı gerekir.
 enum FarmParcel {
   home(FarmZone.home, 1, 0),
   left1(FarmZone.leftMeadow, 5, 40),
@@ -63,24 +63,24 @@ enum FarmParcel {
   left3(FarmZone.leftMeadow, 6, 80),
   right1(FarmZone.rightMeadow, 8, 120),
   right2(FarmZone.rightMeadow, 8, 150),
-  edge1(FarmZone.forestEdge, 9, 110),
-  edge2(FarmZone.forestEdge, 10, 160),
-  edge3(FarmZone.forestEdge, 10, 180),
-  edge4(FarmZone.forestEdge, 11, 200),
-  deep1(FarmZone.deepForest, 11, 140),
-  deep2(FarmZone.deepForest, 12, 170),
-  deep3(FarmZone.deepForest, 12, 210),
-  deep4(FarmZone.deepForest, 13, 230),
-  deep5(FarmZone.deepForest, 13, 280),
-  far1(FarmZone.farBank, 14, 540),
-  far2(FarmZone.farBank, 14, 460),
-  far3(FarmZone.farBank, 14, 400);
+  upper1(FarmZone.upperMeadow, 9, 110),
+  upper2(FarmZone.upperMeadow, 10, 160),
+  upper3(FarmZone.upperMeadow, 10, 180),
+  upper4(FarmZone.upperMeadow, 11, 200),
+  top1(FarmZone.topMeadow, 11, 140),
+  top2(FarmZone.topMeadow, 12, 170),
+  top3(FarmZone.topMeadow, 12, 210),
+  top4(FarmZone.topMeadow, 13, 230),
+  top5(FarmZone.topMeadow, 13, 280),
+  far1(FarmZone.farBank, 14, 400),
+  far2(FarmZone.farBank, 14, 540),
+  far3(FarmZone.farBank, 14, 460);
 
   const FarmParcel(this.zone, this.level, this.price);
   final FarmZone zone;
   final int level;
   final int price;
 
-  bool get isForest =>
-      zone == FarmZone.forestEdge || zone == FarmZone.deepForest;
+  bool get isUpper =>
+      zone == FarmZone.upperMeadow || zone == FarmZone.topMeadow;
 }

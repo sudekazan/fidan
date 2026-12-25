@@ -131,19 +131,27 @@ abstract final class FarmLayout {
     FarmParcel.left3: [(-5, 4, 12, _end)],
     FarmParcel.right1: [(4, 11, -12, -3)],
     FarmParcel.right2: [(11, _end, -_end, 4)],
-    FarmParcel.edge1: [(-23, -13, -3, _end)],
-    FarmParcel.edge2: [(-13, -5, -21, -12)],
-    FarmParcel.edge3: [(-5, 11, -_end, -12)],
-    FarmParcel.edge4: [(-23, -13, -12, -3)],
-    FarmParcel.deep1: [(-_end, -23, -12, _end)],
-    FarmParcel.deep2: [(-_end, -23, -20, -12)],
-    FarmParcel.deep3: [(-13, -5, -_end, -21)],
-    FarmParcel.deep4: [(-_end, -13, -_end, -20)],
-    FarmParcel.deep5: [(-23, -13, -20, -12)],
-    FarmParcel.far1: [(21, _end, 19, _end)],
-    FarmParcel.far2: [(-_end, 21, -_end, _end)],
-    FarmParcel.far3: [(21, _end, -_end, 19)],
+    FarmParcel.upper1: [(-23, -13, -3, _end)],
+    FarmParcel.upper2: [(-13, -5, -21, -12)],
+    FarmParcel.upper3: [(-5, 11, -_end, -12)],
+    FarmParcel.upper4: [(-23, -13, -12, -3)],
+    FarmParcel.top1: [(-_end, -23, -12, _end)],
+    FarmParcel.top2: [(-_end, -23, -20, -12)],
+    FarmParcel.top3: [(-13, -5, -_end, -21)],
+    FarmParcel.top4: [(-_end, -13, -_end, -20)],
+    FarmParcel.top5: [(-23, -13, -20, -12)],
   };
+
+  /// Karşı kıyı dar bir şerittir; çapraz değil, yan yana bölünür. Ortadaki
+  /// parsele köprü iner. Çizgiye denk gelen kareler dıştaki parselindir:
+  /// onlar ancak ortadaki alındıktan sonra açılır, çite taşma olmaz.
+  static const _farCuts = (83.0, 359.0);
+
+  static FarmParcel _farParcel(double x) => x <= _farCuts.$1
+      ? FarmParcel.far2
+      : x >= _farCuts.$2
+      ? FarmParcel.far3
+      : FarmParcel.far1;
 
   static FarmParcel? parcelAt(Offset p) =>
       world.contains(p) ? _parcelAround(p) : null;
@@ -155,12 +163,12 @@ abstract final class FarmLayout {
       p.dy.clamp(world.top + 1, world.bottom - 1),
     );
     final far = _farShore.contains(inside);
-    if (!far && _stream.contains(inside)) return null;
+    if (far) return _farParcel(p.dx);
+    if (_stream.contains(inside)) return null;
     final d = p - _origin;
     final u = d.dx / tile.width, v = d.dy / tile.height;
     final i = ((u + v) / 2).floor(), j = ((v - u) / 2).floor();
     for (final MapEntry(:key, :value) in _blocks.entries) {
-      if ((key.zone == FarmZone.farBank) != far) continue;
       for (final (i0, i1, j0, j1) in value) {
         if (i >= i0 && i < i1 && j >= j0 && j < j1) return key;
       }
@@ -171,6 +179,15 @@ abstract final class FarmLayout {
   /// Parselin karelerden oluşan sınırı. Suya taşar; çizerken [shore] ile
   /// kesilir.
   static Path outline(FarmParcel parcel) {
+    if (parcel.zone == FarmZone.farBank) {
+      final (left, right) = switch (parcel) {
+        FarmParcel.far2 => (world.left - 20, _farCuts.$1),
+        FarmParcel.far3 => (_farCuts.$2, world.right + 20),
+        _ => _farCuts,
+      };
+      return Path()
+        ..addRect(Rect.fromLTRB(left, 900, right, world.bottom + 20));
+    }
     final path = Path();
     for (final (i0, i1, j0, j1) in _blocks[parcel]!) {
       path.addPolygon([
@@ -253,7 +270,9 @@ abstract final class FarmLayout {
       for (var j = -52; j <= 52; j++) {
         final p = cellCenter((i, j));
         if (!area.contains(p)) continue;
-        if (_parcelAround(p) case final parcel?) all[(i, j)] = parcel;
+        final parcel = _parcelAround(p);
+        if (parcel == null || parcel.zone == FarmZone.farBank) continue;
+        all[(i, j)] = parcel;
       }
     }
     Offset at(int i, int j) => _corner(i.toDouble(), j.toDouble());
@@ -264,11 +283,23 @@ abstract final class FarmLayout {
         if (all[(i, j + 1)] case final q? when q != p)
           (at(i, j + 1), at(i + 1, j + 1), p, q),
       ],
+      for (final (x, p) in [
+        (_farCuts.$1, FarmParcel.far2),
+        (_farCuts.$2, FarmParcel.far3),
+      ])
+        for (var y = _farTop(x); y < world.bottom + 26; y += 26)
+          (Offset(x, y), Offset(x, y + 26), FarmParcel.far1, p),
     ];
   }();
 
-  /// Köprünün karşı kıyıdaki çıkışı; ağaçsız kalır.
-  static const landing = Rect.fromLTRB(176, 940, 278, 1050);
+  /// Karşı kıyının [x] hizasında başladığı yer.
+  static double _farTop(double x) {
+    var y = 930.0;
+    while (!_farShore.contains(Offset(x, y))) {
+      y++;
+    }
+    return y + 6;
+  }
 
   /// Parsel tabelasının yeri: ortasından eve doğru biraz kaymış kare.
   static final Map<FarmParcel, Offset> signs = () {

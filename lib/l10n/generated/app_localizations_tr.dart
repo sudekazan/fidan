@@ -1387,10 +1387,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get farmRegionRightMeadow => 'Sağ Çayır';
 
   @override
-  String get farmRegionForestEdge => 'Orman Kenarı';
+  String get farmRegionUpper => 'Yukarı Çayır';
 
   @override
-  String get farmRegionDeepForest => 'Derin Orman';
+  String get farmRegionTop => 'Uzak Çayır';
 
   @override
   String get farmRegionFarBank => 'Karşı Kıyı';
@@ -1402,7 +1402,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String farmRegionInfo(int n) {
-    return '$n karelik arazi. Buradaki ağaçlar senin olur: taşı ya da depoya kaldır.';
+    return '$n karelik arazi. Çiftliğinle birleşir, üstüne istediğini koyarsın.';
   }
 
   @override
@@ -1451,5 +1451,5 @@ class AppLocalizationsTr extends AppLocalizations {
   String get farmParcelNeighbor => 'Önce arazine bitişik parseli al';
 
   @override
-  String get farmParcelForest => 'Önce üstteki ormanın tamamını al';
+  String get farmParcelUpper => 'Önce yukarıdaki parsellerin tamamını al';
 }

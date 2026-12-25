@@ -134,7 +134,7 @@ Future<bool> showParcelSheet(
           FilledButton(
             onPressed: lock == null ? () => Navigator.pop(context, true) : null,
             child: Text(switch (lock) {
-              ParcelLock.forest => l10n.farmParcelForest,
+              ParcelLock.upper => l10n.farmParcelUpper,
               ParcelLock.neighbor => l10n.farmParcelNeighbor,
               ParcelLock.level => l10n.farmRegionNeedsLevel(parcel.level),
               ParcelLock.coins => l10n.farmNeedsCoins(

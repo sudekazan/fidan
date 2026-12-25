@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'dart:ui';
 
 import '../../core/rules/farm_rules.dart';
@@ -7,8 +6,8 @@ import 'farm_model.dart';
 
 /// Bir parsel neden alınamıyor?
 enum ParcelLock {
-  /// Karşı kıyı için önce üstteki ormanın tamamı alınmalı.
-  forest,
+  /// Karşı kıyı için önce yukarıdaki parsellerin tamamı alınmalı.
+  upper,
 
   /// Kullanıcının arazisine bitişik değil.
   neighbor,
@@ -74,17 +73,17 @@ extension FarmEditing on FarmState {
   FarmState buy(FarmItem decor) =>
       put(decor).copyWith(coins: coins - decor.thing.price!);
 
-  bool get _ownsForest =>
-      FarmParcel.values.every((p) => !p.isForest || parcels.contains(p));
+  bool get _ownsUpper =>
+      FarmParcel.values.every((p) => !p.isUpper || parcels.contains(p));
 
   /// Sıradaki parsel mi? Yalnızca bunların tabelası görünür.
   bool reaches(FarmParcel p) =>
       !parcels.contains(p) &&
       FarmLayout.neighbors[p]!.any(parcels.contains) &&
-      (p.zone != FarmZone.farBank || _ownsForest);
+      (p.zone != FarmZone.farBank || _ownsUpper);
 
-  ParcelLock? lockOf(FarmParcel p) => p.zone == FarmZone.farBank && !_ownsForest
-      ? ParcelLock.forest
+  ParcelLock? lockOf(FarmParcel p) => p.zone == FarmZone.farBank && !_ownsUpper
+      ? ParcelLock.upper
       : !reaches(p)
       ? ParcelLock.neighbor
       : level < p.level
@@ -93,51 +92,8 @@ extension FarmEditing on FarmState {
       ? ParcelLock.coins
       : null;
 
-  /// Parseli satın alır; oradaki ağaçlar kullanıcının olur.
+  /// Parseli satın alır; arazi genişler.
   FarmState buyParcel(FarmParcel p) => lockOf(p) != null
       ? this
-      : copyWith(
-          parcels: {...parcels, p},
-          coins: coins - p.price,
-          items: [...items, ...wildTrees[p]!],
-        );
+      : copyWith(parcels: {...parcels, p}, coins: coins - p.price);
 }
-
-/// Ağacın dibine göre tacının kenarları.
-const _crown = [Offset(-20, -4), Offset(20, -4), Offset(0, -44)];
-
-/// Her parselin yabani ağaçları. Yerleri sabit tohumdan gelir.
-final Map<FarmParcel, List<FarmItem>> wildTrees = () {
-  const species = ['cam', 'mese', 'sedir', 'cam', 'ihlamur', 'cinar'];
-  final r = math.Random(11);
-  final out = {for (final x in FarmParcel.values) x: <FarmItem>[]};
-  for (final MapEntry(key: cell, value: parcel) in FarmLayout.land.entries) {
-    if (cell.$1.isOdd || cell.$2.isOdd) continue;
-    final density = switch (parcel.zone) {
-      FarmZone.home => 0.0,
-      FarmZone.leftMeadow || FarmZone.rightMeadow => 0.5,
-      FarmZone.forestEdge => 0.8,
-      FarmZone.deepForest => 0.95,
-      FarmZone.farBank => 0.6,
-    };
-    if (r.nextDouble() >= density) continue;
-    // Tabelanın önü açık kalsın.
-    final d = FarmLayout.cellCenter(cell) - FarmLayout.signs[parcel]!;
-    if (d.dx.abs() < 42 && d.dy > -14 && d.dy < 44) continue;
-    // Tacı ilk arazinin ya da köprü çıkışının üstüne binmesin.
-    final p = FarmLayout.cellCenter(cell);
-    if (_crown.any((c) => FarmLayout.parcelAt(p + c) == FarmParcel.home) ||
-        FarmLayout.landing.contains(p)) {
-      continue;
-    }
-    out[parcel]!.add(
-      FarmItem(
-        id: 'wild_${cell.$1}_${cell.$2}',
-        thing: FarmThing.tree,
-        cell: cell,
-        species: species[r.nextInt(species.length)],
-      ),
-    );
-  }
-  return out;
-}();

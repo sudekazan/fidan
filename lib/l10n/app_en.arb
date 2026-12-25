@@ -2001,12 +2001,12 @@
   "@farmRegionRightMeadow": {
     "description": "Bölge adı"
   },
-  "farmRegionForestEdge": "Forest Edge",
-  "@farmRegionForestEdge": {
+  "farmRegionUpper": "Upper Meadow",
+  "@farmRegionUpper": {
     "description": "Bölge adı"
   },
-  "farmRegionDeepForest": "Deep Forest",
-  "@farmRegionDeepForest": {
+  "farmRegionTop": "Far Meadow",
+  "@farmRegionTop": {
     "description": "Bölge adı"
   },
   "farmRegionFarBank": "Far Bank",
@@ -2022,7 +2022,7 @@
       }
     }
   },
-  "farmRegionInfo": "{n} tiles of land. The trees here become yours: move them or put them in storage.",
+  "farmRegionInfo": "{n} tiles of land. It joins your farm and you can place anything on it.",
   "@farmRegionInfo": {
     "description": "Satılık parselin açıklaması; n kare sayısı",
     "placeholders": {
@@ -2095,11 +2095,11 @@
     "description": "Süs adı"
   },
   "farmParcelNeighbor": "First buy the land next to yours",
-  "farmParcelForest": "First buy all of the forest above",
+  "farmParcelUpper": "First buy all of the land above",
   "@farmParcelNeighbor": {
     "description": "Parsel kullanıcının arazisine bitişik değil"
   },
-  "@farmParcelForest": {
-    "description": "Karşı kıyı için ormanın tamamı gerekiyor"
+  "@farmParcelUpper": {
+    "description": "Karşı kıyı için yukarıdaki parsellerin tamamı gerekiyor"
   }
 }

@@ -60,24 +60,27 @@ void main() {
     expect(sampleFarm(FarmSample.start).canAfford(FarmThing.bench), isFalse);
   });
 
-  test('parsel alınınca ağaçları kullanıcının olur, coin bir kez düşer', () {
+  test('parsel alınınca arazi genişler, coin bir kez düşer', () {
     final farm = sampleFarm(FarmSample.middle);
     final after = farm.buyParcel(FarmParcel.left1);
     expect(after.coins, farm.coins - FarmParcel.left1.price);
-    final wild = wildTrees[FarmParcel.left1]!;
-    expect(after.items.length, farm.items.length + wild.length);
-    for (final t in wild) {
-      expect(after.fits(t), isTrue);
-    }
+    expect(after.items, farm.items);
+    // Yeni arazide yer açılır; kilitliyken konmuyordu.
+    final lamp = farm.newItem(FarmThing.lantern);
+    final cell = FarmLayout.land.entries
+        .firstWhere((e) => e.value == FarmParcel.left1)
+        .key;
+    expect(farm.fits(lamp.at(cell)), isFalse);
+    expect(after.fits(lamp.at(cell)), isTrue);
     expect(after.buyParcel(FarmParcel.left1).coins, after.coins);
   });
 
   test('yalnızca bitişik ve seviyesi gelmiş parsel alınır', () {
     final farm = sampleFarm(FarmSample.middle);
     expect(farm.lockOf(FarmParcel.left2), isNull);
-    expect(farm.lockOf(FarmParcel.edge1), ParcelLock.level);
-    expect(farm.lockOf(FarmParcel.deep5), ParcelLock.neighbor);
-    expect(farm.lockOf(FarmParcel.far1), ParcelLock.forest);
+    expect(farm.lockOf(FarmParcel.upper1), ParcelLock.level);
+    expect(farm.lockOf(FarmParcel.top5), ParcelLock.neighbor);
+    expect(farm.lockOf(FarmParcel.far1), ParcelLock.upper);
     expect(farm.copyWith(coins: 10).lockOf(FarmParcel.left1), ParcelLock.coins);
     // İlk seviyelerde hiçbir parsel alınamaz.
     final start = sampleFarm(FarmSample.start).copyWith(coins: 9999);
@@ -87,15 +90,15 @@ void main() {
     }
   });
 
-  test('karşı kıyı, ormanın tamamı alınmadan açılmaz', () {
+  test('karşı kıyı, yukarısı tamamen alınmadan açılmaz', () {
     var farm = sampleFarm(FarmSample.full);
-    final forest = FarmParcel.values.where((p) => p.isForest).toList();
-    expect(forest.length, 9);
-    while (forest.isNotEmpty) {
-      expect(farm.lockOf(FarmParcel.far1), ParcelLock.forest);
-      final next = forest.firstWhere((p) => farm.lockOf(p) == null);
+    final upper = FarmParcel.values.where((p) => p.isUpper).toList();
+    expect(upper.length, 9);
+    while (upper.isNotEmpty) {
+      expect(farm.lockOf(FarmParcel.far1), ParcelLock.upper);
+      final next = upper.firstWhere((p) => farm.lockOf(p) == null);
       farm = farm.buyParcel(next);
-      forest.remove(next);
+      upper.remove(next);
     }
     expect(farm.lockOf(FarmParcel.far2), ParcelLock.neighbor);
     expect(farm.lockOf(FarmParcel.far1), isNull);
@@ -128,7 +131,6 @@ void main() {
     for (final p in lots) {
       expect(FarmLayout.sizes[p], greaterThan(20), reason: p.name);
       expect(FarmLayout.neighbors[p], isNotEmpty, reason: p.name);
-      expect(wildTrees[p], isNotEmpty, reason: p.name);
       expect(FarmLayout.parcelAt(FarmLayout.signs[p]!), p);
     }
     const w = FarmLayout.world;

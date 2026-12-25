@@ -1414,10 +1414,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get farmRegionRightMeadow => 'Right Meadow';
 
   @override
-  String get farmRegionForestEdge => 'Forest Edge';
+  String get farmRegionUpper => 'Upper Meadow';
 
   @override
-  String get farmRegionDeepForest => 'Deep Forest';
+  String get farmRegionTop => 'Far Meadow';
 
   @override
   String get farmRegionFarBank => 'Far Bank';
@@ -1429,7 +1429,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String farmRegionInfo(int n) {
-    return '$n tiles of land. The trees here become yours: move them or put them in storage.';
+    return '$n tiles of land. It joins your farm and you can place anything on it.';
   }
 
   @override
@@ -1478,5 +1478,5 @@ class AppLocalizationsEn extends AppLocalizations {
   String get farmParcelNeighbor => 'First buy the land next to yours';
 
   @override
-  String get farmParcelForest => 'First buy all of the forest above';
+  String get farmParcelUpper => 'First buy all of the land above';
 }

@@ -2486,14 +2486,14 @@ abstract class AppLocalizations {
   /// Bölge adı
   ///
   /// In en, this message translates to:
-  /// **'Forest Edge'**
-  String get farmRegionForestEdge;
+  /// **'Upper Meadow'**
+  String get farmRegionUpper;
 
   /// Bölge adı
   ///
   /// In en, this message translates to:
-  /// **'Deep Forest'**
-  String get farmRegionDeepForest;
+  /// **'Far Meadow'**
+  String get farmRegionTop;
 
   /// Bölge adı
   ///
@@ -2510,7 +2510,7 @@ abstract class AppLocalizations {
   /// Satılık parselin açıklaması; n kare sayısı
   ///
   /// In en, this message translates to:
-  /// **'{n} tiles of land. The trees here become yours: move them or put them in storage.'**
+  /// **'{n} tiles of land. It joins your farm and you can place anything on it.'**
   String farmRegionInfo(int n);
 
   /// Parseli satın alan düğme
@@ -2591,11 +2591,11 @@ abstract class AppLocalizations {
   /// **'First buy the land next to yours'**
   String get farmParcelNeighbor;
 
-  /// Karşı kıyı için ormanın tamamı gerekiyor
+  /// Karşı kıyı için yukarıdaki parsellerin tamamı gerekiyor
   ///
   /// In en, this message translates to:
-  /// **'First buy all of the forest above'**
-  String get farmParcelForest;
+  /// **'First buy all of the land above'**
+  String get farmParcelUpper;
 }
 
 class _AppLocalizationsDelegate

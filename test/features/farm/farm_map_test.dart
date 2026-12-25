@@ -247,7 +247,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 400));
       }
 
-      await tapSign(FarmParcel.edge2);
+      await tapSign(FarmParcel.upper2);
       expect(find.text('Opens at level 10'), findsOneWidget);
       await tester.tapAt(const Offset(200, 20));
       await tester.pump();

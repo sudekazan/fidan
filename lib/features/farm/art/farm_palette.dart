@@ -42,6 +42,11 @@ abstract final class FarmPalette {
   static const fenceRail = Color(0xFFE9D9B8);
   static const fencePost = Color(0xFFCDB588);
 
+  /// Parselleri ayıran çit.
+  static const parcelRail = Color(0xFFA9754A);
+  static const parcelPost = Color(0xFF7A5233);
+  static const parcelTop = Color(0xFFC99A6B);
+
   static const shadow = Color(0xFF2B4A2A);
   static const smoke = Color(0xFFFFFFFF);
 

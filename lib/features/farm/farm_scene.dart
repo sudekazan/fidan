@@ -198,7 +198,7 @@ class FarmSceneState extends ConsumerState<FarmScene>
     return recorder.endRecording();
   }
 
-  /// Sıradaki parsellerin tabelaları; ağaçların arkasında kalmaz.
+  /// Sıradaki parsellerin tabelaları; hiçbir şeyin arkasında kalmaz.
   ui.Picture _recordSigns() {
     final farm = widget.farm;
     final recorder = ui.PictureRecorder();
@@ -615,9 +615,6 @@ class _FarmPainter extends CustomPainter {
     _still = [
       for (final i in items)
         if (i.id != draft?.id) ..._parts(i),
-      for (final e in wildTrees.entries)
-        if (!farm.parcels.contains(e.key))
-          for (final t in e.value) _wildTree(t),
       ..._borders(),
     ];
     _lifted = draft == null ? const [] : _parts(draft!);
@@ -764,18 +761,6 @@ class _FarmPainter extends CustomPainter {
           },
         ),
     ];
-  }
-
-  /// Kullanıcının olmayan ağaç; rüzgârda kıpırdamaz, dönüşüm harcamaz.
-  _Item _wildTree(FarmItem tree) {
-    final at = _treeSpot(tree);
-    return (
-      at.dy,
-      (c, _) {
-        if (!_visible.contains(at)) return;
-        _sprite(c, sprites.tree(tree.species!, _treeScale), at, _treeScale);
-      },
-    );
   }
 
   /// Nesnenin çizilecek parçaları, arkadan öne sıralanacak derinlikleriyle.

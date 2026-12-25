@@ -25,7 +25,7 @@ String zoneName(AppLocalizations l10n, FarmZone zone) => switch (zone) {
   FarmZone.home => l10n.farmPreview,
   FarmZone.leftMeadow => l10n.farmRegionLeftMeadow,
   FarmZone.rightMeadow => l10n.farmRegionRightMeadow,
-  FarmZone.forestEdge => l10n.farmRegionForestEdge,
-  FarmZone.deepForest => l10n.farmRegionDeepForest,
+  FarmZone.upperMeadow => l10n.farmRegionUpper,
+  FarmZone.topMeadow => l10n.farmRegionTop,
   FarmZone.farBank => l10n.farmRegionFarBank,
 };

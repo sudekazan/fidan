@@ -398,11 +398,11 @@
   "farmNoRoom": "Boş yer kalmadı",
   "farmRegionLeftMeadow": "Sol Çayır",
   "farmRegionRightMeadow": "Sağ Çayır",
-  "farmRegionForestEdge": "Orman Kenarı",
-  "farmRegionDeepForest": "Derin Orman",
+  "farmRegionUpper": "Yukarı Çayır",
+  "farmRegionTop": "Uzak Çayır",
   "farmRegionFarBank": "Karşı Kıyı",
   "farmRegionLevel": "Seviye {n}",
-  "farmRegionInfo": "{n} karelik arazi. Buradaki ağaçlar senin olur: taşı ya da depoya kaldır.",
+  "farmRegionInfo": "{n} karelik arazi. Çiftliğinle birleşir, üstüne istediğini koyarsın.",
   "farmRegionOpen": "{n} coin ile satın al",
   "farmRegionNeedsLevel": "{n}. seviyede açılır",
   "farmNeedsCoins": "{n} coin daha gerekiyor",
@@ -416,5 +416,5 @@
   "farmDecorFountain": "Çeşme",
   "farmDecorWindmill": "Yel değirmeni",
   "farmParcelNeighbor": "Önce arazine bitişik parseli al",
-  "farmParcelForest": "Önce üstteki ormanın tamamını al"
+  "farmParcelUpper": "Önce yukarıdaki parsellerin tamamını al"
 }
