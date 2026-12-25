@@ -130,9 +130,11 @@ void main() {
     expect(farm.lockOf(FarmParcel.far2), ParcelLock.neighbor);
     expect(farm.lockOf(FarmParcel.far1), isNull);
     farm = farm.buyParcel(FarmParcel.far1);
-    expect(farm.lockOf(FarmParcel.far2), isNull);
-    expect(farm.lockOf(FarmParcel.far3), isNull);
-    expect(farm.lockOf(FarmParcel.far4), ParcelLock.neighbor);
+    // Köprünün indiği parselin dört komşusu da açılır.
+    for (final p in FarmParcel.values.where((p) => p.name.startsWith('far'))) {
+      if (p == FarmParcel.far1) continue;
+      expect(farm.lockOf(p), isNull, reason: p.name);
+    }
   });
 
   test('her parselin çevresinde çit var, haritanın kenarına ulaşır', () {

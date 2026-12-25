@@ -117,18 +117,18 @@ class FarmGround {
 
     // Karşı kıyı.
     canvas.drawPath(
-      FarmLayout.farShore(958),
+      FarmLayout.farShore(730),
       Paint()..color = FarmPalette.bank,
     );
     canvas.drawPath(
-      FarmLayout.farShore(970),
+      FarmLayout.farShore(742),
       Paint()..color = FarmPalette.grass,
     );
     final r = math.Random(9);
     for (var k = 0; k < 64; k++) {
       final c = Offset(
         _world.left + r.nextDouble() * _world.width,
-        1022 + r.nextDouble() * (_world.bottom - 1022),
+        985 + r.nextDouble() * (_world.bottom - 985),
       );
       _oval(
         c,
@@ -169,9 +169,10 @@ class FarmGround {
 
   /// Karşı kıyıya geçit; oradaki ilk parselle birlikte kurulur.
   void bridge() {
-    const top = 792.0, bottom = 976.0;
+    const top = 792.0;
+    final bottom = FarmLayout.shoreAt(227) + FarmLayout.riverWidth + 6;
     canvas.drawRect(
-      const Rect.fromLTRB(204, top, 250, bottom),
+      Rect.fromLTRB(204, top, 250, bottom),
       Paint()..color = FarmPalette.plank,
     );
     final line = Paint()

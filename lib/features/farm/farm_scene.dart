@@ -1077,33 +1077,19 @@ class _FarmPainter extends CustomPainter {
     canvas.restore();
   }
 
+  /// Derenin kıvrımını izleyen parıltıların yeri ve uzunluğu.
+  static final _shimmer = [
+    for (var k = 0; k < 26; k++)
+      if (FarmLayout.world.left + (k + 0.4) * FarmLayout.world.width / 26
+          case final x)
+        (
+          Offset(x, FarmLayout.shoreAt(x) + 48 + (k * 7 % 5) * 23),
+          24.0 + k * 5 % 12,
+        ),
+  ];
+
   void _paintShimmer(Canvas canvas, double t) {
-    const lines = [
-      (Offset(40, 812), 26.0),
-      (Offset(150, 828), 34.0),
-      (Offset(280, 850), 30.0),
-      (Offset(-80, 822), 28.0),
-      (Offset(400, 838), 32.0),
-      (Offset(480, 876), 26.0),
-      (Offset(90, 880), 30.0),
-      (Offset(-30, 896), 24.0),
-      (Offset(330, 902), 34.0),
-      (Offset(-220, 838), 30.0),
-      (Offset(-170, 900), 26.0),
-      (Offset(560, 820), 30.0),
-      (Offset(590, 890), 26.0),
-      (Offset(200, 928), 28.0),
-      (Offset(-690, 840), 32.0),
-      (Offset(-600, 900), 26.0),
-      (Offset(-500, 850), 30.0),
-      (Offset(-400, 910), 28.0),
-      (Offset(-320, 852), 26.0),
-      (Offset(700, 840), 30.0),
-      (Offset(790, 900), 26.0),
-      (Offset(880, 830), 32.0),
-      (Offset(980, 890), 28.0),
-      (Offset(1070, 836), 30.0),
-    ];
+    final lines = _shimmer;
     for (var k = 0; k < lines.length; k++) {
       final (at, width) = lines[k];
       final drift = animate ? math.sin(t * 0.5 + k * 1.3) * 7 : 0.0;

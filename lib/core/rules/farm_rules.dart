@@ -87,11 +87,11 @@ enum FarmParcel {
   top5(FarmZone.topMeadow, 170),
   top6(FarmZone.topMeadow, 270),
   top7(FarmZone.topMeadow, 280),
-  far1(FarmZone.farBank, 400),
-  far2(FarmZone.farBank, 350),
-  far3(FarmZone.farBank, 500),
+  far1(FarmZone.farBank, 420),
+  far2(FarmZone.farBank, 400),
+  far3(FarmZone.farBank, 350),
   far4(FarmZone.farBank, 450),
-  far5(FarmZone.farBank, 420);
+  far5(FarmZone.farBank, 500);
 
   const FarmParcel(this.zone, this.price);
   final FarmZone zone;
