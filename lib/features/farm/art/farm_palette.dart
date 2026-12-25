@@ -22,13 +22,10 @@ abstract final class FarmPalette {
   static const soilRight = Color(0xFF8F6645);
   static const furrow = Color(0xFF8B6140);
 
-  /// Satın alınmamış arazi: zemin, otlar ve sınırdaki çalılar.
+  /// Satın alınmamış arazi: zemin ve otlar.
   static const wild = Color(0xFF86BA74);
   static const wildNext = Color(0xFF97C985);
   static const tuft = Color(0xFF6FA562);
-  static const bush = Color(0xFF5E9F58);
-  static const bushDark = Color(0xFF4E8C4D);
-  static const bushLight = Color(0xFF7DB86F);
 
   /// Düzenlemede kare çizgileri; uygun ve dolu yer.
   static const grid = Color(0xFFFFFFFF);

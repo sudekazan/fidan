@@ -186,12 +186,10 @@ class FarmSceneState extends ConsumerState<FarmScene>
       }
       canvas.restore();
     }
-    ground
-      ..tufts([
-        for (final e in FarmLayout.land.entries)
-          if (!farm.parcels.contains(e.value)) e.key,
-      ])
-      ..bushes(farm.parcels);
+    ground.tufts([
+      for (final e in FarmLayout.land.entries)
+        if (!farm.parcels.contains(e.value)) e.key,
+    ]);
     if (farm.parcels.contains(FarmParcel.far1)) ground.bridge();
     if (widget.editing) ground.grid(farm.parcels);
     for (final item in farm.placed) {
@@ -620,6 +618,7 @@ class _FarmPainter extends CustomPainter {
       for (final e in wildTrees.entries)
         if (!farm.parcels.contains(e.key))
           for (final t in e.value) _wildTree(t),
+      ..._borders(),
     ];
     _lifted = draft == null ? const [] : _parts(draft!);
   }
@@ -746,6 +745,26 @@ class _FarmPainter extends CustomPainter {
       if (hen.at(t) case final pose)
         (pose.position.dy, (c, t) => _paintHen(c, pose, k, _hop(hen, t))),
   ];
+
+  /// Parselleri ayıran çitler. İki yanı da kullanıcınınsa çit kalkar.
+  List<_Item> _borders() {
+    final owned = farm.parcels;
+    final edges = [
+      for (final e in FarmLayout.borders)
+        if (!owned.contains(e.$3) || !owned.contains(e.$4)) e,
+    ];
+    final starts = {for (final e in edges) e.$1};
+    return [
+      for (final (a, b, _, _) in edges)
+        (
+          (a.dy + b.dy) / 2,
+          (c, _) {
+            if (!_visible.contains(a)) return;
+            paintParcelFence(c, a, b, endPost: !starts.contains(b));
+          },
+        ),
+    ];
+  }
 
   /// Kullanıcının olmayan ağaç; rüzgârda kıpırdamaz, dönüşüm harcamaz.
   _Item _wildTree(FarmItem tree) {

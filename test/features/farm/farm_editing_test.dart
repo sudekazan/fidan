@@ -104,6 +104,22 @@ void main() {
     expect(farm.lockOf(FarmParcel.far3), isNull);
   });
 
+  test('her parselin çevresinde çit var, haritanın kenarına ulaşır', () {
+    final lots = {
+      for (final (_, _, p, q) in FarmLayout.borders) ...[p, q],
+    };
+    expect(lots, FarmParcel.values.toSet());
+    final xs = [
+      for (final (a, b, _, _) in FarmLayout.borders) ...[a.dx, b.dx],
+    ];
+    expect(xs.any((x) => x <= FarmLayout.world.left), isTrue);
+    expect(xs.any((x) => x >= FarmLayout.world.right), isTrue);
+    // Çit hep iki farklı parselin arasındadır.
+    for (final (_, _, p, q) in FarmLayout.borders) {
+      expect(p, isNot(q));
+    }
+  });
+
   test('parsellerin boyu ve fiyatı farklı, arada boşluk yok', () {
     final lots = FarmParcel.values.skip(1);
     final sizes = {for (final p in lots) FarmLayout.sizes[p]!};

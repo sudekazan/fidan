@@ -98,36 +98,6 @@ class FarmGround {
     _stroke(path, FarmPalette.tuft, 2);
   }
 
-  /// Kullanıcının arazisiyle bakımsız çayır arasındaki çalılar.
-  void bushes(Set<FarmParcel> owned) {
-    final spots = <Offset>[];
-    for (final MapEntry(key: (i, j), value: p) in FarmLayout.land.entries) {
-      for (final next in [(i + 1, j), (i, j + 1)]) {
-        final q = FarmLayout.land[next];
-        if (q == null || owned.contains(p) == owned.contains(q)) continue;
-        spots.add(
-          (FarmLayout.cellCenter((i, j)) + FarmLayout.cellCenter(next)) / 2,
-        );
-      }
-    }
-    spots.sort((a, b) => a.dy.compareTo(b.dy));
-    for (final s in spots) {
-      final r = math.Random((s.dx * 7 + s.dy * 31).round() + 9000);
-      final k = 0.8 + r.nextDouble() * 0.45;
-      final at = s + Offset(r.nextDouble() * 6 - 3, r.nextDouble() * 4 - 2);
-      _oval(
-        at + const Offset(1, 3),
-        15 * k,
-        5 * k,
-        FarmPalette.shadow.withValues(alpha: 0.14),
-      );
-      _oval(at + Offset(-6 * k, -3 * k), 9 * k, 8 * k, FarmPalette.bushDark);
-      _oval(at + Offset(7 * k, -3 * k), 8 * k, 7 * k, FarmPalette.bushDark);
-      _oval(at + Offset(0, -6 * k), 10 * k, 9 * k, FarmPalette.bush);
-      _oval(at + Offset(-3 * k, -9 * k), 4 * k, 3 * k, FarmPalette.bushLight);
-    }
-  }
-
   void stream() {
     canvas.drawPath(FarmLayout.stream(742), Paint()..color = FarmPalette.bank);
     canvas.drawPath(
@@ -456,5 +426,27 @@ void paintFence(Canvas canvas, Offset c, Size half, {required bool front}) {
       final p = Offset.lerp(a, b, k / 5)! + const Offset(0, 1);
       canvas.drawLine(p, p - const Offset(0, 18), post);
     }
+  }
+}
+
+/// Parsel çitinin bir karelik parçası.
+void paintParcelFence(
+  Canvas canvas,
+  Offset a,
+  Offset b, {
+  required bool endPost,
+}) {
+  final rail = Paint()
+    ..color = FarmPalette.fenceRail
+    ..strokeWidth = 3;
+  final post = Paint()
+    ..color = FarmPalette.fencePost
+    ..strokeWidth = 4
+    ..strokeCap = StrokeCap.round;
+  for (final lift in const [13.0, 7.0]) {
+    canvas.drawLine(a - Offset(0, lift), b - Offset(0, lift), rail);
+  }
+  for (final p in [a, if (endPost) b]) {
+    canvas.drawLine(p + const Offset(0, 1), p - const Offset(0, 17), post);
   }
 }

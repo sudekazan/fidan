@@ -145,9 +145,17 @@ abstract final class FarmLayout {
     FarmParcel.far3: [(21, _end, -_end, 19)],
   };
 
-  static FarmParcel? parcelAt(Offset p) {
-    final far = _farShore.contains(p);
-    if (!world.contains(p) || !far && _stream.contains(p)) return null;
+  static FarmParcel? parcelAt(Offset p) =>
+      world.contains(p) ? _parcelAround(p) : null;
+
+  /// Haritanın biraz dışını da bilir; orada en yakın kenara bakar.
+  static FarmParcel? _parcelAround(Offset p) {
+    final inside = Offset(
+      p.dx.clamp(world.left + 1, world.right - 1),
+      p.dy.clamp(world.top + 1, world.bottom - 1),
+    );
+    final far = _farShore.contains(inside);
+    if (!far && _stream.contains(inside)) return null;
     final d = p - _origin;
     final u = d.dx / tile.width, v = d.dy / tile.height;
     final i = ((u + v) / 2).floor(), j = ((v - u) / 2).floor();
@@ -233,6 +241,30 @@ abstract final class FarmLayout {
     }
     link(FarmParcel.home, FarmParcel.far1);
     return out;
+  }();
+
+  /// Parsellerin arasındaki kenarlar: iki ucu ve iki yanındaki parsel.
+  /// Kıyıya ve haritanın sonuna kadar uzanır.
+  static final List<(Offset, Offset, FarmParcel, FarmParcel)> borders = () {
+    // Bir kare dışarıdan başlar ki çit haritanın kenarında bitmesin.
+    final area = world.inflate(tile.width * 2);
+    final all = <Cell, FarmParcel>{};
+    for (var i = -52; i <= 52; i++) {
+      for (var j = -52; j <= 52; j++) {
+        final p = cellCenter((i, j));
+        if (!area.contains(p)) continue;
+        if (_parcelAround(p) case final parcel?) all[(i, j)] = parcel;
+      }
+    }
+    Offset at(int i, int j) => _corner(i.toDouble(), j.toDouble());
+    return [
+      for (final MapEntry(key: (i, j), value: p) in all.entries) ...[
+        if (all[(i + 1, j)] case final q? when q != p)
+          (at(i + 1, j), at(i + 1, j + 1), p, q),
+        if (all[(i, j + 1)] case final q? when q != p)
+          (at(i, j + 1), at(i + 1, j + 1), p, q),
+      ],
+    ];
   }();
 
   /// Köprünün karşı kıyıdaki çıkışı; ağaçsız kalır.
