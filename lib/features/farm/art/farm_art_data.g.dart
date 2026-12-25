@@ -2925,6 +2925,96 @@ final farmArt = <FarmArt, FarmDrawing>{
       ],
     ),
   ),
+  FarmArt.iconFruit: FarmDrawing(
+    const Rect.fromLTWH(-20, -20, 40, 40),
+    ArtGroup(
+      children: [
+        ArtShape(
+          path: Path()
+            ..addOval(
+              Rect.fromCircle(center: const Offset(-6, -3), radius: 6.5),
+            ),
+          fill: Color(0xFFD9604A),
+        ),
+        ArtShape(
+          path: Path()
+            ..addOval(
+              Rect.fromCircle(center: const Offset(6, -3), radius: 6.5),
+            ),
+          fill: Color(0xFFE58A4A),
+        ),
+        ArtShape(
+          path: Path()
+            ..addOval(
+              Rect.fromCircle(center: const Offset(0, -8), radius: 6.5),
+            ),
+          fill: Color(0xFFC94F3D),
+        ),
+        ArtShape(
+          path: Path()
+            ..moveTo(0, -13)
+            ..quadraticBezierTo(1, -18, 7, -17),
+          stroke: Color(0xFF5E9A5B),
+          strokeWidth: 2.4,
+          roundCap: true,
+        ),
+        ArtShape(
+          path: Path()
+            ..moveTo(-14, 1)
+            ..lineTo(14, 1)
+            ..lineTo(10, 15)
+            ..lineTo(-10, 15)
+            ..close(),
+          fill: Color(0xFFC08A52),
+        ),
+        ArtShape(
+          path: Path()
+            ..moveTo(-12, 8)
+            ..lineTo(12, 8),
+          fill: Color(0xFF000000),
+          stroke: Color(0xFFA9754A),
+          strokeWidth: 2,
+        ),
+        ArtShape(
+          path: Path()
+            ..moveTo(-15, 1)
+            ..lineTo(15, 1),
+          fill: Color(0xFF000000),
+          stroke: Color(0xFF8C6038),
+          strokeWidth: 3.4,
+          roundCap: true,
+        ),
+      ],
+    ),
+  ),
+  FarmArt.sickle: FarmDrawing(
+    const Rect.fromLTWH(-20, -22, 40, 42),
+    ArtGroup(
+      children: [
+        ArtShape(
+          path: Path()
+            ..moveTo(-12, 14)
+            ..lineTo(-3, 5),
+          fill: Color(0xFF000000),
+          stroke: Color(0xFF8A5A3C),
+          strokeWidth: 6,
+          roundCap: true,
+        ),
+        ArtShape(
+          path: Path()
+            ..moveTo(-4, 6)
+            ..quadraticBezierTo(-14, -8, 0, -16)
+            ..quadraticBezierTo(14, -20, 17, -6)
+            ..quadraticBezierTo(10, -13, 3, -9)
+            ..quadraticBezierTo(-5, -5, -1, 5)
+            ..close(),
+          fill: Color(0xFFDCE6E8),
+          stroke: Color(0xFF8FA3A8),
+          strokeWidth: 1.5,
+        ),
+      ],
+    ),
+  ),
   FarmArt.path: FarmDrawing(
     const Rect.fromLTWH(-24, -14, 48, 28),
     ArtGroup(

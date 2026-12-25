@@ -228,11 +228,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String notEnoughCoins(int n, String time) {
-    return '$n more coins, about $time of focus';
-  }
-
-  @override
   String get chooseTag => 'Choose a tag';
 
   @override
@@ -1479,4 +1474,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get farmParcelUpper => 'First buy all of the land above';
+
+  @override
+  String get tabFarm => 'Farm';
+
+  @override
+  String get farmCollectAll => 'Collect all';
+
+  @override
+  String get farmDragSickle => 'Drag the sickle over the field';
+
+  @override
+  String get farmDragSeed => 'Drag the seeds over the field';
+
+  @override
+  String get farmSickle => 'Harvest';
+
+  @override
+  String get farmCropWheat => 'Wheat';
+
+  @override
+  String get farmCropSunflower => 'Sunflower';
+
+  @override
+  String get farmCropGrape => 'Grapes';
+
+  @override
+  String get farmMilk => 'Milk';
+
+  @override
+  String get farmEggs => 'Eggs';
+
+  @override
+  String get farmFruit => 'Fruit';
+
+  @override
+  String farmProgress(int done, int total) {
+    return '$done / $total min';
+  }
+
+  @override
+  String farmFocusMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Focus for $n more minutes and it will be ready.',
+      one: 'Focus for 1 more minute and it will be ready.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get farmClose => 'Close';
+
+  @override
+  String farmFocusFor(int n) {
+    return 'Focus for $n min';
+  }
 }

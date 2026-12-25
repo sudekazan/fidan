@@ -52,20 +52,16 @@ bool plantsTree({required bool isStopwatch, required Duration focused}) =>
 
 // ---------------------------------------------------------------- Coin
 
-/// Tamamlanan bir seansın coin'i:
-/// her 5 dk = 1, döngü tamamlanınca +3, günün ilk ağacı +1. Pro'da 2 kat.
-/// Ağaç dikmeyen seans coin vermez.
+/// Tamamlanan bir seansın coin'i: döngü tamamlanınca +3, günün ilk seansı +1.
+/// Pro'da 2 kat. Asıl coin çiftlikte toplanan ürünlerden gelir.
 int coinsForSession({
-  required Duration focused,
   required bool plantedTree,
   required bool completesCycle,
   required bool firstTreeOfDay,
   bool isPro = false,
 }) {
   if (!plantedTree) return 0;
-  var coins = focused.inMinutes ~/ 5;
-  if (completesCycle) coins += 3;
-  if (firstTreeOfDay) coins += 1;
+  final coins = (completesCycle ? 3 : 0) + (firstTreeOfDay ? 1 : 0);
   return isPro ? coins * 2 : coins;
 }
 

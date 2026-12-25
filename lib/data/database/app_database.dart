@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/rules/farm_rules.dart';
 import '../../core/rules/game_rules.dart';
 import 'tables.dart';
 
@@ -117,7 +118,10 @@ class AppDatabase extends _$AppDatabase {
             unlockedAt: Value(id == starterSpeciesId ? now : null),
           ),
       ]);
-      b.insert(userProgress, UserProgressCompanion.insert());
+      b.insert(
+        userProgress,
+        UserProgressCompanion.insert(coins: const Value(startingCoins)),
+      );
     });
     await _seedFarm();
   }

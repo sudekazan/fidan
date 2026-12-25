@@ -153,7 +153,7 @@ void main() {
     final p = await tester.runAsync(
       () => db.select(db.userProgress).getSingle(),
     );
-    expect(p!.coins, 0);
+    expect(p!.coins, 5);
     final badges = await tester.runAsync(() => db.select(db.badges).get());
     expect(badges, isEmpty);
     final tags = await tester.runAsync(() => db.select(db.tags).get());

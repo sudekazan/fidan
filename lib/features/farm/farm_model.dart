@@ -17,7 +17,7 @@ class FarmItem {
     this.flipped = false,
     this.species,
     this.crop,
-    this.growth = 0,
+    this.seconds = 0,
   });
 
   final String id;
@@ -30,11 +30,29 @@ class FarmItem {
   /// Yalnızca ağaçta: tür kimliği.
   final String? species;
 
-  /// Yalnızca tarlada: ekili ürün ve 0–1 arası büyümesi.
+  /// Yalnızca tarlada: ekili ürün. Boşsa tarla ekilmeyi bekler.
   final Crop? crop;
-  final double growth;
 
-  bool get ready => crop != null && growth >= 1;
+  /// Tarlada ve ağaçta üründe biriken odak süresi.
+  final int seconds;
+
+  /// Ne üretiyor? Süs, boş tarla ve depodaki ağaç bir şey üretmez.
+  Produce? get produce => switch (thing) {
+    FarmThing.field => crop?.produce,
+    FarmThing.tree when cell != null => treeProduce,
+    _ => null,
+  };
+
+  /// 0–1 arası büyüme.
+  double get growth => switch (produce) {
+    final p? => seconds / p.seconds,
+    null => 0,
+  };
+
+  bool get ready => switch (produce) {
+    final p? => seconds >= p.seconds,
+    null => false,
+  };
 
   /// Kapladığı kareler.
   Iterable<Cell> get cells sync* {
@@ -47,18 +65,30 @@ class FarmItem {
     }
   }
 
-  FarmItem at(Cell? cell) => _copy(cell: cell, flipped: flipped);
-  FarmItem flip() => _copy(cell: cell, flipped: !flipped);
+  FarmItem at(Cell? cell) => _copy(cell, flipped, crop, seconds);
+  FarmItem flip() => _copy(cell, !flipped, crop, seconds);
+  FarmItem grown(int seconds) => _copy(cell, flipped, crop, seconds);
 
-  FarmItem _copy({required Cell? cell, required bool flipped}) => FarmItem(
+  /// Tarlaya [crop] ekilir; null ise tarla boşalır.
+  FarmItem sown(Crop? crop) => _copy(cell, flipped, crop, 0);
+
+  FarmItem _copy(Cell? cell, bool flipped, Crop? crop, int seconds) => FarmItem(
     id: id,
     thing: thing,
     cell: cell,
     flipped: flipped,
     species: species,
     crop: crop,
-    growth: growth,
+    seconds: seconds,
   );
+}
+
+/// Bir inek ya da tavuk ve üründe biriken odak süresi.
+@immutable
+class FarmAnimal {
+  const FarmAnimal(this.id, [this.seconds = 0]);
+  final String id;
+  final int seconds;
 }
 
 /// Haritanın çizeceği çiftlik durumu.
@@ -66,12 +96,10 @@ class FarmItem {
 class FarmState {
   const FarmState({
     this.items = const [],
-    this.cows = 0,
+    this.cows = const [],
     this.barnTier = 0,
-    this.milkReady = false,
-    this.hens = 0,
+    this.hens = const [],
     this.coopTier = 0,
-    this.eggsReady = false,
     this.parcels = const {FarmParcel.home},
     this.level = 1,
     this.coins = 0,
@@ -83,14 +111,12 @@ class FarmState {
 
   /// Haritadaki ve depodaki her şey. Hayvanlar ağıl ve kümesle gelir.
   final List<FarmItem> items;
-  final int cows;
+  final List<FarmAnimal> cows;
 
   /// 0: henüz yok, 1–3: kat.
   final int barnTier;
-  final bool milkReady;
-  final int hens;
+  final List<FarmAnimal> hens;
   final int coopTier;
-  final bool eggsReady;
 
   /// Kullanıcının parselleri.
   final Set<FarmParcel> parcels;
@@ -105,16 +131,16 @@ class FarmState {
 
   FarmState copyWith({
     List<FarmItem>? items,
+    List<FarmAnimal>? cows,
+    List<FarmAnimal>? hens,
     Set<FarmParcel>? parcels,
     int? coins,
   }) => FarmState(
     items: items ?? this.items,
-    cows: cows,
+    cows: cows ?? this.cows,
     barnTier: barnTier,
-    milkReady: milkReady,
-    hens: hens,
+    hens: hens ?? this.hens,
     coopTier: coopTier,
-    eggsReady: eggsReady,
     parcels: parcels ?? this.parcels,
     level: level,
     coins: coins ?? this.coins,

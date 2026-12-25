@@ -21,7 +21,7 @@ void main() {
   test('Tek ilerleme satırı varsayılan değerlerle gelir', () async {
     final rows = await db.select(db.userProgress).get();
     expect(rows, hasLength(1));
-    expect(rows.single.coins, 0);
+    expect(rows.single.coins, 5);
     expect(rows.single.dailyGoalMinutes, 120);
   });
 

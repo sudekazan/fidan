@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/motion.dart';
 import '../../core/rules/farm_rules.dart';
 import '../../core/settings/settings.dart';
+import '../../core/theme/app_typography.dart';
 import '../forest/art/art.dart';
 import '../forest/art/art_data.g.dart';
 import '../forest/art/forest_palette.dart';
@@ -21,6 +22,8 @@ import 'farm_ground.dart';
 import 'farm_layout.dart';
 import 'farm_model.dart';
 import 'farm_sprites.dart';
+import 'farm_tool.dart';
+import 'farm_work.dart';
 
 /// Kaydırılıp yakınlaştırılan canlı çiftlik. Düzenleme açıkken nesneler
 /// seçilip sürüklenir; durumu üst ekran tutar.
@@ -36,6 +39,10 @@ class FarmScene extends ConsumerStatefulWidget {
     this.onDraftMoved,
     this.onParcel,
     this.levelText,
+    this.tool,
+    this.onItem,
+    this.onWork,
+    this.onWorkEnd,
   });
 
   final FarmState farm;
@@ -62,8 +69,92 @@ class FarmScene extends ConsumerStatefulWidget {
   /// Seviyesi gelmemiş parselin tabelası.
   final String Function(int level)? levelText;
 
+  /// Elde tutulan orak ya da tohum; tarlaların üstünde gezdirilir.
+  final FarmTool? tool;
+
+  /// Tarlaya, ağıla, kümese ya da ağaca dokunuldu. Boş yerse null.
+  final ValueChanged<FarmItem?>? onItem;
+
+  /// [tool] bu tarlanın üstünden geçti; her sürüklemede tarla başına bir kez.
+  final ValueChanged<FarmItem>? onWork;
+  final VoidCallback? onWorkEnd;
+
   @override
   ConsumerState<FarmScene> createState() => FarmSceneState();
+}
+
+/// Toplanınca yükselip kaybolan "+3".
+class _Pop {
+  _Pop(this.at, int coins, this.start)
+    : text = TextPainter(
+        text: TextSpan(
+          text: '+$coins',
+          style: AppTypography.small.copyWith(
+            fontSize: 18,
+            fontWeight: FontWeight.w900,
+            color: FarmPalette.signText,
+            shadows: const [
+              Shadow(color: FarmPalette.signOpen, blurRadius: 3),
+              Shadow(color: FarmPalette.signOpen, blurRadius: 3),
+            ],
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+
+  static const seconds = 1.3;
+  final Offset at;
+  final double start;
+  final TextPainter text;
+}
+
+/// Balon: yeri, simgesi ve ait olduğu nesne. Aynı üründen kaç tane hazır
+/// olursa olsun tek balon yeter.
+typedef _Bubble = ({Offset at, FarmArt icon, FarmItem item});
+
+List<_Bubble> _bubblesOf(FarmState farm) {
+  final ready = farm.readyIds;
+  FarmItem? field(bool Function(FarmItem f) test) =>
+      farm.fields.where((f) => f.cell != null && test(f)).firstOrNull;
+  FarmItem? pen(FarmThing thing, List<FarmAnimal> animals) =>
+      animals.any((a) => ready.contains(a.id)) ? farm.first(thing) : null;
+  return [
+    for (final crop in Crop.values)
+      if (field((f) => f.ready && f.crop == crop) case final f?)
+        (
+          at: FarmLayout.center(f) - const Offset(0, 48),
+          icon: iconOfCrop(crop),
+          item: f,
+        ),
+    // Boş tarla ekilmeyi hatırlatır.
+    if (field((f) => f.crop == null) case final f?)
+      (
+        at: FarmLayout.center(f) - const Offset(0, 30),
+        icon: FarmArt.wheatSprout,
+        item: f,
+      ),
+    if (pen(FarmThing.cowPen, farm.cows) case final p?)
+      (
+        at: FarmLayout.center(p) - const Offset(0, 82),
+        icon: FarmArt.iconMilk,
+        item: p,
+      ),
+    if (pen(FarmThing.henPen, farm.hens) case final p?)
+      (
+        at: FarmLayout.center(p) - const Offset(34, 62),
+        icon: FarmArt.iconEgg,
+        item: p,
+      ),
+    if (farm.placed
+            .where((i) => i.thing == FarmThing.tree && i.ready)
+            .firstOrNull
+        case final tree?)
+      (
+        at: _treeSpot(tree) - const Offset(0, 84),
+        icon: FarmArt.iconFruit,
+        item: tree,
+      ),
+  ];
 }
 
 /// Süren sürükleme: hangi parmak, hangi nesne, nesnenin ortasına uzaklık.
@@ -91,6 +182,15 @@ class FarmSceneState extends ConsumerState<FarmScene>
 
   _Drag? _drag;
 
+  /// Orak ya da tohumla süren sürükleme: parmak ve üstünden geçilen tarlalar.
+  int? _sweeper;
+  Offset? _sweptTo;
+  final _swept = <String>{};
+
+  /// Elin haritadaki yeri; alet orada çizilir.
+  final _hand = ValueNotifier<Offset?>(null);
+  final _pops = <_Pop>[];
+
   /// Son basan parmak ve ekrandaki yeri.
   int _pointer = 0;
   Offset _finger = Offset.zero;
@@ -98,6 +198,20 @@ class FarmSceneState extends ConsumerState<FarmScene>
   /// Ekranın ortasındaki harita noktası; yeni nesne buraya konur.
   Offset get viewCenter =>
       _toWorld((_viewport ?? Size.zero).center(Offset.zero));
+
+  /// [item] üstünde "+[coins]" yükselir. Sahne dururken gösterilmez.
+  void pop(FarmItem item, int coins) {
+    if (coins <= 0 || !_ticker.isActive) return;
+    _pops
+      ..removeWhere((p) => _clock.value - p.start > _Pop.seconds)
+      ..add(
+        _Pop(
+          FarmLayout.center(item) + Offset(0, _bodyOf(item.thing).top - 14),
+          coins,
+          _clock.value,
+        ),
+      );
+  }
 
   Offset _toWorld(Offset local) =>
       _view.toScene(local) + FarmLayout.world.topLeft;
@@ -152,6 +266,7 @@ class FarmSceneState extends ConsumerState<FarmScene>
   void dispose() {
     _ticker.dispose();
     _clock.dispose();
+    _hand.dispose();
     _view.dispose();
     _terrain.dispose();
     _dropLayer();
@@ -244,10 +359,10 @@ class FarmSceneState extends ConsumerState<FarmScene>
     _cows = herd(
       FarmThing.cowPen,
       _cows,
-      farm.cows,
+      farm.cows.length,
       (k, center, half) => Wanderer(
         index: k,
-        count: farm.cows,
+        count: farm.cows.length,
         pen: center,
         half: half,
         period: 13 + k * 1.3,
@@ -259,10 +374,10 @@ class FarmSceneState extends ConsumerState<FarmScene>
     _hens = herd(
       FarmThing.henPen,
       _hens,
-      farm.hens,
+      farm.hens.length,
       (k, center, half) => Wanderer(
         index: k,
-        count: farm.hens,
+        count: farm.hens.length,
         pen: center,
         half: half,
         period: 6 + (k * 0.7) % 3,
@@ -321,7 +436,8 @@ class FarmSceneState extends ConsumerState<FarmScene>
 
   // ---------------------------------------------------------------- Dokunma
 
-  void _haptic(Future<void> Function() play) {
+  /// Ayarda titreşim açıksa çalar.
+  void haptic(Future<void> Function() play) {
     if (ref.read(settingsProvider).haptics) play();
   }
 
@@ -342,12 +458,18 @@ class FarmSceneState extends ConsumerState<FarmScene>
     if (widget.editing) {
       final item = _itemAt(p);
       if (item != null && item.id != widget.draft?.id) {
-        _haptic(HapticFeedback.selectionClick);
+        haptic(HapticFeedback.selectionClick);
         widget.onPick?.call(item);
         return;
       }
-    } else if (_tapAnimal(p, animate: animate)) {
+    } else if (widget.tool != null) {
+      // Tarlaya basınca iş başladı; başka yere dokunmak aleti bırakır.
+      if (_fieldAt(p) == null) widget.onItem?.call(null);
       return;
+    } else {
+      final item = _workAt(p, animate: animate);
+      widget.onItem?.call(item);
+      if (item != null) return;
     }
     final parcel = FarmLayout.parcelAt(p);
     if (parcel != null && !widget.farm.parcels.contains(parcel)) {
@@ -355,7 +477,60 @@ class FarmSceneState extends ConsumerState<FarmScene>
     }
   }
 
-  bool _tapAnimal(Offset p, {required bool animate}) {
+  /// Dokunulan balonun, hayvanın, tarlanın ya da ağacın nesnesi.
+  FarmItem? _workAt(Offset p, {required bool animate}) {
+    for (final b in _bubblesOf(widget.farm)) {
+      if ((b.at - p).distance < 26) return b.item;
+    }
+    if (_tapAnimal(p, animate: animate) case final pen?) {
+      return widget.farm.first(pen);
+    }
+    final item = _itemAt(p);
+    return item != null &&
+            (item.thing == FarmThing.field || Gathering.of(item.thing) != null)
+        ? item
+        : null;
+  }
+
+  /// Bu noktadaki tarla; ekinin boyu da sayılır.
+  FarmItem? _fieldAt(Offset p) => widget.farm.placed
+      .where(
+        (i) =>
+            i.thing == FarmThing.field &&
+            (FarmLayout.footprint(i.thing, i.cell!).contains(p) ||
+                FarmLayout.footprint(
+                  i.thing,
+                  i.cell!,
+                ).contains(p + const Offset(0, 14))),
+      )
+      .firstOrNull;
+
+  /// Aletle [global] noktasına gelindi. Alt kutudaki aleti sürükleyince de
+  /// çağrılır; hızlı geçilen tarlalar atlanmasın diye ara noktalara bakar.
+  void sweepTo(Offset global) {
+    if (widget.tool == null) return;
+    final box = context.findRenderObject()! as RenderBox;
+    final to = _toWorld(box.globalToLocal(global));
+    final from = _sweptTo ?? to;
+    _sweptTo = to;
+    _hand.value = to;
+    final steps = math.max(1, ((to - from).distance / 8).ceil());
+    for (var k = 1; k <= steps; k++) {
+      final field = _fieldAt(Offset.lerp(from, to, k / steps)!);
+      if (field != null && _swept.add(field.id)) widget.onWork?.call(field);
+    }
+  }
+
+  void endSweep() {
+    final worked = _swept.isNotEmpty;
+    _swept.clear();
+    _sweptTo = null;
+    _hand.value = null;
+    if (worked) widget.onWorkEnd?.call();
+  }
+
+  /// Dokunulan hayvan zıplar; ağılını ya da kümesini döndürür.
+  FarmThing? _tapAnimal(Offset p, {required bool animate}) {
     Wanderer? hit;
     var best = 26.0;
     for (final (list, lift) in [(_cows, 16.0), (_hens, 10.0)]) {
@@ -368,16 +543,16 @@ class FarmSceneState extends ConsumerState<FarmScene>
         }
       }
     }
-    if (hit == null) return false;
-    _haptic(HapticFeedback.lightImpact);
+    if (hit == null) return null;
+    haptic(HapticFeedback.lightImpact);
     if (animate) _hops[hit] = _clock.value;
-    return true;
+    return _cows.contains(hit) ? FarmThing.cowPen : FarmThing.henPen;
   }
 
   void _onLongPress(Offset p) {
     final item = _itemAt(p);
-    if (item == null || widget.onPick == null) return;
-    _haptic(HapticFeedback.mediumImpact);
+    if (item == null || widget.onPick == null || widget.tool != null) return;
+    haptic(HapticFeedback.mediumImpact);
     if (item.id != widget.draft?.id) widget.onPick!(item);
     _startDrag(item, p);
   }
@@ -391,9 +566,14 @@ class FarmSceneState extends ConsumerState<FarmScene>
   );
 
   void _onPointerDown(PointerDownEvent e) {
-    if (_drag != null) return;
+    if (_drag != null || _sweeper != null) return;
     _pointer = e.pointer;
     _finger = e.localPosition;
+    if (widget.tool != null && _fieldAt(_toWorld(e.localPosition)) != null) {
+      setState(() => _sweeper = e.pointer);
+      sweepTo(e.position);
+      return;
+    }
     final draft = widget.draft;
     if (draft == null) return;
     final p = _toWorld(e.localPosition);
@@ -401,6 +581,7 @@ class FarmSceneState extends ConsumerState<FarmScene>
   }
 
   void _onPointerMove(PointerMoveEvent e) {
+    if (e.pointer == _sweeper) sweepTo(e.position);
     if (e.pointer != _drag?.pointer) return;
     _finger = e.localPosition;
     _dragToFinger();
@@ -408,6 +589,10 @@ class FarmSceneState extends ConsumerState<FarmScene>
 
   void _onPointerEnd(PointerEvent e) {
     if (e.pointer == _drag?.pointer) setState(() => _drag = null);
+    if (e.pointer == _sweeper) {
+      setState(() => _sweeper = null);
+      endSweep();
+    }
   }
 
   void _dragToFinger() {
@@ -418,7 +603,7 @@ class FarmSceneState extends ConsumerState<FarmScene>
     // Harita dışına sürüklenemez.
     final center = FarmLayout.centerOf(draft.thing, cell);
     if (!FarmLayout.world.contains(center)) return;
-    _haptic(HapticFeedback.selectionClick);
+    haptic(HapticFeedback.selectionClick);
     widget.onDraftMoved?.call(draft.at(cell));
   }
 
@@ -480,8 +665,8 @@ class FarmSceneState extends ConsumerState<FarmScene>
               child: InteractiveViewer(
                 transformationController: _view,
                 constrained: false,
-                panEnabled: _drag == null,
-                scaleEnabled: _drag == null,
+                panEnabled: _drag == null && _sweeper == null,
+                scaleEnabled: _drag == null && _sweeper == null,
                 minScale: minScale,
                 maxScale: math.max(2.6, minScale * 2),
                 child: GestureDetector(
@@ -515,6 +700,9 @@ class FarmSceneState extends ConsumerState<FarmScene>
                         animate: animate,
                         night: widget.night,
                         editing: widget.editing,
+                        tool: widget.tool,
+                        hand: _hand,
+                        pops: _pops,
                       ),
                     ),
                   ),
@@ -618,7 +806,11 @@ class _FarmPainter extends CustomPainter {
     required this.animate,
     required this.night,
     required this.editing,
-  }) : super(repaint: clock) {
+    required this.tool,
+    required this.hand,
+    required this.pops,
+  }) : _bubbles = editing || tool != null ? const [] : _bubblesOf(farm),
+       super(repaint: Listenable.merge([clock, hand])) {
     _still = [
       for (final i in items)
         if (i.id != draft?.id) ..._parts(i),
@@ -641,6 +833,10 @@ class _FarmPainter extends CustomPainter {
   final ValueNotifier<double> clock;
   final TransformationController view;
   final Size viewport;
+  final FarmTool? tool;
+  final ValueNotifier<Offset?> hand;
+  final List<_Pop> pops;
+  final List<_Bubble> _bubbles;
   final bool animate;
   final bool night;
   final bool editing;
@@ -689,8 +885,18 @@ class _FarmPainter extends CustomPainter {
     }
     canvas.drawPicture(signs);
     if (!night) _paintButterflies(canvas, t);
-    if (!editing) _paintBubbles(canvas, t);
+    _paintBubbles(canvas, t);
     if (night) _paintNight(canvas);
+    _paintPops(canvas, t);
+    if ((tool, hand.value) case (final tool?, final at?)) {
+      // Parmağın altında kalmasın diye biraz yukarıda durur.
+      _sprite(
+        canvas,
+        sprites.art(tool.icon, 1.3),
+        at - const Offset(0, 26),
+        1.3,
+      );
+    }
     if (draft != null) _paintDraft(canvas, t);
     canvas.restore();
   }
@@ -1150,30 +1356,37 @@ class _FarmPainter extends CustomPainter {
     }
   }
 
+  void _paintPops(Canvas canvas, double t) {
+    for (final pop in pops) {
+      final p = (t - pop.start) / _Pop.seconds;
+      if (p < 0 || p >= 1) continue;
+      final at = pop.at - Offset(0, 34 * Curves.easeOut.transform(p));
+      final box = Rect.fromCenter(center: at, width: 80, height: 40);
+      final fade = p < 0.6 ? 1.0 : (1 - p) / 0.4;
+      canvas
+        ..saveLayer(
+          box,
+          Paint()..color = FarmPalette.bubble.withValues(alpha: fade),
+        )
+        ..drawCircle(
+          at - const Offset(17, 0),
+          8,
+          Paint()..color = FarmPalette.bubbleRing,
+        )
+        ..drawCircle(
+          at - const Offset(17, 0),
+          5,
+          Paint()..color = FarmPalette.pollen,
+        );
+      pop.text.paint(canvas, at - Offset(4, pop.text.height / 2));
+      canvas.restore();
+    }
+  }
+
   /// Toplanmayı bekleyen ürünün üstünde sallanan balon.
   void _paintBubbles(Canvas canvas, double t) {
-    final bubbles = [
-      // Aynı ekinden kaç tarla hazır olursa olsun tek balon yeter.
-      for (final crop in Crop.values)
-        if (items.where((i) => i.ready && i.crop == crop).firstOrNull
-            case final field?)
-          (
-            FarmLayout.center(field) - const Offset(0, 48),
-            switch (crop) {
-              Crop.wheat => FarmArt.iconWheat,
-              Crop.sunflower => FarmArt.iconSunflower,
-              Crop.grape => FarmArt.iconGrapes,
-            },
-          ),
-      if (farm.milkReady)
-        if (farm.first(FarmThing.cowPen) case final pen?)
-          (FarmLayout.center(pen) - const Offset(0, 82), FarmArt.iconMilk),
-      if (farm.eggsReady)
-        if (farm.first(FarmThing.henPen) case final pen?)
-          (FarmLayout.center(pen) - const Offset(34, 62), FarmArt.iconEgg),
-    ];
-    for (var k = 0; k < bubbles.length; k++) {
-      final (at, icon) = bubbles[k];
+    for (var k = 0; k < _bubbles.length; k++) {
+      final (:at, :icon, item: _) = _bubbles[k];
       final lift = animate ? math.sin(t * 2.4 + k * 1.1) * 2.2 : 0.0;
       final c = at + Offset(0, lift);
       final fill = Paint()..color = FarmPalette.bubble;
@@ -1204,6 +1417,7 @@ class _FarmPainter extends CustomPainter {
       old.farm != farm ||
       old.draft != draft ||
       old.editing != editing ||
+      old.tool != tool ||
       old.sprites != sprites ||
       old.layer != layer ||
       old.viewport != viewport ||

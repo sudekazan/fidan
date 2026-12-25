@@ -314,18 +314,6 @@
       }
     }
   },
-  "notEnoughCoins": "{n} more coins, about {time} of focus",
-  "@notEnoughCoins": {
-    "description": "Coin yetmiyor",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "chooseTag": "Choose a tag",
   "@chooseTag": {
     "description": "Etiket seç alt sayfası"
@@ -2101,5 +2089,83 @@
   },
   "@farmParcelUpper": {
     "description": "Karşı kıyı için yukarıdaki parsellerin tamamı gerekiyor"
+  },
+  "tabFarm": "Farm",
+  "@tabFarm": {
+    "description": "Alt sekme: çiftlik"
+  },
+  "farmCollectAll": "Collect all",
+  "@farmCollectAll": {
+    "description": "Çiftlikte hazır olan her şeyi toplayan düğme"
+  },
+  "farmDragSickle": "Drag the sickle over the field",
+  "@farmDragSickle": {
+    "description": "Orak seçiliyken alet kutusunun başlığı"
+  },
+  "farmDragSeed": "Drag the seeds over the field",
+  "@farmDragSeed": {
+    "description": "Tohum seçiliyken alet kutusunun başlığı"
+  },
+  "farmSickle": "Harvest",
+  "@farmSickle": {
+    "description": "Orak düğmesinin adı"
+  },
+  "farmCropWheat": "Wheat",
+  "@farmCropWheat": {
+    "description": "Ekin adı"
+  },
+  "farmCropSunflower": "Sunflower",
+  "@farmCropSunflower": {
+    "description": "Ekin adı"
+  },
+  "farmCropGrape": "Grapes",
+  "@farmCropGrape": {
+    "description": "Ekin adı"
+  },
+  "farmMilk": "Milk",
+  "@farmMilk": {
+    "description": "Ürün adı"
+  },
+  "farmEggs": "Eggs",
+  "@farmEggs": {
+    "description": "Ürün adı"
+  },
+  "farmFruit": "Fruit",
+  "@farmFruit": {
+    "description": "Ürün adı"
+  },
+  "farmProgress": "{done} / {total} min",
+  "@farmProgress": {
+    "description": "Üründe biriken ve gereken odak süresi",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "farmFocusMore": "{n, plural, =1{Focus for 1 more minute and it will be ready.} other{Focus for {n} more minutes and it will be ready.}}",
+  "@farmFocusMore": {
+    "description": "Ürünün hazır olmasına kalan odak süresi",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "farmClose": "Close",
+  "@farmClose": {
+    "description": "Çiftlikte açık kutuyu kapatan düğme"
+  },
+  "farmFocusFor": "Focus for {n} min",
+  "@farmFocusFor": {
+    "description": "Ürünün kalan süresi kadar odak başlatan düğme",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

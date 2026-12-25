@@ -429,6 +429,29 @@
 </svg>
 ```
 
+### iconFruit
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40">
+<circle cx="-6" cy="-3" r="6.5" fill="#D9604A"/>
+<circle cx="6" cy="-3" r="6.5" fill="#E58A4A"/>
+<circle cx="0" cy="-8" r="6.5" fill="#C94F3D"/>
+<path d="M0 -13Q1 -18 7 -17" stroke="#5E9A5B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M-14 1H14L10 15H-10Z" fill="#C08A52"/>
+<path d="M-12 8H12" stroke="#A9754A" stroke-width="2"/>
+<path d="M-15 1H15" stroke="#8C6038" stroke-width="3.4" stroke-linecap="round"/>
+</svg>
+```
+
+### sickle
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -22 40 42">
+<path d="M-12 14L-3 5" stroke="#8A5A3C" stroke-width="6" stroke-linecap="round"/>
+<path d="M-4 6Q-14 -8 0 -16Q14 -20 17 -6Q10 -13 3 -9Q-5 -5 -1 5Z" fill="#DCE6E8" stroke="#8FA3A8" stroke-width="1.5"/>
+</svg>
+```
+
 ### path
 
 ```svg

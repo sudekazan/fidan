@@ -187,16 +187,19 @@ class _CompletedViewState extends ConsumerState<CompletedView> {
             const SizedBox(height: AppSpacing.xl),
             Row(
               children: [
-                Expanded(
-                  child: Pop(
-                    child: _StatCard(
-                      icon: Icons.circle,
-                      iconColor: c.coin,
-                      text: l10n.coinsEarned(result.coins),
+                // Asıl coin çiftlikten gelir; seansın payı yoksa yazılmaz.
+                if (result.coins > 0) ...[
+                  Expanded(
+                    child: Pop(
+                      child: _StatCard(
+                        icon: Icons.circle,
+                        iconColor: c.coin,
+                        text: l10n.coinsEarned(result.coins),
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: AppSpacing.cardGap),
+                  const SizedBox(width: AppSpacing.cardGap),
+                ],
                 Expanded(
                   child: _StatCard(
                     icon: Icons.local_fire_department_rounded,

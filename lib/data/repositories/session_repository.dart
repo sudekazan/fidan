@@ -16,7 +16,7 @@ class SessionResult {
     this.newLevel,
     this.streak = 0,
     this.newBadges = const [],
-    this.farmReady = const [],
+    this.farmReady = const {},
   });
 
   final Session session;
@@ -29,8 +29,8 @@ class SessionResult {
   final int streak;
   final List<BadgeId> newBadges;
 
-  /// Bu seansla toplanmaya hazır hâle gelen ürünler.
-  final List<FarmItemRow> farmReady;
+  /// Bu seansla toplanmaya hazır hâle gelen tarla, ağaç ve hayvanlar.
+  final Set<String> farmReady;
 }
 
 /// Seansları yazar ve her seans sonunda coin, XP, seri ve rozetleri
@@ -150,7 +150,6 @@ class SessionRepository {
       );
       final firstToday = planted && !await _plantedOn(s.startedAt);
       final coins = coinsForSession(
-        focused: focused,
         plantedTree: planted,
         completesCycle: completesCycle,
         firstTreeOfDay: firstToday,
@@ -202,7 +201,7 @@ class SessionRepository {
       // Çiftlik yalnızca ağaç diken seansla ilerler: kronometrede 10 dk.
       final farmReady = planted
           ? await _farm.advance(focused)
-          : const <FarmItemRow>[];
+          : const <String>{};
 
       final newBadges = await _awardBadges(
         currentStreak: streak.current,

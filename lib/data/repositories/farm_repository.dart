@@ -4,23 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/rules/farm_rules.dart';
 import '../../core/rules/game_rules.dart';
 import '../../features/farm/farm_model.dart';
+import '../../features/farm/farm_work.dart';
 import '../../features/timer/focus_timer.dart';
 import '../database/app_database.dart';
-
-/// Satırın ürettiği; üretici değilse, tarla boşsa ya da ağaç depodaysa null.
-Produce? produceOf(FarmItemRow row) => switch (row.kind) {
-  'field' => Crop.values.asNameMap()[row.crop]?.produce,
-  'hen' => henProduce,
-  'cow' => cowProduce,
-  'tree' when row.cellI != null => treeProduce,
-  _ => null,
-};
-
-/// Ürün toplanmayı bekliyor mu?
-bool isReady(FarmItemRow row) {
-  final produce = produceOf(row);
-  return produce != null && row.progressSeconds >= produce.seconds;
-}
 
 /// Çiftlik satırlarını haritanın çizeceği duruma çevirir.
 FarmState farmFromRows(
@@ -32,6 +18,9 @@ FarmState farmFromRows(
   final parcels = FarmParcel.values.asNameMap();
   final live = rows.where((r) => r.deletedAt == null).toList();
   Iterable<FarmItemRow> of(String kind) => live.where((r) => r.kind == kind);
+  List<FarmAnimal> animals(String kind) => [
+    for (final r in of(kind)) FarmAnimal(r.id, r.progressSeconds),
+  ];
   int tier(String kind) => of(kind).firstOrNull?.tier ?? 0;
   return FarmState(
     items: [
@@ -46,18 +35,13 @@ FarmState farmFromRows(
             flipped: r.flipped,
             species: r.species,
             crop: Crop.values.asNameMap()[r.crop],
-            growth: switch (produceOf(r)) {
-              final p? => r.progressSeconds / p.seconds,
-              null => 0,
-            },
+            seconds: r.progressSeconds,
           ),
     ],
-    cows: of('cow').length,
+    cows: animals('cow'),
     barnTier: tier('barn'),
-    milkReady: of('cow').any(isReady),
-    hens: of('hen').length,
+    hens: animals('hen'),
     coopTier: tier('henPen'),
-    eggsReady: of('hen').any(isReady),
     parcels: {
       FarmParcel.home,
       for (final r in of('parcel')) ?parcels[r.id.substring('parcel_'.length)],
@@ -67,48 +51,112 @@ FarmState farmFromRows(
   );
 }
 
-/// Çiftliği okur ve ilerletir.
+/// Çiftliği okur ve değiştirir.
 class FarmRepository {
   FarmRepository(this._db, this._clock);
 
   final AppDatabase _db;
   final Clock _clock;
 
-  Stream<FarmState> watch() {
-    final q = _db.select(_db.farmItems).join([crossJoin(_db.userProgress)])
-      ..orderBy([
-        OrderingTerm.asc(_db.farmItems.createdAt),
-        OrderingTerm.asc(_db.farmItems.id),
-      ]);
-    return q.watch().map((rows) {
-      final p = rows.firstOrNull?.readTable(_db.userProgress);
-      return farmFromRows(
-        [for (final r in rows) r.readTable(_db.farmItems)],
-        coins: p?.coins ?? 0,
-        xp: p?.xp ?? 0,
-      );
-    });
+  SimpleSelectStatement<$FarmItemsTable, FarmItemRow> get _rows =>
+      _db.select(_db.farmItems)
+        ..where((r) => r.deletedAt.isNull())
+        ..orderBy([
+          (r) => OrderingTerm.asc(r.createdAt),
+          (r) => OrderingTerm.asc(r.id),
+        ]);
+
+  Stream<FarmState> watch() =>
+      _rows.join([crossJoin(_db.userProgress)]).watch().map((rows) {
+        final p = rows.firstOrNull?.readTable(_db.userProgress);
+        return farmFromRows(
+          [for (final r in rows) r.readTable(_db.farmItems)],
+          coins: p?.coins ?? 0,
+          xp: p?.xp ?? 0,
+        );
+      });
+
+  /// [change] kuralını veritabanındaki son duruma uygular ve yalnızca
+  /// değişenleri yazar; aynı ürün iki kez toplanamaz. Yeni durumu döndürür.
+  Future<FarmState> change(FarmState Function(FarmState) change) =>
+      _db.transaction(() async {
+        final rows = {for (final r in await _rows.get()) r.id: r};
+        final progress = await _db.select(_db.userProgress).getSingle();
+        final before = farmFromRows(
+          rows.values.toList(),
+          coins: progress.coins,
+          xp: progress.xp,
+        );
+        final after = change(before);
+        final now = _clock();
+
+        for (final item in after.items) {
+          final old = rows[item.id];
+          if (old == null) {
+            await _insert(
+              FarmItemsCompanion.insert(
+                id: item.id,
+                kind: item.thing.name,
+                crop: Value(item.crop?.name),
+                species: Value(item.species),
+                progressSeconds: Value(item.seconds),
+                cellI: Value(item.cell?.$1),
+                cellJ: Value(item.cell?.$2),
+                flipped: Value(item.flipped),
+              ),
+            );
+            continue;
+          }
+          await _update(
+            old,
+            old.copyWith(
+              crop: Value(item.crop?.name),
+              progressSeconds: item.seconds,
+              cellI: Value(item.cell?.$1),
+              cellJ: Value(item.cell?.$2),
+              flipped: item.flipped,
+            ),
+            now,
+          );
+        }
+        for (final a in [...after.cows, ...after.hens]) {
+          final old = rows[a.id]!;
+          await _update(old, old.copyWith(progressSeconds: a.seconds), now);
+        }
+        for (final p in after.parcels.difference(before.parcels)) {
+          await _insert(
+            FarmItemsCompanion.insert(id: 'parcel_${p.name}', kind: 'parcel'),
+          );
+        }
+        if (after.coins != before.coins) {
+          await _db
+              .update(_db.userProgress)
+              .replace(progress.copyWith(coins: after.coins, updatedAt: now));
+          await _db.enqueueSync('user_progress', progress.id, 'update');
+        }
+        return after;
+      });
+
+  Future<void> _insert(FarmItemsCompanion row) async {
+    await _db.into(_db.farmItems).insert(row);
+    await _db.enqueueSync('farm_items', row.id.value, 'insert');
   }
 
-  /// Çiftlikteki bütün ürünler [focused] kadar ilerler. Yeni hazır olanları
-  /// döndürür. Seans kaydıyla aynı işlem içinde çağrılır.
-  Future<List<FarmItemRow>> advance(Duration focused) async {
-    final now = _clock();
-    final rows = await (_db.select(
-      _db.farmItems,
-    )..where((r) => r.deletedAt.isNull())).get();
-    final ready = <FarmItemRow>[];
-    for (final row in rows) {
-      final produce = produceOf(row);
-      if (produce == null) continue;
-      final next = growSeconds(row.progressSeconds, focused.inSeconds, produce);
-      if (next == row.progressSeconds) continue;
-      final grown = row.copyWith(progressSeconds: next, updatedAt: now);
-      await _db.update(_db.farmItems).replace(grown);
-      await _db.enqueueSync('farm_items', row.id, 'update');
-      if (isReady(grown)) ready.add(grown);
-    }
-    return ready;
+  Future<void> _update(FarmItemRow old, FarmItemRow next, DateTime now) async {
+    if (next == old) return;
+    await _db.update(_db.farmItems).replace(next.copyWith(updatedAt: now));
+    await _db.enqueueSync('farm_items', old.id, 'update');
+  }
+
+  /// Çiftlikteki bütün ürünler [focused] kadar ilerler. Yeni hazır olanların
+  /// kimliklerini döndürür. Seans kaydıyla aynı işlem içinde çağrılır.
+  Future<Set<String>> advance(Duration focused) async {
+    var already = <String>{};
+    final after = await change((farm) {
+      already = farm.readyIds;
+      return farm.grow(focused);
+    });
+    return after.readyIds.difference(already);
   }
 }
 

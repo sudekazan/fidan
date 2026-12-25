@@ -7,7 +7,7 @@ import 'audio/sound_director.dart';
 import '../l10n/l10n.dart';
 import 'theme/app_theme.dart';
 
-/// Alt sekme çubuğu: Odak, Orman, İstatistik, Profil.
+/// Alt sekme çubuğu: Odak, Çiftlik, İstatistik, Profil.
 /// Aktif odak seansı sırasında gizlenir.
 class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
@@ -38,9 +38,9 @@ class AppShell extends ConsumerWidget {
                     label: l10n.tabFocus,
                   ),
                   NavigationDestination(
-                    icon: const Icon(Icons.forest_outlined),
-                    selectedIcon: const Icon(Icons.forest_rounded),
-                    label: l10n.tabForest,
+                    icon: const Icon(Icons.agriculture_outlined),
+                    selectedIcon: const Icon(Icons.agriculture_rounded),
+                    label: l10n.tabFarm,
                   ),
                   NavigationDestination(
                     icon: const Icon(Icons.bar_chart_rounded),

@@ -60,7 +60,7 @@ void main() {
     now = now.add(const Duration(seconds: 1));
     await ctrl(c).tick();
     expect(st(c).phase, FocusPhase.completed);
-    expect(st(c).result!.coins, 6);
+    expect(st(c).result!.coins, 1);
     expect(st(c).cyclePosition, 1);
     expect(st(c).isLongBreak, isFalse);
   });
@@ -76,7 +76,7 @@ void main() {
     ]);
     expect(st(c).phase, FocusPhase.completed);
     expect(st(c).cyclePosition, 1);
-    expect(st(c).result!.coins, 6);
+    expect(st(c).result!.coins, 1);
     final p = await db.select(db.userProgress).getSingle();
     expect((p.coins, p.xp), (6, 25));
   });

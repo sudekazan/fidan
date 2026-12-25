@@ -1,13 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/format.dart';
 import '../../core/rules/game_rules.dart';
 import '../../data/repositories/progress_repository.dart';
 import '../../l10n/l10n.dart';
 import 'species.dart';
 
-/// Kilitli türü açma onayı; coin yetmezse ne kadar odak gerektiğini söyler.
+/// Kilitli türü açma onayı; coin yetmezse kaç coin eksik olduğunu söyler.
 /// Açıldıysa true döner.
 Future<bool> confirmUnlockSpecies(
   BuildContext context,
@@ -21,9 +20,7 @@ Future<bool> confirmUnlockSpecies(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(speciesName(l10n, info.id)),
-      content: missing > 0
-          ? Text(l10n.notEnoughCoins(missing, formatMinutes(l10n, missing * 5)))
-          : null,
+      content: missing > 0 ? Text(l10n.farmNeedsCoins(missing)) : null,
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),

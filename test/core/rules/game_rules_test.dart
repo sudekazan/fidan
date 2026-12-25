@@ -13,35 +13,29 @@ void main() {
   });
 
   group('Coin', () {
-    int coins(
-      int min, {
+    int coins({
       bool tree = true,
       bool cycle = false,
       bool first = false,
       bool pro = false,
     }) => coinsForSession(
-      focused: m * min,
       plantedTree: tree,
       completesCycle: cycle,
       firstTreeOfDay: first,
       isPro: pro,
     );
 
-    test('her 5 dk 1 coin: 25 dk = 5', () {
-      expect(coins(25), 5);
-      expect(coins(24), 4);
-      expect(coins(4), 0);
-    });
-    test('döngü bonusu +3, günün ilk ağacı +1', () {
-      expect(coins(25, cycle: true), 8);
-      expect(coins(25, first: true), 6);
-      expect(coins(25, cycle: true, first: true), 9);
+    test('süre coin vermez; döngü bonusu +3, günün ilk seansı +1', () {
+      expect(coins(), 0);
+      expect(coins(cycle: true), 3);
+      expect(coins(first: true), 1);
+      expect(coins(cycle: true, first: true), 4);
     });
     test('ağaç dikmeyen seans coin vermez', () {
-      expect(coins(9, tree: false, first: true), 0);
+      expect(coins(tree: false, first: true), 0);
     });
     test('Pro 2 kat', () {
-      expect(coins(25, first: true, pro: true), 12);
+      expect(coins(first: true, pro: true), 2);
     });
   });
 

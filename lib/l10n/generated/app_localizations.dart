@@ -497,12 +497,6 @@ abstract class AppLocalizations {
   /// **'Unlock for {price} coins'**
   String unlockFor(int price);
 
-  /// Coin yetmiyor
-  ///
-  /// In en, this message translates to:
-  /// **'{n} more coins, about {time} of focus'**
-  String notEnoughCoins(int n, String time);
-
   /// Etiket seç alt sayfası
   ///
   /// In en, this message translates to:
@@ -2596,6 +2590,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'First buy all of the land above'**
   String get farmParcelUpper;
+
+  /// Alt sekme: çiftlik
+  ///
+  /// In en, this message translates to:
+  /// **'Farm'**
+  String get tabFarm;
+
+  /// Çiftlikte hazır olan her şeyi toplayan düğme
+  ///
+  /// In en, this message translates to:
+  /// **'Collect all'**
+  String get farmCollectAll;
+
+  /// Orak seçiliyken alet kutusunun başlığı
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the sickle over the field'**
+  String get farmDragSickle;
+
+  /// Tohum seçiliyken alet kutusunun başlığı
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the seeds over the field'**
+  String get farmDragSeed;
+
+  /// Orak düğmesinin adı
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest'**
+  String get farmSickle;
+
+  /// Ekin adı
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat'**
+  String get farmCropWheat;
+
+  /// Ekin adı
+  ///
+  /// In en, this message translates to:
+  /// **'Sunflower'**
+  String get farmCropSunflower;
+
+  /// Ekin adı
+  ///
+  /// In en, this message translates to:
+  /// **'Grapes'**
+  String get farmCropGrape;
+
+  /// Ürün adı
+  ///
+  /// In en, this message translates to:
+  /// **'Milk'**
+  String get farmMilk;
+
+  /// Ürün adı
+  ///
+  /// In en, this message translates to:
+  /// **'Eggs'**
+  String get farmEggs;
+
+  /// Ürün adı
+  ///
+  /// In en, this message translates to:
+  /// **'Fruit'**
+  String get farmFruit;
+
+  /// Üründe biriken ve gereken odak süresi
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total} min'**
+  String farmProgress(int done, int total);
+
+  /// Ürünün hazır olmasına kalan odak süresi
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Focus for 1 more minute and it will be ready.} other{Focus for {n} more minutes and it will be ready.}}'**
+  String farmFocusMore(int n);
+
+  /// Çiftlikte açık kutuyu kapatan düğme
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get farmClose;
+
+  /// Ürünün kalan süresi kadar odak başlatan düğme
+  ///
+  /// In en, this message translates to:
+  /// **'Focus for {n} min'**
+  String farmFocusFor(int n);
 }
 
 class _AppLocalizationsDelegate

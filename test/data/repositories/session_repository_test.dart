@@ -1,4 +1,5 @@
 import 'package:drift/native.dart';
+import 'package:fidan/core/rules/farm_rules.dart';
 import 'package:fidan/core/rules/game_rules.dart';
 import 'package:fidan/data/database/app_database.dart';
 import 'package:fidan/data/repositories/progress_repository.dart';
@@ -46,16 +47,16 @@ void main() {
   });
 
   test(
-    'ilk tamamlanan seans: 5+1 coin, 25 XP, seri 1, İlk Fidan rozeti',
+    'ilk tamamlanan seans: +1 coin, 25 XP, seri 1, İlk Fidan rozeti',
     () async {
       final r = await focus(min25);
       expect(r.plantedTree, isTrue);
-      expect(r.coins, 6);
+      expect(r.coins, 1);
       expect(r.xp, 25);
       expect(r.streak, 1);
       expect(r.newBadges, [BadgeId.firstTree]);
       final p = await db.select(db.userProgress).getSingle();
-      expect(p.coins, 6);
+      expect(p.coins, startingCoins + 1);
       expect(p.xp, 25);
       expect(await sessions.running(), isNull);
       expect(await sessions.hasAny(), isTrue);
@@ -67,7 +68,7 @@ void main() {
     () async {
       await focus(min25);
       final r = await focus(min25);
-      expect(r.coins, 5);
+      expect(r.coins, 0);
       expect(r.newBadges, isEmpty);
     },
   );
@@ -75,7 +76,7 @@ void main() {
   test('döngü tamamlanınca +3 ve Tam Döngü rozeti', () async {
     await focus(min25);
     final r = await focus(min25, cycle: true);
-    expect(r.coins, 8);
+    expect(r.coins, 3);
     expect(r.newBadges, contains(BadgeId.fullCycle));
   });
 
@@ -107,7 +108,7 @@ void main() {
     expect(r.session.status, SessionStatus.withered);
     expect(r.coins, 0);
     final p = await db.select(db.userProgress).getSingle();
-    expect(p.coins, 0);
+    expect(p.coins, startingCoins);
     expect(p.xp, 0);
   });
 
@@ -125,7 +126,7 @@ void main() {
     now = DateTime(2026, 12, 22, 9);
     final r = await focus(min25);
     expect(r.streak, 2);
-    expect(r.coins, 6); // yeni günün ilk ağacı
+    expect(r.coins, 1); // yeni günün ilk ağacı
   });
 
   test('her yazma senkron kuyruğuna düşer', () async {

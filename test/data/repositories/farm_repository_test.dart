@@ -5,6 +5,7 @@ import 'package:fidan/data/database/app_database.dart';
 import 'package:fidan/data/repositories/farm_repository.dart';
 import 'package:fidan/data/repositories/session_repository.dart';
 import 'package:fidan/features/farm/farm_editing.dart';
+import 'package:fidan/features/farm/farm_work.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -68,11 +69,11 @@ void main() {
   test('15 dk + 15 dk = 1 süt', () async {
     await add('cow_1', 'cow');
     final first = await focus(15);
-    expect(first.farmReady.map((r) => r.id), ['field_1']);
-    expect((await farm.watch().first).milkReady, isFalse);
+    expect(first.farmReady, {'field_1'});
+    expect((await farm.watch().first).readyIds, isNot(contains('cow_1')));
     final second = await focus(15);
-    expect(second.farmReady.map((r) => r.id), ['cow_1']);
-    expect((await farm.watch().first).milkReady, isTrue);
+    expect(second.farmReady, {'cow_1'});
+    expect((await farm.watch().first).readyIds, contains('cow_1'));
     // Toplanmadan yenisi başlamaz.
     final third = await focus(25);
     expect(third.farmReady, isEmpty);
@@ -124,7 +125,7 @@ void main() {
       ]);
       final p = await db.select(db.userProgress).getSingle();
       expect(p.xp, 10);
-      expect(p.coins, results.first.coins);
+      expect(p.coins, startingCoins + results.first.coins);
       expect(results.last.coins, results.first.coins);
       expect(await progress('cow_1'), 600);
       // Biten seans sonradan kurumaz.
@@ -150,5 +151,68 @@ void main() {
     expect(f.parcels, {FarmParcel.home, FarmParcel.left1});
     expect(f.barnTier, 2);
     expect(f.stored.map((i) => i.id), contains('fence_1'));
+  });
+
+  group('toplama ve ekme', () {
+    Future<int> coins() async =>
+        (await db.select(db.userProgress).getSingle()).coins;
+
+    test('hazır tarla iki kez biçilse de coin bir kez gelir', () async {
+      await focus(15);
+      final before = await coins();
+      await Future.wait([
+        farm.change((f) => f.reap('field_1')),
+        farm.change((f) => f.reap('field_1')),
+      ]);
+      expect(await coins(), before + Crop.wheat.produce.coins);
+      expect((await farm.watch().first).fields.single.crop, isNull);
+      expect(await progress('field_1'), 0);
+    });
+
+    test('ekilen tohum kaydedilir ve sonraki seansta büyür', () async {
+      await focus(15);
+      await farm.change((f) => f.reap('field_1'));
+      await farm.change((f) => f.sow('field_1', Crop.wheat));
+      await focus(10);
+      final field = (await farm.watch().first).fields.single;
+      expect((field.crop, field.seconds), (Crop.wheat, 600));
+    });
+
+    test('hepsini topla: yalnızca hazır olanlar, Pro 2 kat', () async {
+      await add('cow_1', 'cow');
+      await add('hen_1', 'hen');
+      await add('hen_2', 'hen');
+      await focus(15);
+      final before = await coins();
+      await db.delete(db.syncQueue).go();
+      await farm.change((f) => f.gatherAll(isPro: true));
+      // Buğday 3, iki yumurta 1 + 1; inek daha yarı yolda.
+      expect(await coins(), before + (3 + 2) * 2);
+      expect(await progress('cow_1'), 15 * 60);
+      expect(await progress('hen_1'), 0);
+      expect((await farm.watch().first).fields.single.crop, Crop.wheat);
+      final queue = await db.select(db.syncQueue).get();
+      expect(
+        queue.map((q) => q.recordId).toSet(),
+        containsAll(['field_1', 'hen_1', 'hen_2']),
+      );
+      expect(queue.map((q) => q.recordId), isNot(contains('cow_1')));
+      expect(queue.map((q) => q.targetTable), contains('user_progress'));
+    });
+
+    test('alınan süs, parsel ve yeni yer kaydedilir', () async {
+      final p = await db.select(db.userProgress).getSingle();
+      await db.update(db.userProgress).replace(p.copyWith(coins: 500, xp: 900));
+      await farm.change((f) {
+        final lamp = f.newItem(FarmThing.lantern);
+        return f.buy(f.placeNear(lamp, const Offset(120, 620))!);
+      });
+      final parcel = FarmParcel.values.firstWhere((p) => p.name == 'left1');
+      await farm.change((f) => f.buyParcel(parcel));
+      final f = await farm.watch().first;
+      expect(f.first(FarmThing.lantern)?.cell, isNotNull);
+      expect(f.parcels, contains(parcel));
+      expect(await coins(), 500 - FarmThing.lantern.price! - parcel.price);
+    });
   });
 }

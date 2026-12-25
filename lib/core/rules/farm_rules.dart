@@ -123,6 +123,9 @@ enum Crop {
   final Produce produce;
 }
 
+/// Yeni kullanıcının coin'i.
+const startingCoins = 5;
+
 const henProduce = Produce(15, 1);
 const cowProduce = Produce(30, 3);
 const treeProduce = Produce(60, 4);

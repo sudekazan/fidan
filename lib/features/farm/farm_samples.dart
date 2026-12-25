@@ -16,25 +16,26 @@ const _fieldSpots = [
   Offset(106, 397),
 ];
 
+List<FarmAnimal> _animals(String kind, int count, int minutes) => [
+  for (var k = 1; k <= count; k++) FarmAnimal('${kind}_$k', minutes * 60),
+];
+
 FarmState sampleFarm(FarmSample sample) {
   var farm = switch (sample) {
     FarmSample.start => const FarmState(coins: 5),
-    FarmSample.middle => const FarmState(
-      cows: 2,
+    FarmSample.middle => FarmState(
+      cows: _animals('cow', 2, 15),
       barnTier: 1,
-      hens: 3,
+      hens: _animals('hen', 3, 15),
       coopTier: 1,
-      eggsReady: true,
       level: 8,
       coins: 600,
     ),
-    FarmSample.full => const FarmState(
-      cows: 8,
+    FarmSample.full => FarmState(
+      cows: _animals('cow', 8, 30),
       barnTier: 3,
-      milkReady: true,
-      hens: 8,
+      hens: _animals('hen', 8, 15),
       coopTier: 3,
-      eggsReady: true,
       level: 14,
       coins: 5000,
     ),
@@ -68,7 +69,7 @@ FarmState sampleFarm(FarmSample sample) {
         id: 'field_${k + 1}',
         thing: FarmThing.field,
         crop: crop,
-        growth: growth,
+        seconds: (crop.produce.seconds * growth).round(),
       ),
       _fieldSpots[k],
     );
@@ -101,7 +102,12 @@ FarmState sampleFarm(FarmSample sample) {
   for (final (k, id) in trees.indexed) {
     final col = k % 4, row = k ~/ 4;
     add(
-      FarmItem(id: 'tree_$id', thing: FarmThing.tree, species: id),
+      FarmItem(
+        id: 'tree_$id',
+        thing: FarmThing.tree,
+        species: id,
+        seconds: (k == 0 ? 60 : 10 + k * 4) * 60,
+      ),
       Offset(164 - col * 58 - (row.isOdd ? 28 : 0), 512 + row * 42),
     );
   }

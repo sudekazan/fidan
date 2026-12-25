@@ -30,6 +30,8 @@ enum FarmArt {
   iconWheat,
   iconSunflower,
   iconGrapes,
+  iconFruit,
+  sickle,
   path,
   fence,
   flowerBed,

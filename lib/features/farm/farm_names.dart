@@ -21,6 +21,12 @@ String storedName(AppLocalizations l10n, FarmItem item) => item.species == null
     ? decorName(l10n, item.thing)
     : speciesName(l10n, item.species!);
 
+String cropName(AppLocalizations l10n, Crop crop) => switch (crop) {
+  Crop.wheat => l10n.farmCropWheat,
+  Crop.sunflower => l10n.farmCropSunflower,
+  Crop.grape => l10n.farmCropGrape,
+};
+
 String zoneName(AppLocalizations l10n, FarmZone zone) => switch (zone) {
   FarmZone.home => l10n.farmPreview,
   FarmZone.leftMeadow => l10n.farmRegionLeftMeadow,

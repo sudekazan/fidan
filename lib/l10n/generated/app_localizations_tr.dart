@@ -228,11 +228,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String notEnoughCoins(int n, String time) {
-    return '$n coin daha, yaklaşık $time odak';
-  }
-
-  @override
   String get chooseTag => 'Etiket seç';
 
   @override
@@ -1452,4 +1447,55 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get farmParcelUpper => 'Önce yukarıdaki parsellerin tamamını al';
+
+  @override
+  String get tabFarm => 'Çiftlik';
+
+  @override
+  String get farmCollectAll => 'Hepsini topla';
+
+  @override
+  String get farmDragSickle => 'Orağı tarlada sürükle';
+
+  @override
+  String get farmDragSeed => 'Tohumu tarlada sürükle';
+
+  @override
+  String get farmSickle => 'Biç';
+
+  @override
+  String get farmCropWheat => 'Buğday';
+
+  @override
+  String get farmCropSunflower => 'Ayçiçeği';
+
+  @override
+  String get farmCropGrape => 'Üzüm';
+
+  @override
+  String get farmMilk => 'Süt';
+
+  @override
+  String get farmEggs => 'Yumurta';
+
+  @override
+  String get farmFruit => 'Meyve';
+
+  @override
+  String farmProgress(int done, int total) {
+    return '$done / $total dk';
+  }
+
+  @override
+  String farmFocusMore(int n) {
+    return '$n dakika daha odaklan, hazır olsun.';
+  }
+
+  @override
+  String get farmClose => 'Kapat';
+
+  @override
+  String farmFocusFor(int n) {
+    return '$n dk odaklan';
+  }
 }

@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../features/farm/farm_preview_screen.dart';
-import '../features/forest/forest_screen.dart';
+import '../features/farm/farm_screen.dart';
 import '../features/account/account_screen.dart';
 import '../features/coach/coach_screen.dart';
 import '../features/profile/blocking_screen.dart';
@@ -20,7 +20,7 @@ import 'shell.dart';
 
 abstract final class AppRoutes {
   static const focus = '/';
-  static const forest = '/forest';
+  static const farm = '/farm';
   static const stats = '/stats';
   static const profile = '/profile';
   static const welcome = '/welcome';
@@ -72,8 +72,8 @@ GoRouter createRouter(SharedPreferences prefs) => GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(
-              path: AppRoutes.forest,
-              builder: (context, state) => const ForestScreen(),
+              path: AppRoutes.farm,
+              builder: (context, state) => const FarmScreen(),
             ),
           ],
         ),

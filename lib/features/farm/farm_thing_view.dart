@@ -67,3 +67,34 @@ class _ThingPainter extends CustomPainter {
   bool shouldRepaint(_ThingPainter old) =>
       old.thing != thing || old.species != species;
 }
+
+/// Ürün ya da alet simgesi.
+class FarmIcon extends StatelessWidget {
+  const FarmIcon(this.icon, {super.key});
+  final FarmArt icon;
+
+  @override
+  Widget build(BuildContext context) =>
+      CustomPaint(size: Size.infinite, painter: _IconPainter(icon));
+}
+
+class _IconPainter extends CustomPainter {
+  const _IconPainter(this.icon);
+  final FarmArt icon;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final drawing = farmArt[icon]!;
+    final box = drawing.box;
+    canvas
+      ..translate(size.width / 2, size.height / 2)
+      ..scale(math.min(size.width / box.width, size.height / box.height))
+      ..translate(-box.center.dx, -box.center.dy)
+      // Haritadaki balonda olduğu gibi yalnızca kutunun içi görünür.
+      ..clipRect(box);
+    paintArt(canvas, drawing.art, const ArtStyle(animate: false));
+  }
+
+  @override
+  bool shouldRepaint(_IconPainter old) => old.icon != icon;
+}
