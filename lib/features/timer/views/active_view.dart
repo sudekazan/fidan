@@ -10,18 +10,25 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/pills.dart';
-import '../../../core/widgets/ring.dart';
 import '../../../core/widgets/tick_builder.dart';
+import '../../../data/repositories/farm_repository.dart';
 import '../../../data/repositories/tag_repository.dart';
 import '../../../l10n/l10n.dart';
-import '../../forest/species.dart';
-import '../../forest/tree_view.dart';
+import '../../farm/art/farm_palette.dart';
+import '../../farm/farm_model.dart';
+import '../../farm/farm_names.dart';
+import '../../farm/farm_outlook.dart';
+import '../../farm/farm_scene.dart';
+import '../../farm/farm_thing_view.dart';
+import '../../farm/farm_work.dart';
+import '../../forest/art/forest_palette.dart';
 import '../focus_controller.dart';
 import '../sheets/give_up_sheet.dart';
 import '../sheets/sound_sheet.dart';
 
-/// Aktif odak seansı: yalnızca süre, halka, büyüyen ağaç ve vazgeç.
-class ActiveView extends ConsumerWidget {
+/// Aktif odak seansı: arkada çalışan çiftlik, üstünde süre ve yaklaşan
+/// ürünler. Çiftliğe dokunulmaz; toplamak molaya kalır.
+class ActiveView extends ConsumerStatefulWidget {
   const ActiveView({super.key, required this.state});
 
   /// Bu ekranın gösterdiği durum. Geçişte kaybolan ekran son hâlini korur;
@@ -29,20 +36,46 @@ class ActiveView extends ConsumerWidget {
   final FocusState state;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ActiveView> createState() => _ActiveViewState();
+}
+
+class _ActiveViewState extends ConsumerState<ActiveView> {
+  /// Harita bu aralıkla büyür; her saniye yeniden hazırlanmasın.
+  static const _step = 10;
+
+  /// Seans başındaki çiftlik. Seans bitince kayıt da ilerler; o an iki kez
+  /// büyümüş görünmesin diye baştaki hâli saklanır.
+  FarmState? _start;
+  FarmState? _shown;
+  int _shownStep = -1;
+
+  FarmState _farmAt(FarmState start, Duration elapsed) {
+    final step = elapsed.inSeconds ~/ _step;
+    if (step != _shownStep) {
+      _shownStep = step;
+      _shown = start.grow(Duration(seconds: step * _step));
+    }
+    return _shown!;
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final c = context.colors;
+    final state = widget.state;
     final ctrl = ref.read(focusControllerProvider.notifier);
     final settings = ref.watch(settingsProvider);
     final session = state.session!;
     final tags = ref.watch(activeTagsProvider).value ?? const [];
     final tag = tags.where((t) => t.id == session.tagId).firstOrNull;
-    final treeName = speciesName(l10n, session.speciesId);
     final total = settings.longBreakEvery;
     final hasSounds =
         (ref.watch(soundLibraryProvider).value?.ambientSounds ?? const [])
             .isNotEmpty;
     final ambient = ref.watch(activeAmbientProvider);
+    final farm = _start ??= ref.watch(farmProvider).value;
+    const onScene = FarmPalette.signText;
+    const shade = ForestPalette.night;
 
     Future<void> giveUp() async {
       if (await confirmGiveUp(context)) {
@@ -55,164 +88,243 @@ class ActiveView extends ConsumerWidget {
       }
     }
 
-    return TickBuilder(
-      onTick: ctrl.tick,
-      builder: (context, now) {
-        final timer = state.timer!;
-        final shown = timer.isStopwatch
-            ? timer.elapsed(now)
-            : timer.remaining(now)!;
-        return LayoutBuilder(
-          builder: (context, constraints) => SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Column(
-                    children: [
-                      const SizedBox(height: AppSpacing.l),
-                      SelectPill(
-                        showChevron: false,
-                        onTap: null,
-                        leading: tag == null
-                            ? null
-                            : ColorDot(color: tagColors[tag.colorIndex]),
-                        label: [
-                          tag?.name ?? l10n.noTag,
-                          if (!timer.isStopwatch)
-                            l10n.focusOf(state.cyclePosition + 1, total),
-                        ].join(' · '),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: ColoredBox(
+        color: shade,
+        child: TickBuilder(
+          onTick: ctrl.tick,
+          builder: (context, now) {
+            final timer = state.timer!;
+            final elapsed = timer.elapsed(now);
+            final shown = timer.isStopwatch ? elapsed : timer.remaining(now)!;
+            return Stack(
+              fit: StackFit.expand,
+              children: [
+                if (farm != null)
+                  ExcludeSemantics(
+                    child: IgnorePointer(
+                      child: FarmScene(
+                        farm: _farmAt(farm, elapsed),
+                        calm: true,
                       ),
-                      if (!timer.isStopwatch) ...[
-                        const SizedBox(height: AppSpacing.m),
-                        CycleDots(done: state.cyclePosition, total: total),
-                      ],
-                      if (hasSounds) ...[
-                        const SizedBox(height: AppSpacing.m),
-                        SelectPill(
-                          leading: Icon(
-                            Icons.music_note_rounded,
-                            size: 18,
-                            color: ambient == null
-                                ? c.textSecondary
-                                : c.primary,
-                          ),
-                          label: ambient == null
-                              ? l10n.soundPillOff
-                              : l10n.soundPillOn(ambientName(l10n, ambient)),
-                          onTap: () => showSoundSheet(context, ref),
-                        ),
-                      ],
-                    ],
+                    ),
                   ),
-                  Column(
-                    children: [
-                      const SizedBox(height: AppSpacing.xl),
-                      TimerRing(
-                        progress: timer.progress(now) ?? 0,
-                        color: c.primary,
-                        trackColor: c.line,
-                        child: TreeView(
-                          speciesId: session.speciesId,
-                          stage: timer.stage(now),
-                          size: 170,
-                        ),
+                IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        stops: const [0, 0.32, 0.6, 1],
+                        colors: [
+                          shade.withValues(alpha: 0.86),
+                          shade.withValues(alpha: 0.5),
+                          shade.withValues(alpha: 0.24),
+                          shade.withValues(alpha: 0.88),
+                        ],
                       ),
-                      const SizedBox(height: AppSpacing.l),
-                      Semantics(
-                        liveRegion: true,
-                        label: timer.isStopwatch
-                            ? l10n.minutesElapsedA11y(shown.inMinutes)
-                            : l10n.minutesLeftA11y(
-                                (shown.inSeconds / 60).ceil(),
-                              ),
-                        excludeSemantics: true,
-                        child: Text(
-                          formatClock(shown),
-                          style: AppTypography.timer,
-                        ),
-                      ),
-                      const SizedBox(height: AppSpacing.xs),
-                      Text(
-                        l10n.treeGrowing(treeName),
-                        style: AppTypography.body.copyWith(
-                          color: c.textSecondary,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
+                    ),
                   ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const SizedBox(height: AppSpacing.xl),
-                      if (timer.isStopwatch) ...[
-                        FilledButton(
-                          onPressed: ctrl.finishStopwatch,
-                          child: Text(l10n.finish),
+                ),
+                SafeArea(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) => SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.screen,
+                      ),
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: constraints.maxHeight,
                         ),
-                        const SizedBox(height: AppSpacing.m),
-                      ],
-                      Text(
-                        l10n.lockNote,
-                        textAlign: TextAlign.center,
-                        style: AppTypography.small.copyWith(
-                          color: c.textSecondary,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Column(
+                              children: [
+                                const SizedBox(height: AppSpacing.l),
+                                SelectPill(
+                                  showChevron: false,
+                                  onTap: null,
+                                  leading: tag == null
+                                      ? null
+                                      : ColorDot(
+                                          color: tagColors[tag.colorIndex],
+                                        ),
+                                  label: [
+                                    tag?.name ?? l10n.noTag,
+                                    if (!timer.isStopwatch)
+                                      l10n.focusOf(
+                                        state.cyclePosition + 1,
+                                        total,
+                                      ),
+                                  ].join(' · '),
+                                ),
+                                const SizedBox(height: AppSpacing.xl),
+                                Text(
+                                  l10n.focusFarmWorking,
+                                  textAlign: TextAlign.center,
+                                  style: AppTypography.body.copyWith(
+                                    color: onScene,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                Semantics(
+                                  liveRegion: true,
+                                  label: timer.isStopwatch
+                                      ? l10n.minutesElapsedA11y(shown.inMinutes)
+                                      : l10n.minutesLeftA11y(
+                                          (shown.inSeconds / 60).ceil(),
+                                        ),
+                                  excludeSemantics: true,
+                                  child: Text(
+                                    formatClock(shown),
+                                    style: AppTypography.timer.copyWith(
+                                      color: onScene,
+                                    ),
+                                  ),
+                                ),
+                                if (timer.progress(now) case final p?) ...[
+                                  const SizedBox(height: AppSpacing.s),
+                                  SizedBox(
+                                    width: 220,
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(
+                                        AppRadius.chip,
+                                      ),
+                                      child: LinearProgressIndicator(
+                                        value: p.clamp(0, 1).toDouble(),
+                                        minHeight: 8,
+                                        color: c.coin,
+                                        backgroundColor: onScene.withValues(
+                                          alpha: 0.3,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                const SizedBox(height: AppSpacing.xl),
+                                if (hasSounds) ...[
+                                  Center(
+                                    child: SelectPill(
+                                      leading: Icon(
+                                        Icons.music_note_rounded,
+                                        size: 18,
+                                        color: ambient == null
+                                            ? c.textSecondary
+                                            : c.primary,
+                                      ),
+                                      label: ambient == null
+                                          ? l10n.soundPillOff
+                                          : l10n.soundPillOn(
+                                              ambientName(l10n, ambient),
+                                            ),
+                                      onTap: () => showSoundSheet(context, ref),
+                                    ),
+                                  ),
+                                  const SizedBox(height: AppSpacing.m),
+                                ],
+                                if (farm != null)
+                                  _Soon(farm.outlookAfter(elapsed)),
+                                if (timer.isStopwatch) ...[
+                                  const SizedBox(height: AppSpacing.l),
+                                  FilledButton(
+                                    onPressed: ctrl.finishStopwatch,
+                                    child: Text(l10n.finish),
+                                  ),
+                                ],
+                                const SizedBox(height: AppSpacing.l),
+                                Text(
+                                  l10n.lockNote,
+                                  textAlign: TextAlign.center,
+                                  style: AppTypography.small.copyWith(
+                                    color: onScene.withValues(alpha: 0.85),
+                                  ),
+                                ),
+                                TextButton(
+                                  style: TextButton.styleFrom(
+                                    foregroundColor: onScene,
+                                  ),
+                                  onPressed: giveUp,
+                                  child: Text(l10n.giveUp),
+                                ),
+                                const SizedBox(height: AppSpacing.s),
+                              ],
+                            ),
+                          ],
                         ),
                       ),
-                      TextButton(
-                        style: TextButton.styleFrom(foregroundColor: c.error),
-                        onPressed: giveUp,
-                        child: Text(l10n.giveUp),
-                      ),
-                      const SizedBox(height: AppSpacing.s),
-                    ],
+                    ),
                   ),
-                ],
-              ),
-            ),
-          ),
-        );
-      },
+                ),
+              ],
+            );
+          },
+        ),
+      ),
     );
   }
 }
 
-/// Pomodoro döngüsü noktaları.
-class CycleDots extends StatelessWidget {
-  const CycleDots({
-    super.key,
-    required this.done,
-    required this.total,
-    this.color,
-  });
-
-  final int done;
-  final int total;
-  final Color? color;
+/// Hazır olan ve en yakında hazır olacak üç ürün.
+class _Soon extends StatelessWidget {
+  const _Soon(this.items);
+  final List<ProductOutlook> items;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final active = color ?? c.primary;
-    return ExcludeSemantics(
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var i = 0; i < total; i++)
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: 4),
-              width: i == done ? 22 : 8,
-              height: 8,
+    final l10n = context.l10n;
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: AppSpacing.s,
+      runSpacing: AppSpacing.s,
+      children: [
+        for (final o in items.take(3))
+          Semantics(
+            label: [
+              productName(l10n, o.product),
+              o.ready > 0 ? l10n.focusReadyNow : l10n.minutes(o.minutesLeft),
+            ].join(', '),
+            excludeSemantics: true,
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.m,
+                vertical: AppSpacing.s,
+              ),
               decoration: BoxDecoration(
-                color: i <= done ? active : c.line,
-                borderRadius: BorderRadius.circular(AppRadius.chip),
+                color: c.surface,
+                borderRadius: BorderRadius.circular(AppRadius.button),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox.square(
+                    dimension: 28,
+                    child: FarmIcon(o.product.icon),
+                  ),
+                  const SizedBox(width: AppSpacing.s),
+                  if (o.ready > 0)
+                    Icon(Icons.check_circle_rounded, size: 20, color: c.primary)
+                  else
+                    Text(
+                      l10n.minutes(o.minutesLeft),
+                      style: AppTypography.small.copyWith(
+                        color: c.text,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                ],
               ),
             ),
-        ],
-      ),
+          ),
+      ],
     );
   }
 }

@@ -34,24 +34,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get giveUp => 'Give up';
 
   @override
-  String get giveUpTitle => 'Your tree will wither. Are you sure?';
-
-  @override
   String get giveUpKeep => 'Keep going';
-
-  @override
-  String get giveUpConfirm => 'Give up and let it wither';
 
   @override
   String leaveWarning(int n) {
     return 'Your tree is about to wither — come back within $n seconds.';
   }
-
-  @override
-  String get completeTitle => 'Your tree was planted!';
-
-  @override
-  String get withered => 'Not this time. Your next tree is waiting.';
 
   @override
   String get streakLost => 'Today is the best day to start a new streak.';
@@ -190,9 +178,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get firstTreePrompt => 'Ready to plant your first tree?';
-
-  @override
   String dailyGoal(int done, int goal) {
     return 'Daily goal $done / $goal min';
   }
@@ -285,11 +270,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String treeGrowing(String tree) {
-    return 'Your $tree is growing';
-  }
-
-  @override
   String get lockNote => 'Locking your phone is fine. Leaving the app is not.';
 
   @override
@@ -342,19 +322,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noTreeTitle => 'Saved to your stats';
 
   @override
-  String get noTreeHint =>
-      'Stopwatch sessions under 10 minutes don\'t plant a tree.';
-
-  @override
   String leftAppReason(int n) {
     return 'You left the app for more than $n seconds.';
   }
 
   @override
   String get leftAppReasonNow => 'You left the app during focus.';
-
-  @override
-  String get plantNewTree => 'Plant a new tree';
 
   @override
   String get breakLong => 'Long break';
@@ -528,26 +501,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get liveBreak => 'Break';
-
-  @override
-  String get liveTreePlanted => 'Tree planted!';
-
-  @override
-  String liveTreeStage(String stage, String tree) {
-    return 'Your $tree is a $stage';
-  }
-
-  @override
-  String get stageSeed => 'seed';
-
-  @override
-  String get stageSapling => 'sapling';
-
-  @override
-  String get stageYoung => 'young tree';
-
-  @override
-  String get stageMature => 'grown tree';
 
   @override
   String get onboardingSkip => 'Skip';
@@ -1628,4 +1581,80 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get farmOpenShop => 'Open the shop';
+
+  @override
+  String focusPlanTitle(int n) {
+    return 'On your farm in $n min';
+  }
+
+  @override
+  String get focusPlanStopwatch => 'Growing on your farm';
+
+  @override
+  String get focusWillBeReady => 'Will be ready';
+
+  @override
+  String focusWillNeed(int n) {
+    return '$n min to go';
+  }
+
+  @override
+  String get focusReadyNow => 'Ready';
+
+  @override
+  String get focusWaiting =>
+      'Some produce is ready. Collect it so the next one can grow.';
+
+  @override
+  String get focusEmptyField =>
+      'A field is empty. Plant seeds and they\'ll grow while you focus.';
+
+  @override
+  String get focusFirstPrompt => 'Ready for your first focus?';
+
+  @override
+  String get focusFarmWorking => 'Your farm is at work';
+
+  @override
+  String get giveUpQuestion =>
+      'These minutes won\'t count for your farm. Are you sure?';
+
+  @override
+  String get focusMissed => 'Not this time. Your farm is just as you left it.';
+
+  @override
+  String get focusTryAgain => 'Try again';
+
+  @override
+  String get resultHarvest => 'Harvest time!';
+
+  @override
+  String get resultGrew => 'Your farm grew!';
+
+  @override
+  String get resultTooShort =>
+      'Stopwatch sessions under 10 minutes don\'t move your farm forward.';
+
+  @override
+  String get resultCollect => 'Ready to collect';
+
+  @override
+  String get resultOnTheWay => 'On the way';
+
+  @override
+  String get resultKept =>
+      'Take a break anytime. The minutes you\'ve built up stay.';
+
+  @override
+  String resultCollected(int n) {
+    return 'Collected: +$n coins';
+  }
+
+  @override
+  String get breakHarvest => 'You have produce to collect';
+
+  @override
+  String liveReadyAtEnd(String names) {
+    return 'Ready at the end: $names';
+  }
 }

@@ -5,24 +5,30 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/api/api.dart';
+import '../../../core/rules/farm_rules.dart';
 import '../../../core/rules/game_rules.dart';
 import '../../../core/settings/settings.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../data/repositories/farm_repository.dart';
 import '../../../data/repositories/session_repository.dart';
 import '../../../l10n/l10n.dart';
 import '../../account/account_controller.dart';
 import '../../account/account_widgets.dart';
+import '../../farm/farm_model.dart';
+import '../../farm/farm_outlook.dart';
+import '../../farm/farm_thing_view.dart';
+import '../../farm/farm_work.dart';
+import '../../farm/product_row.dart';
 import '../../pro/paywall_screen.dart';
 import '../../pro/pro_controller.dart';
 import '../../forest/leaf_burst.dart';
-import '../../forest/tree_view.dart';
 import '../../profile/names.dart';
 import '../focus_controller.dart';
-import '../focus_timer.dart';
 
-/// Seans tamamlandı: kazanılan coin, seri, yeni rozet/seviye ve mola butonları.
+/// Seans tamamlandı: toplanacak ve yoldaki ürünler, seri, yeni rozet/seviye
+/// ve mola butonları.
 class CompletedView extends ConsumerStatefulWidget {
   const CompletedView({super.key, required this.state});
 
@@ -37,6 +43,12 @@ class CompletedView extends ConsumerStatefulWidget {
 class _CompletedViewState extends ConsumerState<CompletedView> {
   Timer? _countdown;
   int? _secondsLeft;
+
+  /// Seans sonundaki çiftlik; toplayınca yenilenir.
+  late FarmState? _farm = widget.state.result?.farm;
+
+  /// "Hepsini topla" ile kazanılan coin.
+  int? _collected;
 
   @override
   void initState() {
@@ -116,6 +128,25 @@ class _CompletedViewState extends ConsumerState<CompletedView> {
     if (_secondsLeft != null) setState(() => _secondsLeft = null);
   }
 
+  Future<void> _collect() async {
+    if (_collected != null) return;
+    final isPro = ref.read(isProProvider);
+    var earned = 0;
+    final farm = await ref.read(farmRepositoryProvider).change((farm) {
+      final after = farm.gatherAll(isPro: isPro);
+      earned = after.coins - farm.coins;
+      return after;
+    });
+    if (ref.read(settingsProvider).haptics) {
+      unawaited(HapticFeedback.mediumImpact());
+    }
+    if (!mounted) return;
+    setState(() {
+      _farm = farm;
+      _collected = (_collected ?? 0) + earned;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -128,128 +159,222 @@ class _CompletedViewState extends ConsumerState<CompletedView> {
     final breakMinutes = state.isLongBreak
         ? settings.longBreakMinutes
         : settings.shortBreakMinutes;
+    final isPro = ref.watch(isProProvider);
+    // Çiftlik sekmesinde toplanırsa buradaki liste de yenilenir.
+    ref.listen(farmProvider, (_, next) {
+      if (next.value case final farm? when _farm != null) {
+        setState(() => _farm = farm);
+      }
+    });
+    final products = _farm?.outlook ?? const <ProductOutlook>[];
+    final ready = [
+      for (final o in products)
+        if (o.ready > 0) o,
+    ];
+    final growing = [
+      for (final o in products)
+        if (o.ready == 0 && o.nearest != null) o,
+    ]..sort((a, b) => a.minutesLeft.compareTo(b.minutesLeft));
+    final harvest = ready.isNotEmpty || _collected != null;
 
     return Listener(
       onPointerDown: (_) => _cancelCountdown(),
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.screen),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const SizedBox(height: AppSpacing.xl),
-            Text(
-              l10n.focusMinutesDone(minutes),
-              textAlign: TextAlign.center,
-              style: AppTypography.body.copyWith(
-                color: c.primary,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              result.plantedTree ? l10n.completeTitle : l10n.noTreeTitle,
-              textAlign: TextAlign.center,
-              style: AppTypography.titleLarge.copyWith(
-                fontSize: 30,
-                height: 36 / 30,
-              ),
-            ),
-            if (!result.plantedTree) ...[
-              const SizedBox(height: AppSpacing.s),
-              Text(
-                l10n.noTreeHint,
-                textAlign: TextAlign.center,
-                style: AppTypography.body.copyWith(color: c.textSecondary),
-              ),
-            ],
-            const SizedBox(height: AppSpacing.xl),
-            if (result.plantedTree)
-              Center(
-                child: Container(
-                  width: 220,
-                  height: 220,
-                  decoration: BoxDecoration(
-                    color: c.scene,
-                    shape: BoxShape.circle,
-                  ),
-                  alignment: Alignment.center,
-                  child: LeafBurst(
-                    leafColor: c.primary,
-                    coinColor: c.coin,
-                    child: TreeView(
-                      speciesId: result.session.speciesId,
-                      stage: TreeStage.mature,
-                      size: 170,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(AppSpacing.screen),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: AppSpacing.xl),
+                  Text(
+                    l10n.focusMinutesDone(minutes),
+                    textAlign: TextAlign.center,
+                    style: AppTypography.body.copyWith(
+                      color: c.primary,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
-                ),
-              ),
-            const SizedBox(height: AppSpacing.xl),
-            Row(
-              children: [
-                // Asıl coin çiftlikten gelir; seansın payı yoksa yazılmaz.
-                if (result.coins > 0) ...[
-                  Expanded(
-                    child: Pop(
-                      child: _StatCard(
-                        icon: Icons.circle,
-                        iconColor: c.coin,
-                        text: l10n.coinsEarned(result.coins),
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    !result.plantedTree
+                        ? l10n.noTreeTitle
+                        : harvest
+                        ? l10n.resultHarvest
+                        : l10n.resultGrew,
+                    textAlign: TextAlign.center,
+                    style: AppTypography.titleLarge.copyWith(
+                      fontSize: 30,
+                      height: 36 / 30,
+                    ),
+                  ),
+                  if (!result.plantedTree) ...[
+                    const SizedBox(height: AppSpacing.s),
+                    Text(
+                      l10n.resultTooShort,
+                      textAlign: TextAlign.center,
+                      style: AppTypography.body.copyWith(
+                        color: c.textSecondary,
                       ),
                     ),
+                  ],
+                  const SizedBox(height: AppSpacing.xl),
+                  if (result.plantedTree)
+                    Center(
+                      child: Container(
+                        width: 150,
+                        height: 150,
+                        decoration: BoxDecoration(
+                          color: c.scene,
+                          shape: BoxShape.circle,
+                        ),
+                        alignment: Alignment.center,
+                        child: LeafBurst(
+                          leafColor: c.primary,
+                          coinColor: c.coin,
+                          child: SizedBox.square(
+                            dimension: 92,
+                            child: switch (ready.firstOrNull) {
+                              final o? => FarmIcon(o.product.icon),
+                              null => const FarmOfferView(
+                                kind: OfferKind.field,
+                              ),
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                  const SizedBox(height: AppSpacing.xl),
+                  if (ready.isNotEmpty) ...[
+                    ProductCard(
+                      title: l10n.resultCollect,
+                      rows: [
+                        for (final o in ready)
+                          ProductRow(
+                            o,
+                            key: ValueKey(o.product),
+                            ready: l10n.coinsEarned(o.coins(isPro: isPro)),
+                          ),
+                      ],
+                      // Asıl düğme mola; bu ondan hafif durur.
+                      footer: FilledButton(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: c.primaryContainer,
+                          foregroundColor: c.primary,
+                        ),
+                        onPressed: _collect,
+                        child: Text(l10n.farmCollectAll),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.cardGap),
+                  ],
+                  if (_collected case final coins?) ...[
+                    Pop(
+                      child: _HighlightCard(
+                        icon: Icons.check_circle_rounded,
+                        text: l10n.resultCollected(coins),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.cardGap),
+                  ],
+                  if (growing.isNotEmpty) ...[
+                    ProductCard(
+                      title: l10n.resultOnTheWay,
+                      rows: [
+                        for (final o in growing)
+                          ProductRow(o, key: ValueKey(o.product), ready: ''),
+                      ],
+                      footer: Text(
+                        l10n.resultKept,
+                        style: AppTypography.small.copyWith(
+                          color: c.textSecondary,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.cardGap),
+                  ],
+                  Row(
+                    children: [
+                      // Asıl coin çiftlikten gelir; seansın payı yoksa yazılmaz.
+                      if (result.coins > 0) ...[
+                        Expanded(
+                          child: Pop(
+                            child: _StatCard(
+                              icon: Icons.circle,
+                              iconColor: c.coin,
+                              text: l10n.coinsEarned(result.coins),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.cardGap),
+                      ],
+                      Expanded(
+                        child: _StatCard(
+                          icon: Icons.local_fire_department_rounded,
+                          iconColor: c.breakColor,
+                          text: l10n.streakDays(result.streak),
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: AppSpacing.cardGap),
+                  for (final badge in result.newBadges) ...[
+                    const SizedBox(height: AppSpacing.cardGap),
+                    _HighlightCard(
+                      icon: Icons.workspace_premium_rounded,
+                      text: l10n.newBadge(badgeName(l10n, badge)),
+                    ),
+                  ],
+                  if (result.newLevel != null) ...[
+                    const SizedBox(height: AppSpacing.cardGap),
+                    _HighlightCard(
+                      icon: Icons.trending_up_rounded,
+                      text: l10n.levelUp(
+                        result.newLevel!,
+                        levelTitleName(l10n, titleForLevel(result.newLevel!)),
+                      ),
+                    ),
+                  ],
                 ],
-                Expanded(
-                  child: _StatCard(
-                    icon: Icons.local_fire_department_rounded,
-                    iconColor: c.breakColor,
-                    text: l10n.streakDays(result.streak),
-                  ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.screen,
+              AppSpacing.s,
+              AppSpacing.screen,
+              AppSpacing.s,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                FilledButton(
+                  onPressed: () {
+                    _cancelCountdown();
+                    ctrl.startBreak();
+                  },
+                  child: Text(l10n.startBreakMinutes(breakMinutes)),
                 ),
+                const SizedBox(height: AppSpacing.s),
+                TextButton(
+                  onPressed: () {
+                    _cancelCountdown();
+                    ctrl.backToIdle();
+                  },
+                  child: Text(l10n.skipBreak),
+                ),
+                if (_secondsLeft != null)
+                  Text(
+                    l10n.breakStartsIn(_secondsLeft!),
+                    textAlign: TextAlign.center,
+                    style: AppTypography.small.copyWith(color: c.textSecondary),
+                  ),
               ],
             ),
-            for (final badge in result.newBadges) ...[
-              const SizedBox(height: AppSpacing.cardGap),
-              _HighlightCard(
-                icon: Icons.workspace_premium_rounded,
-                text: l10n.newBadge(badgeName(l10n, badge)),
-              ),
-            ],
-            if (result.newLevel != null) ...[
-              const SizedBox(height: AppSpacing.cardGap),
-              _HighlightCard(
-                icon: Icons.trending_up_rounded,
-                text: l10n.levelUp(
-                  result.newLevel!,
-                  levelTitleName(l10n, titleForLevel(result.newLevel!)),
-                ),
-              ),
-            ],
-            const SizedBox(height: AppSpacing.xxl),
-            FilledButton(
-              onPressed: () {
-                _cancelCountdown();
-                ctrl.startBreak();
-              },
-              child: Text(l10n.startBreakMinutes(breakMinutes)),
-            ),
-            const SizedBox(height: AppSpacing.s),
-            TextButton(
-              onPressed: () {
-                _cancelCountdown();
-                ctrl.backToIdle();
-              },
-              child: Text(l10n.skipBreak),
-            ),
-            if (_secondsLeft != null)
-              Text(
-                l10n.breakStartsIn(_secondsLeft!),
-                textAlign: TextAlign.center,
-                style: AppTypography.small.copyWith(color: c.textSecondary),
-              ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -319,7 +444,7 @@ class _HighlightCard extends StatelessWidget {
   }
 }
 
-/// Ağaç kurudu: suçlamayan bir mesaj ve nedeni.
+/// Vazgeçilen seans: suçlamayan bir mesaj ve nedeni. Çiftliğe bir şey olmaz.
 class WitheredView extends ConsumerWidget {
   const WitheredView({super.key, required this.state});
 
@@ -342,18 +467,15 @@ class WitheredView extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const SizedBox(height: AppSpacing.xxxl),
-          Center(
-            child: TreeView(
-              speciesId: state.result!.session.speciesId,
-              stage: TreeStage.young,
-              withered: true,
-              animateWither: true,
-              size: 170,
+          const Center(
+            child: SizedBox.square(
+              dimension: 170,
+              child: FarmOfferView(kind: OfferKind.field),
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
           Text(
-            l10n.withered,
+            l10n.focusMissed,
             textAlign: TextAlign.center,
             style: AppTypography.titleMedium,
           ),
@@ -368,7 +490,7 @@ class WitheredView extends ConsumerWidget {
           const SizedBox(height: AppSpacing.xxl),
           FilledButton(
             onPressed: ref.read(focusControllerProvider.notifier).backToIdle,
-            child: Text(l10n.plantNewTree),
+            child: Text(l10n.focusTryAgain),
           ),
         ],
       ),

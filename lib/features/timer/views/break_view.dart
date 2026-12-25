@@ -1,14 +1,21 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/format.dart';
+import '../../../core/router.dart';
 import '../../../core/settings/settings.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/ring.dart';
 import '../../../core/widgets/tick_builder.dart';
+import '../../../data/repositories/farm_repository.dart';
 import '../../../l10n/l10n.dart';
+import '../../farm/art/farm_art.dart';
+import '../../farm/farm_outlook.dart';
+import '../../farm/farm_thing_view.dart';
+import '../../farm/product_row.dart';
 import '../focus_controller.dart';
 
 /// Mola: renkler mola rengine döner; isteğe bağlı nefes egzersizi.
@@ -108,6 +115,15 @@ class _BreakViewState extends ConsumerState<BreakView> {
                           ),
                         ),
                         const SizedBox(height: AppSpacing.l),
+                        if (ref.watch(farmProvider).value?.hasReady ??
+                            false) ...[
+                          FarmNudge(
+                            text: l10n.breakHarvest,
+                            icon: const FarmIcon(FarmArt.sickle),
+                            onTap: () => context.go(AppRoutes.farm),
+                          ),
+                          const SizedBox(height: AppSpacing.m),
+                        ],
                         Card(
                           child: Padding(
                             padding: const EdgeInsets.all(AppSpacing.l),

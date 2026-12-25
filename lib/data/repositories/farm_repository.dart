@@ -193,15 +193,18 @@ class FarmRepository {
     await _db.enqueueSync('farm_items', old.id, 'update');
   }
 
-  /// Çiftlikteki bütün ürünler [focused] kadar ilerler. Yeni hazır olanların
-  /// kimliklerini döndürür. Seans kaydıyla aynı işlem içinde çağrılır.
-  Future<Set<String>> advance(Duration focused) async {
+  /// Çiftlikteki bütün ürünler [focused] kadar ilerler. Yeni durumu ve yeni
+  /// hazır olanların kimliklerini döndürür. Seans kaydıyla aynı işlem içinde
+  /// çağrılır.
+  Future<({FarmState farm, Set<String> ready})> advance(
+    Duration focused,
+  ) async {
     var already = <String>{};
     final after = await change((farm) {
       already = farm.readyIds;
       return farm.grow(focused);
     });
-    return after.readyIds.difference(already);
+    return (farm: after, ready: after.readyIds.difference(already));
   }
 }
 

@@ -32,6 +32,7 @@ class FarmScene extends ConsumerStatefulWidget {
     super.key,
     required this.farm,
     this.night = false,
+    this.calm = false,
     this.editing = false,
     this.draft,
     this.controls,
@@ -49,6 +50,10 @@ class FarmScene extends ConsumerStatefulWidget {
 
   /// Koyu temada sahne hafifçe koyulaşır, fenerler yanar.
   final bool night;
+
+  /// Odak sırasında: balon, tabela ve "beni topla" hareketi yok; pil için
+  /// saniyede 30 kare çizilir.
+  final bool calm;
 
   /// Kare çizgileri görünür; dokunmak nesneyi seçer.
   final bool editing;
@@ -262,6 +267,7 @@ class FarmSceneState extends ConsumerState<FarmScene>
   void initState() {
     super.initState();
     _ticker = createTicker((elapsed) {
+      if (widget.calm && (elapsed - _last).inMilliseconds < 30) return;
       final dt = (elapsed - _last).inMicroseconds / 1e6;
       _last = elapsed;
       _clock.value += dt;
@@ -359,6 +365,7 @@ class FarmSceneState extends ConsumerState<FarmScene>
     final farm = widget.farm;
     final recorder = ui.PictureRecorder();
     final ground = FarmGround(Canvas(recorder));
+    if (widget.calm) return recorder.endRecording();
     for (final p in FarmParcel.values.where(farm.reaches)) {
       ground.sign(
         FarmLayout.signs[p]!,
@@ -742,6 +749,7 @@ class FarmSceneState extends ConsumerState<FarmScene>
                         viewport: viewport,
                         animate: animate,
                         night: widget.night,
+                        calm: widget.calm,
                         editing: widget.editing,
                         tool: widget.tool,
                         hand: _hand,
@@ -848,11 +856,12 @@ class _FarmPainter extends CustomPainter {
     required this.viewport,
     required this.animate,
     required this.night,
+    required this.calm,
     required this.editing,
     required this.tool,
     required this.hand,
     required this.pops,
-  }) : _bubbles = editing || tool != null ? const [] : _bubblesOf(farm),
+  }) : _bubbles = editing || calm || tool != null ? const [] : _bubblesOf(farm),
        super(repaint: Listenable.merge([clock, hand])) {
     _still = [
       for (final i in items)
@@ -882,6 +891,7 @@ class _FarmPainter extends CustomPainter {
   final List<_Bubble> _bubbles;
   final bool animate;
   final bool night;
+  final bool calm;
   final bool editing;
 
   /// Yeri değişmeyen nesneler; her karede hayvanlarla birlikte sıralanır.
@@ -1161,7 +1171,7 @@ class _FarmPainter extends CustomPainter {
 
   /// Hazır tarla ve ağacın boyu; komşular aynı anda kıpırdamaz.
   double _ripe(FarmItem item, Offset at, double t) =>
-      animate && !editing && item.ready
+      animate && !editing && !calm && item.ready
       ? ripePulse(t + at.dx * 0.013 + at.dy * 0.007)
       : 1;
 

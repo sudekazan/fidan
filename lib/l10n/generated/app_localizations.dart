@@ -143,41 +143,17 @@ abstract class AppLocalizations {
   /// **'Give up'**
   String get giveUp;
 
-  /// Vazgeç onayı başlığı
-  ///
-  /// In en, this message translates to:
-  /// **'Your tree will wither. Are you sure?'**
-  String get giveUpTitle;
-
   /// Vazgeç onayı: devam
   ///
   /// In en, this message translates to:
   /// **'Keep going'**
   String get giveUpKeep;
 
-  /// Vazgeç onayı: kurusun
-  ///
-  /// In en, this message translates to:
-  /// **'Give up and let it wither'**
-  String get giveUpConfirm;
-
   /// Uygulamadan çıkınca giden bildirim
   ///
   /// In en, this message translates to:
   /// **'Your tree is about to wither — come back within {n} seconds.'**
   String leaveWarning(int n);
-
-  /// Seans tamamlandı başlığı
-  ///
-  /// In en, this message translates to:
-  /// **'Your tree was planted!'**
-  String get completeTitle;
-
-  /// Kuruma sonrası
-  ///
-  /// In en, this message translates to:
-  /// **'Not this time. Your next tree is waiting.'**
-  String get withered;
 
   /// Seri bozulunca
   ///
@@ -437,12 +413,6 @@ abstract class AppLocalizations {
   /// **'{h} h {m} min'**
   String hoursMinutes(int h, String m);
 
-  /// Hiç seans yokken üst metin
-  ///
-  /// In en, this message translates to:
-  /// **'Ready to plant your first tree?'**
-  String get firstTreePrompt;
-
   /// Günlük hedef çubuğu
   ///
   /// In en, this message translates to:
@@ -599,12 +569,6 @@ abstract class AppLocalizations {
   /// **'Focus {n} of {total}'**
   String focusOf(int n, int total);
 
-  /// Aktif seans
-  ///
-  /// In en, this message translates to:
-  /// **'Your {tree} is growing'**
-  String treeGrowing(String tree);
-
   /// Aktif seans notu
   ///
   /// In en, this message translates to:
@@ -677,12 +641,6 @@ abstract class AppLocalizations {
   /// **'Saved to your stats'**
   String get noTreeTitle;
 
-  /// Kısa kronometre açıklaması
-  ///
-  /// In en, this message translates to:
-  /// **'Stopwatch sessions under 10 minutes don\'t plant a tree.'**
-  String get noTreeHint;
-
   /// Kuruma nedeni
   ///
   /// In en, this message translates to:
@@ -694,12 +652,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You left the app during focus.'**
   String get leftAppReasonNow;
-
-  /// Kuruma sonrası buton
-  ///
-  /// In en, this message translates to:
-  /// **'Plant a new tree'**
-  String get plantNewTree;
 
   /// Mola başlığı
   ///
@@ -994,42 +946,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Break'**
   String get liveBreak;
-
-  /// Seans bitince 5 dk gösterilen Live Activity
-  ///
-  /// In en, this message translates to:
-  /// **'Tree planted!'**
-  String get liveTreePlanted;
-
-  /// Live Activity alt satırı, örn. Your Plane Tree is a sapling
-  ///
-  /// In en, this message translates to:
-  /// **'Your {tree} is a {stage}'**
-  String liveTreeStage(String stage, String tree);
-
-  /// Ağaç aşaması (cümle içinde)
-  ///
-  /// In en, this message translates to:
-  /// **'seed'**
-  String get stageSeed;
-
-  /// Ağaç aşaması (cümle içinde)
-  ///
-  /// In en, this message translates to:
-  /// **'sapling'**
-  String get stageSapling;
-
-  /// Ağaç aşaması (cümle içinde)
-  ///
-  /// In en, this message translates to:
-  /// **'young tree'**
-  String get stageYoung;
-
-  /// Ağaç aşaması (cümle içinde)
-  ///
-  /// In en, this message translates to:
-  /// **'grown tree'**
-  String get stageMature;
 
   /// Onboarding: skip button (top right)
   ///
@@ -2854,6 +2770,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the shop'**
   String get farmOpenShop;
+
+  /// Seanstan önceki listenin başlığı
+  ///
+  /// In en, this message translates to:
+  /// **'On your farm in {n} min'**
+  String focusPlanTitle(int n);
+
+  /// Kronometrede listenin başlığı
+  ///
+  /// In en, this message translates to:
+  /// **'Growing on your farm'**
+  String get focusPlanStopwatch;
+
+  /// Listede: bu seansla hazır olacak ürün
+  ///
+  /// In en, this message translates to:
+  /// **'Will be ready'**
+  String get focusWillBeReady;
+
+  /// Listede: seanstan sonra kalan süre
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min to go'**
+  String focusWillNeed(int n);
+
+  /// Odak sırasında hazır olan ürün (sesli okuma)
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get focusReadyNow;
+
+  /// Seanstan önce: hazır ürün toplanmamış
+  ///
+  /// In en, this message translates to:
+  /// **'Some produce is ready. Collect it so the next one can grow.'**
+  String get focusWaiting;
+
+  /// Seanstan önce: ekilmemiş tarla
+  ///
+  /// In en, this message translates to:
+  /// **'A field is empty. Plant seeds and they\'ll grow while you focus.'**
+  String get focusEmptyField;
+
+  /// Hiç seans yokken üstteki yazı
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for your first focus?'**
+  String get focusFirstPrompt;
+
+  /// Odak sırasında sürenin üstünde
+  ///
+  /// In en, this message translates to:
+  /// **'Your farm is at work'**
+  String get focusFarmWorking;
+
+  /// Vazgeçme onayı
+  ///
+  /// In en, this message translates to:
+  /// **'These minutes won\'t count for your farm. Are you sure?'**
+  String get giveUpQuestion;
+
+  /// Vazgeçilen seansın ekranı
+  ///
+  /// In en, this message translates to:
+  /// **'Not this time. Your farm is just as you left it.'**
+  String get focusMissed;
+
+  /// Vazgeçilen seanstan sonra odak ekranına dönüş
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get focusTryAgain;
+
+  /// Seans bitti, toplanacak ürün var
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest time!'**
+  String get resultHarvest;
+
+  /// Seans bitti, hazır ürün yok
+  ///
+  /// In en, this message translates to:
+  /// **'Your farm grew!'**
+  String get resultGrew;
+
+  /// Kısa kronometre seansı
+  ///
+  /// In en, this message translates to:
+  /// **'Stopwatch sessions under 10 minutes don\'t move your farm forward.'**
+  String get resultTooShort;
+
+  /// Sonuç ekranında hazır ürünler
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to collect'**
+  String get resultCollect;
+
+  /// Sonuç ekranında büyüyen ürünler
+  ///
+  /// In en, this message translates to:
+  /// **'On the way'**
+  String get resultOnTheWay;
+
+  /// Yolda listesinin altı
+  ///
+  /// In en, this message translates to:
+  /// **'Take a break anytime. The minutes you\'ve built up stay.'**
+  String get resultKept;
+
+  /// Hepsini topla sonrası
+  ///
+  /// In en, this message translates to:
+  /// **'Collected: +{n} coins'**
+  String resultCollected(int n);
+
+  /// Molada çiftliğe götüren düğme
+  ///
+  /// In en, this message translates to:
+  /// **'You have produce to collect'**
+  String get breakHarvest;
+
+  /// Kilit ekranı kartı
+  ///
+  /// In en, this message translates to:
+  /// **'Ready at the end: {names}'**
+  String liveReadyAtEnd(String names);
 }
 
 class _AppLocalizationsDelegate

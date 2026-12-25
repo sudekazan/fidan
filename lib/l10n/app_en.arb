@@ -32,17 +32,9 @@
   "@giveUp": {
     "description": "Seans sırasında vazgeç butonu"
   },
-  "giveUpTitle": "Your tree will wither. Are you sure?",
-  "@giveUpTitle": {
-    "description": "Vazgeç onayı başlığı"
-  },
   "giveUpKeep": "Keep going",
   "@giveUpKeep": {
     "description": "Vazgeç onayı: devam"
-  },
-  "giveUpConfirm": "Give up and let it wither",
-  "@giveUpConfirm": {
-    "description": "Vazgeç onayı: kurusun"
   },
   "leaveWarning": "Your tree is about to wither — come back within {n} seconds.",
   "@leaveWarning": {
@@ -52,14 +44,6 @@
         "type": "int"
       }
     }
-  },
-  "completeTitle": "Your tree was planted!",
-  "@completeTitle": {
-    "description": "Seans tamamlandı başlığı"
-  },
-  "withered": "Not this time. Your next tree is waiting.",
-  "@withered": {
-    "description": "Kuruma sonrası"
   },
   "streakLost": "Today is the best day to start a new streak.",
   "@streakLost": {
@@ -251,10 +235,6 @@
       }
     }
   },
-  "firstTreePrompt": "Ready to plant your first tree?",
-  "@firstTreePrompt": {
-    "description": "Hiç seans yokken üst metin"
-  },
   "dailyGoal": "Daily goal {done} / {goal} min",
   "@dailyGoal": {
     "description": "Günlük hedef çubuğu",
@@ -403,15 +383,6 @@
       }
     }
   },
-  "treeGrowing": "Your {tree} is growing",
-  "@treeGrowing": {
-    "description": "Aktif seans",
-    "placeholders": {
-      "tree": {
-        "type": "String"
-      }
-    }
-  },
   "lockNote": "Locking your phone is fine. Leaving the app is not.",
   "@lockNote": {
     "description": "Aktif seans notu"
@@ -503,10 +474,6 @@
   "@noTreeTitle": {
     "description": "Kısa kronometre seansı başlığı"
   },
-  "noTreeHint": "Stopwatch sessions under 10 minutes don't plant a tree.",
-  "@noTreeHint": {
-    "description": "Kısa kronometre açıklaması"
-  },
   "leftAppReason": "You left the app for more than {n} seconds.",
   "@leftAppReason": {
     "description": "Kuruma nedeni",
@@ -519,10 +486,6 @@
   "leftAppReasonNow": "You left the app during focus.",
   "@leftAppReasonNow": {
     "description": "Kuruma nedeni (tanınan süre 0)"
-  },
-  "plantNewTree": "Plant a new tree",
-  "@plantNewTree": {
-    "description": "Kuruma sonrası buton"
   },
   "breakLong": "Long break",
   "@breakLong": {
@@ -761,38 +724,6 @@
   "liveBreak": "Break",
   "@liveBreak": {
     "description": "Live Activity mola başlığı"
-  },
-  "liveTreePlanted": "Tree planted!",
-  "@liveTreePlanted": {
-    "description": "Seans bitince 5 dk gösterilen Live Activity"
-  },
-  "liveTreeStage": "Your {tree} is a {stage}",
-  "@liveTreeStage": {
-    "description": "Live Activity alt satırı, örn. Your Plane Tree is a sapling",
-    "placeholders": {
-      "stage": {
-        "type": "String"
-      },
-      "tree": {
-        "type": "String"
-      }
-    }
-  },
-  "stageSeed": "seed",
-  "@stageSeed": {
-    "description": "Ağaç aşaması (cümle içinde)"
-  },
-  "stageSapling": "sapling",
-  "@stageSapling": {
-    "description": "Ağaç aşaması (cümle içinde)"
-  },
-  "stageYoung": "young tree",
-  "@stageYoung": {
-    "description": "Ağaç aşaması (cümle içinde)"
-  },
-  "stageMature": "grown tree",
-  "@stageMature": {
-    "description": "Ağaç aşaması (cümle içinde)"
   },
   "onboardingSkip": "Skip",
   "@onboardingSkip": {
@@ -2314,5 +2245,109 @@
   "farmOpenShop": "Open the shop",
   "@farmOpenShop": {
     "description": "Seviye kutlamasındaki düğme"
+  },
+  "focusPlanTitle": "On your farm in {n} min",
+  "@focusPlanTitle": {
+    "description": "Seanstan önceki listenin başlığı",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "focusPlanStopwatch": "Growing on your farm",
+  "@focusPlanStopwatch": {
+    "description": "Kronometrede listenin başlığı"
+  },
+  "focusWillBeReady": "Will be ready",
+  "@focusWillBeReady": {
+    "description": "Listede: bu seansla hazır olacak ürün"
+  },
+  "focusWillNeed": "{n} min to go",
+  "@focusWillNeed": {
+    "description": "Listede: seanstan sonra kalan süre",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "focusReadyNow": "Ready",
+  "@focusReadyNow": {
+    "description": "Odak sırasında hazır olan ürün (sesli okuma)"
+  },
+  "focusWaiting": "Some produce is ready. Collect it so the next one can grow.",
+  "@focusWaiting": {
+    "description": "Seanstan önce: hazır ürün toplanmamış"
+  },
+  "focusEmptyField": "A field is empty. Plant seeds and they'll grow while you focus.",
+  "@focusEmptyField": {
+    "description": "Seanstan önce: ekilmemiş tarla"
+  },
+  "focusFirstPrompt": "Ready for your first focus?",
+  "@focusFirstPrompt": {
+    "description": "Hiç seans yokken üstteki yazı"
+  },
+  "focusFarmWorking": "Your farm is at work",
+  "@focusFarmWorking": {
+    "description": "Odak sırasında sürenin üstünde"
+  },
+  "giveUpQuestion": "These minutes won't count for your farm. Are you sure?",
+  "@giveUpQuestion": {
+    "description": "Vazgeçme onayı"
+  },
+  "focusMissed": "Not this time. Your farm is just as you left it.",
+  "@focusMissed": {
+    "description": "Vazgeçilen seansın ekranı"
+  },
+  "focusTryAgain": "Try again",
+  "@focusTryAgain": {
+    "description": "Vazgeçilen seanstan sonra odak ekranına dönüş"
+  },
+  "resultHarvest": "Harvest time!",
+  "@resultHarvest": {
+    "description": "Seans bitti, toplanacak ürün var"
+  },
+  "resultGrew": "Your farm grew!",
+  "@resultGrew": {
+    "description": "Seans bitti, hazır ürün yok"
+  },
+  "resultTooShort": "Stopwatch sessions under 10 minutes don't move your farm forward.",
+  "@resultTooShort": {
+    "description": "Kısa kronometre seansı"
+  },
+  "resultCollect": "Ready to collect",
+  "@resultCollect": {
+    "description": "Sonuç ekranında hazır ürünler"
+  },
+  "resultOnTheWay": "On the way",
+  "@resultOnTheWay": {
+    "description": "Sonuç ekranında büyüyen ürünler"
+  },
+  "resultKept": "Take a break anytime. The minutes you've built up stay.",
+  "@resultKept": {
+    "description": "Yolda listesinin altı"
+  },
+  "resultCollected": "Collected: +{n} coins",
+  "@resultCollected": {
+    "description": "Hepsini topla sonrası",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "breakHarvest": "You have produce to collect",
+  "@breakHarvest": {
+    "description": "Molada çiftliğe götüren düğme"
+  },
+  "liveReadyAtEnd": "Ready at the end: {names}",
+  "@liveReadyAtEnd": {
+    "description": "Kilit ekranı kartı",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
   }
 }

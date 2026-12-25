@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/rules/game_rules.dart';
+import '../../features/farm/farm_model.dart';
 import '../../features/timer/focus_timer.dart';
 import '../database/app_database.dart';
 import 'farm_repository.dart';
@@ -17,6 +18,7 @@ class SessionResult {
     this.streak = 0,
     this.newBadges = const [],
     this.farmReady = const {},
+    this.farm,
   });
 
   final Session session;
@@ -31,6 +33,9 @@ class SessionResult {
 
   /// Bu seansla toplanmaya hazır hâle gelen tarla, ağaç ve hayvanlar.
   final Set<String> farmReady;
+
+  /// Seansın sonundaki çiftlik; seans çiftliği ilerletmediyse boş.
+  final FarmState? farm;
 }
 
 /// Seansları yazar ve her seans sonunda coin, XP, seri ve rozetleri
@@ -199,9 +204,7 @@ class SessionRepository {
       await _db.enqueueSync('user_progress', p.id, 'update');
 
       // Çiftlik yalnızca ağaç diken seansla ilerler: kronometrede 10 dk.
-      final farmReady = planted
-          ? await _farm.advance(focused)
-          : const <String>{};
+      final farm = planted ? await _farm.advance(focused) : null;
 
       final newBadges = await _awardBadges(
         currentStreak: streak.current,
@@ -216,7 +219,8 @@ class SessionRepository {
         newLevel: newLevel > oldLevel ? newLevel : null,
         streak: streak.current,
         newBadges: newBadges,
-        farmReady: farmReady,
+        farmReady: farm?.ready ?? const {},
+        farm: farm?.farm,
       );
     });
   }

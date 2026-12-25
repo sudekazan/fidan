@@ -76,9 +76,11 @@ class FarmIcon extends StatelessWidget {
   const FarmIcon(this.icon, {super.key});
   final FarmArt icon;
 
+  CustomPainter get painter => _IconPainter(icon);
+
   @override
   Widget build(BuildContext context) =>
-      CustomPaint(size: Size.infinite, painter: _IconPainter(icon));
+      CustomPaint(size: Size.infinite, painter: painter);
 }
 
 class _IconPainter extends CustomPainter {
@@ -108,10 +110,12 @@ class FarmOfferView extends StatelessWidget {
   final OfferKind kind;
   final String? species;
 
+  CustomPainter get painter => _OfferPainter(kind);
+
   @override
   Widget build(BuildContext context) => kind == OfferKind.tree
       ? FarmThingView(thing: FarmThing.tree, species: species)
-      : CustomPaint(size: Size.infinite, painter: _OfferPainter(kind));
+      : CustomPaint(size: Size.infinite, painter: painter);
 }
 
 class _OfferPainter extends CustomPainter {

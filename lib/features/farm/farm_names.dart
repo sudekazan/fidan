@@ -2,6 +2,7 @@ import '../../core/rules/farm_rules.dart';
 import '../../l10n/l10n.dart';
 import '../forest/species.dart';
 import 'farm_model.dart';
+import 'farm_outlook.dart';
 
 String decorName(AppLocalizations l10n, FarmThing decor) => switch (decor) {
   FarmThing.path => l10n.farmDecorPath,
@@ -35,6 +36,13 @@ String cropName(AppLocalizations l10n, Crop crop) => switch (crop) {
   Crop.wheat => l10n.farmCropWheat,
   Crop.sunflower => l10n.farmCropSunflower,
   Crop.grape => l10n.farmCropGrape,
+};
+
+String productName(AppLocalizations l10n, FarmProduct p) => switch (p) {
+  FarmProduct.eggs => l10n.farmEggs,
+  FarmProduct.milk => l10n.farmMilk,
+  FarmProduct.fruit => l10n.farmFruit,
+  _ => cropName(l10n, p.crop!),
 };
 
 String zoneName(AppLocalizations l10n, FarmZone zone) => switch (zone) {

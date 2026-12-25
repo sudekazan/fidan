@@ -5,8 +5,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart' show immutable;
 
+import '../../data/repositories/farm_repository.dart';
 import '../../data/repositories/tag_repository.dart';
-import '../../features/forest/species.dart';
+import '../../features/farm/farm_model.dart';
+import '../../features/farm/farm_names.dart';
+import '../../features/farm/farm_outlook.dart';
 import '../../features/timer/focus_controller.dart';
 import '../../features/timer/focus_timer.dart';
 import '../../l10n/l10n.dart';
@@ -45,7 +48,7 @@ class LiveContent {
   final String detail;
   final String subtitle;
 
-  /// Eklentinin görsel kataloğundaki ağaç resmi.
+  /// Eklentinin görsel kataloğundaki ürün ya da tarla resmi.
   final String image;
 
   Map<String, Object?> toMap() => {
@@ -72,35 +75,26 @@ class LiveContent {
       a.keys.every((k) => a[k] == b[k]);
 }
 
-/// Görsel adı: tohum ve fidan tüm türlerde aynı.
-String liveTreeImage(String speciesId, TreeStage stage) => switch (stage) {
-  TreeStage.seed => 'tree_seed',
-  TreeStage.sapling => 'tree_sapling',
-  TreeStage.young => 'tree_${speciesId}_young',
-  TreeStage.mature => 'tree_${speciesId}_mature',
-};
-
-String _stageName(AppLocalizations l10n, TreeStage s) => switch (s) {
-  TreeStage.seed => l10n.stageSeed,
-  TreeStage.sapling => l10n.stageSapling,
-  TreeStage.young => l10n.stageYoung,
-  TreeStage.mature => l10n.stageMature,
-};
+/// Ürünün görsel adı; ürün yoksa ekili tarla.
+String liveFarmImage([FarmProduct? product]) =>
+    'farm_${product?.name ?? 'field'}';
 
 /// Odak durumundan kart içeriği; gösterilecek bir şey yoksa boş.
+/// [ready]: bu seansla hazır olacak ürünler.
 LiveContent? liveContentFor(
   FocusState s,
   DateTime now, {
   required AppLocalizations l10n,
   required String? tagName,
   required int longBreakEvery,
+  List<FarmProduct> ready = const [],
 }) {
+  String names(Iterable<FarmProduct> all) =>
+      all.map((p) => productName(l10n, p)).join(', ');
   final timer = s.timer;
   final session = s.session;
   switch (s.phase) {
     case FocusPhase.focusing when timer != null && session != null:
-      final stage = timer.stage(now);
-      final tree = speciesName(l10n, session.speciesId);
       final remaining = timer.remaining(now);
       return LiveContent(
         kind: 'focus',
@@ -118,8 +112,8 @@ LiveContent? liveContentFor(
             l10n.focusOf(s.cyclePosition + 1, longBreakEvery),
         ].join(' · '),
         subtitle:
-            '${l10n.liveTreeStage(_stageName(l10n, stage), tree)} · ${l10n.appName}',
-        image: liveTreeImage(session.speciesId, stage),
+            '${ready.isEmpty ? l10n.focusFarmWorking : l10n.liveReadyAtEnd(names(ready))} · ${l10n.appName}',
+        image: liveFarmImage(ready.firstOrNull),
       );
     case FocusPhase.onBreak when timer != null:
       final remaining = timer.remaining(now) ?? Duration.zero;
@@ -132,18 +126,21 @@ LiveContent? liveContentFor(
         title: l10n.liveBreak,
         detail: l10n.upNext(s.cyclePosition + 1, longBreakEvery),
         subtitle: l10n.appName,
-        image: 'tree_sapling',
+        image: liveFarmImage(),
       );
     case FocusPhase.completed when s.result?.plantedTree ?? false:
-      final species = s.result!.session.speciesId;
+      final harvest = [
+        for (final o in s.result!.farm?.outlook ?? const <ProductOutlook>[])
+          if (o.ready > 0) o.product,
+      ];
       return LiveContent(
         kind: 'planted',
         start: now,
         progress: 1,
-        title: l10n.liveTreePlanted,
-        detail: speciesName(l10n, species),
+        title: harvest.isEmpty ? l10n.resultGrew : l10n.resultHarvest,
+        detail: harvest.isEmpty ? l10n.appName : names(harvest),
         subtitle: l10n.appName,
-        image: liveTreeImage(species, TreeStage.mature),
+        image: liveFarmImage(harvest.firstOrNull),
       );
     default:
       return null;
@@ -193,8 +190,7 @@ final liveActivityChannelProvider = Provider<LiveActivityChannel>(
   (ref) => NativeLiveActivityChannel(),
 );
 
-/// Odak durumunu izler, kartı başlatır, günceller ve kapatır. Ön plandayken
-/// ağaç aşaması değişince 15 sn içinde güncellenir.
+/// Odak durumunu izler, kartı başlatır, günceller ve kapatır.
 class LiveActivitySync {
   LiveActivitySync(this.ref) {
     ref.listen(
@@ -202,11 +198,17 @@ class LiveActivitySync {
       (_, _) => _sync(),
       fireImmediately: true,
     );
+    // Açılışta çiftlik seanstan sonra okunabilir; kart o zaman tamamlanır.
+    ref.listen(farmProvider, (_, _) => _sync());
     ref.onDispose(() => _timer?.cancel());
   }
 
   final Ref ref;
   LiveContent? _last;
+
+  /// Seans başındaki çiftlik ve ait olduğu seans.
+  FarmState? _farm;
+  String? _farmSession;
   bool _active = false;
   Timer? _timer;
 
@@ -220,12 +222,23 @@ class LiveActivitySync {
     final tagId = state.session?.tagId;
     final tag = tags.where((t) => t.id == tagId).firstOrNull;
     final l10n = l10nFor(settings.localeCode);
+    if (_farmSession != state.session?.id) {
+      _farmSession = state.session?.id;
+      _farm = null;
+    }
+    if (_farmSession != null) _farm ??= ref.read(farmProvider).value;
+    final planned = state.timer?.plannedDuration;
     final content = liveContentFor(
       state,
       now,
       l10n: l10n,
       tagName: tag?.name,
       longBreakEvery: settings.longBreakEvery,
+      ready: [
+        if (planned != null)
+          for (final o in _farm?.outlookAfter(planned) ?? <ProductOutlook>[])
+            if (o.ready > 0) o.product,
+      ],
     );
     final channel = ref.read(liveActivityChannelProvider);
 

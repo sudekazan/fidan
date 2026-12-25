@@ -1,9 +1,16 @@
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:fidan/core/notifications/notifications.dart';
+import 'package:fidan/core/rules/farm_rules.dart';
 import 'package:fidan/core/settings/settings.dart';
 import 'package:fidan/core/theme/app_theme.dart';
 import 'package:fidan/data/database/app_database.dart';
+import 'package:fidan/data/repositories/farm_repository.dart';
 import 'package:fidan/data/repositories/session_repository.dart';
+import 'package:fidan/features/farm/farm_model.dart';
+import 'package:fidan/features/farm/farm_scene.dart';
+import 'package:fidan/features/farm/farm_work.dart';
+import 'package:fidan/features/farm/product_row.dart';
 import 'package:fidan/features/timer/focus_controller.dart';
 import 'package:fidan/features/timer/focus_screen.dart';
 import 'package:fidan/features/timer/focus_timer.dart';
@@ -32,6 +39,7 @@ class _FakeFocus extends FocusController {
 }
 
 void main() {
+  late AppDatabase db;
   final start = DateTime(2026, 12, 21, 10);
   final session = Session(
     id: 's1',
@@ -59,10 +67,10 @@ void main() {
   final withered = FocusState(phase: FocusPhase.withered, result: result);
   final onBreak = FocusState(phase: FocusPhase.onBreak, timer: timer);
 
-  Future<_FakeFocus> open(WidgetTester tester) async {
+  Future<_FakeFocus> open(WidgetTester tester, {FarmState? farm}) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
-    final db = AppDatabase(NativeDatabase.memory());
+    db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     final focus = _FakeFocus();
     await tester.pumpWidget(
@@ -75,6 +83,8 @@ void main() {
           ),
           focusNotificationsProvider.overrideWithValue(FakeNotifications()),
           focusControllerProvider.overrideWith(() => focus),
+          if (farm != null)
+            farmProvider.overrideWith((ref) => Stream.value(farm)),
         ],
         child: MaterialApp(
           theme: AppTheme.light,
@@ -92,9 +102,10 @@ void main() {
   /// bitirmez.
   void screenTest(
     String name,
-    Future<void> Function(WidgetTester tester, _FakeFocus focus) body,
-  ) => testWidgets(name, (tester) async {
-    final focus = await open(tester);
+    Future<void> Function(WidgetTester tester, _FakeFocus focus) body, {
+    FarmState? farm,
+  }) => testWidgets(name, (tester) async {
+    final focus = await open(tester, farm: farm);
     try {
       await body(tester, focus);
     } finally {
@@ -149,5 +160,100 @@ void main() {
     await tester.tapAt(at);
     expect(focus.breakStarts, 1);
     await tester.pump(const Duration(milliseconds: 400));
+  });
+
+  /// Buğdayı yeni ekilmiş, ineği 10 dakikada olan çiftlik.
+  const growing = FarmState(
+    items: [
+      FarmItem(
+        id: 'field_1',
+        thing: FarmThing.field,
+        cell: (-8, -2),
+        crop: Crop.wheat,
+      ),
+    ],
+    cows: [FarmAnimal('cow_1', 10 * 60)],
+  );
+
+  screenTest('seanstan önce nelerin hazır olacağı yazar', (tester, _) async {
+    await tester.pump();
+    expect(find.text('On your farm in 25 min'), findsOneWidget);
+    expect(find.text('Will be ready'), findsNWidgets(2));
+
+    // Süre değişince liste de değişir.
+    await tester.tap(find.text('15'));
+    await tester.pump();
+    expect(find.text('On your farm in 15 min'), findsOneWidget);
+    expect(find.text('Will be ready'), findsOneWidget);
+    expect(find.text('5 min to go'), findsOneWidget);
+    expect(find.text('Start focusing'), findsOneWidget);
+  }, farm: growing);
+
+  screenTest('toplanmamış ürün ve boş tarla seanstan önce hatırlatılır', (
+    tester,
+    _,
+  ) async {
+    await tester.pump();
+    expect(find.byType(FarmNudge), findsOneWidget);
+    expect(find.textContaining('Some produce is ready'), findsOneWidget);
+  }, farm: const FarmState(hens: [FarmAnimal('hen_1', 15 * 60)]));
+
+  screenTest('odakta çiftlik görünür, dokunulmaz ve büyür', (
+    tester,
+    focus,
+  ) async {
+    focus.show(focusing);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    final scene = tester.widget<FarmScene>(find.byType(FarmScene));
+    expect(scene.calm, isTrue);
+    // 5 dakika geçti.
+    expect(scene.farm.fields.single.seconds, 5 * 60);
+    expect(find.byType(FarmScene).hitTestable(), findsNothing);
+    expect(find.text('20:00'), findsOneWidget);
+    // Buğdaya 10, süte 15 dakika var.
+    expect(find.text('10 min'), findsOneWidget);
+    expect(find.text('15 min'), findsOneWidget);
+  }, farm: growing);
+
+  screenTest('sonuç ekranında hepsi toplanır, yoldakiler görünür', (
+    tester,
+    focus,
+  ) async {
+    await tester.runAsync(
+      () => (db.update(db.farmItems)..where((r) => r.id.equals('field_1')))
+          .write(const FarmItemsCompanion(progressSeconds: Value(15 * 60))),
+    );
+    focus.show(
+      FocusState(
+        phase: FocusPhase.completed,
+        result: SessionResult(
+          session: session,
+          plantedTree: true,
+          farm: growing.grow(const Duration(minutes: 15)),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Harvest time!'), findsOneWidget);
+    expect(find.text('+3 coins'), findsOneWidget);
+    expect(find.text('5 min to go'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Collect all'));
+    await tester.pump();
+    await tester.tap(find.text('Collect all'));
+    for (var i = 0; i < 4; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('Collected: +3 coins'), findsOneWidget);
+    expect(find.text('Collect all'), findsNothing);
+    final coins = await tester.runAsync(
+      () => db.select(db.userProgress).getSingle(),
+    );
+    expect(coins!.coins, startingCoins + 3);
   });
 }

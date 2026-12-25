@@ -5,12 +5,12 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/sheet.dart';
 import '../../../l10n/l10n.dart';
 
-/// Vazgeç onayı. Ağaç kurutulacaksa true döner.
+/// Vazgeç onayı. Vazgeçildiyse true döner.
 Future<bool> confirmGiveUp(BuildContext context) async {
   final result = await showFidanSheet<bool>(context, (context) {
     final l10n = context.l10n;
     return SheetBody(
-      title: l10n.giveUpTitle,
+      title: l10n.giveUpQuestion,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -22,7 +22,7 @@ Future<bool> confirmGiveUp(BuildContext context) async {
           TextButton(
             style: TextButton.styleFrom(foregroundColor: context.colors.error),
             onPressed: () => Navigator.pop(context, true),
-            child: Text(l10n.giveUpConfirm),
+            child: Text(l10n.giveUp),
           ),
         ],
       ),

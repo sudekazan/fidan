@@ -11,18 +11,15 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/pills.dart';
-import '../../../core/widgets/ring.dart';
 import '../../../data/repositories/progress_repository.dart';
 import '../../../data/repositories/session_repository.dart';
 import '../../../data/repositories/tag_repository.dart';
 import '../../../l10n/l10n.dart';
-import '../../forest/species.dart';
-import '../../forest/tree_view.dart';
 import '../focus_controller.dart';
 import '../focus_timer.dart';
 import '../sheets/duration_sheet.dart';
 import '../sheets/tag_sheets.dart';
-import '../sheets/tree_picker_sheet.dart';
+import 'session_plan.dart';
 
 const _quickMinutes = [15, 25, 45, 60];
 
@@ -54,7 +51,6 @@ class IdleView extends ConsumerWidget {
             now,
           );
     final goal = progress?.dailyGoalMinutes ?? 120;
-    final isRandom = settings.speciesId == randomSpecies;
     final custom = !_quickMinutes.contains(settings.focusMinutes);
 
     void set(AppSettings next) => settingsCtrl.update(next);
@@ -65,187 +61,161 @@ class IdleView extends ConsumerWidget {
       await ref.read(focusControllerProvider.notifier).start();
     }
 
-    return LayoutBuilder(
-      builder: (context, constraints) => SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: constraints.maxHeight),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: AppSpacing.l),
-              // Üst satır: bugün, seri, coin.
-              Row(
-                children: [
-                  Expanded(
-                    child: hasAny
-                        ? Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                l10n.today,
-                                style: AppTypography.small.copyWith(
-                                  color: c.textSecondary,
-                                ),
-                              ),
-                              Text(
-                                formatMinutes(l10n, today.inMinutes),
-                                style: AppTypography.titleMedium,
-                              ),
-                            ],
-                          )
-                        : Text(
-                            l10n.firstTreePrompt,
-                            style: AppTypography.body.copyWith(
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                  ),
-                  if (streak > 0) ...[
-                    StreakPill(days: streak),
-                    const SizedBox(width: AppSpacing.s),
-                  ],
-                  CoinPill(coins: progress?.coins ?? 0),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.m),
-              _GoalBar(done: today.inMinutes, goal: goal),
-              const SizedBox(height: AppSpacing.xl),
-              // Halka ve ağaç.
-              Center(
-                child: SizedBox(
-                  width: 280,
-                  height: 304,
-                  child: Stack(
-                    alignment: Alignment.topCenter,
-                    children: [
-                      TimerRing(
-                        progress: 0,
-                        color: c.primary,
-                        trackColor: c.line,
-                        child: Semantics(
-                          button: true,
-                          label: l10n.chooseTree,
-                          child: GestureDetector(
-                            onTap: () => showTreePicker(context),
-                            child: isRandom
-                                ? Icon(
-                                    Icons.shuffle_rounded,
-                                    size: 64,
-                                    color: c.primary,
-                                  )
-                                : TreeView(
-                                    speciesId: settings.speciesId,
-                                    stage: TreeStage.sapling,
+    // Liste uzasa da başlat düğmesi hep ekranda kalır.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: AppSpacing.l),
+                // Üst satır: bugün, seri, coin.
+                Row(
+                  children: [
+                    Expanded(
+                      child: hasAny
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  l10n.today,
+                                  style: AppTypography.small.copyWith(
+                                    color: c.textSecondary,
                                   ),
-                          ),
+                                ),
+                                Text(
+                                  formatMinutes(l10n, today.inMinutes),
+                                  style: AppTypography.titleMedium,
+                                ),
+                              ],
+                            )
+                          : Text(
+                              l10n.focusFirstPrompt,
+                              style: AppTypography.body.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                    ),
+                    if (streak > 0) ...[
+                      StreakPill(days: streak),
+                      const SizedBox(width: AppSpacing.s),
+                    ],
+                    CoinPill(coins: progress?.coins ?? 0),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.m),
+                _GoalBar(done: today.inMinutes, goal: goal),
+                const SizedBox(height: AppSpacing.xl),
+                Text(
+                  settings.stopwatchMode
+                      ? formatClock(Duration.zero)
+                      : formatClock(Duration(minutes: settings.focusMinutes)),
+                  textAlign: TextAlign.center,
+                  style: AppTypography.timer.copyWith(
+                    fontSize: 56,
+                    height: 64 / 56,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.m),
+                // Süre çipleri (kronometrede gizli).
+                if (!settings.stopwatchMode)
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: AppSpacing.s,
+                    runSpacing: AppSpacing.s,
+                    children: [
+                      for (final m in _quickMinutes)
+                        ChoiceChip(
+                          label: Text('$m'),
+                          selected: settings.focusMinutes == m,
+                          showCheckmark: false,
+                          onSelected: (_) =>
+                              set(settings.copyWith(focusMinutes: m)),
                         ),
-                      ),
-                      Positioned(
-                        bottom: 0,
-                        child: SelectPill(
-                          label: isRandom
-                              ? l10n.randomTree
-                              : speciesName(l10n, settings.speciesId),
-                          onTap: () => showTreePicker(context),
+                      ChoiceChip(
+                        label: Text(
+                          custom
+                              ? l10n.minutes(settings.focusMinutes)
+                              : l10n.custom,
                         ),
+                        selected: custom,
+                        showCheckmark: false,
+                        onSelected: (_) async {
+                          final m = await pickFocusMinutes(
+                            context,
+                            settings.focusMinutes,
+                          );
+                          if (m != null) {
+                            set(settings.copyWith(focusMinutes: m));
+                          }
+                        },
                       ),
                     ],
                   ),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.m),
-              Text(
-                settings.stopwatchMode
-                    ? formatClock(Duration.zero)
-                    : formatClock(Duration(minutes: settings.focusMinutes)),
-                textAlign: TextAlign.center,
-                style: AppTypography.timer.copyWith(
-                  fontSize: 56,
-                  height: 64 / 56,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.m),
-              // Süre çipleri (kronometrede gizli).
-              if (!settings.stopwatchMode)
+                const SizedBox(height: AppSpacing.l),
                 Wrap(
                   alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   spacing: AppSpacing.s,
                   runSpacing: AppSpacing.s,
                   children: [
-                    for (final m in _quickMinutes)
-                      ChoiceChip(
-                        label: Text('$m'),
-                        selected: settings.focusMinutes == m,
-                        showCheckmark: false,
-                        onSelected: (_) =>
-                            set(settings.copyWith(focusMinutes: m)),
-                      ),
-                    ChoiceChip(
-                      label: Text(
-                        custom
-                            ? l10n.minutes(settings.focusMinutes)
-                            : l10n.custom,
-                      ),
-                      selected: custom,
-                      showCheckmark: false,
-                      onSelected: (_) async {
-                        final m = await pickFocusMinutes(
-                          context,
-                          settings.focusMinutes,
-                        );
-                        if (m != null) set(settings.copyWith(focusMinutes: m));
-                      },
+                    SegmentedButton<bool>(
+                      showSelectedIcon: false,
+                      segments: [
+                        ButtonSegment(
+                          value: false,
+                          label: Text(l10n.modePomodoro),
+                        ),
+                        ButtonSegment(
+                          value: true,
+                          label: Text(l10n.modeStopwatch),
+                        ),
+                      ],
+                      selected: {settings.stopwatchMode},
+                      onSelectionChanged: (v) =>
+                          set(settings.copyWith(stopwatchMode: v.first)),
+                    ),
+                    SelectPill(
+                      leading: tag == null
+                          ? null
+                          : ColorDot(color: tagColors[tag.colorIndex]),
+                      label: tag?.name ?? l10n.noTag,
+                      onTap: () => showTagPicker(context),
                     ),
                   ],
                 ),
-              const SizedBox(height: AppSpacing.l),
-              Wrap(
-                alignment: WrapAlignment.center,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: AppSpacing.s,
-                runSpacing: AppSpacing.s,
-                children: [
-                  SegmentedButton<bool>(
-                    showSelectedIcon: false,
-                    segments: [
-                      ButtonSegment(
-                        value: false,
-                        label: Text(l10n.modePomodoro),
-                      ),
-                      ButtonSegment(
-                        value: true,
-                        label: Text(l10n.modeStopwatch),
-                      ),
-                    ],
-                    selected: {settings.stopwatchMode},
-                    onSelectionChanged: (v) =>
-                        set(settings.copyWith(stopwatchMode: v.first)),
-                  ),
-                  SelectPill(
-                    leading: tag == null
-                        ? null
-                        : ColorDot(color: tagColors[tag.colorIndex]),
-                    label: tag?.name ?? l10n.noTag,
-                    onTap: () => showTagPicker(context),
-                  ),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.xl),
-              Semantics(
-                label: l10n.startA11y(
-                  settings.stopwatchMode ? 0 : settings.focusMinutes,
-                  tag?.name ?? l10n.noTag,
+                const SizedBox(height: AppSpacing.l),
+                SessionPlan(
+                  minutes: settings.stopwatchMode
+                      ? null
+                      : settings.focusMinutes,
                 ),
-                excludeSemantics: true,
-                button: true,
-                child: FilledButton(onPressed: start, child: Text(l10n.start)),
-              ),
-              const SizedBox(height: AppSpacing.l),
-            ],
+                const SizedBox(height: AppSpacing.l),
+              ],
+            ),
           ),
         ),
-      ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.screen,
+            AppSpacing.s,
+            AppSpacing.screen,
+            AppSpacing.l,
+          ),
+          child: Semantics(
+            label: l10n.startA11y(
+              settings.stopwatchMode ? 0 : settings.focusMinutes,
+              tag?.name ?? l10n.noTag,
+            ),
+            excludeSemantics: true,
+            button: true,
+            child: FilledButton(onPressed: start, child: Text(l10n.start)),
+          ),
+        ),
+      ],
     );
   }
 }

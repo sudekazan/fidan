@@ -34,24 +34,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get giveUp => 'Vazgeç';
 
   @override
-  String get giveUpTitle => 'Ağacın kuruyacak. Emin misin?';
-
-  @override
   String get giveUpKeep => 'Devam et';
-
-  @override
-  String get giveUpConfirm => 'Vazgeç ve kurusun';
 
   @override
   String leaveWarning(int n) {
     return 'Ağacın kurumak üzere, $n saniye içinde geri dön.';
   }
-
-  @override
-  String get completeTitle => 'Ağacın ormanına eklendi!';
-
-  @override
-  String get withered => 'Bu sefer olmadı. Bir sonraki ağaç seni bekliyor.';
 
   @override
   String get streakLost => 'Yeni bir seri başlatmak için en iyi gün bugün.';
@@ -190,9 +178,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get firstTreePrompt => 'İlk ağacını dikmeye hazır mısın?';
-
-  @override
   String dailyGoal(int done, int goal) {
     return 'Günlük hedef $done / $goal dk';
   }
@@ -285,11 +270,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String treeGrowing(String tree) {
-    return '$tree büyüyor';
-  }
-
-  @override
   String get lockNote =>
       'Telefonu kilitlemek sorun değil, uygulamadan çıkmak sorun.';
 
@@ -343,19 +323,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get noTreeTitle => 'İstatistiklerine eklendi';
 
   @override
-  String get noTreeHint =>
-      'Kronometrede 10 dakikadan kısa seanslar ağaç dikmez.';
-
-  @override
   String leftAppReason(int n) {
     return 'Uygulamadan $n saniyeden uzun süre çıktın.';
   }
 
   @override
   String get leftAppReasonNow => 'Odak sırasında uygulamadan çıktın.';
-
-  @override
-  String get plantNewTree => 'Yeni bir ağaç dik';
 
   @override
   String get breakLong => 'Uzun mola';
@@ -523,26 +496,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get liveBreak => 'Mola';
-
-  @override
-  String get liveTreePlanted => 'Ağaç dikildi!';
-
-  @override
-  String liveTreeStage(String stage, String tree) {
-    return '$tree şu an $stage';
-  }
-
-  @override
-  String get stageSeed => 'tohum';
-
-  @override
-  String get stageSapling => 'fidan';
-
-  @override
-  String get stageYoung => 'genç ağaç';
-
-  @override
-  String get stageMature => 'olgun ağaç';
 
   @override
   String get onboardingSkip => 'Geç';
@@ -1595,4 +1548,80 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get farmOpenShop => 'Dükkânı aç';
+
+  @override
+  String focusPlanTitle(int n) {
+    return '$n dakika sonra çiftlikte';
+  }
+
+  @override
+  String get focusPlanStopwatch => 'Çiftliğinde büyüyenler';
+
+  @override
+  String get focusWillBeReady => 'Hazır olur';
+
+  @override
+  String focusWillNeed(int n) {
+    return '$n dk kalır';
+  }
+
+  @override
+  String get focusReadyNow => 'Hazır';
+
+  @override
+  String get focusWaiting =>
+      'Toplanmayı bekleyen ürünlerin var. Toplarsan yenisi büyümeye başlar.';
+
+  @override
+  String get focusEmptyField =>
+      'Boş tarlan var. Tohum ekersen sen odaklanırken büyür.';
+
+  @override
+  String get focusFirstPrompt => 'İlk odağına hazır mısın?';
+
+  @override
+  String get focusFarmWorking => 'Çiftlik çalışıyor';
+
+  @override
+  String get giveUpQuestion =>
+      'Bu seansın dakikaları çiftliğine yazılmaz. Emin misin?';
+
+  @override
+  String get focusMissed =>
+      'Bu sefer olmadı. Çiftliğin bıraktığın gibi duruyor.';
+
+  @override
+  String get focusTryAgain => 'Yeniden dene';
+
+  @override
+  String get resultHarvest => 'Hasat vakti!';
+
+  @override
+  String get resultGrew => 'Çiftliğin büyüdü!';
+
+  @override
+  String get resultTooShort =>
+      'Kronometrede 10 dakikadan kısa seanslar çiftliği ilerletmez.';
+
+  @override
+  String get resultCollect => 'Toplanacaklar';
+
+  @override
+  String get resultOnTheWay => 'Yolda';
+
+  @override
+  String get resultKept => 'Ara versen de biriken dakikalar kaybolmaz.';
+
+  @override
+  String resultCollected(int n) {
+    return 'Toplandı: +$n coin';
+  }
+
+  @override
+  String get breakHarvest => 'Çiftliğinde toplanacak ürünler var';
+
+  @override
+  String liveReadyAtEnd(String names) {
+    return 'Bitince hazır: $names';
+  }
 }

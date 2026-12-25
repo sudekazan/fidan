@@ -71,45 +71,37 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(focusControllerProvider);
+    Widget safe(Widget view) =>
+        SafeArea(key: ValueKey(state.phase.name), child: view);
     final child = switch (state.phase) {
-      FocusPhase.idle => const IdleView(key: ValueKey('idle')),
+      FocusPhase.idle => safe(const IdleView()),
+      // Çiftlik ekranın kenarlarına kadar uzanır.
       FocusPhase.focusing => ActiveView(
-        key: const ValueKey('focusing'),
+        key: ValueKey(state.phase.name),
         state: state,
       ),
-      FocusPhase.completed => CompletedView(
-        key: const ValueKey('completed'),
-        state: state,
-      ),
-      FocusPhase.withered => WitheredView(
-        key: const ValueKey('withered'),
-        state: state,
-      ),
-      FocusPhase.onBreak => BreakView(
-        key: const ValueKey('break'),
-        state: state,
-      ),
+      FocusPhase.completed => safe(CompletedView(state: state)),
+      FocusPhase.withered => safe(WitheredView(state: state)),
+      FocusPhase.onBreak => safe(BreakView(state: state)),
     };
     return Scaffold(
-      body: SafeArea(
-        child: AnimatedSwitcher(
-          duration: MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero
-              : const Duration(milliseconds: 250),
-          // Kaybolmakta olan ekranın düğmeleri dokunuş almaz.
-          layoutBuilder: (current, previous) => Stack(
-            alignment: Alignment.center,
-            children: [
-              for (final w in [...previous, ?current])
-                IgnorePointer(
-                  key: w.key,
-                  ignoring: !identical(w, current),
-                  child: w,
-                ),
-            ],
-          ),
-          child: child,
+      body: AnimatedSwitcher(
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 250),
+        // Kaybolmakta olan ekranın düğmeleri dokunuş almaz.
+        layoutBuilder: (current, previous) => Stack(
+          alignment: Alignment.center,
+          children: [
+            for (final w in [...previous, ?current])
+              IgnorePointer(
+                key: w.key,
+                ignoring: !identical(w, current),
+                child: w,
+              ),
+          ],
         ),
+        child: child,
       ),
     );
   }
