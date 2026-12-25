@@ -2374,6 +2374,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get doneLabel;
+
+  /// Settings group for development-only trials
+  ///
+  /// In en, this message translates to:
+  /// **'Trial'**
+  String get farmPreviewGroup;
+
+  /// Opens the farm map prototype (not in store builds)
+  ///
+  /// In en, this message translates to:
+  /// **'Farm map trial'**
+  String get farmPreview;
+
+  /// Sample farm: beginning
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get farmPreviewStart;
+
+  /// Sample farm: halfway
+  ///
+  /// In en, this message translates to:
+  /// **'Midway'**
+  String get farmPreviewMiddle;
+
+  /// Sample farm: everything unlocked
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get farmPreviewFull;
+
+  /// Smoothness meter: frames per second and longest frame
+  ///
+  /// In en, this message translates to:
+  /// **'{fps} fps · {worst} ms'**
+  String farmPreviewFrames(int fps, int worst);
 }
 
 class _AppLocalizationsDelegate

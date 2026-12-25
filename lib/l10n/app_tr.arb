@@ -379,5 +379,11 @@
   "blockingLimitBody": "Fidan Pro sınırsız uygulamayı ve Sosyal, Oyunlar gibi kategorilerin tamamını engeller.",
   "blockingPickerTitle": "Uygulama seç",
   "blockingHowItWorks": "Seans başlayınca seçtiğin uygulamalar açılmaz. Seans bitince ya da vazgeçince yeniden açılır.",
-  "doneLabel": "Bitti"
+  "doneLabel": "Bitti",
+  "farmPreviewGroup": "Deneme",
+  "farmPreview": "Çiftlik haritası denemesi",
+  "farmPreviewStart": "Başlangıç",
+  "farmPreviewMiddle": "Orta",
+  "farmPreviewFull": "Dolu",
+  "farmPreviewFrames": "{fps} kare/sn · {worst} ms"
 }

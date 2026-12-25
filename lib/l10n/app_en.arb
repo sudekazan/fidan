@@ -1920,5 +1920,37 @@
   "doneLabel": "Done",
   "@doneLabel": {
     "description": "Picker confirm button"
+  },
+  "farmPreviewGroup": "Trial",
+  "@farmPreviewGroup": {
+    "description": "Settings group for development-only trials"
+  },
+  "farmPreview": "Farm map trial",
+  "@farmPreview": {
+    "description": "Opens the farm map prototype (not in store builds)"
+  },
+  "farmPreviewStart": "Start",
+  "@farmPreviewStart": {
+    "description": "Sample farm: beginning"
+  },
+  "farmPreviewMiddle": "Midway",
+  "@farmPreviewMiddle": {
+    "description": "Sample farm: halfway"
+  },
+  "farmPreviewFull": "Full",
+  "@farmPreviewFull": {
+    "description": "Sample farm: everything unlocked"
+  },
+  "farmPreviewFrames": "{fps} fps · {worst} ms",
+  "@farmPreviewFrames": {
+    "description": "Smoothness meter: frames per second and longest frame",
+    "placeholders": {
+      "fps": {
+        "type": "int"
+      },
+      "worst": {
+        "type": "int"
+      }
+    }
   }
 }

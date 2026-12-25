@@ -1329,4 +1329,24 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get doneLabel => 'Bitti';
+
+  @override
+  String get farmPreviewGroup => 'Deneme';
+
+  @override
+  String get farmPreview => 'Çiftlik haritası denemesi';
+
+  @override
+  String get farmPreviewStart => 'Başlangıç';
+
+  @override
+  String get farmPreviewMiddle => 'Orta';
+
+  @override
+  String get farmPreviewFull => 'Dolu';
+
+  @override
+  String farmPreviewFrames(int fps, int worst) {
+    return '$fps kare/sn · $worst ms';
+  }
 }

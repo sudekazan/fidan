@@ -320,6 +320,17 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ],
           ),
+          // Harita denemesi mağaza sürümünde görünmez.
+          if (!kReleaseMode)
+            _Group(
+              title: l10n.farmPreviewGroup,
+              children: [
+                _ValueRow(
+                  label: l10n.farmPreview,
+                  onTap: () => context.push(AppRoutes.farmPreview),
+                ),
+              ],
+            ),
         ],
       ),
     );

@@ -1356,4 +1356,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get doneLabel => 'Done';
+
+  @override
+  String get farmPreviewGroup => 'Trial';
+
+  @override
+  String get farmPreview => 'Farm map trial';
+
+  @override
+  String get farmPreviewStart => 'Start';
+
+  @override
+  String get farmPreviewMiddle => 'Midway';
+
+  @override
+  String get farmPreviewFull => 'Full';
+
+  @override
+  String farmPreviewFrames(int fps, int worst) {
+    return '$fps fps · $worst ms';
+  }
 }

@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../features/farm/farm_preview_screen.dart';
 import '../features/forest/forest_screen.dart';
 import '../features/account/account_screen.dart';
 import '../features/coach/coach_screen.dart';
@@ -29,6 +30,7 @@ abstract final class AppRoutes {
   static const pro = '/pro';
   static const coach = '/profile/coach';
   static const blocking = '/profile/blocking';
+  static const farmPreview = '/farm-preview';
 }
 
 GoRouter createRouter(SharedPreferences prefs) => GoRouter(
@@ -50,6 +52,10 @@ GoRouter createRouter(SharedPreferences prefs) => GoRouter(
       path: AppRoutes.pro,
       pageBuilder: (context, state) =>
           const MaterialPage(fullscreenDialog: true, child: PaywallScreen()),
+    ),
+    GoRoute(
+      path: AppRoutes.farmPreview,
+      builder: (context, state) => const FarmPreviewScreen(),
     ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) =>
