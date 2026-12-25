@@ -190,6 +190,13 @@ class FarmSceneState extends ConsumerState<FarmScene>
       for (final e in FarmLayout.land.entries)
         if (!farm.parcels.contains(e.value)) e.key,
     ]);
+    // İki yanı da satılmamış çitlerin önünde ya da arkasında bir şey duramaz;
+    // her karede yeniden sıralanmasınlar diye zemine çizilir.
+    ground.parcelFences([
+      for (final e in FarmLayout.borders)
+        if (!farm.parcels.contains(e.$3) && !farm.parcels.contains(e.$4))
+          (e.$1, e.$2),
+    ]);
     if (farm.parcels.contains(FarmParcel.far1)) ground.bridge();
     if (widget.editing) ground.grid(farm.parcels);
     for (final item in farm.placed) {
@@ -204,11 +211,11 @@ class FarmSceneState extends ConsumerState<FarmScene>
     final recorder = ui.PictureRecorder();
     final ground = FarmGround(Canvas(recorder));
     for (final p in FarmParcel.values.where(farm.reaches)) {
-      final forSale = farm.level >= p.level;
       ground.sign(
         FarmLayout.signs[p]!,
-        forSale ? '${p.price}' : widget.levelText?.call(p.level) ?? '',
-        forSale: forSale,
+        level: farm.level >= parcelLevel
+            ? null
+            : widget.levelText?.call(parcelLevel) ?? '',
       );
     }
     return recorder.endRecording();
@@ -743,12 +750,12 @@ class _FarmPainter extends CustomPainter {
         (pose.position.dy, (c, t) => _paintHen(c, pose, k, _hop(hen, t))),
   ];
 
-  /// Parselleri ayıran çitler. İki yanı da kullanıcınınsa çit kalkar.
+  /// Kullanıcının arazisini çeviren çitler. İki yanı da onunsa çit kalkar.
   List<_Item> _borders() {
     final owned = farm.parcels;
     final edges = [
       for (final e in FarmLayout.borders)
-        if (!owned.contains(e.$3) || !owned.contains(e.$4)) e,
+        if (owned.contains(e.$3) != owned.contains(e.$4)) e,
     ];
     final starts = {for (final e in edges) e.$1};
     return [
@@ -1086,6 +1093,16 @@ class _FarmPainter extends CustomPainter {
       (Offset(560, 820), 30.0),
       (Offset(590, 890), 26.0),
       (Offset(200, 928), 28.0),
+      (Offset(-690, 840), 32.0),
+      (Offset(-600, 900), 26.0),
+      (Offset(-500, 850), 30.0),
+      (Offset(-400, 910), 28.0),
+      (Offset(-320, 852), 26.0),
+      (Offset(700, 840), 30.0),
+      (Offset(790, 900), 26.0),
+      (Offset(880, 830), 32.0),
+      (Offset(980, 890), 28.0),
+      (Offset(1070, 836), 30.0),
     ];
     for (var k = 0; k < lines.length; k++) {
       final (at, width) = lines[k];

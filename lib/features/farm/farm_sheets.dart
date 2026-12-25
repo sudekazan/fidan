@@ -110,7 +110,7 @@ class _DecorCard extends StatelessWidget {
   }
 }
 
-/// Satılık parsel: boyu, ne kazandıracağı ve alma düğmesi. Alınırsa true.
+/// Parselin fiyatı, boyu ve alma düğmesi. Alınırsa true.
 Future<bool> showParcelSheet(
   BuildContext context,
   FarmState farm,
@@ -130,13 +130,18 @@ Future<bool> showParcelSheet(
               color: context.colors.textSecondary,
             ),
           ),
+          // Alınabiliyorsa fiyat zaten düğmede yazar.
+          if (lock != null) ...[
+            const SizedBox(height: AppSpacing.l),
+            Center(child: CoinPill(coins: parcel.price)),
+          ],
           const SizedBox(height: AppSpacing.xl),
           FilledButton(
             onPressed: lock == null ? () => Navigator.pop(context, true) : null,
             child: Text(switch (lock) {
               ParcelLock.upper => l10n.farmParcelUpper,
               ParcelLock.neighbor => l10n.farmParcelNeighbor,
-              ParcelLock.level => l10n.farmRegionNeedsLevel(parcel.level),
+              ParcelLock.level => l10n.farmRegionNeedsLevel(parcelLevel),
               ParcelLock.coins => l10n.farmNeedsCoins(
                 parcel.price - farm.coins,
               ),

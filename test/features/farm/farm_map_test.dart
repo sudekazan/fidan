@@ -1,6 +1,7 @@
 import 'package:fidan/core/rules/farm_rules.dart';
 import 'package:fidan/core/settings/settings.dart';
 import 'package:fidan/core/theme/app_theme.dart';
+import 'package:fidan/core/widgets/pills.dart';
 import 'package:fidan/features/farm/farm_animals.dart';
 import 'package:fidan/features/farm/farm_layout.dart';
 import 'package:fidan/features/farm/farm_samples.dart';
@@ -247,8 +248,15 @@ void main() {
         await tester.pump(const Duration(milliseconds: 400));
       }
 
+      Finder price(int coins) => find.descendant(
+        of: find.byType(CoinPill),
+        matching: find.text('$coins'),
+      );
+
+      // Fiyat haritada yazmaz, dokununca görünür.
+      expect(find.text('Buy for 70 coins'), findsNothing);
       await tapSign(FarmParcel.upper2);
-      expect(find.text('Opens at level 10'), findsOneWidget);
+      expect(find.text('Buy for 70 coins'), findsOneWidget);
       await tester.tapAt(const Offset(200, 20));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
@@ -259,6 +267,13 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       expect(scene().farm.parcels, {FarmParcel.home, FarmParcel.left1});
       expect(scene().farm.coins, 560);
+
+      // Seviye yetmese de fiyat görünür, düğme kapalıdır.
+      await tester.tap(find.text('Start'));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tapSign(FarmParcel.left1);
+      expect(price(40), findsOneWidget);
+      expect(find.text('Opens at level 5'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
     });
 

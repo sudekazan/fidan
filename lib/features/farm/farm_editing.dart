@@ -76,7 +76,8 @@ extension FarmEditing on FarmState {
   bool get _ownsUpper =>
       FarmParcel.values.every((p) => !p.isUpper || parcels.contains(p));
 
-  /// Sıradaki parsel mi? Yalnızca bunların tabelası görünür.
+  /// Sırası gelmiş, kullanıcının arazisine bitişik parsel mi? Yalnızca
+  /// bunların tabelası görünür.
   bool reaches(FarmParcel p) =>
       !parcels.contains(p) &&
       FarmLayout.neighbors[p]!.any(parcels.contains) &&
@@ -86,7 +87,7 @@ extension FarmEditing on FarmState {
       ? ParcelLock.upper
       : !reaches(p)
       ? ParcelLock.neighbor
-      : level < p.level
+      : level < parcelLevel
       ? ParcelLock.level
       : coins < p.price
       ? ParcelLock.coins

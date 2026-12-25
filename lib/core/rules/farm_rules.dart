@@ -53,32 +53,48 @@ enum FarmThing {
 /// Haritanın bölümleri; her biri birkaç parselden oluşur.
 enum FarmZone { home, leftMeadow, rightMeadow, upperMeadow, topMeadow, farBank }
 
-/// Tek tek satın alınan arazi parçaları; [home] baştan kullanıcınındır.
-/// Yalnızca kendi arazisine bitişik parsel alınır; karşı kıyı için
-/// yukarıdaki parsellerin tamamı gerekir.
-enum FarmParcel {
-  home(FarmZone.home, 1, 0),
-  left1(FarmZone.leftMeadow, 5, 40),
-  left2(FarmZone.leftMeadow, 5, 60),
-  left3(FarmZone.leftMeadow, 6, 80),
-  right1(FarmZone.rightMeadow, 8, 120),
-  right2(FarmZone.rightMeadow, 8, 150),
-  upper1(FarmZone.upperMeadow, 9, 110),
-  upper2(FarmZone.upperMeadow, 10, 160),
-  upper3(FarmZone.upperMeadow, 10, 180),
-  upper4(FarmZone.upperMeadow, 11, 200),
-  top1(FarmZone.topMeadow, 11, 140),
-  top2(FarmZone.topMeadow, 12, 170),
-  top3(FarmZone.topMeadow, 12, 210),
-  top4(FarmZone.topMeadow, 13, 230),
-  top5(FarmZone.topMeadow, 13, 280),
-  far1(FarmZone.farBank, 14, 400),
-  far2(FarmZone.farBank, 14, 540),
-  far3(FarmZone.farBank, 14, 460);
+/// İlk parselin alınabildiği seviye. Sonrasını komşuluk ve coin belirler.
+const parcelLevel = 5;
 
-  const FarmParcel(this.zone, this.level, this.price);
+/// Tek tek satın alınan arazi parçaları; [home] baştan kullanıcınındır.
+/// Bir parsel alınınca ona bitişik olanlar da satışa açılır. Karşı kıyı için
+/// yukarıdaki parsellerin tamamı gerekir. Eve yakın olan daha ucuzdur.
+enum FarmParcel {
+  home(FarmZone.home, 0),
+  left1(FarmZone.leftMeadow, 40),
+  left2(FarmZone.leftMeadow, 110),
+  left3(FarmZone.leftMeadow, 150),
+  left4(FarmZone.leftMeadow, 220),
+  left5(FarmZone.leftMeadow, 190),
+  left6(FarmZone.leftMeadow, 135),
+  right1(FarmZone.rightMeadow, 60),
+  right2(FarmZone.rightMeadow, 100),
+  right3(FarmZone.rightMeadow, 140),
+  right4(FarmZone.rightMeadow, 160),
+  right5(FarmZone.rightMeadow, 80),
+  right6(FarmZone.rightMeadow, 130),
+  right7(FarmZone.rightMeadow, 210),
+  right8(FarmZone.rightMeadow, 250),
+  right9(FarmZone.rightMeadow, 230),
+  upper1(FarmZone.upperMeadow, 120),
+  upper2(FarmZone.upperMeadow, 70),
+  upper3(FarmZone.upperMeadow, 90),
+  upper4(FarmZone.upperMeadow, 180),
+  top1(FarmZone.topMeadow, 240),
+  top2(FarmZone.topMeadow, 200),
+  top3(FarmZone.topMeadow, 290),
+  top4(FarmZone.topMeadow, 300),
+  top5(FarmZone.topMeadow, 170),
+  top6(FarmZone.topMeadow, 270),
+  top7(FarmZone.topMeadow, 280),
+  far1(FarmZone.farBank, 400),
+  far2(FarmZone.farBank, 350),
+  far3(FarmZone.farBank, 500),
+  far4(FarmZone.farBank, 450),
+  far5(FarmZone.farBank, 420);
+
+  const FarmParcel(this.zone, this.price);
   final FarmZone zone;
-  final int level;
   final int price;
 
   bool get isUpper =>

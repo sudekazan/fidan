@@ -75,25 +75,52 @@ void main() {
     expect(after.buyParcel(FarmParcel.left1).coins, after.coins);
   });
 
-  test('yalnızca bitişik ve seviyesi gelmiş parsel alınır', () {
+  test('ilk parsel 5. seviyede, bitişik olanlardan alınır', () {
     final farm = sampleFarm(FarmSample.middle);
     expect(farm.lockOf(FarmParcel.left2), isNull);
-    expect(farm.lockOf(FarmParcel.upper1), ParcelLock.level);
+    expect(farm.lockOf(FarmParcel.upper1), isNull);
     expect(farm.lockOf(FarmParcel.top5), ParcelLock.neighbor);
     expect(farm.lockOf(FarmParcel.far1), ParcelLock.upper);
     expect(farm.copyWith(coins: 10).lockOf(FarmParcel.left1), ParcelLock.coins);
     // İlk seviyelerde hiçbir parsel alınamaz.
     final start = sampleFarm(FarmSample.start).copyWith(coins: 9999);
+    expect(start.lockOf(FarmParcel.left1), ParcelLock.level);
     for (final p in FarmParcel.values.skip(1)) {
       expect(start.lockOf(p), isNotNull, reason: p.name);
       expect(start.buyParcel(p).coins, 9999);
     }
   });
 
+  test('parsel alınınca yanındakiler satışa açılır', () {
+    final farm = sampleFarm(FarmSample.middle).copyWith(coins: 9999);
+    expect(farm.reaches(FarmParcel.left5), isFalse);
+    final one = farm.buyParcel(FarmParcel.left2);
+    expect(one.lockOf(FarmParcel.left4), isNull);
+    expect(one.lockOf(FarmParcel.left5), isNull);
+    expect(one.lockOf(FarmParcel.left6), ParcelLock.neighbor);
+    final two = one.buyParcel(FarmParcel.left5);
+    expect(two.lockOf(FarmParcel.left6), isNull);
+    expect(two.lockOf(FarmParcel.top1), isNull);
+    // Haritanın öbür yanı bundan etkilenmez.
+    expect(two.lockOf(FarmParcel.right9), ParcelLock.neighbor);
+  });
+
+  test('sırayla bütün harita alınabilir', () {
+    var farm = sampleFarm(FarmSample.full).copyWith(coins: 99999);
+    final left = FarmParcel.values.skip(1).toList();
+    while (left.isNotEmpty) {
+      final next = left.firstWhere((p) => farm.lockOf(p) == null);
+      farm = farm.buyParcel(next);
+      left.remove(next);
+    }
+    expect(farm.parcels, FarmParcel.values.toSet());
+  });
+
   test('karşı kıyı, yukarısı tamamen alınmadan açılmaz', () {
-    var farm = sampleFarm(FarmSample.full);
+    var farm = sampleFarm(FarmSample.full).copyWith(coins: 99999);
+    farm = farm.buyParcel(FarmParcel.right5);
     final upper = FarmParcel.values.where((p) => p.isUpper).toList();
-    expect(upper.length, 9);
+    expect(upper.length, 11);
     while (upper.isNotEmpty) {
       expect(farm.lockOf(FarmParcel.far1), ParcelLock.upper);
       final next = upper.firstWhere((p) => farm.lockOf(p) == null);
@@ -105,6 +132,7 @@ void main() {
     farm = farm.buyParcel(FarmParcel.far1);
     expect(farm.lockOf(FarmParcel.far2), isNull);
     expect(farm.lockOf(FarmParcel.far3), isNull);
+    expect(farm.lockOf(FarmParcel.far4), ParcelLock.neighbor);
   });
 
   test('her parselin çevresinde çit var, haritanın kenarına ulaşır', () {

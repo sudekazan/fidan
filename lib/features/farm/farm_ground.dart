@@ -44,7 +44,7 @@ class FarmGround {
   void grass() {
     canvas.drawRect(_world, Paint()..color = FarmPalette.grass);
     final r = math.Random(4);
-    for (var k = 0; k < 116; k++) {
+    for (var k = 0; k < 290; k++) {
       final c = Offset(
         _world.left + r.nextDouble() * _world.width,
         _world.top + r.nextDouble() * _world.height,
@@ -98,6 +98,15 @@ class FarmGround {
     _stroke(path, FarmPalette.tuft, 2);
   }
 
+  /// Satılmamış parsellerin arasındaki çitler, arkadan öne.
+  void parcelFences(List<(Offset, Offset)> edges) {
+    edges.sort((a, b) => (a.$1.dy + a.$2.dy).compareTo(b.$1.dy + b.$2.dy));
+    final starts = {for (final e in edges) e.$1};
+    for (final (a, b) in edges) {
+      paintParcelFence(canvas, a, b, endPost: !starts.contains(b));
+    }
+  }
+
   void stream() {
     canvas.drawPath(FarmLayout.stream(742), Paint()..color = FarmPalette.bank);
     canvas.drawPath(
@@ -116,7 +125,7 @@ class FarmGround {
       Paint()..color = FarmPalette.grass,
     );
     final r = math.Random(9);
-    for (var k = 0; k < 26; k++) {
+    for (var k = 0; k < 64; k++) {
       final c = Offset(
         _world.left + r.nextDouble() * _world.width,
         1022 + r.nextDouble() * (_world.bottom - 1022),
@@ -344,11 +353,13 @@ class FarmGround {
     }
   }
 
-  /// Satılık parselin tabelası: fiyatı ya da gereken seviye.
-  void sign(Offset at, String label, {required bool forSale}) {
+  /// Satılık parselin tabelası: üstünde yalnızca coin durur, fiyatı dokununca
+  /// görünür. Seviye yetmiyorsa [level] yazar.
+  void sign(Offset at, {String? level}) {
+    final forSale = level == null;
     final text = TextPainter(
       text: TextSpan(
-        text: label,
+        text: level ?? '',
         style: AppTypography.small.copyWith(
           fontSize: 16,
           height: 1.2,
@@ -359,11 +370,9 @@ class FarmGround {
       textDirection: TextDirection.ltr,
       maxLines: 1,
     )..layout();
-    // Coin, sayının solunda durur.
-    final coin = forSale ? 22.0 : 0.0;
     final board = Rect.fromCenter(
       center: at - const Offset(0, 30),
-      width: text.width + coin + 24,
+      width: forSale ? 40 : text.width + 24,
       height: 32,
     );
     _oval(at, 16, 5, FarmPalette.shadow.withValues(alpha: 0.18));
@@ -389,14 +398,14 @@ class FarmGround {
           ..color = FarmPalette.signEdge,
       );
     if (forSale) {
-      final c = Offset(board.left + 21, board.center.dy);
+      final c = board.center;
       _oval(c, 8, 8, FarmPalette.bubbleRing);
       _oval(c, 5, 5, FarmPalette.pollen);
     }
     text
       ..paint(
         canvas,
-        Offset(board.left + 12 + coin, board.center.dy - text.height / 2),
+        Offset(board.left + 12, board.center.dy - text.height / 2),
       )
       ..dispose();
   }
