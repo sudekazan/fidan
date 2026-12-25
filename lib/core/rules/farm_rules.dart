@@ -84,3 +84,183 @@ enum FarmParcel {
   bool get isUpper =>
       zone == FarmZone.upperMeadow || zone == FarmZone.topMeadow;
 }
+
+// ---------------------------------------------------------------- Üretim
+
+/// Bir ürünün gereken odak süresi ve getirdiği coin (çiftlik planı 3).
+class Produce {
+  const Produce(this.minutes, this.coins);
+  final int minutes;
+  final int coins;
+
+  int get seconds => minutes * 60;
+}
+
+/// Tarlaya ekilenler. Tohum ücretsizdir; [level] açıldığı seviye.
+enum Crop {
+  wheat(1, Produce(15, 3)),
+  sunflower(2, Produce(25, 5)),
+  grape(5, Produce(60, 14));
+
+  const Crop(this.level, this.produce);
+  final int level;
+  final Produce produce;
+}
+
+const henProduce = Produce(15, 1);
+const cowProduce = Produce(30, 3);
+const treeProduce = Produce(60, 4);
+
+/// Odak süresi kadar ilerler. Hazır ürün toplanana kadar yenisi başlamaz,
+/// artan süre yazılmaz.
+int growSeconds(int progress, int focusedSeconds, Produce produce) {
+  final next = progress + (focusedSeconds < 0 ? 0 : focusedSeconds);
+  return next > produce.seconds ? produce.seconds : next;
+}
+
+/// Toplanan ürünün coin'i; Pro'da 2 kat.
+int harvestCoins(Produce produce, {bool isPro = false}) =>
+    isPro ? produce.coins * 2 : produce.coins;
+
+// ---------------------------------------------------------------- Dükkân
+
+enum OfferKind { field, coop, hen, barn, cow, tree }
+
+/// Dükkândaki bir satır. [number]: kaçıncı tarla, tavuk ya da inek; kümes ve
+/// ahırda kat. Kümes ve ahırın 1. katı bir hayvanla gelir.
+class FarmOffer {
+  const FarmOffer(this.kind, this.number, this.level, this.price)
+    : species = null,
+      pro = false;
+  const FarmOffer.tree(
+    String this.species,
+    this.level,
+    this.price, {
+    this.pro = false,
+  }) : kind = OfferKind.tree,
+       number = 1;
+
+  final OfferKind kind;
+  final int number;
+  final int level;
+  final int price;
+  final String? species;
+
+  /// Coin'le değil Pro'yla gelen ağaç.
+  final bool pro;
+}
+
+/// Meyve bahçesinin açıldığı seviye.
+const orchardLevel = 6;
+
+const farmOffers = [
+  FarmOffer(OfferKind.coop, 1, 2, 15),
+  FarmOffer(OfferKind.hen, 2, 2, 10),
+  FarmOffer(OfferKind.hen, 3, 2, 20),
+  FarmOffer(OfferKind.field, 2, 3, 30),
+  FarmOffer(OfferKind.barn, 1, 4, 80),
+  FarmOffer(OfferKind.cow, 2, 4, 90),
+  FarmOffer(OfferKind.field, 3, 5, 120),
+  FarmOffer.tree('cam', orchardLevel, 0),
+  FarmOffer.tree('zeytin', orchardLevel, 30),
+  FarmOffer.tree('cinar', orchardLevel, 60),
+  FarmOffer.tree('ihlamur', orchardLevel, 100),
+  FarmOffer.tree('akcaagac', orchardLevel, 0, pro: true),
+  FarmOffer.tree('manolya', orchardLevel, 0, pro: true),
+  FarmOffer.tree('karlicam', orchardLevel, 0, pro: true),
+  FarmOffer.tree('morsalkim', orchardLevel, 0, pro: true),
+  FarmOffer(OfferKind.cow, 3, 6, 150),
+  FarmOffer(OfferKind.coop, 2, 7, 180),
+  FarmOffer(OfferKind.hen, 4, 7, 50),
+  FarmOffer(OfferKind.hen, 5, 7, 70),
+  FarmOffer.tree('sedir', 7, 150),
+  FarmOffer(OfferKind.field, 4, 8, 300),
+  FarmOffer.tree('mese', 8, 220),
+  FarmOffer(OfferKind.barn, 2, 9, 400),
+  FarmOffer(OfferKind.cow, 4, 9, 250),
+  FarmOffer(OfferKind.cow, 5, 9, 350),
+  FarmOffer.tree('kiraz', 9, 300),
+  FarmOffer(OfferKind.field, 5, 10, 600),
+  FarmOffer.tree('erguvan', 10, 400),
+  FarmOffer(OfferKind.coop, 3, 11, 500),
+  FarmOffer(OfferKind.hen, 6, 11, 120),
+  FarmOffer(OfferKind.hen, 7, 11, 150),
+  FarmOffer(OfferKind.hen, 8, 11, 180),
+  FarmOffer(OfferKind.field, 6, 12, 900),
+  FarmOffer(OfferKind.barn, 3, 13, 900),
+  FarmOffer(OfferKind.cow, 6, 13, 500),
+  FarmOffer(OfferKind.cow, 7, 13, 600),
+  FarmOffer(OfferKind.cow, 8, 13, 700),
+];
+
+/// Kümes ya da ahırın [tier]. katında kaç hayvan durur?
+int animalCapacity(int tier) => switch (tier) {
+  <= 0 => 0,
+  1 => 3,
+  2 => 5,
+  _ => 8,
+};
+
+/// Kullanıcının üreticileri.
+class FarmOwned {
+  const FarmOwned({
+    this.fields = 1,
+    this.coopTier = 0,
+    this.hens = 0,
+    this.barnTier = 0,
+    this.cows = 0,
+    this.trees = const {},
+  });
+
+  final int fields;
+  final int coopTier;
+  final int hens;
+  final int barnTier;
+  final int cows;
+  final Set<String> trees;
+
+  int countOf(OfferKind kind) => switch (kind) {
+    OfferKind.field => fields,
+    OfferKind.coop => coopTier,
+    OfferKind.hen => hens,
+    OfferKind.barn => barnTier,
+    OfferKind.cow => cows,
+    OfferKind.tree => trees.length,
+  };
+
+  bool has(FarmOffer o) => o.species == null
+      ? countOf(o.kind) >= o.number
+      : trees.contains(o.species);
+}
+
+/// Dükkândaki satır neden alınamıyor?
+enum OfferLock {
+  owned,
+  level,
+
+  /// Önce sıradaki alınmalı ya da bina büyütülmeli.
+  previous,
+  pro,
+  coins,
+}
+
+OfferLock? offerLock(
+  FarmOffer o,
+  FarmOwned owned, {
+  required int level,
+  required int coins,
+  bool isPro = false,
+}) {
+  if (owned.has(o)) return OfferLock.owned;
+  if (level < o.level) return OfferLock.level;
+  if (o.pro && !isPro) return OfferLock.pro;
+  final room = switch (o.kind) {
+    OfferKind.hen => animalCapacity(owned.coopTier) >= o.number,
+    OfferKind.cow => animalCapacity(owned.barnTier) >= o.number,
+    _ => true,
+  };
+  if (!room || o.species == null && owned.countOf(o.kind) != o.number - 1) {
+    return OfferLock.previous;
+  }
+  return coins < o.price ? OfferLock.coins : null;
+}

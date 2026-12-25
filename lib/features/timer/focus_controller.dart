@@ -89,6 +89,10 @@ class FocusController extends Notifier<FocusState> {
 
   final _random = Random();
 
+  /// Seans bitirilirken true. Sayaç her saniye çağırır; veritabanı yazarken
+  /// gelen ikinci çağrı seansı yeniden bitirmesin.
+  var _ending = false;
+
   Clock get _now => ref.read(clockProvider);
   SessionRepository get _sessions => ref.read(sessionRepositoryProvider);
   AppSettings get _settings => ref.read(settingsProvider);
@@ -191,19 +195,31 @@ class FocusController extends Notifier<FocusState> {
     final timer = state.timer;
     if (state.phase != FocusPhase.focusing || timer == null) return;
     if (!timer.isStopwatch && timer.isFinished(_now())) {
-      await _complete();
+      await _endOnce(_complete);
     }
   }
 
   /// Kronometrede "Bitir".
   Future<void> finishStopwatch() async {
     if (state.phase == FocusPhase.focusing && state.isStopwatch) {
-      await _complete();
+      await _endOnce(_complete);
+    }
+  }
+
+  Future<void> _endOnce(Future<void> Function() end) async {
+    if (_ending) return;
+    _ending = true;
+    try {
+      await end();
+    } finally {
+      _ending = false;
     }
   }
 
   /// Vazgeçme onaylandı ya da uygulamadan çıkış süresi aşıldı.
-  Future<void> wither(WitherReason reason) async {
+  Future<void> wither(WitherReason reason) => _endOnce(() => _wither(reason));
+
+  Future<void> _wither(WitherReason reason) async {
     final session = state.session;
     final timer = state.timer;
     if (state.phase != FocusPhase.focusing ||

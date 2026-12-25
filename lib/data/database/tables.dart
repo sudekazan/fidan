@@ -101,6 +101,38 @@ class UserProgress extends Table with SyncColumns {
   Set<Column> get primaryKey => {id};
 }
 
+/// Çiftlikteki ve depodaki her şey: tarlalar, hayvanlar, binalar, ağaçlar,
+/// süsler ve alınan parseller.
+@DataClassName('FarmItemRow')
+class FarmItems extends Table with SyncColumns {
+  /// Sabit kimlik: `field_1`, `cow_2`, `tree_cinar`, `parcel_left1`.
+  /// İki cihazda aynı şey iki kez oluşmaz.
+  TextColumn get id => text()();
+
+  /// `FarmThing` adı ya da `cow`, `hen`, `parcel`.
+  TextColumn get kind => text()();
+
+  /// Kümes ve ahırda kat.
+  IntColumn get tier => integer().withDefault(const Constant(1))();
+
+  /// Tarlada ekili ürün; boşsa tarla boştur.
+  TextColumn get crop => text().nullable()();
+
+  /// Ağaçta tür kimliği.
+  TextColumn get species => text().nullable()();
+
+  /// Üründe biriken odak süresi. Yalnızca seans bitince artar.
+  IntColumn get progressSeconds => integer().withDefault(const Constant(0))();
+
+  /// Haritadaki karesi; ikisi de boşsa depodadır.
+  IntColumn get cellI => integer().nullable()();
+  IntColumn get cellJ => integer().nullable()();
+  BoolColumn get flipped => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 class CoachPlans extends Table with SyncColumns {
   TextColumn get id => text().clientDefault(newId)();
   TextColumn get taskText => text()();

@@ -6,7 +6,7 @@ import '../../core/rules/farm_rules.dart';
 import '../forest/art/art.dart';
 import '../forest/art/tree_art.dart';
 import 'art/farm_art.dart';
-import 'art/farm_art.g.dart';
+import 'art/farm_art_data.g.dart';
 
 /// Süsün ya da ağacın küçük resmi (dükkân ve depo).
 class FarmThingView extends StatelessWidget {

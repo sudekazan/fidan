@@ -65,6 +65,22 @@ void main() {
     expect(st(c).isLongBreak, isFalse);
   });
 
+  test('süre dolunca üst üste gelen çağrılar seansı bir kez bitirir', () async {
+    final c = await make();
+    await ctrl(c).start();
+    now = now.add(const Duration(minutes: 25));
+    await Future.wait([
+      ctrl(c).tick(),
+      ctrl(c).tick(),
+      ctrl(c).wither(WitherReason.gaveUp),
+    ]);
+    expect(st(c).phase, FocusPhase.completed);
+    expect(st(c).cyclePosition, 1);
+    expect(st(c).result!.coins, 6);
+    final p = await db.select(db.userProgress).getSingle();
+    expect((p.coins, p.xp), (6, 25));
+  });
+
   test('4. odaktan sonra uzun mola ve döngü başa döner', () async {
     final c = await make();
     for (var i = 0; i < 4; i++) {

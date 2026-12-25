@@ -134,6 +134,7 @@ void main() {
     expect(q.map((e) => e.targetTable).toSet(), {
       'sessions',
       'user_progress',
+      'farm_items',
       'badges',
     });
   });

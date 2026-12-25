@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/rules/game_rules.dart';
 import '../../features/timer/focus_timer.dart';
 import '../database/app_database.dart';
+import 'farm_repository.dart';
 
 /// Bir seans bitince kullanıcıya gösterilecek sonuç.
 class SessionResult {
@@ -15,6 +16,7 @@ class SessionResult {
     this.newLevel,
     this.streak = 0,
     this.newBadges = const [],
+    this.farmReady = const [],
   });
 
   final Session session;
@@ -26,15 +28,20 @@ class SessionResult {
   final int? newLevel;
   final int streak;
   final List<BadgeId> newBadges;
+
+  /// Bu seansla toplanmaya hazır hâle gelen ürünler.
+  final List<FarmItemRow> farmReady;
 }
 
 /// Seansları yazar ve her seans sonunda coin, XP, seri ve rozetleri
 /// tek bir işlemde hesaplar.
 class SessionRepository {
-  SessionRepository(this._db, this._clock);
+  SessionRepository(this._db, this._clock)
+    : _farm = FarmRepository(_db, _clock);
 
   final AppDatabase _db;
   final Clock _clock;
+  final FarmRepository _farm;
 
   Future<Session> start({
     required SessionMode mode,
@@ -125,7 +132,8 @@ class SessionRepository {
     return rows.length;
   }
 
-  /// Seans tamamlandı.
+  /// Seans tamamlandı. Aynı seans ikinci kez bitirilirse hiçbir şey yazılmaz:
+  /// coin, XP ve çiftlik bir kez ilerler.
   Future<SessionResult> complete(
     String id, {
     required Duration focused,
@@ -135,6 +143,7 @@ class SessionRepository {
     return _db.transaction(() async {
       final now = _clock();
       final s = await _byId(id);
+      if (s.status != SessionStatus.running) return _alreadyEnded(s);
       final planted = plantsTree(
         isStopwatch: s.mode == SessionMode.stopwatch,
         focused: focused,
@@ -190,6 +199,11 @@ class SessionRepository {
           );
       await _db.enqueueSync('user_progress', p.id, 'update');
 
+      // Çiftlik yalnızca ağaç diken seansla ilerler: kronometrede 10 dk.
+      final farmReady = planted
+          ? await _farm.advance(focused)
+          : const <FarmItemRow>[];
+
       final newBadges = await _awardBadges(
         currentStreak: streak.current,
         completesCycle: completesCycle && planted,
@@ -203,15 +217,27 @@ class SessionRepository {
         newLevel: newLevel > oldLevel ? newLevel : null,
         streak: streak.current,
         newBadges: newBadges,
+        farmReady: farmReady,
       );
     });
   }
 
-  /// Seans kurudu: coin ve XP yok, seri ve coin silinmez.
+  SessionResult _alreadyEnded(Session s) => SessionResult(
+    session: s,
+    plantedTree: _isTree(s),
+    coins: s.coinsEarned,
+    xp: xpForSession(
+      focused: Duration(seconds: s.actualSeconds),
+      withered: s.status == SessionStatus.withered,
+    ),
+  );
+
+  /// Seans kurudu: coin ve XP yok, seri ve coin silinmez, çiftlik ilerlemez.
   Future<SessionResult> wither(String id, {required Duration focused}) {
     return _db.transaction(() async {
       final now = _clock();
       final s = await _byId(id);
+      if (s.status != SessionStatus.running) return _alreadyEnded(s);
       final updated = s.copyWith(
         status: SessionStatus.withered,
         endedAt: Value(now),

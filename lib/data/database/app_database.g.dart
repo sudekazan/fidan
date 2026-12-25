@@ -3303,6 +3303,718 @@ class CoachPlansCompanion extends UpdateCompanion<CoachPlan> {
   }
 }
 
+class $FarmItemsTable extends FarmItems
+    with TableInfo<$FarmItemsTable, FarmItemRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FarmItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _tierMeta = const VerificationMeta('tier');
+  @override
+  late final GeneratedColumn<int> tier = GeneratedColumn<int>(
+    'tier',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _cropMeta = const VerificationMeta('crop');
+  @override
+  late final GeneratedColumn<String> crop = GeneratedColumn<String>(
+    'crop',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _speciesMeta = const VerificationMeta(
+    'species',
+  );
+  @override
+  late final GeneratedColumn<String> species = GeneratedColumn<String>(
+    'species',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _progressSecondsMeta = const VerificationMeta(
+    'progressSeconds',
+  );
+  @override
+  late final GeneratedColumn<int> progressSeconds = GeneratedColumn<int>(
+    'progress_seconds',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _cellIMeta = const VerificationMeta('cellI');
+  @override
+  late final GeneratedColumn<int> cellI = GeneratedColumn<int>(
+    'cell_i',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _cellJMeta = const VerificationMeta('cellJ');
+  @override
+  late final GeneratedColumn<int> cellJ = GeneratedColumn<int>(
+    'cell_j',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _flippedMeta = const VerificationMeta(
+    'flipped',
+  );
+  @override
+  late final GeneratedColumn<bool> flipped = GeneratedColumn<bool>(
+    'flipped',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("flipped" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    createdAt,
+    updatedAt,
+    deletedAt,
+    id,
+    kind,
+    tier,
+    crop,
+    species,
+    progressSeconds,
+    cellI,
+    cellJ,
+    flipped,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'farm_items';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FarmItemRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('tier')) {
+      context.handle(
+        _tierMeta,
+        tier.isAcceptableOrUnknown(data['tier']!, _tierMeta),
+      );
+    }
+    if (data.containsKey('crop')) {
+      context.handle(
+        _cropMeta,
+        crop.isAcceptableOrUnknown(data['crop']!, _cropMeta),
+      );
+    }
+    if (data.containsKey('species')) {
+      context.handle(
+        _speciesMeta,
+        species.isAcceptableOrUnknown(data['species']!, _speciesMeta),
+      );
+    }
+    if (data.containsKey('progress_seconds')) {
+      context.handle(
+        _progressSecondsMeta,
+        progressSeconds.isAcceptableOrUnknown(
+          data['progress_seconds']!,
+          _progressSecondsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('cell_i')) {
+      context.handle(
+        _cellIMeta,
+        cellI.isAcceptableOrUnknown(data['cell_i']!, _cellIMeta),
+      );
+    }
+    if (data.containsKey('cell_j')) {
+      context.handle(
+        _cellJMeta,
+        cellJ.isAcceptableOrUnknown(data['cell_j']!, _cellJMeta),
+      );
+    }
+    if (data.containsKey('flipped')) {
+      context.handle(
+        _flippedMeta,
+        flipped.isAcceptableOrUnknown(data['flipped']!, _flippedMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  FarmItemRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FarmItemRow(
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      tier: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}tier'],
+      )!,
+      crop: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}crop'],
+      ),
+      species: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}species'],
+      ),
+      progressSeconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}progress_seconds'],
+      )!,
+      cellI: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cell_i'],
+      ),
+      cellJ: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cell_j'],
+      ),
+      flipped: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}flipped'],
+      )!,
+    );
+  }
+
+  @override
+  $FarmItemsTable createAlias(String alias) {
+    return $FarmItemsTable(attachedDatabase, alias);
+  }
+}
+
+class FarmItemRow extends DataClass implements Insertable<FarmItemRow> {
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  /// Yumuşak silme: dolu ise kayıt silinmiş sayılır.
+  final DateTime? deletedAt;
+
+  /// Sabit kimlik: `field_1`, `cow_2`, `tree_cinar`, `parcel_left1`.
+  /// İki cihazda aynı şey iki kez oluşmaz.
+  final String id;
+
+  /// `FarmThing` adı ya da `cow`, `hen`, `parcel`.
+  final String kind;
+
+  /// Kümes ve ahırda kat.
+  final int tier;
+
+  /// Tarlada ekili ürün; boşsa tarla boştur.
+  final String? crop;
+
+  /// Ağaçta tür kimliği.
+  final String? species;
+
+  /// Üründe biriken odak süresi. Yalnızca seans bitince artar.
+  final int progressSeconds;
+
+  /// Haritadaki karesi; ikisi de boşsa depodadır.
+  final int? cellI;
+  final int? cellJ;
+  final bool flipped;
+  const FarmItemRow({
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.id,
+    required this.kind,
+    required this.tier,
+    this.crop,
+    this.species,
+    required this.progressSeconds,
+    this.cellI,
+    this.cellJ,
+    required this.flipped,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['id'] = Variable<String>(id);
+    map['kind'] = Variable<String>(kind);
+    map['tier'] = Variable<int>(tier);
+    if (!nullToAbsent || crop != null) {
+      map['crop'] = Variable<String>(crop);
+    }
+    if (!nullToAbsent || species != null) {
+      map['species'] = Variable<String>(species);
+    }
+    map['progress_seconds'] = Variable<int>(progressSeconds);
+    if (!nullToAbsent || cellI != null) {
+      map['cell_i'] = Variable<int>(cellI);
+    }
+    if (!nullToAbsent || cellJ != null) {
+      map['cell_j'] = Variable<int>(cellJ);
+    }
+    map['flipped'] = Variable<bool>(flipped);
+    return map;
+  }
+
+  FarmItemsCompanion toCompanion(bool nullToAbsent) {
+    return FarmItemsCompanion(
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      id: Value(id),
+      kind: Value(kind),
+      tier: Value(tier),
+      crop: crop == null && nullToAbsent ? const Value.absent() : Value(crop),
+      species: species == null && nullToAbsent
+          ? const Value.absent()
+          : Value(species),
+      progressSeconds: Value(progressSeconds),
+      cellI: cellI == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cellI),
+      cellJ: cellJ == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cellJ),
+      flipped: Value(flipped),
+    );
+  }
+
+  factory FarmItemRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FarmItemRow(
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      id: serializer.fromJson<String>(json['id']),
+      kind: serializer.fromJson<String>(json['kind']),
+      tier: serializer.fromJson<int>(json['tier']),
+      crop: serializer.fromJson<String?>(json['crop']),
+      species: serializer.fromJson<String?>(json['species']),
+      progressSeconds: serializer.fromJson<int>(json['progressSeconds']),
+      cellI: serializer.fromJson<int?>(json['cellI']),
+      cellJ: serializer.fromJson<int?>(json['cellJ']),
+      flipped: serializer.fromJson<bool>(json['flipped']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'id': serializer.toJson<String>(id),
+      'kind': serializer.toJson<String>(kind),
+      'tier': serializer.toJson<int>(tier),
+      'crop': serializer.toJson<String?>(crop),
+      'species': serializer.toJson<String?>(species),
+      'progressSeconds': serializer.toJson<int>(progressSeconds),
+      'cellI': serializer.toJson<int?>(cellI),
+      'cellJ': serializer.toJson<int?>(cellJ),
+      'flipped': serializer.toJson<bool>(flipped),
+    };
+  }
+
+  FarmItemRow copyWith({
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    String? id,
+    String? kind,
+    int? tier,
+    Value<String?> crop = const Value.absent(),
+    Value<String?> species = const Value.absent(),
+    int? progressSeconds,
+    Value<int?> cellI = const Value.absent(),
+    Value<int?> cellJ = const Value.absent(),
+    bool? flipped,
+  }) => FarmItemRow(
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    id: id ?? this.id,
+    kind: kind ?? this.kind,
+    tier: tier ?? this.tier,
+    crop: crop.present ? crop.value : this.crop,
+    species: species.present ? species.value : this.species,
+    progressSeconds: progressSeconds ?? this.progressSeconds,
+    cellI: cellI.present ? cellI.value : this.cellI,
+    cellJ: cellJ.present ? cellJ.value : this.cellJ,
+    flipped: flipped ?? this.flipped,
+  );
+  FarmItemRow copyWithCompanion(FarmItemsCompanion data) {
+    return FarmItemRow(
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      id: data.id.present ? data.id.value : this.id,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      tier: data.tier.present ? data.tier.value : this.tier,
+      crop: data.crop.present ? data.crop.value : this.crop,
+      species: data.species.present ? data.species.value : this.species,
+      progressSeconds: data.progressSeconds.present
+          ? data.progressSeconds.value
+          : this.progressSeconds,
+      cellI: data.cellI.present ? data.cellI.value : this.cellI,
+      cellJ: data.cellJ.present ? data.cellJ.value : this.cellJ,
+      flipped: data.flipped.present ? data.flipped.value : this.flipped,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FarmItemRow(')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('tier: $tier, ')
+          ..write('crop: $crop, ')
+          ..write('species: $species, ')
+          ..write('progressSeconds: $progressSeconds, ')
+          ..write('cellI: $cellI, ')
+          ..write('cellJ: $cellJ, ')
+          ..write('flipped: $flipped')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    createdAt,
+    updatedAt,
+    deletedAt,
+    id,
+    kind,
+    tier,
+    crop,
+    species,
+    progressSeconds,
+    cellI,
+    cellJ,
+    flipped,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FarmItemRow &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.id == this.id &&
+          other.kind == this.kind &&
+          other.tier == this.tier &&
+          other.crop == this.crop &&
+          other.species == this.species &&
+          other.progressSeconds == this.progressSeconds &&
+          other.cellI == this.cellI &&
+          other.cellJ == this.cellJ &&
+          other.flipped == this.flipped);
+}
+
+class FarmItemsCompanion extends UpdateCompanion<FarmItemRow> {
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<String> id;
+  final Value<String> kind;
+  final Value<int> tier;
+  final Value<String?> crop;
+  final Value<String?> species;
+  final Value<int> progressSeconds;
+  final Value<int?> cellI;
+  final Value<int?> cellJ;
+  final Value<bool> flipped;
+  final Value<int> rowid;
+  const FarmItemsCompanion({
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.id = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.tier = const Value.absent(),
+    this.crop = const Value.absent(),
+    this.species = const Value.absent(),
+    this.progressSeconds = const Value.absent(),
+    this.cellI = const Value.absent(),
+    this.cellJ = const Value.absent(),
+    this.flipped = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FarmItemsCompanion.insert({
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    required String id,
+    required String kind,
+    this.tier = const Value.absent(),
+    this.crop = const Value.absent(),
+    this.species = const Value.absent(),
+    this.progressSeconds = const Value.absent(),
+    this.cellI = const Value.absent(),
+    this.cellJ = const Value.absent(),
+    this.flipped = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       kind = Value(kind);
+  static Insertable<FarmItemRow> custom({
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<String>? id,
+    Expression<String>? kind,
+    Expression<int>? tier,
+    Expression<String>? crop,
+    Expression<String>? species,
+    Expression<int>? progressSeconds,
+    Expression<int>? cellI,
+    Expression<int>? cellJ,
+    Expression<bool>? flipped,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (tier != null) 'tier': tier,
+      if (crop != null) 'crop': crop,
+      if (species != null) 'species': species,
+      if (progressSeconds != null) 'progress_seconds': progressSeconds,
+      if (cellI != null) 'cell_i': cellI,
+      if (cellJ != null) 'cell_j': cellJ,
+      if (flipped != null) 'flipped': flipped,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FarmItemsCompanion copyWith({
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<String>? id,
+    Value<String>? kind,
+    Value<int>? tier,
+    Value<String?>? crop,
+    Value<String?>? species,
+    Value<int>? progressSeconds,
+    Value<int?>? cellI,
+    Value<int?>? cellJ,
+    Value<bool>? flipped,
+    Value<int>? rowid,
+  }) {
+    return FarmItemsCompanion(
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      id: id ?? this.id,
+      kind: kind ?? this.kind,
+      tier: tier ?? this.tier,
+      crop: crop ?? this.crop,
+      species: species ?? this.species,
+      progressSeconds: progressSeconds ?? this.progressSeconds,
+      cellI: cellI ?? this.cellI,
+      cellJ: cellJ ?? this.cellJ,
+      flipped: flipped ?? this.flipped,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (tier.present) {
+      map['tier'] = Variable<int>(tier.value);
+    }
+    if (crop.present) {
+      map['crop'] = Variable<String>(crop.value);
+    }
+    if (species.present) {
+      map['species'] = Variable<String>(species.value);
+    }
+    if (progressSeconds.present) {
+      map['progress_seconds'] = Variable<int>(progressSeconds.value);
+    }
+    if (cellI.present) {
+      map['cell_i'] = Variable<int>(cellI.value);
+    }
+    if (cellJ.present) {
+      map['cell_j'] = Variable<int>(cellJ.value);
+    }
+    if (flipped.present) {
+      map['flipped'] = Variable<bool>(flipped.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FarmItemsCompanion(')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('tier: $tier, ')
+          ..write('crop: $crop, ')
+          ..write('species: $species, ')
+          ..write('progressSeconds: $progressSeconds, ')
+          ..write('cellI: $cellI, ')
+          ..write('cellJ: $cellJ, ')
+          ..write('flipped: $flipped, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $SyncQueueTable extends SyncQueue
     with TableInfo<$SyncQueueTable, SyncQueueData> {
   @override
@@ -3680,6 +4392,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $BadgesTable badges = $BadgesTable(this);
   late final $UserProgressTable userProgress = $UserProgressTable(this);
   late final $CoachPlansTable coachPlans = $CoachPlansTable(this);
+  late final $FarmItemsTable farmItems = $FarmItemsTable(this);
   late final $SyncQueueTable syncQueue = $SyncQueueTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
@@ -3692,6 +4405,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     badges,
     userProgress,
     coachPlans,
+    farmItems,
     syncQueue,
   ];
 }
@@ -5749,6 +6463,348 @@ typedef $$CoachPlansTableProcessedTableManager =
       CoachPlan,
       PrefetchHooks Function()
     >;
+typedef $$FarmItemsTableCreateCompanionBuilder = FarmItemsCompanion Function({
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> deletedAt,
+  required String id,
+  required String kind,
+  Value<int> tier,
+  Value<String?> crop,
+  Value<String?> species,
+  Value<int> progressSeconds,
+  Value<int?> cellI,
+  Value<int?> cellJ,
+  Value<bool> flipped,
+  Value<int> rowid,
+});
+typedef $$FarmItemsTableUpdateCompanionBuilder = FarmItemsCompanion Function({
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<String> id,
+  Value<String> kind,
+  Value<int> tier,
+  Value<String?> crop,
+  Value<String?> species,
+  Value<int> progressSeconds,
+  Value<int?> cellI,
+  Value<int?> cellJ,
+  Value<bool> flipped,
+  Value<int> rowid,
+});
+
+class $$FarmItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $FarmItemsTable> {
+  $$FarmItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get tier => $composableBuilder(
+    column: $table.tier,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get crop => $composableBuilder(
+    column: $table.crop,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get species => $composableBuilder(
+    column: $table.species,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get progressSeconds => $composableBuilder(
+    column: $table.progressSeconds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get cellI => $composableBuilder(
+    column: $table.cellI,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get cellJ => $composableBuilder(
+    column: $table.cellJ,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get flipped => $composableBuilder(
+    column: $table.flipped,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FarmItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $FarmItemsTable> {
+  $$FarmItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get tier => $composableBuilder(
+    column: $table.tier,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get crop => $composableBuilder(
+    column: $table.crop,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get species => $composableBuilder(
+    column: $table.species,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get progressSeconds => $composableBuilder(
+    column: $table.progressSeconds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get cellI => $composableBuilder(
+    column: $table.cellI,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get cellJ => $composableBuilder(
+    column: $table.cellJ,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get flipped => $composableBuilder(
+    column: $table.flipped,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FarmItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FarmItemsTable> {
+  $$FarmItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<int> get tier =>
+      $composableBuilder(column: $table.tier, builder: (column) => column);
+
+  GeneratedColumn<String> get crop =>
+      $composableBuilder(column: $table.crop, builder: (column) => column);
+
+  GeneratedColumn<String> get species =>
+      $composableBuilder(column: $table.species, builder: (column) => column);
+
+  GeneratedColumn<int> get progressSeconds => $composableBuilder(
+    column: $table.progressSeconds,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get cellI =>
+      $composableBuilder(column: $table.cellI, builder: (column) => column);
+
+  GeneratedColumn<int> get cellJ =>
+      $composableBuilder(column: $table.cellJ, builder: (column) => column);
+
+  GeneratedColumn<bool> get flipped =>
+      $composableBuilder(column: $table.flipped, builder: (column) => column);
+}
+
+class $$FarmItemsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FarmItemsTable,
+          FarmItemRow,
+          $$FarmItemsTableFilterComposer,
+          $$FarmItemsTableOrderingComposer,
+          $$FarmItemsTableAnnotationComposer,
+          $$FarmItemsTableCreateCompanionBuilder,
+          $$FarmItemsTableUpdateCompanionBuilder,
+          (
+            FarmItemRow,
+            BaseReferences<_$AppDatabase, $FarmItemsTable, FarmItemRow>,
+          ),
+          FarmItemRow,
+          PrefetchHooks Function()
+        > {
+  $$FarmItemsTableTableManager(_$AppDatabase db, $FarmItemsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FarmItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FarmItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FarmItemsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<int> tier = const Value.absent(),
+                Value<String?> crop = const Value.absent(),
+                Value<String?> species = const Value.absent(),
+                Value<int> progressSeconds = const Value.absent(),
+                Value<int?> cellI = const Value.absent(),
+                Value<int?> cellJ = const Value.absent(),
+                Value<bool> flipped = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FarmItemsCompanion(
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                id: id,
+                kind: kind,
+                tier: tier,
+                crop: crop,
+                species: species,
+                progressSeconds: progressSeconds,
+                cellI: cellI,
+                cellJ: cellJ,
+                flipped: flipped,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                required String id,
+                required String kind,
+                Value<int> tier = const Value.absent(),
+                Value<String?> crop = const Value.absent(),
+                Value<String?> species = const Value.absent(),
+                Value<int> progressSeconds = const Value.absent(),
+                Value<int?> cellI = const Value.absent(),
+                Value<int?> cellJ = const Value.absent(),
+                Value<bool> flipped = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FarmItemsCompanion.insert(
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                id: id,
+                kind: kind,
+                tier: tier,
+                crop: crop,
+                species: species,
+                progressSeconds: progressSeconds,
+                cellI: cellI,
+                cellJ: cellJ,
+                flipped: flipped,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FarmItemsTable, FarmItemRow>(table),
+                  BaseReferences<_$AppDatabase, $FarmItemsTable, FarmItemRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FarmItemsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FarmItemsTable,
+      FarmItemRow,
+      $$FarmItemsTableFilterComposer,
+      $$FarmItemsTableOrderingComposer,
+      $$FarmItemsTableAnnotationComposer,
+      $$FarmItemsTableCreateCompanionBuilder,
+      $$FarmItemsTableUpdateCompanionBuilder,
+      (
+        FarmItemRow,
+        BaseReferences<_$AppDatabase, $FarmItemsTable, FarmItemRow>,
+      ),
+      FarmItemRow,
+      PrefetchHooks Function()
+    >;
 typedef $$SyncQueueTableCreateCompanionBuilder = SyncQueueCompanion Function({
   Value<String> id,
   required String targetTable,
@@ -5973,6 +7029,8 @@ class $AppDatabaseManager {
       $$UserProgressTableTableManager(_db, _db.userProgress);
   $$CoachPlansTableTableManager get coachPlans =>
       $$CoachPlansTableTableManager(_db, _db.coachPlans);
+  $$FarmItemsTableTableManager get farmItems =>
+      $$FarmItemsTableTableManager(_db, _db.farmItems);
   $$SyncQueueTableTableManager get syncQueue =>
       $$SyncQueueTableTableManager(_db, _db.syncQueue);
 }

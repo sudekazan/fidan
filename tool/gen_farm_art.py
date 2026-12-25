@@ -2,7 +2,7 @@
 
 Kullanım (proje kökünden):
   python3 tool/gen_farm_art.py && dart format lib/features/farm/art
-Çıktı: lib/features/farm/art/farm_art.g.dart
+Çıktı: lib/features/farm/art/farm_art_data.g.dart
 """
 import re
 import xml.etree.ElementTree as ET
@@ -11,7 +11,7 @@ import gen_art
 from gen_art import NS, fmt, num
 
 SOURCE = "tool/farm_art.md"
-TARGET = "lib/features/farm/art/farm_art.g.dart"
+TARGET = "lib/features/farm/art/farm_art_data.g.dart"
 
 
 def color(hexstr):

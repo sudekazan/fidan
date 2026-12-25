@@ -23,6 +23,7 @@ final speciesIds = [for (final s in speciesCatalog) s.id];
     Badges,
     UserProgress,
     CoachPlans,
+    FarmItems,
     SyncQueue,
   ],
 )
@@ -31,7 +32,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'fidan'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -41,6 +42,10 @@ class AppDatabase extends _$AppDatabase {
     },
     onUpgrade: (m, from, to) async {
       if (from < 2) await m.addColumn(sessions, sessions.clearedAt);
+      if (from < 3) {
+        await m.createTable(farmItems);
+        await _seedFarm();
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -71,6 +76,7 @@ class AppDatabase extends _$AppDatabase {
     for (final t in <TableInfo>[
       sessions,
       coachPlans,
+      farmItems,
       syncQueue,
       badges,
       species,
@@ -94,9 +100,11 @@ class AppDatabase extends _$AppDatabase {
       for (final r in await select(userProgress).get()) r.toJson(),
     ],
     'coachPlans': [for (final r in await select(coachPlans).get()) r.toJson()],
+    'farmItems': [for (final r in await select(farmItems).get()) r.toJson()],
   };
 
-  /// İlk kurulumda: 8 tür (yalnızca Çam açık) ve tek ilerleme satırı.
+  /// İlk kurulumda: 8 tür (yalnızca Çam açık), tek ilerleme satırı ve
+  /// başlangıç çiftliği.
   /// Başlangıç etiketleri (Ders, İş, Okuma) 2. aşamada ilk açılışla eklenecek.
   Future<void> _seed() async {
     final now = DateTime.now();
@@ -111,7 +119,33 @@ class AppDatabase extends _$AppDatabase {
       ]);
       b.insert(userProgress, UserProgressCompanion.insert());
     });
+    await _seedFarm();
   }
+
+  /// Başlangıç çiftliği: ev, ilan panosu ve buğday ekili bir tarla.
+  Future<void> _seedFarm() => batch((b) {
+    b.insertAll(farmItems, [
+      FarmItemsCompanion.insert(
+        id: 'house_1',
+        kind: 'house',
+        cellI: const Value(-11),
+        cellJ: const Value(-5),
+      ),
+      FarmItemsCompanion.insert(
+        id: 'board_1',
+        kind: 'board',
+        cellI: const Value(8),
+        cellJ: const Value(9),
+      ),
+      FarmItemsCompanion.insert(
+        id: 'field_1',
+        kind: 'field',
+        crop: const Value('wheat'),
+        cellI: const Value(-8),
+        cellJ: const Value(-2),
+      ),
+    ]);
+  });
 }
 
 final appDatabaseProvider = Provider<AppDatabase>((ref) {

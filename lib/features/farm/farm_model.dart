@@ -2,8 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../core/rules/farm_rules.dart';
 
-/// Ekin türleri (çiftlik planı 3).
-enum Crop { wheat, sunflower, grape }
+export '../../core/rules/farm_rules.dart' show Crop;
 
 /// Haritadaki kare: (i sağ-aşağı, j sol-aşağı).
 typedef Cell = (int, int);

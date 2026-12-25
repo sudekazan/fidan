@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
 import 'package:fidan/data/database/app_database.dart';
@@ -43,6 +45,41 @@ void main() {
     expect(s.status, SessionStatus.running);
     expect(s.deletedAt, isNull);
     expect(s.createdAt, isNotNull);
+  });
+
+  test('2. sürümden geçişte veriler kalır, başlangıç çiftliği gelir', () async {
+    final dir = await Directory.systemTemp.createTemp('fidan_db');
+    addTearDown(() => dir.delete(recursive: true));
+    final file = File('${dir.path}/fidan.sqlite');
+    final old = AppDatabase(NativeDatabase(file));
+    await old
+        .into(old.tags)
+        .insert(TagsCompanion.insert(name: 'Study', colorIndex: 0));
+    await old.customStatement('UPDATE user_progress SET coins = 42, xp = 90');
+    await old.customStatement('DROP TABLE farm_items');
+    await old.customStatement('PRAGMA user_version = 2');
+    await old.close();
+
+    final upgraded = AppDatabase(NativeDatabase(file));
+    final farm = await upgraded.select(upgraded.farmItems).get();
+    expect(
+      farm.map((r) => r.id),
+      unorderedEquals(['house_1', 'board_1', 'field_1']),
+    );
+    final p = await upgraded.select(upgraded.userProgress).getSingle();
+    expect((p.coins, p.xp), (42, 90));
+    expect(await upgraded.select(upgraded.tags).get(), hasLength(1));
+    await upgraded.close();
+  });
+
+  test('Tüm verileri sil çiftliği başa döndürür', () async {
+    await db
+        .into(db.farmItems)
+        .insert(FarmItemsCompanion.insert(id: 'cow_1', kind: 'cow'));
+    await db.resetAll();
+    final farm = await db.select(db.farmItems).get();
+    expect(farm, hasLength(3));
+    expect((await db.exportAll())['farmItems'], hasLength(3));
   });
 
   test('Etiket rengi 0–7 dışında olamaz', () async {
