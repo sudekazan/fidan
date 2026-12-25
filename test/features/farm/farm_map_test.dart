@@ -49,10 +49,14 @@ void main() {
   });
 
   group('deneme ekranı', () {
-    Future<void> open(WidgetTester tester, {bool reduce = false}) async {
+    Future<void> open(
+      WidgetTester tester, {
+      bool reduce = false,
+      Size size = const Size(1170, 2532),
+    }) async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
-      tester.view.physicalSize = const Size(1170, 2532);
+      tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
@@ -88,6 +92,58 @@ void main() {
       expect(view(tester).value.getTranslation().x, lessThanOrEqualTo(0.01));
       await tester.pumpWidget(const SizedBox());
     });
+
+    for (final (name, size) in const [
+      ('iPhone', Size(1170, 2532)),
+      ('iPad dikey', Size(2460, 3540)),
+      ('iPad yatay', Size(3540, 2460)),
+    ]) {
+      testWidgets('$name: harita her yöne ve çapraz kayar', (tester) async {
+        await open(tester, size: size);
+        final viewer = find.byType(InteractiveViewer);
+        Offset at() {
+          final v = view(tester).value.getTranslation();
+          return Offset(v.x, v.y);
+        }
+
+        Future<Offset> dragged(Offset by) async {
+          final from = at();
+          final g = await tester.startGesture(tester.getCenter(viewer));
+          // İlk hareket yalnızca sürüklemeyi başlatır.
+          await g.moveBy(by / 2);
+          await g.moveBy(by / 2);
+          await tester.pump(const Duration(milliseconds: 200));
+          await g.up();
+          await tester.pump();
+          return at() - from;
+        }
+
+        final home = view(tester).value.clone();
+        final far = FarmLayout.minScale(size / 3);
+        // Açılıştaki yakınlıkta ve en uzak bakışta, haritanın ortasında.
+        final farthest = Matrix4.identity()
+          ..translateByDouble(
+            (size.width / 3 - FarmLayout.world.width * far) / 2,
+            (size.height / 3 - FarmLayout.world.height * far) / 2,
+            0,
+            1,
+          )
+          ..scaleByDouble(far, far, 1, 1);
+        for (final start in [home, farthest]) {
+          for (final dx in [-1.0, 0.0, 1.0]) {
+            for (final dy in [-1.0, 0.0, 1.0]) {
+              if (dx == 0 && dy == 0) continue;
+              view(tester).value = start.clone();
+              await tester.pump();
+              final moved = await dragged(Offset(dx, dy) * 50);
+              expect(moved.dx.sign, dx, reason: '$dx,$dy → $moved');
+              expect(moved.dy.sign, dy, reason: '$dx,$dy → $moved');
+            }
+          }
+        }
+        await tester.pumpWidget(const SizedBox());
+      });
+    }
 
     testWidgets('örnek değişince ve hayvana dokununca hata olmaz', (
       tester,

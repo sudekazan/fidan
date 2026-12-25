@@ -135,20 +135,30 @@ class _FarmSceneState extends ConsumerState<FarmScene>
   void _resetView(Size viewport) {
     _viewport = viewport;
     const world = FarmLayout.world;
+    const frame = FarmLayout.frame;
     // Açılışta çiftliğin tamamı görünsün.
-    final scale = FarmLayout.coverScale(viewport);
-    double shift(double view, double size, double home) =>
-        (view / 2 - home * scale).clamp(view - size * scale, 0);
-    final x = shift(
+    final scale = FarmLayout.homeScale(viewport);
+    // Bakış açılış bölümünün içinde kalır; ekran ondan genişse ortalanır.
+    double start(double view, double from, double to, double home) {
+      final size = view / scale;
+      if (size >= to - from) return (from + to - size) / 2;
+      return (home - size / 2).clamp(from, to - size);
+    }
+
+    final left = start(
       viewport.width,
-      world.width,
-      FarmLayout.home.dx - world.left,
+      frame.left,
+      frame.right,
+      FarmLayout.home.dx,
     );
-    final y = shift(
+    final top = start(
       viewport.height,
-      world.height,
-      FarmLayout.home.dy - world.top,
+      frame.top,
+      frame.bottom,
+      FarmLayout.home.dy,
     );
+    final x = (world.left - left) * scale;
+    final y = (world.top - top) * scale;
     _view.value = Matrix4.identity()
       ..translateByDouble(x, y, 0, 1)
       ..scaleByDouble(scale, scale, 1, 1);
@@ -181,12 +191,12 @@ class _FarmSceneState extends ConsumerState<FarmScene>
       builder: (context, constraints) {
         final viewport = constraints.biggest;
         if (_viewport != viewport) _resetView(viewport);
-        final cover = FarmLayout.coverScale(viewport);
+        final minScale = FarmLayout.minScale(viewport);
         return InteractiveViewer(
           transformationController: _view,
           constrained: false,
-          minScale: cover,
-          maxScale: math.max(2.6, cover * 2),
+          minScale: minScale,
+          maxScale: math.max(2.6, minScale * 2),
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTapUp: (d) => _onTap(d.localPosition, animate: animate),
@@ -203,6 +213,8 @@ class _FarmSceneState extends ConsumerState<FarmScene>
                   hens: _hens,
                   hops: _hops,
                   clock: _clock,
+                  view: _view,
+                  viewport: viewport,
                   animate: animate,
                   night: widget.night,
                 ),
@@ -258,6 +270,43 @@ const _wildTrees = [
   ('cam', Offset(500, 250), 0.56),
 ];
 
+/// Çiftliğin dışındaki ağaçlar: üstte derin orman, yanlarda seyrek, altta
+/// karşı kıyı. Yerleri sabit tohumdan gelir, her açılışta aynıdır.
+final List<(String, Offset, double)> _edgeTrees = () {
+  const species = ['cam', 'mese', 'sedir', 'cam', 'ihlamur', 'cinar'];
+  final r = math.Random(11);
+  final trees = <(String, Offset, double)>[];
+  void add(double x, double y, double jitter) => trees.add((
+    species[r.nextInt(species.length)],
+    Offset(
+      x + (r.nextDouble() - 0.5) * jitter,
+      y + (r.nextDouble() - 0.5) * jitter * 0.5,
+    ),
+    0.54 + r.nextDouble() * 0.1,
+  ));
+  const world = FarmLayout.world;
+  for (var row = 0; row < 4; row++) {
+    for (var x = world.left + (row.isOdd ? 28 : 0); x <= world.right; x += 56) {
+      add(x, -96 + row * 46, 18);
+    }
+  }
+  for (final y in [100.0, 160.0]) {
+    for (final x in [-236.0, -190.0, 584.0, 632.0]) {
+      add(x, y, 16);
+    }
+  }
+  for (var y = 250.0; y < 720; y += 92) {
+    add(-214, y, 60);
+    // Sağda dere daha yukarıdan geçer.
+    if (y < 650) add(604, y + 40, 60);
+  }
+  for (var x = world.left + 20; x <= world.right; x += 74) {
+    add(x, 1046, 34);
+    add(x + 36, 1108, 30);
+  }
+  return trees;
+}();
+
 typedef _Item = (double depth, void Function(Canvas canvas, double t) paint);
 
 class _FarmPainter extends CustomPainter {
@@ -269,6 +318,8 @@ class _FarmPainter extends CustomPainter {
     required this.hens,
     required this.hops,
     required this.clock,
+    required this.view,
+    required this.viewport,
     required this.animate,
     required this.night,
   }) : super(repaint: clock) {
@@ -282,6 +333,8 @@ class _FarmPainter extends CustomPainter {
   final List<Wanderer> hens;
   final Map<Wanderer, double> hops;
   final ValueNotifier<double> clock;
+  final TransformationController view;
+  final Size viewport;
   final bool animate;
   final bool night;
 
@@ -290,10 +343,25 @@ class _FarmPainter extends CustomPainter {
 
   static final _imagePaint = Paint()..filterQuality = FilterQuality.medium;
 
+  /// Ekranda görünen bölüm; dışındaki ağaçlar çizilmez. Sahne dururken
+  /// kaydırma yeniden çizmediği için o zaman dünyanın tamamıdır.
+  var _visible = FarmLayout.world;
+
+  Rect _visibleWorld() {
+    if (!animate) return FarmLayout.world.inflate(200);
+    final scale = view.value.getMaxScaleOnAxis();
+    final shift = view.value.getTranslation();
+    final at = Offset(-shift.x, -shift.y) / scale + FarmLayout.world.topLeft;
+    // Ağaç, dibinden yukarı ve yanlara taşar.
+    final r = (at & viewport / scale).inflate(70);
+    return Rect.fromLTRB(r.left, r.top, r.right, r.bottom + 90);
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
     final t = clock.value;
     const world = FarmLayout.world;
+    _visible = _visibleWorld();
     canvas
       ..save()
       ..clipRect(Offset.zero & size)
@@ -335,7 +403,7 @@ class _FarmPainter extends CustomPainter {
     final barnScale = 0.86 + 0.11 * (farm.barnTier - 1);
     final coopScale = 0.8 + 0.12 * (farm.coopTier - 1);
     return [
-      for (final (species, at, scale) in _wildTrees)
+      for (final (species, at, scale) in [..._wildTrees, ..._edgeTrees])
         (at.dy, (c, t) => _paintTree(c, species, at, scale, t)),
       for (var k = 0; k < farm.trees.length; k++)
         (
@@ -399,6 +467,7 @@ class _FarmPainter extends CustomPainter {
     double scale,
     double t,
   ) {
+    if (!_visible.contains(at)) return;
     final sway = animate ? math.sin(t * 1.1 + at.dx * 0.7) * 0.008 : 0.0;
     canvas
       ..save()
@@ -592,6 +661,11 @@ class _FarmPainter extends CustomPainter {
       (Offset(90, 880), 30.0),
       (Offset(-30, 896), 24.0),
       (Offset(330, 902), 34.0),
+      (Offset(-220, 838), 30.0),
+      (Offset(-170, 900), 26.0),
+      (Offset(560, 820), 30.0),
+      (Offset(590, 890), 26.0),
+      (Offset(200, 928), 28.0),
     ];
     for (var k = 0; k < lines.length; k++) {
       final (at, width) = lines[k];
@@ -706,6 +780,7 @@ class _FarmPainter extends CustomPainter {
       old.farm != farm ||
       old.sprites != sprites ||
       old.ground != ground ||
+      old.viewport != viewport ||
       old.animate != animate ||
       old.night != night;
 }

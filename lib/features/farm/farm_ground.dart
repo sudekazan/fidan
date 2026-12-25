@@ -54,7 +54,7 @@ class _GroundPainter {
   void grass() {
     canvas.drawRect(_world, Paint()..color = FarmPalette.grass);
     final r = math.Random(4);
-    for (var k = 0; k < 64; k++) {
+    for (var k = 0; k < 116; k++) {
       final c = Offset(
         _world.left + r.nextDouble() * _world.width,
         200 + r.nextDouble() * (_world.bottom - 200),
@@ -82,15 +82,43 @@ class _GroundPainter {
 
   void stream() {
     Path band(double y) => Path()
-      ..moveTo(_world.left, y + 14)
+      ..moveTo(_world.left, y + 46)
+      ..quadraticBezierTo(-210, y + 50, -150, y + 14)
       ..cubicTo(-60, y - 40, 40, y + 34, 170, y)
-      ..cubicTo(280, y - 28, 400, y + 60, _world.right, y - 6)
+      ..cubicTo(280, y - 28, 400, y + 60, 540, y - 6)
+      ..quadraticBezierTo(600, y - 34, _world.right, y - 44)
       ..lineTo(_world.right, _world.bottom)
       ..lineTo(_world.left, _world.bottom)
       ..close();
     canvas.drawPath(band(742), Paint()..color = FarmPalette.bank);
     canvas.drawPath(band(756), Paint()..color = FarmPalette.waterDeep);
     canvas.drawPath(band(774), Paint()..color = FarmPalette.water);
+
+    // Karşı kıyı.
+    Path shore(double y) => Path()
+      ..moveTo(_world.left, y + 6)
+      ..cubicTo(-120, y - 40, 40, y + 34, 200, y)
+      ..cubicTo(340, y - 30, 480, y + 36, _world.right, y - 14)
+      ..lineTo(_world.right, _world.bottom)
+      ..lineTo(_world.left, _world.bottom)
+      ..close();
+    canvas.drawPath(shore(958), Paint()..color = FarmPalette.bank);
+    canvas.drawPath(shore(970), Paint()..color = FarmPalette.grass);
+    final r = math.Random(9);
+    for (var k = 0; k < 26; k++) {
+      final c = Offset(
+        _world.left + r.nextDouble() * _world.width,
+        1022 + r.nextDouble() * (_world.bottom - 1022),
+      );
+      _oval(
+        c,
+        18 + r.nextDouble() * 26,
+        7 + r.nextDouble() * 8,
+        (k.isEven ? FarmPalette.grassLight : FarmPalette.grassDark).withValues(
+          alpha: 0.55,
+        ),
+      );
+    }
   }
 
   void roads() {
@@ -159,6 +187,15 @@ class _GroundPainter {
       Offset(370, 655),
       Offset(-90, 676),
       Offset(300, 640),
+      Offset(-190, 420),
+      Offset(-182, 426),
+      Offset(586, 380),
+      Offset(594, 386),
+      Offset(570, 640),
+      Offset(30, 1010),
+      Offset(38, 1016),
+      Offset(300, 1004),
+      Offset(520, 1012),
     ];
     for (var k = 0; k < spots.length; k++) {
       final s = spots[k];

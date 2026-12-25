@@ -4,8 +4,12 @@ import 'dart:ui';
 /// Çiftlik haritasının sabit yerleri. Birim: taslaktaki piksel;
 /// telefonda yakınlaştırma 1 iken 1 birim = 1 pt.
 abstract final class FarmLayout {
-  /// Kaydırılabilen dünya.
-  static const world = Rect.fromLTRB(-150, 30, 540, 930);
+  /// Kaydırılabilen dünya: çiftliğin dört yanında orman, çayır ve karşı kıyı.
+  static const world = Rect.fromLTRB(-260, -130, 650, 1130);
+
+  /// Açılışta görünen bölüm. Dünya bundan büyük olduğu için harita ilk
+  /// andan itibaren her yöne kayar.
+  static const frame = Rect.fromLTRB(-150, 30, 540, 930);
 
   /// Açılışta ekranın ortasına gelen nokta.
   static const home = Offset(203, 440);
@@ -53,7 +57,13 @@ abstract final class FarmLayout {
       ..close();
   }
 
-  /// Dünyanın ekranı boşluksuz kapladığı en küçük ölçek.
-  static double coverScale(Size viewport) =>
-      math.max(viewport.width / world.width, viewport.height / world.height);
+  static double _cover(Size viewport, Rect r) =>
+      math.max(viewport.width / r.width, viewport.height / r.height);
+
+  /// En uzak bakış. Dünyanın ekranı kapladığı ölçekten biraz büyük: tam
+  /// kaplarsa bir yönde kayacak yer kalmaz.
+  static double minScale(Size viewport) => _cover(viewport, world) * 1.2;
+
+  static double homeScale(Size viewport) =>
+      math.max(_cover(viewport, frame), minScale(viewport));
 }
