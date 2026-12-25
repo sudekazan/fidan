@@ -1498,4 +1498,101 @@ class AppLocalizationsTr extends AppLocalizations {
   String farmFocusFor(int n) {
     return '$n dk odaklan';
   }
+
+  @override
+  String get farmShop => 'Dükkân';
+
+  @override
+  String get farmShopAnimals => 'Hayvanlar';
+
+  @override
+  String get farmShopBuildings => 'Binalar';
+
+  @override
+  String get farmShopTrees => 'Ağaçlar';
+
+  @override
+  String get farmHen => 'Tavuk';
+
+  @override
+  String get farmCow => 'İnek';
+
+  @override
+  String get farmField => 'Tarla';
+
+  @override
+  String get farmCoop => 'Kümes';
+
+  @override
+  String get farmBarn => 'Ahır';
+
+  @override
+  String get farmCoopBigger => 'Daha büyük kümes';
+
+  @override
+  String get farmBarnBigger => 'Daha büyük ahır';
+
+  @override
+  String farmOwnedCount(int have, int max) {
+    return '$have / $max';
+  }
+
+  @override
+  String farmYield(int coins, int n) {
+    return '$n dk\'da $coins coin';
+  }
+
+  @override
+  String get farmComesWithHen => '1 tavukla gelir';
+
+  @override
+  String get farmComesWithCow => '1 inekle gelir';
+
+  @override
+  String farmHoldsHens(int n) {
+    return '$n tavukluk yer';
+  }
+
+  @override
+  String farmHoldsCows(int n) {
+    return '$n ineklik yer';
+  }
+
+  @override
+  String get farmFree => 'Ücretsiz';
+
+  @override
+  String get farmOnFarm => 'Çiftliğinde';
+
+  @override
+  String get farmAllBought => 'Hepsini aldın';
+
+  @override
+  String get farmNeedsCoop => 'Önce kümes al';
+
+  @override
+  String get farmNeedsBarn => 'Önce ahır al';
+
+  @override
+  String get farmNeedsBiggerCoop => 'Önce kümesi büyüt';
+
+  @override
+  String get farmNeedsBiggerBarn => 'Önce ahırı büyüt';
+
+  @override
+  String farmLevelTitle(int n) {
+    return '$n. seviye!';
+  }
+
+  @override
+  String get farmLevelNew => 'Çiftliğinde yeni açılanlar';
+
+  @override
+  String get farmLevelNothing => 'Her seansla çiftliğin büyümeye devam ediyor.';
+
+  @override
+  String get farmNewLand => 'Yeni arazi';
+
+  @override
+  String get farmOpenShop => 'Dükkânı aç';
 }

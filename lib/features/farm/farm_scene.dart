@@ -72,7 +72,7 @@ class FarmScene extends ConsumerStatefulWidget {
   /// Elde tutulan orak ya da tohum; tarlaların üstünde gezdirilir.
   final FarmTool? tool;
 
-  /// Tarlaya, ağıla, kümese ya da ağaca dokunuldu. Boş yerse null.
+  /// Tarlaya, ağıla, ahıra, kümese ya da ağaca dokunuldu. Boş yerse null.
   final ValueChanged<FarmItem?>? onItem;
 
   /// [tool] bu tarlanın üstünden geçti; her sürüklemede tarla başına bir kez.
@@ -198,6 +198,31 @@ class FarmSceneState extends ConsumerState<FarmScene>
   /// Ekranın ortasındaki harita noktası; yeni nesne buraya konur.
   Offset get viewCenter =>
       _toWorld((_viewport ?? Size.zero).center(Offset.zero));
+
+  /// [item] ekranda rahat görünmüyorsa haritayı ona kaydırır.
+  void lookAt(FarmItem item) {
+    final viewport = _viewport;
+    if (viewport == null || item.cell == null) return;
+    final m = _view.value.clone();
+    final scale = m.getMaxScaleOnAxis();
+    final at = (FarmLayout.center(item) - FarmLayout.world.topLeft) * scale;
+    final now = m.getTranslation();
+    final safe = const EdgeInsets.fromLTRB(
+      80,
+      160,
+      80,
+      240,
+    ).deflateRect(Offset.zero & viewport);
+    if (safe.contains(at + Offset(now.x, now.y))) return;
+    final world = FarmLayout.world.size * scale;
+    final to = viewport.center(Offset.zero) - at;
+    m.setTranslationRaw(
+      to.dx.clamp(viewport.width - world.width, 0.0),
+      to.dy.clamp(viewport.height - world.height, 0.0),
+      0,
+    );
+    _view.value = m;
+  }
 
   /// [item] üstünde "+[coins]" yükselir. Sahne dururken gösterilmez.
   void pop(FarmItem item, int coins) {
@@ -482,12 +507,21 @@ class FarmSceneState extends ConsumerState<FarmScene>
     for (final b in _bubblesOf(widget.farm)) {
       if ((b.at - p).distance < 26) return b.item;
     }
+    // Tabela, arkasındaki ahırdan ya da ağaçtan önce gelir.
+    final onSign = FarmLayout.signs.entries.any(
+      (s) =>
+          widget.farm.reaches(s.key) &&
+          const Rect.fromLTRB(-24, -50, 24, 8).contains(p - s.value),
+    );
+    if (onSign) return null;
     if (_tapAnimal(p, animate: animate) case final pen?) {
       return widget.farm.first(pen);
     }
     final item = _itemAt(p);
     return item != null &&
-            (item.thing == FarmThing.field || Gathering.of(item.thing) != null)
+            (item.thing == FarmThing.field ||
+                item.thing == FarmThing.barn ||
+                Gathering.of(item.thing) != null)
         ? item
         : null;
   }

@@ -21,6 +21,16 @@ String storedName(AppLocalizations l10n, FarmItem item) => item.species == null
     ? decorName(l10n, item.thing)
     : speciesName(l10n, item.species!);
 
+/// Dükkândaki satırın adı; binanın sonraki katları "Daha büyük ahır" olur.
+String offerName(AppLocalizations l10n, FarmOffer o) => switch (o.kind) {
+  OfferKind.field => l10n.farmField,
+  OfferKind.hen => l10n.farmHen,
+  OfferKind.cow => l10n.farmCow,
+  OfferKind.coop => o.number == 1 ? l10n.farmCoop : l10n.farmCoopBigger,
+  OfferKind.barn => o.number == 1 ? l10n.farmBarn : l10n.farmBarnBigger,
+  OfferKind.tree => speciesName(l10n, o.species!),
+};
+
 String cropName(AppLocalizations l10n, Crop crop) => switch (crop) {
   Crop.wheat => l10n.farmCropWheat,
   Crop.sunflower => l10n.farmCropSunflower,

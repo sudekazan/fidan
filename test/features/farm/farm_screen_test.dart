@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
 import 'package:fidan/core/rules/farm_rules.dart';
+import 'package:fidan/core/rules/game_rules.dart';
 import 'package:fidan/core/settings/settings.dart';
 import 'package:fidan/core/theme/app_theme.dart';
 import 'package:fidan/data/database/app_database.dart';
@@ -161,6 +162,61 @@ void main() {
     await tester.tap(find.byTooltip('Close'));
     await tester.pump();
     expect(find.text('6 / 15 min'), findsNothing);
+    await close(tester);
+  });
+
+  testWidgets('seviye bir kez kutlanır; dükkândan kümes alınır', (
+    tester,
+  ) async {
+    await tester.runAsync(
+      () => db
+          .update(db.userProgress)
+          .write(
+            UserProgressCompanion(
+              coins: const Value(40),
+              xp: Value(totalXpForLevel(2)),
+            ),
+          ),
+    );
+    await open(tester, wheat: 0);
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.text('Level 2!'), findsOneWidget);
+    expect(find.text('Sunflower'), findsOneWidget);
+    expect(find.text('Coop'), findsOneWidget);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getInt('farmLevelSeen'), 2);
+
+    await tester.tap(find.text('Open the shop'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Level 2!'), findsNothing);
+    // Kümes yokken tavuk alınmaz.
+    expect(find.text('Get a coop first'), findsOneWidget);
+    await tester.tap(find.text('Buildings'));
+    await tester.pump();
+    await tester.tap(find.text('Coop'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(scene(tester).draft?.thing, FarmThing.henPen);
+    expect((await saved(tester)).$1, 40, reason: 'yeri seçilmeden ödenmez');
+
+    await tester.tap(find.byTooltip('Place here'));
+    await settle(tester);
+    expect((await saved(tester)).$1, 25);
+    expect(scene(tester).farm.hens.length, 1);
+    expect(scene(tester).editing, isFalse);
+
+    // İkinci tavuk yer istemez, hemen gelir.
+    await tester.tap(find.byTooltip('Shop'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text('Animals'));
+    await tester.pump();
+    expect(find.text('1 / 3'), findsOneWidget);
+    await tester.tap(find.text('Hen'));
+    await settle(tester);
+    expect((await saved(tester)).$1, 15);
+    expect(scene(tester).farm.hens.length, 2);
     await close(tester);
   });
 }

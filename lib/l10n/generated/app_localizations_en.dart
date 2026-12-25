@@ -1531,4 +1531,101 @@ class AppLocalizationsEn extends AppLocalizations {
   String farmFocusFor(int n) {
     return 'Focus for $n min';
   }
+
+  @override
+  String get farmShop => 'Shop';
+
+  @override
+  String get farmShopAnimals => 'Animals';
+
+  @override
+  String get farmShopBuildings => 'Buildings';
+
+  @override
+  String get farmShopTrees => 'Trees';
+
+  @override
+  String get farmHen => 'Hen';
+
+  @override
+  String get farmCow => 'Cow';
+
+  @override
+  String get farmField => 'Field';
+
+  @override
+  String get farmCoop => 'Coop';
+
+  @override
+  String get farmBarn => 'Barn';
+
+  @override
+  String get farmCoopBigger => 'Bigger coop';
+
+  @override
+  String get farmBarnBigger => 'Bigger barn';
+
+  @override
+  String farmOwnedCount(int have, int max) {
+    return '$have / $max';
+  }
+
+  @override
+  String farmYield(int coins, int n) {
+    return '$coins coins every $n min';
+  }
+
+  @override
+  String get farmComesWithHen => 'Comes with a hen';
+
+  @override
+  String get farmComesWithCow => 'Comes with a cow';
+
+  @override
+  String farmHoldsHens(int n) {
+    return 'Room for $n hens';
+  }
+
+  @override
+  String farmHoldsCows(int n) {
+    return 'Room for $n cows';
+  }
+
+  @override
+  String get farmFree => 'Free';
+
+  @override
+  String get farmOnFarm => 'On your farm';
+
+  @override
+  String get farmAllBought => 'You have them all';
+
+  @override
+  String get farmNeedsCoop => 'Get a coop first';
+
+  @override
+  String get farmNeedsBarn => 'Get a barn first';
+
+  @override
+  String get farmNeedsBiggerCoop => 'Upgrade the coop first';
+
+  @override
+  String get farmNeedsBiggerBarn => 'Upgrade the barn first';
+
+  @override
+  String farmLevelTitle(int n) {
+    return 'Level $n!';
+  }
+
+  @override
+  String get farmLevelNew => 'New on your farm';
+
+  @override
+  String get farmLevelNothing => 'Your farm keeps growing with every session.';
+
+  @override
+  String get farmNewLand => 'New land';
+
+  @override
+  String get farmOpenShop => 'Open the shop';
 }

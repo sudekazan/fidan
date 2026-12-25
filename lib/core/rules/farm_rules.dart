@@ -252,6 +252,10 @@ class FarmOwned {
       : trees.contains(o.species);
 }
 
+/// [from] seviyesinden sonra, [to] dahil açılan dükkân satırları.
+Iterable<FarmOffer> offersUnlocked(int from, int to) =>
+    farmOffers.where((o) => o.level > from && o.level <= to);
+
 /// Dükkândaki satır neden alınamıyor?
 enum OfferLock {
   owned,
@@ -263,11 +267,13 @@ enum OfferLock {
   coins,
 }
 
+/// [price] verilirse satırın fiyatı yerine o geçerlidir.
 OfferLock? offerLock(
   FarmOffer o,
   FarmOwned owned, {
   required int level,
   required int coins,
+  int? price,
   bool isPro = false,
 }) {
   if (owned.has(o)) return OfferLock.owned;
@@ -281,5 +287,5 @@ OfferLock? offerLock(
   if (!room || o.species == null && owned.countOf(o.kind) != o.number - 1) {
     return OfferLock.previous;
   }
-  return coins < o.price ? OfferLock.coins : null;
+  return coins < (price ?? o.price) ? OfferLock.coins : null;
 }

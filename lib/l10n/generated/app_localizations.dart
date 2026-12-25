@@ -2680,6 +2680,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Focus for {n} min'**
   String farmFocusFor(int n);
+
+  /// Çiftlik dükkânının adı
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get farmShop;
+
+  /// Dükkân sekmesi
+  ///
+  /// In en, this message translates to:
+  /// **'Animals'**
+  String get farmShopAnimals;
+
+  /// Dükkân sekmesi
+  ///
+  /// In en, this message translates to:
+  /// **'Buildings'**
+  String get farmShopBuildings;
+
+  /// Dükkân sekmesi
+  ///
+  /// In en, this message translates to:
+  /// **'Trees'**
+  String get farmShopTrees;
+
+  /// Hayvan adı
+  ///
+  /// In en, this message translates to:
+  /// **'Hen'**
+  String get farmHen;
+
+  /// Hayvan adı
+  ///
+  /// In en, this message translates to:
+  /// **'Cow'**
+  String get farmCow;
+
+  /// Ekin ekilen tarla
+  ///
+  /// In en, this message translates to:
+  /// **'Field'**
+  String get farmField;
+
+  /// Tavukların evi
+  ///
+  /// In en, this message translates to:
+  /// **'Coop'**
+  String get farmCoop;
+
+  /// İneklerin evi
+  ///
+  /// In en, this message translates to:
+  /// **'Barn'**
+  String get farmBarn;
+
+  /// Kümesin sonraki katı
+  ///
+  /// In en, this message translates to:
+  /// **'Bigger coop'**
+  String get farmCoopBigger;
+
+  /// Ahırın sonraki katı
+  ///
+  /// In en, this message translates to:
+  /// **'Bigger barn'**
+  String get farmBarnBigger;
+
+  /// Alınan ve en fazla alınabilecek sayı
+  ///
+  /// In en, this message translates to:
+  /// **'{have} / {max}'**
+  String farmOwnedCount(int have, int max);
+
+  /// Ürünün kazancı ve gereken odak süresi
+  ///
+  /// In en, this message translates to:
+  /// **'{coins} coins every {n} min'**
+  String farmYield(int coins, int n);
+
+  /// Kümesin ilk katı
+  ///
+  /// In en, this message translates to:
+  /// **'Comes with a hen'**
+  String get farmComesWithHen;
+
+  /// Ahırın ilk katı
+  ///
+  /// In en, this message translates to:
+  /// **'Comes with a cow'**
+  String get farmComesWithCow;
+
+  /// Kümesin alabildiği tavuk
+  ///
+  /// In en, this message translates to:
+  /// **'Room for {n} hens'**
+  String farmHoldsHens(int n);
+
+  /// Ahırın alabildiği inek
+  ///
+  /// In en, this message translates to:
+  /// **'Room for {n} cows'**
+  String farmHoldsCows(int n);
+
+  /// Bedava alınan ağaç
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get farmFree;
+
+  /// Dükkânda zaten alınmış ağaç
+  ///
+  /// In en, this message translates to:
+  /// **'On your farm'**
+  String get farmOnFarm;
+
+  /// Bu türden alınacak bir şey kalmadı
+  ///
+  /// In en, this message translates to:
+  /// **'You have them all'**
+  String get farmAllBought;
+
+  /// Tavuk almak için kümes gerekir
+  ///
+  /// In en, this message translates to:
+  /// **'Get a coop first'**
+  String get farmNeedsCoop;
+
+  /// İnek almak için ahır gerekir
+  ///
+  /// In en, this message translates to:
+  /// **'Get a barn first'**
+  String get farmNeedsBarn;
+
+  /// Kümes dolu
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade the coop first'**
+  String get farmNeedsBiggerCoop;
+
+  /// Ahır dolu
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade the barn first'**
+  String get farmNeedsBiggerBarn;
+
+  /// Seviye atlama kutlamasının başlığı
+  ///
+  /// In en, this message translates to:
+  /// **'Level {n}!'**
+  String farmLevelTitle(int n);
+
+  /// Seviye kutlamasında açılanların başlığı
+  ///
+  /// In en, this message translates to:
+  /// **'New on your farm'**
+  String get farmLevelNew;
+
+  /// Yeni bir şey açmayan seviyede gösterilir
+  ///
+  /// In en, this message translates to:
+  /// **'Your farm keeps growing with every session.'**
+  String get farmLevelNothing;
+
+  /// Parsel almanın açıldığı seviye
+  ///
+  /// In en, this message translates to:
+  /// **'New land'**
+  String get farmNewLand;
+
+  /// Seviye kutlamasındaki düğme
+  ///
+  /// In en, this message translates to:
+  /// **'Open the shop'**
+  String get farmOpenShop;
 }
 
 class _AppLocalizationsDelegate

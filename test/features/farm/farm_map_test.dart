@@ -217,9 +217,11 @@ void main() {
     ) async {
       await open(tester);
       FarmScene scene() => tester.widget(find.byType(FarmScene));
-      await tester.tap(find.byTooltip('Decorations'));
+      await tester.tap(find.byTooltip('Shop'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
+      await tester.tap(find.text('Decorations'));
+      await tester.pump();
       await tester.ensureVisible(find.text('Fountain'));
       await tester.pump(const Duration(milliseconds: 100));
       await tester.tap(find.text('Fountain'));

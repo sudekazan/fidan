@@ -4,12 +4,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/router.dart';
 import '../../core/rules/game_rules.dart';
+import '../../core/settings/settings.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_typography.dart';
 import '../../data/repositories/farm_repository.dart';
 import '../../data/repositories/progress_repository.dart';
 import '../../l10n/l10n.dart';
+import '../pro/paywall_screen.dart';
 import '../pro/pro_controller.dart';
 import '../timer/focus_controller.dart';
 import 'farm_board.dart';
@@ -26,6 +28,11 @@ class FarmScreen extends ConsumerWidget {
       farm: farm,
       change: ref.read(farmRepositoryProvider).change,
       isPro: ref.watch(isProProvider),
+      onPro: () => showPaywall(context),
+      seenLevel: ref.watch(settingsProvider.select((s) => s.farmLevelSeen)),
+      onLevelSeen: (level) => ref
+          .read(settingsProvider.notifier)
+          .update(ref.read(settingsProvider).copyWith(farmLevelSeen: level)),
       onFocus: (minutes) {
         ref.read(focusControllerProvider.notifier).start(minutes: minutes);
         context.go(AppRoutes.focus);

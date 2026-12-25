@@ -1,10 +1,14 @@
 import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
 import 'package:fidan/core/rules/farm_rules.dart';
+import 'package:fidan/core/rules/game_rules.dart';
 import 'package:fidan/data/database/app_database.dart';
 import 'package:fidan/data/repositories/farm_repository.dart';
+import 'package:fidan/data/repositories/progress_repository.dart';
 import 'package:fidan/data/repositories/session_repository.dart';
 import 'package:fidan/features/farm/farm_editing.dart';
+import 'package:fidan/features/farm/farm_model.dart';
+import 'package:fidan/features/farm/farm_shop.dart';
 import 'package:fidan/features/farm/farm_work.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -213,6 +217,80 @@ void main() {
       expect(f.first(FarmThing.lantern)?.cell, isNotNull);
       expect(f.parcels, contains(parcel));
       expect(await coins(), 500 - FarmThing.lantern.price! - parcel.price);
+    });
+  });
+
+  group('dükkân', () {
+    FarmOffer offer(OfferKind kind, [int number = 1]) =>
+        farmOffers.firstWhere((o) => o.kind == kind && o.number == number);
+
+    Future<FarmState> buy(FarmOffer o) => farm.change((f) {
+      final item = f.itemOf(o);
+      return f.buyOffer(
+        o,
+        at: item == null ? null : f.placeNear(item, const Offset(300, 420)),
+      );
+    });
+
+    Future<void> rich(int level) async {
+      final p = await db.select(db.userProgress).getSingle();
+      await db
+          .update(db.userProgress)
+          .replace(p.copyWith(coins: 9999, xp: totalXpForLevel(level)));
+    }
+
+    test('bina, hayvan ve kat kaydedilir; hayvan seansla ilerler', () async {
+      await rich(9);
+      await buy(offer(OfferKind.barn));
+      await buy(offer(OfferKind.cow, 2));
+      await buy(offer(OfferKind.barn, 2));
+      await buy(offer(OfferKind.coop));
+      final f = await farm.watch().first;
+      expect((f.barnTier, f.coopTier), (2, 1));
+      expect(f.cows.map((c) => c.id), ['cow_1', 'cow_2']);
+      expect(f.hens.map((c) => c.id), ['hen_1']);
+      expect(f.coins, 9999 - 80 - 90 - 400 - 15);
+      await focus(30);
+      expect(await progress('cow_2'), cowProduce.seconds);
+      final queue = await db.select(db.syncQueue).get();
+      expect(
+        queue.map((q) => q.recordId),
+        containsAll(['barn_1', 'cowPen_1', 'cow_1', 'cow_2', 'hen_1']),
+      );
+    });
+
+    test('aynı anda iki kez alınan tavuk için bir kez ödenir', () async {
+      await rich(2);
+      await buy(offer(OfferKind.coop));
+      await Future.wait([
+        buy(offer(OfferKind.hen, 2)),
+        buy(offer(OfferKind.hen, 2)),
+      ]);
+      final f = await farm.watch().first;
+      expect((f.hens.length, f.coins), (2, 9999 - 15 - 10));
+    });
+
+    test('çiftlikten alınan ağaç odak ekranında da açılır', () async {
+      await rich(10);
+      for (final o in farmOffers) {
+        if (o.kind == OfferKind.tree && !o.pro) await buy(o);
+      }
+      final open = await (db.select(
+        db.species,
+      )..where((s) => s.isUnlocked)).get();
+      expect(open.length, baseSpecies.length);
+      final badges = await db.select(db.badges).get();
+      expect(badges.map((b) => b.id), [BadgeId.collector.id]);
+    });
+
+    test('odak ekranında açılan ağaç çiftliğe ücretsiz dikilir', () async {
+      await rich(6);
+      await ProgressRepository(db, () => now).unlockSpecies('zeytin');
+      final before = (await farm.watch().first).coins;
+      await buy(farmOffers.firstWhere((o) => o.species == 'zeytin'));
+      final f = await farm.watch().first;
+      expect(f.coins, before);
+      expect(f.owned.trees, {'zeytin'});
     });
   });
 }

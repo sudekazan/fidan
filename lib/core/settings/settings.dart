@@ -36,6 +36,7 @@ class AppSettings {
     this.ambientSound,
     this.forestSounds = true,
     this.blockDuringFocus = true,
+    this.farmLevelSeen = 1,
   });
 
   /// Odak süresi (5–120 dk).
@@ -91,6 +92,9 @@ class AppSettings {
   /// Uygulama engelleme modu: kapalı ya da yalnızca odak sırasında (varsayılan).
   final bool blockDuringFocus;
 
+  /// Çiftlikte kutlaması gösterilen son seviye.
+  final int farmLevelSeen;
+
   AppSettings copyWith({
     int? focusMinutes,
     int? shortBreakMinutes,
@@ -113,6 +117,7 @@ class AppSettings {
     String? Function()? ambientSound,
     bool? forestSounds,
     bool? blockDuringFocus,
+    int? farmLevelSeen,
   }) {
     return AppSettings(
       focusMinutes: focusMinutes ?? this.focusMinutes,
@@ -138,6 +143,7 @@ class AppSettings {
       ambientSound: ambientSound != null ? ambientSound() : this.ambientSound,
       forestSounds: forestSounds ?? this.forestSounds,
       blockDuringFocus: blockDuringFocus ?? this.blockDuringFocus,
+      farmLevelSeen: farmLevelSeen ?? this.farmLevelSeen,
     );
   }
 }
@@ -171,6 +177,7 @@ class SettingsController extends Notifier<AppSettings> {
       ambientSound: p.getString('ambientSound'),
       forestSounds: p.getBool('forestSounds') ?? d.forestSounds,
       blockDuringFocus: p.getBool('blockDuringFocus') ?? d.blockDuringFocus,
+      farmLevelSeen: p.getInt('farmLevelSeen') ?? d.farmLevelSeen,
     );
   }
 
@@ -206,6 +213,7 @@ class SettingsController extends Notifier<AppSettings> {
           : _p.setString('ambientSound', next.ambientSound!),
       _p.setBool('forestSounds', next.forestSounds),
       _p.setBool('blockDuringFocus', next.blockDuringFocus),
+      _p.setInt('farmLevelSeen', next.farmLevelSeen),
     ]);
   }
 }

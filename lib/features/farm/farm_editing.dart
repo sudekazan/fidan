@@ -70,8 +70,9 @@ extension FarmEditing on FarmState {
   }
 
   /// Yeri seçilen süsü satın alır.
-  FarmState buy(FarmItem decor) =>
-      put(decor).copyWith(coins: coins - decor.thing.price!);
+  FarmState buy(FarmItem decor) => canAfford(decor.thing)
+      ? put(decor).copyWith(coins: coins - decor.thing.price!)
+      : this;
 
   bool get _ownsUpper =>
       FarmParcel.values.every((p) => !p.isUpper || parcels.contains(p));

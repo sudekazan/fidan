@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/rules/farm_rules.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_typography.dart';
@@ -190,6 +191,8 @@ class FarmProgressCard extends StatelessWidget {
       Gathering.fruit => (l10n.farmFruit, FarmArt.iconFruit),
       null => (cropName(l10n, item.crop!), iconOfCrop(item.crop!)),
     };
+    String count(String name, int n, int tier) =>
+        '$name ${l10n.farmOwnedCount(n, animalCapacity(tier))}';
     final done = seconds ~/ 60;
     final left = ((produce.seconds - seconds) / 60).ceil();
     // Odak süreleri 5 dakikalık adımlarla seçilir.
@@ -221,7 +224,22 @@ class FarmProgressCard extends StatelessWidget {
                       ),
                       const SizedBox(height: AppSpacing.xs),
                       Text(
-                        l10n.farmProgress(done, produce.minutes),
+                        [
+                          l10n.farmProgress(done, produce.minutes),
+                          ?switch (what) {
+                            Gathering.milk => count(
+                              l10n.farmCow,
+                              farm.cows.length,
+                              farm.barnTier,
+                            ),
+                            Gathering.eggs => count(
+                              l10n.farmHen,
+                              farm.hens.length,
+                              farm.coopTier,
+                            ),
+                            _ => null,
+                          },
+                        ].join(' · '),
                         style: AppTypography.small.copyWith(
                           color: c.textSecondary,
                         ),

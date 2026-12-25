@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,10 +11,13 @@ import '../../core/widgets/pills.dart';
 import '../../l10n/l10n.dart';
 import 'farm_editing.dart';
 import 'farm_layout.dart';
+import 'farm_level_dialog.dart';
 import 'farm_model.dart';
 import 'farm_names.dart';
 import 'farm_scene.dart';
 import 'farm_sheets.dart';
+import 'farm_shop.dart';
+import 'farm_shop_sheet.dart';
 import 'farm_thing_view.dart';
 import 'farm_tool.dart';
 import 'farm_toolbox.dart';
@@ -30,6 +35,9 @@ class FarmBoard extends StatefulWidget {
     required this.change,
     this.isPro = false,
     this.onFocus,
+    this.onPro,
+    this.seenLevel,
+    this.onLevelSeen,
     this.leading,
     this.meter,
     this.footer,
@@ -43,6 +51,13 @@ class FarmBoard extends StatefulWidget {
 
   /// Eksik kalan ürün için bu kadar dakika odak başlatır.
   final ValueChanged<int>? onFocus;
+
+  /// Pro'ya özel ağaca dokunuldu.
+  final VoidCallback? onPro;
+
+  /// Kutlaması gösterilen son seviye; null ise kutlama yapılmaz.
+  final int? seenLevel;
+  final ValueChanged<int>? onLevelSeen;
 
   /// Sol üst köşe.
   final Widget? leading;
@@ -67,6 +82,13 @@ class _FarmBoardState extends State<FarmBoard> {
   /// Alet kutusu açıksa elde tutulan alet.
   FarmTool? _tool;
   Crop _lastCrop = Crop.wheat;
+  var _shopTab = ShopTab.animals;
+
+  /// Yeri seçilmekte olan dükkân satırı; süste boş.
+  FarmOffer? _offer;
+
+  /// Alışverişe başlarken düzenleme açık mıydı?
+  var _wasEditing = false;
 
   /// Ne kadar odak kaldığı gösterilen nesne.
   String? _looking;
@@ -79,6 +101,43 @@ class _FarmBoardState extends State<FarmBoard> {
   void didUpdateWidget(FarmBoard oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.farm != widget.farm && _saving == 0) _farm = widget.farm;
+    _checkLevel();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Sekme açılınca da çalışır: arkadayken TickerMode kapalıdır.
+    _checkLevel();
+  }
+
+  // -------------------------------------------------------------- Seviye
+
+  var _celebrating = false;
+
+  /// Çiftlik görünürken yeni seviyeyi bir kez kutlar. Veriler silinince
+  /// seviye geri düşer; kutlama o zaman baştan başlar.
+  void _checkLevel() {
+    final seen = widget.seenLevel;
+    final level = widget.farm.level;
+    if (seen == null || seen == level || _celebrating) return;
+    if (!TickerMode.valuesOf(context).enabled) return;
+    _celebrating = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      widget.onLevelSeen?.call(level);
+      if (level > seen) {
+        _haptic(HapticFeedback.mediumImpact);
+        final shop = await showLevelDialog(
+          context,
+          from: seen,
+          to: level,
+          isPro: widget.isPro,
+        );
+        if (shop && mounted) unawaited(_shop());
+      }
+      _celebrating = false;
+    });
   }
 
   /// [change]'i hemen gösterir, sonra kaydeder.
@@ -115,6 +174,10 @@ class _FarmBoardState extends State<FarmBoard> {
     final what = item == null ? null : Gathering.of(item.thing);
     if (item == null) {
       setState(_putDown);
+    } else if (item.thing == FarmThing.barn) {
+      setState(_putDown);
+      _shopTab = ShopTab.buildings;
+      _shop();
     } else if (item.thing == FarmThing.field) {
       setState(() {
         _putDown();
@@ -197,14 +260,21 @@ class _FarmBoardState extends State<FarmBoard> {
   void _drop() {
     _draft = null;
     _buying = false;
+    _offer = null;
   }
 
   /// Yer uygunsa kaydeder; değilse nesne eski yerinde kalır.
   void _keep() {
     final draft = _draft;
     if (draft != null && _farm.fits(draft)) {
-      final buying = _buying;
-      _apply((f) => buying ? f.buy(draft) : f.put(draft));
+      final buying = _buying, offer = _offer, isPro = widget.isPro;
+      _apply(
+        (f) => offer != null
+            ? f.buyOffer(offer, at: draft, isPro: isPro)
+            : buying
+            ? f.buy(draft)
+            : f.put(draft),
+      );
     }
     _drop();
   }
@@ -223,7 +293,21 @@ class _FarmBoardState extends State<FarmBoard> {
     final again =
         _buying &&
         (draft.thing == FarmThing.path || draft.thing == FarmThing.fence);
+    final offer = _offer, before = _farm;
     _keep();
+    if (offer != null) {
+      if (identical(before, _farm)) {
+        _say(context.l10n.farmNoRoom);
+        return;
+      }
+      _haptic(HapticFeedback.mediumImpact);
+      // Ahırla gelen ağılın yeri de hemen seçilebilsin.
+      if (draft.thing == FarmThing.barn) {
+        _draft = _farm.first(FarmThing.cowPen);
+      } else {
+        _editing = _wasEditing;
+      }
+    }
     // Yol ve çit parça parça döşenir: sıradaki parça hemen gelir.
     if (again && _farm.canAfford(draft.thing)) {
       final next = _farm.newItem(draft.thing);
@@ -248,18 +332,20 @@ class _FarmBoardState extends State<FarmBoard> {
   });
 
   /// Depodaki ya da yeni bir nesneyi ekranın ortasına getirir.
-  void _bring(FarmItem item, {bool buying = false}) {
+  void _bring(FarmItem item, {bool buying = false, FarmOffer? offer}) {
     final placed = _farm.placeNear(item, _scene.currentState!.viewCenter);
     if (placed == null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(context.l10n.farmNoRoom)));
+      _say(context.l10n.farmNoRoom);
       return;
     }
     setState(() {
       if (!_buying) _keep();
+      _putDown();
+      _wasEditing = _editing;
       _editing = true;
       _draft = placed;
       _buying = buying;
+      _offer = offer;
     });
   }
 
@@ -268,9 +354,44 @@ class _FarmBoardState extends State<FarmBoard> {
       if (_buying) _drop();
       _keep();
     });
-    final decor = await showDecorSheet(context, _farm);
-    if (decor != null && mounted) _bring(_farm.newItem(decor), buying: true);
+    final choice = await showShopSheet(
+      context,
+      _farm,
+      tab: _shopTab,
+      onTab: (t) => _shopTab = t,
+      isPro: widget.isPro,
+    );
+    if (!mounted) return;
+    switch (choice) {
+      case DecorChoice(:final decor):
+        _bring(_farm.newItem(decor), buying: true);
+      case OfferChoice(:final offer):
+        if (_farm.itemOf(offer) case final item?) {
+          _bring(item, buying: true, offer: offer);
+        } else {
+          _grow(offer);
+        }
+      case ProChoice():
+        widget.onPro?.call();
+      case null:
+        break;
+    }
   }
+
+  /// Yeri olmayanlar hemen alınır: yeni hayvan ya da binanın büyümesi.
+  void _grow(FarmOffer offer) {
+    _apply((f) => f.buyOffer(offer, isPro: widget.isPro));
+    _haptic(HapticFeedback.mediumImpact);
+    final at = _farm.first(switch (offer.kind) {
+      OfferKind.cow => FarmThing.cowPen,
+      OfferKind.barn => FarmThing.barn,
+      _ => FarmThing.henPen,
+    });
+    if (at != null) _scene.currentState?.lookAt(at);
+  }
+
+  void _say(String text) =>
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 
   Future<void> _openParcel(FarmParcel parcel) async {
     if (_draft != null) return;
@@ -364,7 +485,7 @@ class _FarmBoardState extends State<FarmBoard> {
             const SizedBox(width: AppSpacing.s),
             FarmRoundButton(
               icon: Icons.storefront_rounded,
-              tooltip: l10n.farmDecor,
+              tooltip: l10n.farmShop,
               onPressed: _shop,
             ),
             const SizedBox(width: AppSpacing.s),
@@ -443,7 +564,7 @@ class _FarmBoardState extends State<FarmBoard> {
                 TextButton.icon(
                   onPressed: _shop,
                   icon: const Icon(Icons.storefront_rounded, size: 20),
-                  label: Text(l10n.farmDecor),
+                  label: Text(l10n.farmShop),
                 ),
               ],
             ),

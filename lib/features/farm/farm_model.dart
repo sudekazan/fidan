@@ -101,13 +101,10 @@ class FarmState {
     this.hens = const [],
     this.coopTier = 0,
     this.parcels = const {FarmParcel.home},
+    this.openSpecies = const {},
     this.level = 1,
     this.coins = 0,
   });
-
-  static const maxFields = 6;
-  static const maxCows = 8;
-  static const maxHens = 8;
 
   /// Haritadaki ve depodaki her şey. Hayvanlar ağıl ve kümesle gelir.
   final List<FarmItem> items;
@@ -120,6 +117,9 @@ class FarmState {
 
   /// Kullanıcının parselleri.
   final Set<FarmParcel> parcels;
+
+  /// Coin'i daha önce ödenmiş ağaç türleri; çiftliğe ücretsiz dikilir.
+  final Set<String> openSpecies;
   final int level;
   final int coins;
 
@@ -132,16 +132,20 @@ class FarmState {
   FarmState copyWith({
     List<FarmItem>? items,
     List<FarmAnimal>? cows,
+    int? barnTier,
     List<FarmAnimal>? hens,
+    int? coopTier,
     Set<FarmParcel>? parcels,
+    Set<String>? openSpecies,
     int? coins,
   }) => FarmState(
     items: items ?? this.items,
     cows: cows ?? this.cows,
-    barnTier: barnTier,
+    barnTier: barnTier ?? this.barnTier,
     hens: hens ?? this.hens,
-    coopTier: coopTier,
+    coopTier: coopTier ?? this.coopTier,
     parcels: parcels ?? this.parcels,
+    openSpecies: openSpecies ?? this.openSpecies,
     level: level,
     coins: coins ?? this.coins,
   );

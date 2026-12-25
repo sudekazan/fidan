@@ -7,12 +7,14 @@ import '../../features/farm/farm_model.dart';
 import '../../features/farm/farm_work.dart';
 import '../../features/timer/focus_timer.dart';
 import '../database/app_database.dart';
+import 'progress_repository.dart';
 
 /// Çiftlik satırlarını haritanın çizeceği duruma çevirir.
 FarmState farmFromRows(
   List<FarmItemRow> rows, {
   required int coins,
   required int xp,
+  Set<String> openSpecies = const {},
 }) {
   final things = FarmThing.values.asNameMap();
   final parcels = FarmParcel.values.asNameMap();
@@ -46,6 +48,7 @@ FarmState farmFromRows(
       FarmParcel.home,
       for (final r in of('parcel')) ?parcels[r.id.substring('parcel_'.length)],
     },
+    openSpecies: openSpecies,
     level: levelForXp(xp),
     coins: coins,
   );
@@ -66,29 +69,57 @@ class FarmRepository {
           (r) => OrderingTerm.asc(r.id),
         ]);
 
-  Stream<FarmState> watch() =>
-      _rows.join([crossJoin(_db.userProgress)]).watch().map((rows) {
-        final p = rows.firstOrNull?.readTable(_db.userProgress);
-        return farmFromRows(
-          [for (final r in rows) r.readTable(_db.farmItems)],
-          coins: p?.coins ?? 0,
-          xp: p?.xp ?? 0,
-        );
-      });
+  /// Çiftlik, coin, seviye ve açık ağaçlardan biri değişince yenilenir.
+  Stream<FarmState> watch() => _db
+      .customSelect(
+        'SELECT 1',
+        readsFrom: {_db.farmItems, _db.userProgress, _db.species},
+      )
+      .watch()
+      .asyncMap((_) => _db.transaction(() async => (await _load()).farm));
+
+  Future<
+    ({
+      FarmState farm,
+      Map<String, FarmItemRow> rows,
+      UserProgressData progress,
+      Map<String, SpeciesData> species,
+    })
+  >
+  _load() async {
+    final rows = await _rows.get();
+    final progress = await _db.select(_db.userProgress).getSingle();
+    final species = await _db.select(_db.species).get();
+    return (
+      farm: farmFromRows(
+        rows,
+        coins: progress.coins,
+        xp: progress.xp,
+        openSpecies: {
+          for (final s in species)
+            if (s.isUnlocked) s.id,
+        },
+      ),
+      rows: {for (final r in rows) r.id: r},
+      progress: progress,
+      species: {for (final s in species) s.id: s},
+    );
+  }
 
   /// [change] kuralını veritabanındaki son duruma uygular ve yalnızca
   /// değişenleri yazar; aynı ürün iki kez toplanamaz. Yeni durumu döndürür.
   Future<FarmState> change(FarmState Function(FarmState) change) =>
       _db.transaction(() async {
-        final rows = {for (final r in await _rows.get()) r.id: r};
-        final progress = await _db.select(_db.userProgress).getSingle();
-        final before = farmFromRows(
-          rows.values.toList(),
-          coins: progress.coins,
-          xp: progress.xp,
-        );
+        final (farm: before, :rows, :progress, :species) = await _load();
         final after = change(before);
         final now = _clock();
+
+        /// Kat yalnızca kümeste ve ahırda değişir.
+        int? tierOf(FarmItem item) => switch (item.thing) {
+          FarmThing.henPen => after.coopTier,
+          FarmThing.barn => after.barnTier,
+          _ => null,
+        };
 
         for (final item in after.items) {
           final old = rows[item.id];
@@ -97,6 +128,7 @@ class FarmRepository {
               FarmItemsCompanion.insert(
                 id: item.id,
                 kind: item.thing.name,
+                tier: Value.absentIfNull(tierOf(item)),
                 crop: Value(item.crop?.name),
                 species: Value(item.species),
                 progressSeconds: Value(item.seconds),
@@ -110,6 +142,7 @@ class FarmRepository {
           await _update(
             old,
             old.copyWith(
+              tier: tierOf(item),
               crop: Value(item.crop?.name),
               progressSeconds: item.seconds,
               cellI: Value(item.cell?.$1),
@@ -119,9 +152,21 @@ class FarmRepository {
             now,
           );
         }
-        for (final a in [...after.cows, ...after.hens]) {
-          final old = rows[a.id]!;
-          await _update(old, old.copyWith(progressSeconds: a.seconds), now);
+        for (final (kind, animals) in [
+          ('cow', after.cows),
+          ('hen', after.hens),
+        ]) {
+          for (final a in animals) {
+            final old = rows[a.id];
+            if (old == null) {
+              await _insert(FarmItemsCompanion.insert(id: a.id, kind: kind));
+            } else {
+              await _update(old, old.copyWith(progressSeconds: a.seconds), now);
+            }
+          }
+        }
+        for (final id in after.openSpecies.difference(before.openSpecies)) {
+          await openSpecies(_db, species[id]!, now);
         }
         for (final p in after.parcels.difference(before.parcels)) {
           await _insert(

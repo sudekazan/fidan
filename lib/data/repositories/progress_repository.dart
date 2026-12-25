@@ -39,36 +39,42 @@ class ProgressRepository {
           .update(_db.userProgress)
           .replace(p.copyWith(coins: p.coins - price, updatedAt: now));
       await _db.enqueueSync('user_progress', p.id, 'update');
-      await _db
-          .update(_db.species)
-          .replace(
-            species.copyWith(
-              isUnlocked: true,
-              unlockedAt: Value(now),
-              updatedAt: now,
-            ),
-          );
-      await _db.enqueueSync('species', id, 'update');
-
-      final unlocked = await (_db.select(
-        _db.species,
-      )..where((s) => s.isUnlocked)).get();
-      if (unlocked.length >= baseSpecies.length) {
-        final exists = await (_db.select(
-          _db.badges,
-        )..where((b) => b.id.equals(BadgeId.collector.id))).getSingleOrNull();
-        if (exists == null) {
-          await _db
-              .into(_db.badges)
-              .insert(
-                BadgesCompanion.insert(id: BadgeId.collector.id, earnedAt: now),
-              );
-          await _db.enqueueSync('badges', BadgeId.collector.id, 'insert');
-        }
-      }
+      await openSpecies(_db, species, now);
       return UnlockResult.unlocked;
     });
   }
+}
+
+/// Türü açık işaretler; 8 temel türün hepsi açılınca Koleksiyoncu rozetini
+/// verir. Coin'i düşen işlemin içinde çağrılır.
+Future<void> openSpecies(
+  AppDatabase db,
+  SpeciesData species,
+  DateTime now,
+) async {
+  await db
+      .update(db.species)
+      .replace(
+        species.copyWith(
+          isUnlocked: true,
+          unlockedAt: Value(now),
+          updatedAt: now,
+        ),
+      );
+  await db.enqueueSync('species', species.id, 'update');
+
+  final unlocked = await (db.select(
+    db.species,
+  )..where((s) => s.isUnlocked)).get();
+  if (unlocked.length < baseSpecies.length) return;
+  final exists = await (db.select(
+    db.badges,
+  )..where((b) => b.id.equals(BadgeId.collector.id))).getSingleOrNull();
+  if (exists != null) return;
+  await db
+      .into(db.badges)
+      .insert(BadgesCompanion.insert(id: BadgeId.collector.id, earnedAt: now));
+  await db.enqueueSync('badges', BadgeId.collector.id, 'insert');
 }
 
 /// Tür kullanılabilir mi: coin'le açılmış ya da Pro türü ve kullanıcı Pro.

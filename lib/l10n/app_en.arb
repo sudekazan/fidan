@@ -2167,5 +2167,152 @@
         "type": "int"
       }
     }
+  },
+  "farmShop": "Shop",
+  "@farmShop": {
+    "description": "Çiftlik dükkânının adı"
+  },
+  "farmShopAnimals": "Animals",
+  "@farmShopAnimals": {
+    "description": "Dükkân sekmesi"
+  },
+  "farmShopBuildings": "Buildings",
+  "@farmShopBuildings": {
+    "description": "Dükkân sekmesi"
+  },
+  "farmShopTrees": "Trees",
+  "@farmShopTrees": {
+    "description": "Dükkân sekmesi"
+  },
+  "farmHen": "Hen",
+  "@farmHen": {
+    "description": "Hayvan adı"
+  },
+  "farmCow": "Cow",
+  "@farmCow": {
+    "description": "Hayvan adı"
+  },
+  "farmField": "Field",
+  "@farmField": {
+    "description": "Ekin ekilen tarla"
+  },
+  "farmCoop": "Coop",
+  "@farmCoop": {
+    "description": "Tavukların evi"
+  },
+  "farmBarn": "Barn",
+  "@farmBarn": {
+    "description": "İneklerin evi"
+  },
+  "farmCoopBigger": "Bigger coop",
+  "@farmCoopBigger": {
+    "description": "Kümesin sonraki katı"
+  },
+  "farmBarnBigger": "Bigger barn",
+  "@farmBarnBigger": {
+    "description": "Ahırın sonraki katı"
+  },
+  "farmOwnedCount": "{have} / {max}",
+  "@farmOwnedCount": {
+    "description": "Alınan ve en fazla alınabilecek sayı",
+    "placeholders": {
+      "have": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "farmYield": "{coins} coins every {n} min",
+  "@farmYield": {
+    "description": "Ürünün kazancı ve gereken odak süresi",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "farmComesWithHen": "Comes with a hen",
+  "@farmComesWithHen": {
+    "description": "Kümesin ilk katı"
+  },
+  "farmComesWithCow": "Comes with a cow",
+  "@farmComesWithCow": {
+    "description": "Ahırın ilk katı"
+  },
+  "farmHoldsHens": "Room for {n} hens",
+  "@farmHoldsHens": {
+    "description": "Kümesin alabildiği tavuk",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "farmHoldsCows": "Room for {n} cows",
+  "@farmHoldsCows": {
+    "description": "Ahırın alabildiği inek",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "farmFree": "Free",
+  "@farmFree": {
+    "description": "Bedava alınan ağaç"
+  },
+  "farmOnFarm": "On your farm",
+  "@farmOnFarm": {
+    "description": "Dükkânda zaten alınmış ağaç"
+  },
+  "farmAllBought": "You have them all",
+  "@farmAllBought": {
+    "description": "Bu türden alınacak bir şey kalmadı"
+  },
+  "farmNeedsCoop": "Get a coop first",
+  "@farmNeedsCoop": {
+    "description": "Tavuk almak için kümes gerekir"
+  },
+  "farmNeedsBarn": "Get a barn first",
+  "@farmNeedsBarn": {
+    "description": "İnek almak için ahır gerekir"
+  },
+  "farmNeedsBiggerCoop": "Upgrade the coop first",
+  "@farmNeedsBiggerCoop": {
+    "description": "Kümes dolu"
+  },
+  "farmNeedsBiggerBarn": "Upgrade the barn first",
+  "@farmNeedsBiggerBarn": {
+    "description": "Ahır dolu"
+  },
+  "farmLevelTitle": "Level {n}!",
+  "@farmLevelTitle": {
+    "description": "Seviye atlama kutlamasının başlığı",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "farmLevelNew": "New on your farm",
+  "@farmLevelNew": {
+    "description": "Seviye kutlamasında açılanların başlığı"
+  },
+  "farmLevelNothing": "Your farm keeps growing with every session.",
+  "@farmLevelNothing": {
+    "description": "Yeni bir şey açmayan seviyede gösterilir"
+  },
+  "farmNewLand": "New land",
+  "@farmNewLand": {
+    "description": "Parsel almanın açıldığı seviye"
+  },
+  "farmOpenShop": "Open the shop",
+  "@farmOpenShop": {
+    "description": "Seviye kutlamasındaki düğme"
   }
 }
