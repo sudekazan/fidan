@@ -113,76 +113,144 @@ abstract final class FarmLayout {
     ..lineTo(world.left, world.bottom)
     ..close();
 
-  static const _forestTop = 30.0;
-  static const _forestBottom = 176.0;
-  static const _homeLeft = -70.0;
-  static const _homeRight = 488.0;
+  static final _stream = stream(742);
+  static final _farShore = farShore(970);
 
-  /// Bölgelerin sınırları.
-  static final regionPaths = () {
-    final water = stream(742);
-    Path land(double left, double right) => Path.combine(
-      PathOperation.difference,
-      Path()..addRect(Rect.fromLTRB(left, _forestBottom, right, world.bottom)),
-      water,
-    );
-    return {
-      FarmRegion.home: land(_homeLeft, _homeRight),
-      FarmRegion.leftMeadow: land(world.left, _homeLeft),
-      FarmRegion.rightMeadow: land(_homeRight, world.right),
-      FarmRegion.forestEdge: Path()
-        ..addRect(
-          Rect.fromLTRB(world.left, _forestTop, world.right, _forestBottom),
-        ),
-      FarmRegion.deepForest: Path()
-        ..addRect(
-          Rect.fromLTRB(world.left, world.top, world.right, _forestTop),
-        ),
-      FarmRegion.farBank: farShore(970),
-    };
-  }();
-
-  /// Bölge tabelasının yeri.
-  static Offset signOf(FarmRegion r) => switch (r) {
-    FarmRegion.home => home,
-    FarmRegion.leftMeadow => const Offset(-165, 470),
-    FarmRegion.rightMeadow => const Offset(569, 440),
-    FarmRegion.forestEdge => const Offset(172, 128),
-    FarmRegion.deepForest => const Offset(190, -46),
-    FarmRegion.farBank => const Offset(190, 1050),
+  /// Parsellerin kapladığı kareler: i ve j aralıkları (son değer hariç).
+  /// Dıştakiler dünyanın kenarını aşar, böylece boşluk kalmaz.
+  static const _end = 60;
+  static const _blocks = <FarmParcel, List<(int, int, int, int)>>{
+    FarmParcel.home: [
+      (-13, -5, -12, 4),
+      (-5, 4, -12, 12),
+      (4, 11, -3, 12),
+      (11, _end, 4, _end),
+    ],
+    FarmParcel.left1: [(4, 11, 12, _end)],
+    FarmParcel.left2: [(-13, -5, 4, _end)],
+    FarmParcel.left3: [(-5, 4, 12, _end)],
+    FarmParcel.right1: [(4, 11, -12, -3)],
+    FarmParcel.right2: [(11, _end, -_end, 4)],
+    FarmParcel.edge1: [(-23, -13, -3, _end)],
+    FarmParcel.edge2: [(-13, -5, -21, -12)],
+    FarmParcel.edge3: [(-5, 11, -_end, -12)],
+    FarmParcel.edge4: [(-23, -13, -12, -3)],
+    FarmParcel.deep1: [(-_end, -23, -12, _end)],
+    FarmParcel.deep2: [(-_end, -23, -20, -12)],
+    FarmParcel.deep3: [(-13, -5, -_end, -21)],
+    FarmParcel.deep4: [(-_end, -13, -_end, -20)],
+    FarmParcel.deep5: [(-23, -13, -20, -12)],
+    FarmParcel.far1: [(21, _end, 19, _end)],
+    FarmParcel.far2: [(-_end, 21, -_end, _end)],
+    FarmParcel.far3: [(21, _end, -_end, 19)],
   };
 
-  static FarmRegion? regionAt(Offset p) {
-    for (final e in regionPaths.entries) {
-      if (e.value.contains(p)) return e.key;
+  static FarmParcel? parcelAt(Offset p) {
+    final far = _farShore.contains(p);
+    if (!world.contains(p) || !far && _stream.contains(p)) return null;
+    final d = p - _origin;
+    final u = d.dx / tile.width, v = d.dy / tile.height;
+    final i = ((u + v) / 2).floor(), j = ((v - u) / 2).floor();
+    for (final MapEntry(:key, :value) in _blocks.entries) {
+      if ((key.zone == FarmZone.farBank) != far) continue;
+      for (final (i0, i1, j0, j1) in value) {
+        if (i >= i0 && i < i1 && j >= j0 && j < j1) return key;
+      }
     }
     return null;
   }
 
-  /// Üzerine bir şey konabilen kareler ve bölgeleri. Dere, iskele ve yol
+  /// Parselin karelerden oluşan sınırı. Suya taşar; çizerken [shore] ile
+  /// kesilir.
+  static Path outline(FarmParcel parcel) {
+    final path = Path();
+    for (final (i0, i1, j0, j1) in _blocks[parcel]!) {
+      path.addPolygon([
+        _corner(i0 + 0.0, j0 + 0.0),
+        _corner(i1 + 0.0, j0 + 0.0),
+        _corner(i1 + 0.0, j1 + 0.0),
+        _corner(i0 + 0.0, j1 + 0.0),
+      ], true);
+    }
+    return path;
+  }
+
+  /// Parselin bulunduğu kıyının toprağı.
+  static Path shore(FarmZone zone) => zone == FarmZone.farBank
+      ? _farShore
+      : Path.combine(PathOperation.difference, Path()..addRect(world), _stream);
+
+  /// Üzerine bir şey konabilen kareler ve parselleri. Dere, iskele ve yol
   /// boştur.
-  static final Map<Cell, FarmRegion> land = () {
+  static final Map<Cell, FarmParcel> land = () {
     final roadPoints = [
       for (final m in road.computeMetrics())
         for (var d = 0.0; d <= m.length; d += 8)
           m.getTangentForOffset(d)!.position,
     ];
     final inside = world.deflate(14);
-    final out = <Cell, FarmRegion>{};
+    final out = <Cell, FarmParcel>{};
     for (var i = -50; i <= 50; i++) {
       for (var j = -50; j <= 50; j++) {
         final p = cellCenter((i, j));
         if (!inside.contains(p)) continue;
+        final parcel = parcelAt(p);
         // Kıyıya taşmasın diye karenin alt köşesi de karada olmalı.
-        final region = regionAt(p);
-        if (region == null) continue;
-        if (region != FarmRegion.farBank &&
-            regionAt(p + Offset(0, tile.height)) == null) {
-          continue;
-        }
+        if (parcel == null || _nearWater(p)) continue;
         if (roadPoints.any((r) => (r - p).distance < 25)) continue;
-        out[(i, j)] = region;
+        out[(i, j)] = parcel;
       }
+    }
+    return out;
+  }();
+
+  static bool _nearWater(Offset p) {
+    final foot = p + Offset(0, tile.height);
+    return _stream.contains(foot) && !_farShore.contains(foot);
+  }
+
+  /// Parselin kaç karesi kullanılabilir?
+  static final Map<FarmParcel, int> sizes = () {
+    final out = {for (final p in FarmParcel.values) p: 0};
+    for (final p in land.values) {
+      out[p] = out[p]! + 1;
+    }
+    return out;
+  }();
+
+  /// Birbirine bitişik parseller. Karşı kıyıya iskeleden köprüyle geçilir.
+  static final Map<FarmParcel, Set<FarmParcel>> neighbors = () {
+    final out = {for (final p in FarmParcel.values) p: <FarmParcel>{}};
+    void link(FarmParcel a, FarmParcel? b) {
+      if (b == null || a == b) return;
+      out[a]!.add(b);
+      out[b]!.add(a);
+    }
+
+    for (final MapEntry(key: (i, j), value: p) in land.entries) {
+      link(p, land[(i + 1, j)]);
+      link(p, land[(i, j + 1)]);
+    }
+    link(FarmParcel.home, FarmParcel.far1);
+    return out;
+  }();
+
+  /// Köprünün karşı kıyıdaki çıkışı; ağaçsız kalır.
+  static const landing = Rect.fromLTRB(176, 940, 278, 1050);
+
+  /// Parsel tabelasının yeri: ortasından eve doğru biraz kaymış kare.
+  static final Map<FarmParcel, Offset> signs = () {
+    final out = <FarmParcel, Offset>{};
+    for (final p in FarmParcel.values) {
+      final spots = [
+        for (final e in land.entries)
+          if (e.value == p) cellCenter(e.key),
+      ];
+      final middle = spots.reduce((a, b) => a + b) / spots.length.toDouble();
+      final near = Offset.lerp(middle, home, 0.2)!;
+      out[p] = spots.reduce(
+        (a, b) => (a - near).distance <= (b - near).distance ? a : b,
+      );
     }
     return out;
   }();

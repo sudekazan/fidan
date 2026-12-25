@@ -47,7 +47,7 @@ class FarmGround {
     for (var k = 0; k < 116; k++) {
       final c = Offset(
         _world.left + r.nextDouble() * _world.width,
-        200 + r.nextDouble() * (_world.bottom - 200),
+        _world.top + r.nextDouble() * _world.height,
       );
       _oval(
         c,
@@ -58,16 +58,74 @@ class FarmGround {
         ),
       );
     }
-    // Orman kenarının koyu zemini.
-    final floor = Path()
-      ..moveTo(_world.left, _world.top)
-      ..lineTo(_world.right, _world.top)
-      ..lineTo(_world.right, 176)
-      ..quadraticBezierTo(440, 150, 350, 146)
-      ..quadraticBezierTo(240, 128, 150, 146)
-      ..quadraticBezierTo(20, 164, _world.left, 200)
-      ..close();
-    canvas.drawPath(floor, Paint()..color = FarmPalette.forestFloor);
+  }
+
+  /// Satın alınmamış parsel: koyu, bakımsız çayır. [next] ise sıradaki
+  /// parseldir, biraz aydınlık görünür.
+  void wild(FarmParcel parcel, {required bool next}) {
+    final color = next ? FarmPalette.wildNext : FarmPalette.wild;
+    final path = FarmLayout.outline(parcel);
+    canvas
+      ..drawPath(path, Paint()..color = color)
+      // Köşeler yumuşasın, komşu parselle arada çizgi kalmasın.
+      ..drawPath(
+        path,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeJoin = StrokeJoin.round
+          ..strokeWidth = 9
+          ..color = color,
+      );
+  }
+
+  /// Bakımsız çayırdaki ot öbekleri.
+  void tufts(Iterable<Cell> cells) {
+    final path = Path();
+    for (final c in cells) {
+      final r = math.Random(c.$1 * 131 + c.$2 * 17 + 5000);
+      if (r.nextDouble() > 0.45) continue;
+      final p =
+          FarmLayout.cellCenter(c) +
+          Offset(r.nextDouble() * 24 - 12, r.nextDouble() * 12 - 6);
+      path
+        ..moveTo(p.dx - 2, p.dy)
+        ..lineTo(p.dx - 6, p.dy - 7)
+        ..moveTo(p.dx, p.dy)
+        ..lineTo(p.dx, p.dy - 10)
+        ..moveTo(p.dx + 2, p.dy)
+        ..lineTo(p.dx + 6, p.dy - 7);
+    }
+    _stroke(path, FarmPalette.tuft, 2);
+  }
+
+  /// Kullanıcının arazisiyle bakımsız çayır arasındaki çalılar.
+  void bushes(Set<FarmParcel> owned) {
+    final spots = <Offset>[];
+    for (final MapEntry(key: (i, j), value: p) in FarmLayout.land.entries) {
+      for (final next in [(i + 1, j), (i, j + 1)]) {
+        final q = FarmLayout.land[next];
+        if (q == null || owned.contains(p) == owned.contains(q)) continue;
+        spots.add(
+          (FarmLayout.cellCenter((i, j)) + FarmLayout.cellCenter(next)) / 2,
+        );
+      }
+    }
+    spots.sort((a, b) => a.dy.compareTo(b.dy));
+    for (final s in spots) {
+      final r = math.Random((s.dx * 7 + s.dy * 31).round() + 9000);
+      final k = 0.8 + r.nextDouble() * 0.45;
+      final at = s + Offset(r.nextDouble() * 6 - 3, r.nextDouble() * 4 - 2);
+      _oval(
+        at + const Offset(1, 3),
+        15 * k,
+        5 * k,
+        FarmPalette.shadow.withValues(alpha: 0.14),
+      );
+      _oval(at + Offset(-6 * k, -3 * k), 9 * k, 8 * k, FarmPalette.bushDark);
+      _oval(at + Offset(7 * k, -3 * k), 8 * k, 7 * k, FarmPalette.bushDark);
+      _oval(at + Offset(0, -6 * k), 10 * k, 9 * k, FarmPalette.bush);
+      _oval(at + Offset(-3 * k, -9 * k), 4 * k, 3 * k, FarmPalette.bushLight);
+    }
   }
 
   void stream() {
@@ -126,6 +184,30 @@ class FarmGround {
         Paint()
           ..color = FarmPalette.plankLine
           ..strokeWidth = 2.2,
+      );
+    }
+  }
+
+  /// Karşı kıyıya geçit; oradaki ilk parselle birlikte kurulur.
+  void bridge() {
+    const top = 792.0, bottom = 976.0;
+    canvas.drawRect(
+      const Rect.fromLTRB(204, top, 250, bottom),
+      Paint()..color = FarmPalette.plank,
+    );
+    final line = Paint()
+      ..color = FarmPalette.plankLine
+      ..strokeWidth = 2.2;
+    for (var y = top + 11; y < bottom; y += 11) {
+      canvas.drawLine(Offset(204, y), Offset(250, y), line);
+    }
+    for (final x in const [204.0, 250.0]) {
+      canvas.drawLine(
+        Offset(x, 744),
+        Offset(x, bottom),
+        Paint()
+          ..color = FarmPalette.plankLine
+          ..strokeWidth = 5,
       );
     }
   }
@@ -244,11 +326,11 @@ class FarmGround {
     }
   }
 
-  /// Açık bölgelerin kareleri; yalnızca düzenlerken görünür.
-  void grid(Set<FarmRegion> regions) {
+  /// Kullanıcının kareleri; yalnızca düzenlerken görünür.
+  void grid(Set<FarmParcel> owned) {
     final lines = Path();
     for (final MapEntry(:key, :value) in FarmLayout.land.entries) {
-      if (!regions.contains(value)) continue;
+      if (!owned.contains(value)) continue;
       lines.addPath(FarmLayout.footprint(FarmThing.path, key), Offset.zero);
     }
     canvas.drawPath(
@@ -292,67 +374,61 @@ class FarmGround {
     }
   }
 
-  /// Kilitli bölgenin sisi. Açılabilecek bölge parlak görünür.
-  void fog(FarmRegion region, {required bool openable}) {
-    final path = FarmLayout.regionPaths[region]!;
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = openable
-            ? FarmPalette.openable.withValues(alpha: 0.4)
-            : FarmPalette.fog.withValues(alpha: 0.5),
+  /// Satılık parselin tabelası: fiyatı ya da gereken seviye.
+  void sign(Offset at, String label, {required bool forSale}) {
+    final text = TextPainter(
+      text: TextSpan(
+        text: label,
+        style: AppTypography.small.copyWith(
+          fontSize: 16,
+          height: 1.2,
+          fontWeight: FontWeight.w800,
+          color: FarmPalette.signText,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+      maxLines: 1,
+    )..layout();
+    // Coin, sayının solunda durur.
+    final coin = forSale ? 22.0 : 0.0;
+    final board = Rect.fromCenter(
+      center: at - const Offset(0, 30),
+      width: text.width + coin + 24,
+      height: 32,
     );
-    dashed(path, FarmPalette.fogLine, 3);
-  }
-
-  /// Bölgenin tabelası: adı ve açılma koşulu.
-  void sign(Offset at, String title, String subtitle, {required bool open}) {
-    TextPainter text(String s, double size, Color color, double width) =>
-        TextPainter(
-          text: TextSpan(
-            text: s,
-            style: AppTypography.small.copyWith(
-              fontSize: size,
-              height: 1.2,
-              fontWeight: FontWeight.w800,
-              color: color,
-            ),
-          ),
-          textDirection: TextDirection.ltr,
-          maxLines: 1,
-          ellipsis: '…',
-        )..layout(maxWidth: width);
-    final a = text(title, 17, FarmPalette.signText, 170);
-    final b = text(subtitle, 14, FarmPalette.signSubtext, 170);
-    final width = math.max(math.max(a.width, b.width) + 36, 120.0);
-    final board = Rect.fromCenter(center: at, width: width, height: 56);
-    for (final x in [board.left + 26, board.right - 26]) {
-      canvas.drawLine(
-        Offset(x, board.bottom),
-        Offset(x, board.bottom + 20),
-        Paint()
-          ..color = FarmPalette.signEdge
-          ..strokeWidth = 8
-          ..strokeCap = StrokeCap.round,
-      );
-    }
-    final box = RRect.fromRectAndRadius(board, const Radius.circular(12));
+    _oval(at, 16, 5, FarmPalette.shadow.withValues(alpha: 0.18));
+    canvas.drawLine(
+      Offset(at.dx, board.bottom),
+      at,
+      Paint()
+        ..color = FarmPalette.signEdge
+        ..strokeWidth = 7
+        ..strokeCap = StrokeCap.round,
+    );
+    final box = RRect.fromRectAndRadius(board, const Radius.circular(9));
     canvas
       ..drawRRect(
         box,
-        Paint()..color = open ? FarmPalette.signOpen : FarmPalette.signBoard,
+        Paint()..color = forSale ? FarmPalette.signOpen : FarmPalette.signBoard,
       )
       ..drawRRect(
         box,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 4
+          ..strokeWidth = 3
           ..color = FarmPalette.signEdge,
       );
-    a.paint(canvas, Offset(at.dx - a.width / 2, board.top + 7));
-    b.paint(canvas, Offset(at.dx - b.width / 2, board.top + 30));
-    a.dispose();
-    b.dispose();
+    if (forSale) {
+      final c = Offset(board.left + 21, board.center.dy);
+      _oval(c, 8, 8, FarmPalette.bubbleRing);
+      _oval(c, 5, 5, FarmPalette.pollen);
+    }
+    text
+      ..paint(
+        canvas,
+        Offset(board.left + 12 + coin, board.center.dy - text.height / 2),
+      )
+      ..dispose();
   }
 }
 

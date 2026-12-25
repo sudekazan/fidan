@@ -21,11 +21,11 @@ String storedName(AppLocalizations l10n, FarmItem item) => item.species == null
     ? decorName(l10n, item.thing)
     : speciesName(l10n, item.species!);
 
-String regionName(AppLocalizations l10n, FarmRegion region) => switch (region) {
-  FarmRegion.home => l10n.farmPreview,
-  FarmRegion.leftMeadow => l10n.farmRegionLeftMeadow,
-  FarmRegion.rightMeadow => l10n.farmRegionRightMeadow,
-  FarmRegion.forestEdge => l10n.farmRegionForestEdge,
-  FarmRegion.deepForest => l10n.farmRegionDeepForest,
-  FarmRegion.farBank => l10n.farmRegionFarBank,
+String zoneName(AppLocalizations l10n, FarmZone zone) => switch (zone) {
+  FarmZone.home => l10n.farmPreview,
+  FarmZone.leftMeadow => l10n.farmRegionLeftMeadow,
+  FarmZone.rightMeadow => l10n.farmRegionRightMeadow,
+  FarmZone.forestEdge => l10n.farmRegionForestEdge,
+  FarmZone.deepForest => l10n.farmRegionDeepForest,
+  FarmZone.farBank => l10n.farmRegionFarBank,
 };

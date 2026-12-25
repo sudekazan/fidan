@@ -119,10 +119,10 @@ class _FarmPreviewScreenState extends State<FarmPreviewScreen> {
     if (decor != null && mounted) _bring(_farm.newItem(decor), buying: true);
   }
 
-  Future<void> _openRegion(FarmRegion region) async {
+  Future<void> _openParcel(FarmParcel parcel) async {
     if (_draft != null) return;
-    if (await showRegionSheet(context, _farm, region) && mounted) {
-      setState(() => _farm = _farm.open(region));
+    if (await showParcelSheet(context, _farm, parcel) && mounted) {
+      setState(() => _farm = _farm.buyParcel(parcel));
     }
   }
 
@@ -142,13 +142,8 @@ class _FarmPreviewScreenState extends State<FarmPreviewScreen> {
             controls: _draft == null ? null : _controls(context, _draft!),
             onPick: _pick,
             onDraftMoved: (item) => setState(() => _draft = item),
-            onRegion: _openRegion,
-            regionText: (r) => (
-              regionName(l10n, r),
-              _farm.level >= r.level
-                  ? l10n.farmRegionPrice(r.price)
-                  : l10n.farmRegionLevel(r.level),
-            ),
+            onParcel: _openParcel,
+            levelText: l10n.farmRegionLevel,
           ),
           SafeArea(
             minimum: const EdgeInsets.all(AppSpacing.l),

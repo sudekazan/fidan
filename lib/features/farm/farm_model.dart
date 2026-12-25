@@ -73,7 +73,7 @@ class FarmState {
     this.hens = 0,
     this.coopTier = 0,
     this.eggsReady = false,
-    this.regions = const {FarmRegion.home},
+    this.parcels = const {FarmParcel.home},
     this.level = 1,
     this.coins = 0,
   });
@@ -93,8 +93,8 @@ class FarmState {
   final int coopTier;
   final bool eggsReady;
 
-  /// Açılmış bölgeler.
-  final Set<FarmRegion> regions;
+  /// Kullanıcının parselleri.
+  final Set<FarmParcel> parcels;
   final int level;
   final int coins;
 
@@ -106,7 +106,7 @@ class FarmState {
 
   FarmState copyWith({
     List<FarmItem>? items,
-    Set<FarmRegion>? regions,
+    Set<FarmParcel>? parcels,
     int? coins,
   }) => FarmState(
     items: items ?? this.items,
@@ -116,7 +116,7 @@ class FarmState {
     hens: hens,
     coopTier: coopTier,
     eggsReady: eggsReady,
-    regions: regions ?? this.regions,
+    parcels: parcels ?? this.parcels,
     level: level,
     coins: coins ?? this.coins,
   );

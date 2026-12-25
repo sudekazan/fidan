@@ -8,6 +8,7 @@ import '../../core/widgets/pills.dart';
 import '../../core/widgets/sheet.dart';
 import '../../l10n/l10n.dart';
 import 'farm_editing.dart';
+import 'farm_layout.dart';
 import 'farm_model.dart';
 import 'farm_names.dart';
 import 'farm_thing_view.dart';
@@ -109,22 +110,22 @@ class _DecorCard extends StatelessWidget {
   }
 }
 
-/// Kilitli bölge: ne kazandıracağı ve açma düğmesi. Açılırsa true döner.
-Future<bool> showRegionSheet(
+/// Satılık parsel: boyu, ne kazandıracağı ve alma düğmesi. Alınırsa true.
+Future<bool> showParcelSheet(
   BuildContext context,
   FarmState farm,
-  FarmRegion region,
+  FarmParcel parcel,
 ) async {
-  final opened = await showFidanSheet<bool>(context, (context) {
+  final bought = await showFidanSheet<bool>(context, (context) {
     final l10n = context.l10n;
-    final lock = farm.lockOf(region);
+    final lock = farm.lockOf(parcel);
     return SheetBody(
-      title: regionName(l10n, region),
+      title: zoneName(l10n, parcel.zone),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            l10n.farmRegionInfo,
+            l10n.farmRegionInfo(FarmLayout.sizes[parcel]!),
             style: AppTypography.body.copyWith(
               color: context.colors.textSecondary,
             ),
@@ -133,16 +134,18 @@ Future<bool> showRegionSheet(
           FilledButton(
             onPressed: lock == null ? () => Navigator.pop(context, true) : null,
             child: Text(switch (lock) {
-              RegionLock.level => l10n.farmRegionNeedsLevel(region.level),
-              RegionLock.coins => l10n.farmNeedsCoins(
-                region.price - farm.coins,
+              ParcelLock.forest => l10n.farmParcelForest,
+              ParcelLock.neighbor => l10n.farmParcelNeighbor,
+              ParcelLock.level => l10n.farmRegionNeedsLevel(parcel.level),
+              ParcelLock.coins => l10n.farmNeedsCoins(
+                parcel.price - farm.coins,
               ),
-              null => l10n.farmRegionOpen(region.price),
+              null => l10n.farmRegionOpen(parcel.price),
             }),
           ),
         ],
       ),
     );
   });
-  return opened ?? false;
+  return bought ?? false;
 }

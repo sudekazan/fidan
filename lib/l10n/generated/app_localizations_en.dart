@@ -1428,17 +1428,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String farmRegionPrice(int n) {
-    return 'Open · $n coins';
+  String farmRegionInfo(int n) {
+    return '$n tiles of land. The trees here become yours: move them or put them in storage.';
   }
 
   @override
-  String get farmRegionInfo =>
-      'The trees here become yours. Move them wherever you like or put them in storage.';
-
-  @override
   String farmRegionOpen(int n) {
-    return 'Open for $n coins';
+    return 'Buy for $n coins';
   }
 
   @override
@@ -1477,4 +1473,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get farmDecorWindmill => 'Windmill';
+
+  @override
+  String get farmParcelNeighbor => 'First buy the land next to yours';
+
+  @override
+  String get farmParcelForest => 'First buy all of the forest above';
 }

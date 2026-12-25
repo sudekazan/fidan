@@ -5,7 +5,6 @@ abstract final class FarmPalette {
   static const grass = Color(0xFFA9D693);
   static const grassLight = Color(0xFFB4DD9F);
   static const grassDark = Color(0xFF9FCF88);
-  static const forestFloor = Color(0xFF8FC27B);
   static const penGrass = Color(0xFFA5CF93);
 
   static const bank = Color(0xFFDCC893);
@@ -23,10 +22,13 @@ abstract final class FarmPalette {
   static const soilRight = Color(0xFF8F6645);
   static const furrow = Color(0xFF8B6140);
 
-  /// Kilitli bölgenin sisi ve sınırı.
-  static const fog = Color(0xFFEAF3E4);
-  static const fogLine = Color(0xFFFFFFFF);
-  static const openable = Color(0xFFCDF2B0);
+  /// Satın alınmamış arazi: zemin, otlar ve sınırdaki çalılar.
+  static const wild = Color(0xFF86BA74);
+  static const wildNext = Color(0xFF97C985);
+  static const tuft = Color(0xFF6FA562);
+  static const bush = Color(0xFF5E9F58);
+  static const bushDark = Color(0xFF4E8C4D);
+  static const bushLight = Color(0xFF7DB86F);
 
   /// Düzenlemede kare çizgileri; uygun ve dolu yer.
   static const grid = Color(0xFFFFFFFF);
@@ -37,7 +39,6 @@ abstract final class FarmPalette {
   static const signEdge = Color(0xFF7A5233);
   static const signOpen = Color(0xFF2F6B4F);
   static const signText = Color(0xFFFFFFFF);
-  static const signSubtext = Color(0xFFFFE9B8);
 
   static const lanternGlow = Color(0xFFFBE09A);
 

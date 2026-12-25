@@ -1,4 +1,4 @@
-/// Çiftlik kuralları: nesnelerin kapladığı yer, süs ve bölge fiyatları.
+/// Çiftlik kuralları: nesnelerin kapladığı yer, süs ve parsel fiyatları.
 /// Saf veri; çizime ve veritabanına dokunmaz (çiftlik planı 4).
 library;
 
@@ -50,16 +50,37 @@ enum FarmThing {
   ];
 }
 
-/// Seviye ve coin ile açılan bölgeler; [home] baştan açıktır.
-enum FarmRegion {
-  home(1, 0),
-  leftMeadow(5, 150),
-  rightMeadow(8, 350),
-  forestEdge(10, 600),
-  deepForest(12, 1000),
-  farBank(14, 1500);
+/// Haritanın bölümleri; her biri birkaç parselden oluşur.
+enum FarmZone { home, leftMeadow, rightMeadow, forestEdge, deepForest, farBank }
 
-  const FarmRegion(this.level, this.price);
+/// Tek tek satın alınan arazi parçaları; [home] baştan kullanıcınındır.
+/// Yalnızca kendi arazisine bitişik parsel alınır; karşı kıyı için
+/// üstteki ormanın tamamı gerekir.
+enum FarmParcel {
+  home(FarmZone.home, 1, 0),
+  left1(FarmZone.leftMeadow, 5, 40),
+  left2(FarmZone.leftMeadow, 5, 60),
+  left3(FarmZone.leftMeadow, 6, 80),
+  right1(FarmZone.rightMeadow, 8, 120),
+  right2(FarmZone.rightMeadow, 8, 150),
+  edge1(FarmZone.forestEdge, 9, 110),
+  edge2(FarmZone.forestEdge, 10, 160),
+  edge3(FarmZone.forestEdge, 10, 180),
+  edge4(FarmZone.forestEdge, 11, 200),
+  deep1(FarmZone.deepForest, 11, 140),
+  deep2(FarmZone.deepForest, 12, 170),
+  deep3(FarmZone.deepForest, 12, 210),
+  deep4(FarmZone.deepForest, 13, 230),
+  deep5(FarmZone.deepForest, 13, 280),
+  far1(FarmZone.farBank, 14, 540),
+  far2(FarmZone.farBank, 14, 460),
+  far3(FarmZone.farBank, 14, 400);
+
+  const FarmParcel(this.zone, this.level, this.price);
+  final FarmZone zone;
   final int level;
   final int price;
+
+  bool get isForest =>
+      zone == FarmZone.forestEdge || zone == FarmZone.deepForest;
 }

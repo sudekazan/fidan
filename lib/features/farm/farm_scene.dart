@@ -34,8 +34,8 @@ class FarmScene extends ConsumerStatefulWidget {
     this.controls,
     this.onPick,
     this.onDraftMoved,
-    this.onRegion,
-    this.regionText,
+    this.onParcel,
+    this.levelText,
   });
 
   final FarmState farm;
@@ -56,11 +56,11 @@ class FarmScene extends ConsumerStatefulWidget {
   final ValueChanged<FarmItem>? onPick;
   final ValueChanged<FarmItem>? onDraftMoved;
 
-  /// Kilitli bölgeye dokunuldu.
-  final ValueChanged<FarmRegion>? onRegion;
+  /// Satın alınmamış parsele dokunuldu.
+  final ValueChanged<FarmParcel>? onParcel;
 
-  /// Kilitli bölgenin tabelası: ad ve koşul.
-  final (String, String) Function(FarmRegion region)? regionText;
+  /// Seviyesi gelmemiş parselin tabelası.
+  final String Function(int level)? levelText;
 
   @override
   ConsumerState<FarmScene> createState() => FarmSceneState();
@@ -80,8 +80,9 @@ class FarmSceneState extends ConsumerState<FarmScene>
   FarmSprites? _sprites;
   final _terrain = recordTerrain();
 
-  /// Kilitli bölgeler, kareler ve nesnelerin yere ait parçaları.
+  /// Bakımsız parseller, kareler ve nesnelerin yere ait parçaları.
   ui.Picture? _layer;
+  ui.Picture? _signs;
   List<Wanderer> _cows = const [];
   List<Wanderer> _hens = const [];
 
@@ -161,6 +162,8 @@ class FarmSceneState extends ConsumerState<FarmScene>
   void _dropLayer() {
     _layer?.dispose();
     _layer = null;
+    _signs?.dispose();
+    _signs = null;
   }
 
   ui.Picture _recordLayer() {
@@ -168,26 +171,47 @@ class FarmSceneState extends ConsumerState<FarmScene>
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder);
     final ground = FarmGround(canvas);
-    for (final region in FarmRegion.values) {
-      if (farm.regions.contains(region)) continue;
-      final trees = [...wildTrees[region]!]
-        ..sort(
-          (a, b) => FarmLayout.center(a).dy.compareTo(FarmLayout.center(b).dy),
-        );
-      for (final t in trees) {
-        final sprite = _sprites!.tree(t.species!, _treeScale);
-        _drawSprite(canvas, sprite, _treeSpot(t), _treeScale);
+    final locked = [
+      for (final p in FarmParcel.values)
+        if (!farm.parcels.contains(p)) p,
+    ];
+    for (final zone in FarmZone.values) {
+      final here = locked.where((p) => p.zone == zone);
+      if (here.isEmpty) continue;
+      canvas
+        ..save()
+        ..clipPath(FarmLayout.shore(zone));
+      for (final p in here) {
+        ground.wild(p, next: farm.reaches(p));
       }
-      final openable = farm.level >= region.level;
-      ground.fog(region, openable: openable);
-      if (widget.regionText case final text?) {
-        final (title, subtitle) = text(region);
-        ground.sign(FarmLayout.signOf(region), title, subtitle, open: openable);
-      }
+      canvas.restore();
     }
-    if (widget.editing) ground.grid(farm.regions);
+    ground
+      ..tufts([
+        for (final e in FarmLayout.land.entries)
+          if (!farm.parcels.contains(e.value)) e.key,
+      ])
+      ..bushes(farm.parcels);
+    if (farm.parcels.contains(FarmParcel.far1)) ground.bridge();
+    if (widget.editing) ground.grid(farm.parcels);
     for (final item in farm.placed) {
       item.id == widget.draft?.id ? ground.origin(item) : ground.item(item);
+    }
+    return recorder.endRecording();
+  }
+
+  /// Sıradaki parsellerin tabelaları; ağaçların arkasında kalmaz.
+  ui.Picture _recordSigns() {
+    final farm = widget.farm;
+    final recorder = ui.PictureRecorder();
+    final ground = FarmGround(Canvas(recorder));
+    for (final p in FarmParcel.values.where(farm.reaches)) {
+      final forSale = farm.level >= p.level;
+      ground.sign(
+        FarmLayout.signs[p]!,
+        forSale ? '${p.price}' : widget.levelText?.call(p.level) ?? '',
+        forSale: forSale,
+      );
     }
     return recorder.endRecording();
   }
@@ -320,9 +344,9 @@ class FarmSceneState extends ConsumerState<FarmScene>
     } else if (_tapAnimal(p, animate: animate)) {
       return;
     }
-    final region = FarmLayout.regionAt(p);
-    if (region != null && !widget.farm.regions.contains(region)) {
-      widget.onRegion?.call(region);
+    final parcel = FarmLayout.parcelAt(p);
+    if (parcel != null && !widget.farm.parcels.contains(parcel)) {
+      widget.onParcel?.call(parcel);
     }
   }
 
@@ -476,6 +500,7 @@ class FarmSceneState extends ConsumerState<FarmScene>
                         sprites: _sprites!,
                         terrain: _terrain,
                         layer: _layer ??= _recordLayer(),
+                        signs: _signs ??= _recordSigns(),
                         cows: _cows,
                         hens: _hens,
                         hops: _hops,
@@ -578,6 +603,7 @@ class _FarmPainter extends CustomPainter {
     required this.sprites,
     required this.terrain,
     required this.layer,
+    required this.signs,
     required this.cows,
     required this.hens,
     required this.hops,
@@ -591,6 +617,9 @@ class _FarmPainter extends CustomPainter {
     _still = [
       for (final i in items)
         if (i.id != draft?.id) ..._parts(i),
+      for (final e in wildTrees.entries)
+        if (!farm.parcels.contains(e.key))
+          for (final t in e.value) _wildTree(t),
     ];
     _lifted = draft == null ? const [] : _parts(draft!);
   }
@@ -602,6 +631,7 @@ class _FarmPainter extends CustomPainter {
   final FarmSprites sprites;
   final ui.Picture terrain;
   final ui.Picture layer;
+  final ui.Picture signs;
   final List<Wanderer> cows;
   final List<Wanderer> hens;
   final Map<Wanderer, double> hops;
@@ -654,6 +684,7 @@ class _FarmPainter extends CustomPainter {
         case final house?) {
       _paintSmoke(canvas, FarmLayout.center(house) - const Offset(11, 117), t);
     }
+    canvas.drawPicture(signs);
     if (!night) _paintButterflies(canvas, t);
     if (!editing) _paintBubbles(canvas, t);
     if (night) _paintNight(canvas);
@@ -715,6 +746,18 @@ class _FarmPainter extends CustomPainter {
       if (hen.at(t) case final pose)
         (pose.position.dy, (c, t) => _paintHen(c, pose, k, _hop(hen, t))),
   ];
+
+  /// Kullanıcının olmayan ağaç; rüzgârda kıpırdamaz, dönüşüm harcamaz.
+  _Item _wildTree(FarmItem tree) {
+    final at = _treeSpot(tree);
+    return (
+      at.dy,
+      (c, _) {
+        if (!_visible.contains(at)) return;
+        _sprite(c, sprites.tree(tree.species!, _treeScale), at, _treeScale);
+      },
+    );
+  }
 
   /// Nesnenin çizilecek parçaları, arkadan öne sıralanacak derinlikleriyle.
   List<_Item> _parts(FarmItem item) {

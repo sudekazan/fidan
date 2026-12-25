@@ -2507,22 +2507,16 @@ abstract class AppLocalizations {
   /// **'Level {n}'**
   String farmRegionLevel(int n);
 
-  /// Tabelada fiyat
+  /// Satılık parselin açıklaması; n kare sayısı
   ///
   /// In en, this message translates to:
-  /// **'Open · {n} coins'**
-  String farmRegionPrice(int n);
+  /// **'{n} tiles of land. The trees here become yours: move them or put them in storage.'**
+  String farmRegionInfo(int n);
 
-  /// Bölge açma açıklaması
+  /// Parseli satın alan düğme
   ///
   /// In en, this message translates to:
-  /// **'The trees here become yours. Move them wherever you like or put them in storage.'**
-  String get farmRegionInfo;
-
-  /// Bölgeyi açan düğme
-  ///
-  /// In en, this message translates to:
-  /// **'Open for {n} coins'**
+  /// **'Buy for {n} coins'**
   String farmRegionOpen(int n);
 
   /// Seviye yetmiyor
@@ -2590,6 +2584,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Windmill'**
   String get farmDecorWindmill;
+
+  /// Parsel kullanıcının arazisine bitişik değil
+  ///
+  /// In en, this message translates to:
+  /// **'First buy the land next to yours'**
+  String get farmParcelNeighbor;
+
+  /// Karşı kıyı için ormanın tamamı gerekiyor
+  ///
+  /// In en, this message translates to:
+  /// **'First buy all of the forest above'**
+  String get farmParcelForest;
 }
 
 class _AppLocalizationsDelegate

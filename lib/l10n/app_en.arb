@@ -2022,22 +2022,18 @@
       }
     }
   },
-  "farmRegionPrice": "Open · {n} coins",
-  "@farmRegionPrice": {
-    "description": "Tabelada fiyat",
+  "farmRegionInfo": "{n} tiles of land. The trees here become yours: move them or put them in storage.",
+  "@farmRegionInfo": {
+    "description": "Satılık parselin açıklaması; n kare sayısı",
     "placeholders": {
       "n": {
         "type": "int"
       }
     }
   },
-  "farmRegionInfo": "The trees here become yours. Move them wherever you like or put them in storage.",
-  "@farmRegionInfo": {
-    "description": "Bölge açma açıklaması"
-  },
-  "farmRegionOpen": "Open for {n} coins",
+  "farmRegionOpen": "Buy for {n} coins",
   "@farmRegionOpen": {
-    "description": "Bölgeyi açan düğme",
+    "description": "Parseli satın alan düğme",
     "placeholders": {
       "n": {
         "type": "int"
@@ -2097,5 +2093,13 @@
   "farmDecorWindmill": "Windmill",
   "@farmDecorWindmill": {
     "description": "Süs adı"
+  },
+  "farmParcelNeighbor": "First buy the land next to yours",
+  "farmParcelForest": "First buy all of the forest above",
+  "@farmParcelNeighbor": {
+    "description": "Parsel kullanıcının arazisine bitişik değil"
+  },
+  "@farmParcelForest": {
+    "description": "Karşı kıyı için ormanın tamamı gerekiyor"
   }
 }

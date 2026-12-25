@@ -402,9 +402,8 @@
   "farmRegionDeepForest": "Derin Orman",
   "farmRegionFarBank": "Karşı Kıyı",
   "farmRegionLevel": "Seviye {n}",
-  "farmRegionPrice": "Aç · {n} coin",
-  "farmRegionInfo": "Buradaki ağaçlar senin olur. İstediğin yere taşı ya da depoya kaldır.",
-  "farmRegionOpen": "{n} coin ile aç",
+  "farmRegionInfo": "{n} karelik arazi. Buradaki ağaçlar senin olur: taşı ya da depoya kaldır.",
+  "farmRegionOpen": "{n} coin ile satın al",
   "farmRegionNeedsLevel": "{n}. seviyede açılır",
   "farmNeedsCoins": "{n} coin daha gerekiyor",
   "farmDecorPath": "Taş yol",
@@ -415,5 +414,7 @@
   "farmDecorScarecrow": "Korkuluk",
   "farmDecorWell": "Kuyu",
   "farmDecorFountain": "Çeşme",
-  "farmDecorWindmill": "Yel değirmeni"
+  "farmDecorWindmill": "Yel değirmeni",
+  "farmParcelNeighbor": "Önce arazine bitişik parseli al",
+  "farmParcelForest": "Önce üstteki ormanın tamamını al"
 }

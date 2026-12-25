@@ -233,6 +233,35 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
+    testWidgets('tabelaya dokunup parsel satın alınır', (tester) async {
+      await open(tester);
+      FarmScene scene() => tester.widget(find.byType(FarmScene));
+      Future<void> tapSign(FarmParcel p) async {
+        await tester.tapAt(
+          MatrixUtils.transformPoint(
+            view(tester).value,
+            FarmLayout.signs[p]! - FarmLayout.world.topLeft,
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+
+      await tapSign(FarmParcel.edge2);
+      expect(find.text('Opens at level 10'), findsOneWidget);
+      await tester.tapAt(const Offset(200, 20));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+
+      await tapSign(FarmParcel.left1);
+      await tester.tap(find.text('Buy for 40 coins'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(scene().farm.parcels, {FarmParcel.home, FarmParcel.left1});
+      expect(scene().farm.coins, 560);
+      await tester.pumpWidget(const SizedBox());
+    });
+
     testWidgets('hareketi azalt açıkken sahne durur', (tester) async {
       await open(tester, reduce: true);
       await tester.pump(const Duration(seconds: 1));

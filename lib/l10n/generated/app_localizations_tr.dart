@@ -1401,17 +1401,13 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String farmRegionPrice(int n) {
-    return 'Aç · $n coin';
+  String farmRegionInfo(int n) {
+    return '$n karelik arazi. Buradaki ağaçlar senin olur: taşı ya da depoya kaldır.';
   }
 
   @override
-  String get farmRegionInfo =>
-      'Buradaki ağaçlar senin olur. İstediğin yere taşı ya da depoya kaldır.';
-
-  @override
   String farmRegionOpen(int n) {
-    return '$n coin ile aç';
+    return '$n coin ile satın al';
   }
 
   @override
@@ -1450,4 +1446,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get farmDecorWindmill => 'Yel değirmeni';
+
+  @override
+  String get farmParcelNeighbor => 'Önce arazine bitişik parseli al';
+
+  @override
+  String get farmParcelForest => 'Önce üstteki ormanın tamamını al';
 }
