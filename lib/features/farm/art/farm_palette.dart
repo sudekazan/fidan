@@ -23,8 +23,23 @@ abstract final class FarmPalette {
   static const soilRight = Color(0xFF8F6645);
   static const furrow = Color(0xFF8B6140);
 
-  static const locked = Color(0xFF7FA870);
-  static const lockedLine = Color(0xFFFFFFFF);
+  /// Kilitli bölgenin sisi ve sınırı.
+  static const fog = Color(0xFFEAF3E4);
+  static const fogLine = Color(0xFFFFFFFF);
+  static const openable = Color(0xFFCDF2B0);
+
+  /// Düzenlemede kare çizgileri; uygun ve dolu yer.
+  static const grid = Color(0xFFFFFFFF);
+  static const fits = Color(0xFFCDF2B0);
+  static const blocked = Color(0xFFE58A7B);
+
+  static const signBoard = Color(0xFFA9754A);
+  static const signEdge = Color(0xFF7A5233);
+  static const signOpen = Color(0xFF2F6B4F);
+  static const signText = Color(0xFFFFFFFF);
+  static const signSubtext = Color(0xFFFFE9B8);
+
+  static const lanternGlow = Color(0xFFFBE09A);
 
   static const fenceRail = Color(0xFFE9D9B8);
   static const fencePost = Color(0xFFCDB588);

@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/motion.dart';
+import '../../core/rules/farm_rules.dart';
 import '../../core/settings/settings.dart';
 import '../forest/art/art.dart';
 import '../forest/art/art_data.g.dart';
@@ -15,25 +16,60 @@ import '../forest/art/forest_palette.dart';
 import 'art/farm_art.dart';
 import 'art/farm_palette.dart';
 import 'farm_animals.dart';
+import 'farm_editing.dart';
 import 'farm_ground.dart';
 import 'farm_layout.dart';
 import 'farm_model.dart';
 import 'farm_sprites.dart';
 
-/// Kaydırılıp yakınlaştırılan canlı çiftlik.
+/// Kaydırılıp yakınlaştırılan canlı çiftlik. Düzenleme açıkken nesneler
+/// seçilip sürüklenir; durumu üst ekran tutar.
 class FarmScene extends ConsumerStatefulWidget {
-  const FarmScene({super.key, required this.farm, this.night = false});
+  const FarmScene({
+    super.key,
+    required this.farm,
+    this.night = false,
+    this.editing = false,
+    this.draft,
+    this.controls,
+    this.onPick,
+    this.onDraftMoved,
+    this.onRegion,
+    this.regionText,
+  });
 
   final FarmState farm;
 
-  /// Koyu temada sahne hafifçe koyulaşır.
+  /// Koyu temada sahne hafifçe koyulaşır, fenerler yanar.
   final bool night;
 
+  /// Kare çizgileri görünür; dokunmak nesneyi seçer.
+  final bool editing;
+
+  /// Yeri değiştirilen nesne, o anki yeriyle. Haritada olmayabilir (yeni).
+  final FarmItem? draft;
+
+  /// Taşınan nesnenin üstünde duran düğmeler.
+  final Widget? controls;
+
+  /// Düzenlerken dokunulan ya da her zaman basılı tutulan nesne.
+  final ValueChanged<FarmItem>? onPick;
+  final ValueChanged<FarmItem>? onDraftMoved;
+
+  /// Kilitli bölgeye dokunuldu.
+  final ValueChanged<FarmRegion>? onRegion;
+
+  /// Kilitli bölgenin tabelası: ad ve koşul.
+  final (String, String) Function(FarmRegion region)? regionText;
+
   @override
-  ConsumerState<FarmScene> createState() => _FarmSceneState();
+  ConsumerState<FarmScene> createState() => FarmSceneState();
 }
 
-class _FarmSceneState extends ConsumerState<FarmScene>
+/// Süren sürükleme: hangi parmak, hangi nesne, nesnenin ortasına uzaklık.
+typedef _Drag = ({int pointer, String id, Offset grab});
+
+class FarmSceneState extends ConsumerState<FarmScene>
     with SingleTickerProviderStateMixin {
   late final Ticker _ticker;
   final _clock = ValueNotifier<double>(0);
@@ -42,12 +78,36 @@ class _FarmSceneState extends ConsumerState<FarmScene>
   Size? _viewport;
 
   FarmSprites? _sprites;
-  late ui.Picture _ground;
-  late List<Wanderer> _cows;
-  late List<Wanderer> _hens;
+  final _terrain = recordTerrain();
+
+  /// Kilitli bölgeler, kareler ve nesnelerin yere ait parçaları.
+  ui.Picture? _layer;
+  List<Wanderer> _cows = const [];
+  List<Wanderer> _hens = const [];
 
   /// Dokunulan hayvanın zıplamaya başladığı an.
   final _hops = <Wanderer, double>{};
+
+  _Drag? _drag;
+
+  /// Son basan parmak ve ekrandaki yeri.
+  int _pointer = 0;
+  Offset _finger = Offset.zero;
+
+  /// Ekranın ortasındaki harita noktası; yeni nesne buraya konur.
+  Offset get viewCenter =>
+      _toWorld((_viewport ?? Size.zero).center(Offset.zero));
+
+  Offset _toWorld(Offset local) =>
+      _view.toScene(local) + FarmLayout.world.topLeft;
+
+  /// Taşınan nesnenin geçici yeriyle birlikte haritadakiler.
+  Iterable<FarmItem> get _items => widget.draft == null
+      ? widget.farm.placed
+      : [
+          ...widget.farm.placed.where((i) => i.id != widget.draft!.id),
+          widget.draft!,
+        ];
 
   @override
   void initState() {
@@ -56,8 +116,9 @@ class _FarmSceneState extends ConsumerState<FarmScene>
       final dt = (elapsed - _last).inMicroseconds / 1e6;
       _last = elapsed;
       _clock.value += dt;
+      _panAtEdge(dt);
     });
-    _prepare();
+    _placeAnimals();
   }
 
   @override
@@ -69,15 +130,21 @@ class _FarmSceneState extends ConsumerState<FarmScene>
       _sprites?.dispose();
       _sprites = FarmSprites(ratio);
     }
+    // Tabelaların dili değişmiş olabilir.
+    _dropLayer();
   }
 
   @override
-  void didUpdateWidget(FarmScene old) {
-    super.didUpdateWidget(old);
-    if (old.farm != widget.farm) {
-      _ground.dispose();
-      _prepare();
+  void didUpdateWidget(FarmScene oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final farmChanged = oldWidget.farm != widget.farm;
+    if (farmChanged ||
+        oldWidget.editing != widget.editing ||
+        oldWidget.draft?.id != widget.draft?.id) {
+      _dropLayer();
     }
+    if (farmChanged || oldWidget.draft != widget.draft) _placeAnimals();
+    if (widget.draft == null) _drag = null;
   }
 
   @override
@@ -85,42 +152,98 @@ class _FarmSceneState extends ConsumerState<FarmScene>
     _ticker.dispose();
     _clock.dispose();
     _view.dispose();
-    _ground.dispose();
+    _terrain.dispose();
+    _dropLayer();
     _sprites?.dispose();
     super.dispose();
   }
 
-  void _prepare() {
+  void _dropLayer() {
+    _layer?.dispose();
+    _layer = null;
+  }
+
+  ui.Picture _recordLayer() {
     final farm = widget.farm;
-    _hops.clear();
-    _ground = recordGround(farm);
-    _cows = [
-      for (var k = 0; k < farm.cows; k++)
-        Wanderer(
-          index: k,
-          count: farm.cows,
-          pen: FarmLayout.cowPen,
-          half: FarmLayout.cowPenHalf,
-          period: 13 + k * 1.3,
-          speed: 9,
-          strideLength: 13,
-          pecks: false,
-        ),
-    ];
-    _hens = [
-      for (var k = 0; k < farm.hens; k++)
-        Wanderer(
-          index: k,
-          count: farm.hens,
-          pen: FarmLayout.henPen,
-          half: FarmLayout.henPenHalf,
-          period: 6 + (k * 0.7) % 3,
-          speed: 17,
-          strideLength: 7,
-          pecks: true,
-          backMargin: 0.38,
-        ),
-    ];
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder);
+    final ground = FarmGround(canvas);
+    for (final region in FarmRegion.values) {
+      if (farm.regions.contains(region)) continue;
+      final trees = [...wildTrees[region]!]
+        ..sort(
+          (a, b) => FarmLayout.center(a).dy.compareTo(FarmLayout.center(b).dy),
+        );
+      for (final t in trees) {
+        final sprite = _sprites!.tree(t.species!, _treeScale);
+        _drawSprite(canvas, sprite, _treeSpot(t), _treeScale);
+      }
+      final openable = farm.level >= region.level;
+      ground.fog(region, openable: openable);
+      if (widget.regionText case final text?) {
+        final (title, subtitle) = text(region);
+        ground.sign(FarmLayout.signOf(region), title, subtitle, open: openable);
+      }
+    }
+    if (widget.editing) ground.grid(farm.regions);
+    for (final item in farm.placed) {
+      item.id == widget.draft?.id ? ground.origin(item) : ground.item(item);
+    }
+    return recorder.endRecording();
+  }
+
+  void _placeAnimals() {
+    final farm = widget.farm;
+    List<Wanderer> herd(
+      FarmThing pen,
+      List<Wanderer> now,
+      int count,
+      Wanderer Function(int k, Offset center, Size half) make,
+    ) {
+      final item = _items.where((i) => i.thing == pen).firstOrNull;
+      if (item == null) return const [];
+      final center = FarmLayout.center(item);
+      // Çit yerinde durdukça hayvanlar da kaldığı gibi gezer.
+      if (now.length == count && (count == 0 || now.first.pen == center)) {
+        return now;
+      }
+      // Çitin kenarına değmesinler.
+      final half = FarmLayout.halfOf(pen) * 0.92;
+      return [for (var k = 0; k < count; k++) make(k, center, half)];
+    }
+
+    _cows = herd(
+      FarmThing.cowPen,
+      _cows,
+      farm.cows,
+      (k, center, half) => Wanderer(
+        index: k,
+        count: farm.cows,
+        pen: center,
+        half: half,
+        period: 13 + k * 1.3,
+        speed: 9,
+        strideLength: 13,
+        pecks: false,
+      ),
+    );
+    _hens = herd(
+      FarmThing.henPen,
+      _hens,
+      farm.hens,
+      (k, center, half) => Wanderer(
+        index: k,
+        count: farm.hens,
+        pen: center,
+        half: half,
+        period: 6 + (k * 0.7) % 3,
+        speed: 17,
+        strideLength: 7,
+        pecks: true,
+        backMargin: 0.38,
+      ),
+    );
+    _hops.removeWhere((a, _) => !_cows.contains(a) && !_hens.contains(a));
   }
 
   void _syncTicker(bool animate) {
@@ -157,15 +280,53 @@ class _FarmSceneState extends ConsumerState<FarmScene>
       frame.bottom,
       FarmLayout.home.dy,
     );
-    final x = (world.left - left) * scale;
-    final y = (world.top - top) * scale;
     _view.value = Matrix4.identity()
-      ..translateByDouble(x, y, 0, 1)
+      ..translateByDouble(
+        (world.left - left) * scale,
+        (world.top - top) * scale,
+        0,
+        1,
+      )
       ..scaleByDouble(scale, scale, 1, 1);
   }
 
-  void _onTap(Offset local, {required bool animate}) {
-    final p = local + FarmLayout.world.topLeft;
+  // ---------------------------------------------------------------- Dokunma
+
+  void _haptic(Future<void> Function() play) {
+    if (ref.read(settingsProvider).haptics) play();
+  }
+
+  /// Bu noktadaki en öndeki nesne.
+  FarmItem? _itemAt(Offset p) {
+    final items = _items.toList()
+      ..sort(
+        (a, b) => FarmLayout.center(b).dy.compareTo(FarmLayout.center(a).dy),
+      );
+    return items.where((i) => _hits(i, p)).firstOrNull;
+  }
+
+  bool _hits(FarmItem item, Offset p) =>
+      FarmLayout.footprint(item.thing, item.cell!).contains(p) ||
+      _bodyOf(item.thing).contains(p - FarmLayout.center(item));
+
+  void _onTap(Offset p, {required bool animate}) {
+    if (widget.editing) {
+      final item = _itemAt(p);
+      if (item != null && item.id != widget.draft?.id) {
+        _haptic(HapticFeedback.selectionClick);
+        widget.onPick?.call(item);
+        return;
+      }
+    } else if (_tapAnimal(p, animate: animate)) {
+      return;
+    }
+    final region = FarmLayout.regionAt(p);
+    if (region != null && !widget.farm.regions.contains(region)) {
+      widget.onRegion?.call(region);
+    }
+  }
+
+  bool _tapAnimal(Offset p, {required bool animate}) {
     Wanderer? hit;
     var best = 26.0;
     for (final (list, lift) in [(_cows, 16.0), (_hens, 10.0)]) {
@@ -178,9 +339,95 @@ class _FarmSceneState extends ConsumerState<FarmScene>
         }
       }
     }
-    if (hit == null) return;
-    if (ref.read(settingsProvider).haptics) HapticFeedback.lightImpact();
+    if (hit == null) return false;
+    _haptic(HapticFeedback.lightImpact);
     if (animate) _hops[hit] = _clock.value;
+    return true;
+  }
+
+  void _onLongPress(Offset p) {
+    final item = _itemAt(p);
+    if (item == null || widget.onPick == null) return;
+    _haptic(HapticFeedback.mediumImpact);
+    if (item.id != widget.draft?.id) widget.onPick!(item);
+    _startDrag(item, p);
+  }
+
+  void _startDrag(FarmItem item, Offset p) => setState(
+    () => _drag = (
+      pointer: _pointer,
+      id: item.id,
+      grab: FarmLayout.center(item) - p,
+    ),
+  );
+
+  void _onPointerDown(PointerDownEvent e) {
+    if (_drag != null) return;
+    _pointer = e.pointer;
+    _finger = e.localPosition;
+    final draft = widget.draft;
+    if (draft == null) return;
+    final p = _toWorld(e.localPosition);
+    if (_hits(draft, p)) _startDrag(draft, p);
+  }
+
+  void _onPointerMove(PointerMoveEvent e) {
+    if (e.pointer != _drag?.pointer) return;
+    _finger = e.localPosition;
+    _dragToFinger();
+  }
+
+  void _onPointerEnd(PointerEvent e) {
+    if (e.pointer == _drag?.pointer) setState(() => _drag = null);
+  }
+
+  void _dragToFinger() {
+    final draft = widget.draft;
+    if (draft == null || draft.id != _drag?.id) return;
+    final cell = FarmLayout.snap(draft.thing, _toWorld(_finger) + _drag!.grab);
+    if (cell == draft.cell) return;
+    // Harita dışına sürüklenemez.
+    final center = FarmLayout.centerOf(draft.thing, cell);
+    if (!FarmLayout.world.contains(center)) return;
+    _haptic(HapticFeedback.selectionClick);
+    widget.onDraftMoved?.call(draft.at(cell));
+  }
+
+  /// Nesne ekranın kenarına getirilince harita o yöne kayar.
+  void _panAtEdge(double dt) {
+    final viewport = _viewport;
+    if (_drag == null || viewport == null) return;
+    // Üstte başlık, altta depo durduğu için oralarda kenar daha içeride.
+    const edges = EdgeInsets.fromLTRB(44, 130, 44, 210);
+    final safe = edges.deflateRect(Offset.zero & viewport);
+    final push = Offset(
+      _finger.dx < safe.left
+          ? 1
+          : _finger.dx > safe.right
+          ? -1
+          : 0,
+      _finger.dy < safe.top
+          ? 1
+          : _finger.dy > safe.bottom
+          ? -1
+          : 0,
+    );
+    if (push == Offset.zero) return;
+    final m = _view.value.clone();
+    final scale = m.getMaxScaleOnAxis();
+    final at = m.getTranslation();
+    final world = FarmLayout.world.size * scale;
+    final x = (at.x + push.dx * 260 * dt).clamp(
+      viewport.width - world.width,
+      0,
+    );
+    final y = (at.y + push.dy * 260 * dt).clamp(
+      viewport.height - world.height,
+      0,
+    );
+    m.setTranslationRaw(x.toDouble(), y.toDouble(), 0);
+    _view.value = m;
+    _dragToFinger();
   }
 
   @override
@@ -192,35 +439,81 @@ class _FarmSceneState extends ConsumerState<FarmScene>
         final viewport = constraints.biggest;
         if (_viewport != viewport) _resetView(viewport);
         final minScale = FarmLayout.minScale(viewport);
-        return InteractiveViewer(
-          transformationController: _view,
-          constrained: false,
-          minScale: minScale,
-          maxScale: math.max(2.6, minScale * 2),
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTapUp: (d) => _onTap(d.localPosition, animate: animate),
-            child: RepaintBoundary(
-              child: CustomPaint(
-                size: FarmLayout.world.size,
-                isComplex: true,
-                willChange: animate,
-                painter: _FarmPainter(
-                  farm: widget.farm,
-                  sprites: _sprites!,
-                  ground: _ground,
-                  cows: _cows,
-                  hens: _hens,
-                  hops: _hops,
-                  clock: _clock,
-                  view: _view,
-                  viewport: viewport,
-                  animate: animate,
-                  night: widget.night,
+        final draft = widget.draft;
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            Listener(
+              onPointerDown: _onPointerDown,
+              onPointerMove: _onPointerMove,
+              onPointerUp: _onPointerEnd,
+              onPointerCancel: _onPointerEnd,
+              child: InteractiveViewer(
+                transformationController: _view,
+                constrained: false,
+                panEnabled: _drag == null,
+                scaleEnabled: _drag == null,
+                minScale: minScale,
+                maxScale: math.max(2.6, minScale * 2),
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTapUp: (d) => _onTap(
+                    d.localPosition + FarmLayout.world.topLeft,
+                    animate: animate,
+                  ),
+                  onLongPressStart: (d) =>
+                      _onLongPress(d.localPosition + FarmLayout.world.topLeft),
+                  child: RepaintBoundary(
+                    child: CustomPaint(
+                      size: FarmLayout.world.size,
+                      isComplex: true,
+                      willChange: animate,
+                      painter: _FarmPainter(
+                        farm: widget.farm,
+                        items: _items.toList(),
+                        draft: draft,
+                        draftFits: draft != null && widget.farm.fits(draft),
+                        sprites: _sprites!,
+                        terrain: _terrain,
+                        layer: _layer ??= _recordLayer(),
+                        cows: _cows,
+                        hens: _hens,
+                        hops: _hops,
+                        clock: _clock,
+                        view: _view,
+                        viewport: viewport,
+                        animate: animate,
+                        night: widget.night,
+                        editing: widget.editing,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
-          ),
+            if (draft != null && widget.controls != null)
+              AnimatedBuilder(
+                animation: _view,
+                builder: (context, child) {
+                  final top =
+                      FarmLayout.center(draft) +
+                      Offset(0, _bodyOf(draft.thing).top - 16);
+                  final at = MatrixUtils.transformPoint(
+                    _view.value,
+                    top - FarmLayout.world.topLeft,
+                  );
+                  return Positioned(
+                    left: at.dx.clamp(116, math.max(116, viewport.width - 116)),
+                    top: at.dy.clamp(170, math.max(170, viewport.height - 220)),
+                    child: FractionalTranslation(
+                      translation: const Offset(-0.5, -1),
+                      child: child,
+                    ),
+                  );
+                },
+                child: widget.controls,
+              ),
+          ],
         );
       },
     );
@@ -231,89 +524,60 @@ const _treeScale = 0.56;
 const _cowScale = 0.62;
 const _henScale = 0.72;
 
-/// Orman kenarı ve çayırdaki ağaçlar: tür, yer, ölçek.
-const _wildTrees = [
-  ('cam', Offset(-120, 104), 0.6),
-  ('mese', Offset(-66, 98), 0.56),
-  ('cam', Offset(-14, 92), 0.6),
-  ('sedir', Offset(40, 90), 0.56),
-  ('ihlamur', Offset(98, 88), 0.54),
-  ('cam', Offset(152, 84), 0.58),
-  ('mese', Offset(206, 84), 0.55),
-  ('cam', Offset(258, 82), 0.56),
-  ('cinar', Offset(312, 86), 0.56),
-  ('sedir', Offset(366, 90), 0.58),
-  ('cam', Offset(420, 94), 0.6),
-  ('ihlamur', Offset(474, 100), 0.56),
-  ('cam', Offset(524, 108), 0.6),
-  ('sedir', Offset(-142, 168), 0.58),
-  ('ihlamur', Offset(-92, 158), 0.52),
-  ('cam', Offset(-44, 154), 0.6),
-  ('mese', Offset(10, 146), 0.56),
-  ('sedir', Offset(140, 130), 0.52),
-  ('cam', Offset(186, 128), 0.54),
-  ('cinar', Offset(232, 132), 0.54),
-  ('mese', Offset(336, 138), 0.56),
-  ('cam', Offset(384, 146), 0.6),
-  ('sedir', Offset(436, 156), 0.6),
-  ('cam', Offset(488, 168), 0.62),
-  ('mese', Offset(530, 190), 0.58),
-  ('cam', Offset(-128, 240), 0.56),
-  ('ihlamur', Offset(-96, 706), 0.6),
-  ('cam', Offset(-134, 660), 0.54),
-  ('mese', Offset(-40, 716), 0.56),
-  ('cinar', Offset(330, 700), 0.58),
-  ('cam', Offset(400, 672), 0.52),
-  ('mese', Offset(452, 720), 0.6),
-  ('cam', Offset(506, 700), 0.58),
-  ('ihlamur', Offset(508, 420), 0.56),
-  ('cam', Offset(500, 250), 0.56),
-];
+/// Nesnenin ortasına göre gövdesi: dokunma alanı ve düğmelerin yüksekliği.
+Rect _bodyOf(FarmThing thing) => switch (thing) {
+  FarmThing.house => const Rect.fromLTRB(-52, -112, 54, 20),
+  FarmThing.barn => const Rect.fromLTRB(-64, -108, 72, 30),
+  FarmThing.board => const Rect.fromLTRB(-28, -48, 28, 8),
+  FarmThing.tree => const Rect.fromLTRB(-24, -82, 24, 8),
+  FarmThing.bench => const Rect.fromLTRB(-24, -34, 26, 8),
+  FarmThing.lantern => const Rect.fromLTRB(-14, -66, 14, 6),
+  FarmThing.scarecrow => const Rect.fromLTRB(-28, -68, 28, 6),
+  FarmThing.well => const Rect.fromLTRB(-26, -66, 28, 14),
+  FarmThing.fountain => const Rect.fromLTRB(-36, -54, 36, 20),
+  FarmThing.windmill => const Rect.fromLTRB(-32, -112, 32, 16),
+  FarmThing.cowPen => const Rect.fromLTRB(-20, -76, 20, 0),
+  FarmThing.henPen => const Rect.fromLTRB(-20, -84, 54, 0),
+  _ => const Rect.fromLTRB(-16, -26, 16, 6),
+};
 
-/// Çiftliğin dışındaki ağaçlar: üstte derin orman, yanlarda seyrek, altta
-/// karşı kıyı. Yerleri sabit tohumdan gelir, her açılışta aynıdır.
-final List<(String, Offset, double)> _edgeTrees = () {
-  const species = ['cam', 'mese', 'sedir', 'cam', 'ihlamur', 'cinar'];
-  final r = math.Random(11);
-  final trees = <(String, Offset, double)>[];
-  void add(double x, double y, double jitter) => trees.add((
-    species[r.nextInt(species.length)],
-    Offset(
-      x + (r.nextDouble() - 0.5) * jitter,
-      y + (r.nextDouble() - 0.5) * jitter * 0.5,
-    ),
-    0.54 + r.nextDouble() * 0.1,
-  ));
-  const world = FarmLayout.world;
-  for (var row = 0; row < 4; row++) {
-    for (var x = world.left + (row.isOdd ? 28 : 0); x <= world.right; x += 56) {
-      add(x, -96 + row * 46, 18);
-    }
+/// Ağaçlar kareye dizilmiş durmasın diye birkaç birim kaydırılır.
+Offset _treeSpot(FarmItem tree) {
+  final (i, j) = tree.cell!;
+  double h(int a) {
+    final v = math.sin(i * 12.9898 + j * 78.233 + a * 37.7) * 43758.5453;
+    return v - v.floorToDouble() - 0.5;
   }
-  for (final y in [100.0, 160.0]) {
-    for (final x in [-236.0, -190.0, 584.0, 632.0]) {
-      add(x, y, 16);
-    }
-  }
-  for (var y = 250.0; y < 720; y += 92) {
-    add(-214, y, 60);
-    // Sağda dere daha yukarıdan geçer.
-    if (y < 650) add(604, y + 40, 60);
-  }
-  for (var x = world.left + 20; x <= world.right; x += 74) {
-    add(x, 1046, 34);
-    add(x + 36, 1108, 30);
-  }
-  return trees;
-}();
+
+  return FarmLayout.center(tree) + Offset(h(1) * 12, 3 + h(2) * 6);
+}
+
+final _imagePaint = Paint()..filterQuality = FilterQuality.medium;
+
+void _drawSprite(Canvas canvas, FarmSprite s, Offset at, double scale) =>
+    canvas.drawImageRect(
+      s.image,
+      s.source,
+      Rect.fromLTRB(
+        at.dx + s.box.left * scale,
+        at.dy + s.box.top * scale,
+        at.dx + s.box.right * scale,
+        at.dy + s.box.bottom * scale,
+      ),
+      _imagePaint,
+    );
 
 typedef _Item = (double depth, void Function(Canvas canvas, double t) paint);
 
 class _FarmPainter extends CustomPainter {
   _FarmPainter({
     required this.farm,
+    required this.items,
+    required this.draft,
+    required this.draftFits,
     required this.sprites,
-    required this.ground,
+    required this.terrain,
+    required this.layer,
     required this.cows,
     required this.hens,
     required this.hops,
@@ -322,13 +586,22 @@ class _FarmPainter extends CustomPainter {
     required this.viewport,
     required this.animate,
     required this.night,
+    required this.editing,
   }) : super(repaint: clock) {
-    _still = _stillItems();
+    _still = [
+      for (final i in items)
+        if (i.id != draft?.id) ..._parts(i),
+    ];
+    _lifted = draft == null ? const [] : _parts(draft!);
   }
 
   final FarmState farm;
+  final List<FarmItem> items;
+  final FarmItem? draft;
+  final bool draftFits;
   final FarmSprites sprites;
-  final ui.Picture ground;
+  final ui.Picture terrain;
+  final ui.Picture layer;
   final List<Wanderer> cows;
   final List<Wanderer> hens;
   final Map<Wanderer, double> hops;
@@ -337,11 +610,13 @@ class _FarmPainter extends CustomPainter {
   final Size viewport;
   final bool animate;
   final bool night;
+  final bool editing;
 
   /// Yeri değişmeyen nesneler; her karede hayvanlarla birlikte sıralanır.
   late final List<_Item> _still;
 
-  static final _imagePaint = Paint()..filterQuality = FilterQuality.medium;
+  /// Taşınan nesne; hepsinin üstünde, hafif havada çizilir.
+  late final List<_Item> _lifted;
 
   /// Ekranda görünen bölüm; dışındaki ağaçlar çizilmez. Sahne dururken
   /// kaydırma yeniden çizmediği için o zaman dünyanın tamamıdır.
@@ -366,69 +641,177 @@ class _FarmPainter extends CustomPainter {
       ..save()
       ..clipRect(Offset.zero & size)
       ..translate(-world.left, -world.top)
-      ..drawPicture(ground);
+      ..drawPicture(terrain);
     _paintShimmer(canvas, t);
+    canvas.drawPicture(layer);
 
-    final items = [..._still];
-    for (var k = 0; k < cows.length; k++) {
-      final pose = cows[k].at(t);
-      final hop = _hop(cows[k], t);
-      items.add((pose.position.dy, (c, t) => _paintCow(c, pose, k, hop, t)));
+    _paintSorted(canvas, [
+      ..._still,
+      if (draft?.thing != FarmThing.cowPen) ..._cowItems(t),
+      if (draft?.thing != FarmThing.henPen) ..._henItems(t),
+    ], t);
+    if (items.where((i) => i.thing == FarmThing.house).firstOrNull
+        case final house?) {
+      _paintSmoke(canvas, FarmLayout.center(house) - const Offset(11, 117), t);
     }
-    for (var k = 0; k < hens.length; k++) {
-      final pose = hens[k].at(t);
-      final hop = _hop(hens[k], t);
-      items.add((pose.position.dy, (c, t) => _paintHen(c, pose, k, hop)));
-    }
+    if (!night) _paintButterflies(canvas, t);
+    if (!editing) _paintBubbles(canvas, t);
+    if (night) _paintNight(canvas);
+    if (draft != null) _paintDraft(canvas, t);
+    canvas.restore();
+  }
+
+  void _paintSorted(Canvas canvas, List<_Item> items, double t) {
     items.sort((a, b) => a.$1.compareTo(b.$1));
     for (final i in items) {
       i.$2(canvas, t);
     }
+  }
 
-    _paintSmoke(canvas, t);
-    if (!night) _paintButterflies(canvas, t);
-    _paintBubbles(canvas, t);
-    if (night) {
-      canvas.drawRect(
-        world,
-        Paint()..color = ForestPalette.night.withValues(alpha: 0.15),
-      );
-    }
+  void _paintDraft(Canvas canvas, double t) {
+    final item = draft!;
+    final ground = FarmGround(canvas)..spot(item, fits: draftFits);
+    canvas
+      ..save()
+      ..translate(0, -8);
+    ground.item(item);
+    _paintSorted(canvas, [
+      ..._lifted,
+      if (item.thing == FarmThing.cowPen) ..._cowItems(t),
+      if (item.thing == FarmThing.henPen) ..._henItems(t),
+    ], t);
     canvas.restore();
   }
 
-  List<_Item> _stillItems() {
-    _Item building(FarmArt art, Offset at, double scale) =>
-        (at.dy, (c, _) => _sprite(c, sprites.art(art, 1), at, scale));
-    final barnScale = 0.86 + 0.11 * (farm.barnTier - 1);
-    final coopScale = 0.8 + 0.12 * (farm.coopTier - 1);
-    return [
-      for (final (species, at, scale) in [..._wildTrees, ..._edgeTrees])
-        (at.dy, (c, t) => _paintTree(c, species, at, scale, t)),
-      for (var k = 0; k < farm.trees.length; k++)
-        (
-          FarmLayout.tree(k).dy,
-          (c, t) =>
-              _paintTree(c, farm.trees[k], FarmLayout.tree(k), _treeScale, t),
-        ),
-      building(FarmArt.house, FarmLayout.house, 0.92),
-      building(FarmArt.board, FarmLayout.board, 0.95),
-      if (farm.barnTier > 0) ...[
-        building(FarmArt.silo, FarmLayout.silo, 0.85),
-        building(FarmArt.barn, FarmLayout.barn, barnScale),
-        building(FarmArt.bale, FarmLayout.bale, 0.8),
-        ..._fence(FarmLayout.cowPen, FarmLayout.cowPenHalf),
+  /// Gece örtüsü ve fenerlerin ışığı.
+  void _paintNight(Canvas canvas) {
+    canvas.drawRect(
+      FarmLayout.world,
+      Paint()..color = ForestPalette.night.withValues(alpha: 0.28),
+    );
+    for (final i in items) {
+      if (i.thing != FarmThing.lantern) continue;
+      final at = FarmLayout.center(i) - const Offset(0, 40);
+      canvas.drawCircle(
+        at,
+        64,
+        Paint()
+          ..shader = ui.Gradient.radial(at, 64, [
+            FarmPalette.lanternGlow.withValues(alpha: 0.6),
+            FarmPalette.lanternGlow.withValues(alpha: 0),
+          ]),
+      );
+    }
+  }
+
+  List<_Item> _cowItems(double t) => [
+    for (final (k, cow) in cows.indexed)
+      if (cow.at(t) case final pose)
+        (pose.position.dy, (c, t) => _paintCow(c, pose, k, _hop(cow, t), t)),
+  ];
+
+  List<_Item> _henItems(double t) => [
+    for (final (k, hen) in hens.indexed)
+      if (hen.at(t) case final pose)
+        (pose.position.dy, (c, t) => _paintHen(c, pose, k, _hop(hen, t))),
+  ];
+
+  /// Nesnenin çizilecek parçaları, arkadan öne sıralanacak derinlikleriyle.
+  List<_Item> _parts(FarmItem item) {
+    final at = FarmLayout.center(item);
+    _Item art(FarmArt art, {Offset shift = Offset.zero, double scale = 1}) => (
+      (at + shift).dy,
+      (c, _) {
+        if (!item.flipped) {
+          _sprite(c, sprites.art(art, 1), at + shift, scale);
+          return;
+        }
+        c
+          ..save()
+          ..translate(at.dx + shift.dx, at.dy + shift.dy)
+          ..scale(-1, 1);
+        _sprite(c, sprites.art(art, 1), Offset.zero, scale);
+        c.restore();
+      },
+    );
+    return switch (item.thing) {
+      FarmThing.field => [
+        if (item.crop != null) (at.dy, (c, t) => _paintCrop(c, item, at, t)),
       ],
-      if (farm.coopTier > 0) ...[
-        building(FarmArt.coop, FarmLayout.coop, coopScale),
-        ..._fence(FarmLayout.henPen, FarmLayout.henPenHalf),
-      ],
-      for (var k = 0; k < farm.fields.length; k++)
-        (
-          FarmLayout.field(k).dy,
-          (c, t) => _paintCrop(c, farm.fields[k], FarmLayout.field(k), t),
+      FarmThing.cowPen => _fence(at, FarmLayout.halfOf(item.thing)),
+      FarmThing.henPen => [
+        ..._fence(at, FarmLayout.halfOf(item.thing)),
+        art(
+          FarmArt.coop,
+          shift: FarmLayout.coopShift,
+          scale: 0.8 + 0.12 * (farm.coopTier - 1),
         ),
-    ];
+      ],
+      FarmThing.barn => [
+        art(FarmArt.silo, shift: FarmLayout.siloShift, scale: 0.85),
+        art(
+          FarmArt.barn,
+          shift: FarmLayout.barnShift,
+          scale: 0.86 + 0.11 * (farm.barnTier - 1),
+        ),
+      ],
+      FarmThing.house => [art(FarmArt.house, scale: 0.92)],
+      FarmThing.board => [
+        art(FarmArt.board, shift: const Offset(0, 4), scale: 0.95),
+      ],
+      FarmThing.bale => [
+        art(FarmArt.bale, shift: const Offset(0, 6), scale: 0.8),
+      ],
+      FarmThing.tree => [
+        if (_treeSpot(item) case final spot)
+          (
+            spot.dy,
+            (c, t) => _paintTree(c, item.species!, spot, _treeScale, t),
+          ),
+      ],
+      // Taş yolun üstünden geçilir; her şeyin altında kalır.
+      FarmThing.path => [
+        if (art(FarmArt.path) case (_, final paint)) (-1e9, paint),
+      ],
+      FarmThing.fence => [art(FarmArt.fence)],
+      FarmThing.flowerBed => [art(FarmArt.flowerBed, scale: 0.92)],
+      FarmThing.bench => [art(FarmArt.bench, scale: 0.86)],
+      FarmThing.lantern => [art(FarmArt.lantern, shift: const Offset(0, 3))],
+      FarmThing.scarecrow => [
+        art(FarmArt.scarecrow, shift: const Offset(0, 3), scale: 0.95),
+      ],
+      FarmThing.well => [art(FarmArt.well, scale: 0.92)],
+      FarmThing.fountain => [
+        art(FarmArt.fountain),
+        (at.dy + 0.1, (c, t) => _paintJets(c, at, t)),
+      ],
+      FarmThing.windmill => [
+        art(FarmArt.windmill),
+        (at.dy + 0.1, (c, t) => _paintSail(c, at, t)),
+      ],
+    };
+  }
+
+  /// Çeşmenin suyu hafifçe yükselip alçalır.
+  void _paintJets(Canvas canvas, Offset at, double t) {
+    final lift = animate ? 1 + 0.05 * math.sin(t * 5) : 1.0;
+    canvas
+      ..save()
+      ..translate(at.dx, at.dy - 8)
+      ..scale(1, lift)
+      ..translate(0, 8);
+    _sprite(canvas, sprites.art(FarmArt.fountainJets, 1), Offset.zero, 1);
+    canvas.restore();
+  }
+
+  /// Yel değirmeninin kanatları.
+  void _paintSail(Canvas canvas, Offset at, double t) {
+    canvas
+      ..save()
+      ..translate(at.dx, at.dy - 68)
+      ..rotate(0.38 + (animate ? t * 0.55 : 0));
+    _sprite(canvas, sprites.art(FarmArt.windmillSail, 1), Offset.zero, 1);
+    canvas.restore();
   }
 
   List<_Item> _fence(Offset c, Size half) => [
@@ -443,17 +826,7 @@ class _FarmPainter extends CustomPainter {
   ];
 
   void _sprite(Canvas canvas, FarmSprite s, Offset at, double scale) =>
-      canvas.drawImageRect(
-        s.image,
-        s.source,
-        Rect.fromLTRB(
-          at.dx + s.box.left * scale,
-          at.dy + s.box.top * scale,
-          at.dx + s.box.right * scale,
-          at.dy + s.box.bottom * scale,
-        ),
-        _imagePaint,
-      );
+      _drawSprite(canvas, s, at, scale);
 
   /// Rüzgâr soldan sağa dalga gibi geçer.
   double _wind(double x, double t) => animate
@@ -478,9 +851,9 @@ class _FarmPainter extends CustomPainter {
   }
 
   /// Bir tarlanın bütün bitkileri tek çağrıda basılır.
-  void _paintCrop(Canvas canvas, FarmField field, Offset center, double t) {
+  void _paintCrop(Canvas canvas, FarmItem field, Offset center, double t) {
     final g = field.growth.clamp(0.0, 1.0);
-    final (art, base, cols, rows) = switch (field.crop) {
+    final (art, base, cols, rows) = switch (field.crop!) {
       Crop.wheat when g < 0.25 => (FarmArt.wheatSprout, 0.8, 4, 4),
       Crop.wheat when g < 1 => (FarmArt.wheatGreen, 0.36 + 0.24 * g, 4, 4),
       Crop.wheat => (FarmArt.wheatRipe, 0.56, 4, 4),
@@ -490,7 +863,7 @@ class _FarmPainter extends CustomPainter {
     final sprite = sprites.art(art, 0.6);
     final anchor = Offset(-sprite.box.left, -sprite.box.top);
     final pixels = sprite.image.width / sprite.box.width;
-    const half = FarmLayout.fieldHalf;
+    final half = FarmLayout.halfOf(FarmThing.field);
     final spots = [
       for (var j = 0; j < rows; j++)
         for (var i = 0; i < cols; i++)
@@ -683,13 +1056,12 @@ class _FarmPainter extends CustomPainter {
     }
   }
 
-  void _paintSmoke(Canvas canvas, double t) {
+  void _paintSmoke(Canvas canvas, Offset chimney, double t) {
     if (!animate) return;
     for (var k = 0; k < 3; k++) {
       final p = (t / 4.5 + k / 3) % 1;
       canvas.drawCircle(
-        FarmLayout.chimney +
-            Offset(math.sin(p * 4 + k) * 5 + p * 12, -4 - p * 42),
+        chimney + Offset(math.sin(p * 4 + k) * 5 + p * 12, -4 - p * 42),
         3.5 + p * 7,
         Paint()
           ..color = FarmPalette.smoke.withValues(
@@ -733,10 +1105,10 @@ class _FarmPainter extends CustomPainter {
     final bubbles = [
       // Aynı ekinden kaç tarla hazır olursa olsun tek balon yeter.
       for (final crop in Crop.values)
-        if (farm.fields.indexWhere((f) => f.ready && f.crop == crop)
-            case final k when k >= 0)
+        if (items.where((i) => i.ready && i.crop == crop).firstOrNull
+            case final field?)
           (
-            FarmLayout.field(k) - const Offset(0, 48),
+            FarmLayout.center(field) - const Offset(0, 48),
             switch (crop) {
               Crop.wheat => FarmArt.iconWheat,
               Crop.sunflower => FarmArt.iconSunflower,
@@ -744,9 +1116,11 @@ class _FarmPainter extends CustomPainter {
             },
           ),
       if (farm.milkReady)
-        (FarmLayout.cowPen - const Offset(0, 76), FarmArt.iconMilk),
+        if (farm.first(FarmThing.cowPen) case final pen?)
+          (FarmLayout.center(pen) - const Offset(0, 82), FarmArt.iconMilk),
       if (farm.eggsReady)
-        (FarmLayout.henPen - const Offset(34, 62), FarmArt.iconEgg),
+        if (farm.first(FarmThing.henPen) case final pen?)
+          (FarmLayout.center(pen) - const Offset(34, 62), FarmArt.iconEgg),
     ];
     for (var k = 0; k < bubbles.length; k++) {
       final (at, icon) = bubbles[k];
@@ -778,8 +1152,10 @@ class _FarmPainter extends CustomPainter {
   @override
   bool shouldRepaint(_FarmPainter old) =>
       old.farm != farm ||
+      old.draft != draft ||
+      old.editing != editing ||
       old.sprites != sprites ||
-      old.ground != ground ||
+      old.layer != layer ||
       old.viewport != viewport ||
       old.animate != animate ||
       old.night != night;

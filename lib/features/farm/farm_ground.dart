@@ -3,36 +3,26 @@ import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/rules/farm_rules.dart';
+import '../../core/theme/app_typography.dart';
 import 'art/farm_palette.dart';
 import 'farm_layout.dart';
 import 'farm_model.dart';
 
-/// Hareket etmeyen zemin: çimen, dere, yol, toprak, çit içleri.
-/// Çiftlik değişince bir kez kaydedilir, her karede aynı kayıt basılır.
-ui.Picture recordGround(FarmState farm) {
+/// Hiç değişmeyen arazi: çimen, dere, yol, çiçekler.
+ui.Picture recordTerrain() {
   final recorder = ui.PictureRecorder();
-  final canvas = Canvas(recorder);
-  final p = _GroundPainter(canvas);
-  p
+  FarmGround(Canvas(recorder))
     ..grass()
     ..stream()
-    ..roads()
-    ..flowers()
-    ..buildingShadows(farm);
-  for (var k = 0; k < FarmState.maxFields; k++) {
-    k < farm.fields.length ? p.soil(FarmLayout.field(k)) : p.lockedField(k);
-  }
-  farm.barnTier > 0
-      ? p.pen(FarmLayout.cowPen, FarmLayout.cowPenHalf)
-      : p.locked(FarmLayout.cowPen, FarmLayout.cowPenHalf);
-  farm.coopTier > 0
-      ? p.pen(FarmLayout.henPen, FarmLayout.henPenHalf)
-      : p.locked(FarmLayout.henPen, FarmLayout.henPenHalf);
+    ..road()
+    ..flowers();
   return recorder.endRecording();
 }
 
-class _GroundPainter {
-  _GroundPainter(this.canvas);
+/// Zemine ait parçaları çizer: arazi, toprak, çit içleri, gölgeler.
+class FarmGround {
+  FarmGround(this.canvas);
   final Canvas canvas;
 
   static const _world = FarmLayout.world;
@@ -81,29 +71,22 @@ class _GroundPainter {
   }
 
   void stream() {
-    Path band(double y) => Path()
-      ..moveTo(_world.left, y + 46)
-      ..quadraticBezierTo(-210, y + 50, -150, y + 14)
-      ..cubicTo(-60, y - 40, 40, y + 34, 170, y)
-      ..cubicTo(280, y - 28, 400, y + 60, 540, y - 6)
-      ..quadraticBezierTo(600, y - 34, _world.right, y - 44)
-      ..lineTo(_world.right, _world.bottom)
-      ..lineTo(_world.left, _world.bottom)
-      ..close();
-    canvas.drawPath(band(742), Paint()..color = FarmPalette.bank);
-    canvas.drawPath(band(756), Paint()..color = FarmPalette.waterDeep);
-    canvas.drawPath(band(774), Paint()..color = FarmPalette.water);
+    canvas.drawPath(FarmLayout.stream(742), Paint()..color = FarmPalette.bank);
+    canvas.drawPath(
+      FarmLayout.stream(756),
+      Paint()..color = FarmPalette.waterDeep,
+    );
+    canvas.drawPath(FarmLayout.stream(774), Paint()..color = FarmPalette.water);
 
     // Karşı kıyı.
-    Path shore(double y) => Path()
-      ..moveTo(_world.left, y + 6)
-      ..cubicTo(-120, y - 40, 40, y + 34, 200, y)
-      ..cubicTo(340, y - 30, 480, y + 36, _world.right, y - 14)
-      ..lineTo(_world.right, _world.bottom)
-      ..lineTo(_world.left, _world.bottom)
-      ..close();
-    canvas.drawPath(shore(958), Paint()..color = FarmPalette.bank);
-    canvas.drawPath(shore(970), Paint()..color = FarmPalette.grass);
+    canvas.drawPath(
+      FarmLayout.farShore(958),
+      Paint()..color = FarmPalette.bank,
+    );
+    canvas.drawPath(
+      FarmLayout.farShore(970),
+      Paint()..color = FarmPalette.grass,
+    );
     final r = math.Random(9);
     for (var k = 0; k < 26; k++) {
       final c = Offset(
@@ -121,24 +104,9 @@ class _GroundPainter {
     }
   }
 
-  void roads() {
-    final main = Path()
-      ..moveTo(112, 238)
-      ..cubicTo(160, 246, 206, 268, 216, 330)
-      ..cubicTo(226, 392, 226, 430, 220, 486)
-      ..cubicTo(212, 560, 206, 590, 214, 646)
-      ..cubicTo(220, 688, 227, 710, 227, 744);
-    final side = Path()
-      ..moveTo(220, 486)
-      ..quadraticBezierTo(224, 516, 262, 524)
-      ..moveTo(209, 304)
-      ..quadraticBezierTo(224, 264, 276, 262)
-      ..moveTo(211, 622)
-      ..quadraticBezierTo(210, 650, 176, 656);
-    _stroke(main, FarmPalette.roadEdge, 30);
-    _stroke(side, FarmPalette.roadEdge, 22);
-    _stroke(side, FarmPalette.road, 16);
-    _stroke(main, FarmPalette.road, 24);
+  void road() {
+    _stroke(FarmLayout.road, FarmPalette.roadEdge, 30);
+    _stroke(FarmLayout.road, FarmPalette.road, 24);
 
     // İskele.
     canvas.drawPath(
@@ -212,19 +180,33 @@ class _GroundPainter {
     }
   }
 
-  void buildingShadows(FarmState farm) {
-    final color = FarmPalette.shadow.withValues(alpha: 0.16);
-    _oval(FarmLayout.house + const Offset(4, 4), 57, 22, color);
-    _oval(FarmLayout.board, 21, 6, color);
-    if (farm.barnTier > 0) {
-      _oval(FarmLayout.barn + const Offset(6, 8), 56, 20, color);
-      _oval(FarmLayout.silo, 17, 8, color);
+  /// Nesnenin yere ait parçası; üstündekilerden önce çizilir.
+  void item(FarmItem item) {
+    final c = FarmLayout.center(item);
+    final shadow = FarmPalette.shadow.withValues(alpha: 0.16);
+    switch (item.thing) {
+      case FarmThing.field:
+        soil(c);
+      case FarmThing.cowPen || FarmThing.henPen:
+        canvas.drawPath(
+          FarmLayout.diamond(c, FarmLayout.halfOf(item.thing)),
+          Paint()..color = FarmPalette.penGrass,
+        );
+      case FarmThing.house:
+        _oval(c + const Offset(4, 4), 57, 22, shadow);
+      case FarmThing.barn:
+        _oval(c + FarmLayout.barnShift + const Offset(6, 8), 56, 20, shadow);
+        _oval(c + FarmLayout.siloShift, 17, 8, shadow);
+      case FarmThing.board:
+        _oval(c + const Offset(0, 4), 21, 6, shadow);
+      default:
+        break;
     }
   }
 
   /// Kenarları olan, saban izli toprak.
   void soil(Offset c) {
-    const half = FarmLayout.fieldHalf;
+    final half = FarmLayout.halfOf(FarmThing.field);
     final u = half.width * 0.94, v = half.height * 0.94;
     const depth = 5.0;
     canvas
@@ -262,31 +244,116 @@ class _GroundPainter {
     }
   }
 
-  void lockedField(int index) =>
-      locked(FarmLayout.field(index), FarmLayout.fieldHalf, inset: 0.9);
+  /// Açık bölgelerin kareleri; yalnızca düzenlerken görünür.
+  void grid(Set<FarmRegion> regions) {
+    final lines = Path();
+    for (final MapEntry(:key, :value) in FarmLayout.land.entries) {
+      if (!regions.contains(value)) continue;
+      lines.addPath(FarmLayout.footprint(FarmThing.path, key), Offset.zero);
+    }
+    canvas.drawPath(
+      lines,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = FarmPalette.grid.withValues(alpha: 0.38),
+    );
+  }
 
-  /// Henüz açılmamış yer: koyu çimen ve kesik çizgi.
-  void locked(Offset c, Size half, {double inset = 1}) {
-    final path = FarmLayout.diamond(c, half, inset: inset);
+  /// Nesnenin duracağı alan: uygun ya da dolu.
+  void spot(FarmItem item, {required bool fits}) {
+    final path = FarmLayout.footprint(item.thing, item.cell!);
     canvas.drawPath(
       path,
-      Paint()..color = FarmPalette.locked.withValues(alpha: 0.45),
+      Paint()
+        ..color = (fits ? FarmPalette.fits : FarmPalette.blocked).withValues(
+          alpha: 0.85,
+        ),
     );
+    _stroke(path, FarmPalette.grid, 3);
+  }
+
+  /// Taşınan nesnenin eski yeri.
+  void origin(FarmItem item) => dashed(
+    FarmLayout.footprint(item.thing, item.cell!),
+    FarmPalette.grid,
+    2.2,
+  );
+
+  void dashed(Path path, Color color, double width) {
     for (final m in path.computeMetrics()) {
-      for (var d = 0.0; d < m.length; d += 14) {
+      for (var d = 0.0; d < m.length; d += 16) {
         _stroke(
-          m.extractPath(d, math.min(d + 6, m.length)),
-          FarmPalette.lockedLine.withValues(alpha: 0.75),
-          2.2,
+          m.extractPath(d, math.min(d + 8, m.length)),
+          color.withValues(alpha: 0.85),
+          width,
         );
       }
     }
   }
 
-  void pen(Offset c, Size half) => canvas.drawPath(
-    FarmLayout.diamond(c, half),
-    Paint()..color = FarmPalette.penGrass,
-  );
+  /// Kilitli bölgenin sisi. Açılabilecek bölge parlak görünür.
+  void fog(FarmRegion region, {required bool openable}) {
+    final path = FarmLayout.regionPaths[region]!;
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = openable
+            ? FarmPalette.openable.withValues(alpha: 0.4)
+            : FarmPalette.fog.withValues(alpha: 0.5),
+    );
+    dashed(path, FarmPalette.fogLine, 3);
+  }
+
+  /// Bölgenin tabelası: adı ve açılma koşulu.
+  void sign(Offset at, String title, String subtitle, {required bool open}) {
+    TextPainter text(String s, double size, Color color, double width) =>
+        TextPainter(
+          text: TextSpan(
+            text: s,
+            style: AppTypography.small.copyWith(
+              fontSize: size,
+              height: 1.2,
+              fontWeight: FontWeight.w800,
+              color: color,
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+          maxLines: 1,
+          ellipsis: '…',
+        )..layout(maxWidth: width);
+    final a = text(title, 17, FarmPalette.signText, 170);
+    final b = text(subtitle, 14, FarmPalette.signSubtext, 170);
+    final width = math.max(math.max(a.width, b.width) + 36, 120.0);
+    final board = Rect.fromCenter(center: at, width: width, height: 56);
+    for (final x in [board.left + 26, board.right - 26]) {
+      canvas.drawLine(
+        Offset(x, board.bottom),
+        Offset(x, board.bottom + 20),
+        Paint()
+          ..color = FarmPalette.signEdge
+          ..strokeWidth = 8
+          ..strokeCap = StrokeCap.round,
+      );
+    }
+    final box = RRect.fromRectAndRadius(board, const Radius.circular(12));
+    canvas
+      ..drawRRect(
+        box,
+        Paint()..color = open ? FarmPalette.signOpen : FarmPalette.signBoard,
+      )
+      ..drawRRect(
+        box,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 4
+          ..color = FarmPalette.signEdge,
+      );
+    a.paint(canvas, Offset(at.dx - a.width / 2, board.top + 7));
+    b.paint(canvas, Offset(at.dx - b.width / 2, board.top + 30));
+    a.dispose();
+    b.dispose();
+  }
 }
 
 /// Çitin arka ya da ön iki kenarı.

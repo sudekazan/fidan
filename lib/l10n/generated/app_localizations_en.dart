@@ -1376,4 +1376,105 @@ class AppLocalizationsEn extends AppLocalizations {
   String farmPreviewFrames(int fps, int worst) {
     return '$fps fps · $worst ms';
   }
+
+  @override
+  String get farmEdit => 'Arrange';
+
+  @override
+  String get farmEditTitle => 'Arrange your farm';
+
+  @override
+  String get farmEditDone => 'Done';
+
+  @override
+  String get farmDecor => 'Decorations';
+
+  @override
+  String get farmStorage => 'Tap an item in storage to place it';
+
+  @override
+  String get farmStorageEmpty => 'Your storage is empty';
+
+  @override
+  String get farmPlaceHere => 'Place here';
+
+  @override
+  String get farmStoreItem => 'Put in storage';
+
+  @override
+  String get farmTurnItem => 'Turn around';
+
+  @override
+  String get farmNoRoom => 'There\'s no free spot nearby';
+
+  @override
+  String get farmRegionLeftMeadow => 'Left Meadow';
+
+  @override
+  String get farmRegionRightMeadow => 'Right Meadow';
+
+  @override
+  String get farmRegionForestEdge => 'Forest Edge';
+
+  @override
+  String get farmRegionDeepForest => 'Deep Forest';
+
+  @override
+  String get farmRegionFarBank => 'Far Bank';
+
+  @override
+  String farmRegionLevel(int n) {
+    return 'Level $n';
+  }
+
+  @override
+  String farmRegionPrice(int n) {
+    return 'Open · $n coins';
+  }
+
+  @override
+  String get farmRegionInfo =>
+      'The trees here become yours. Move them wherever you like or put them in storage.';
+
+  @override
+  String farmRegionOpen(int n) {
+    return 'Open for $n coins';
+  }
+
+  @override
+  String farmRegionNeedsLevel(int n) {
+    return 'Opens at level $n';
+  }
+
+  @override
+  String farmNeedsCoins(int n) {
+    return 'You need $n more coins';
+  }
+
+  @override
+  String get farmDecorPath => 'Stone path';
+
+  @override
+  String get farmDecorFence => 'Fence';
+
+  @override
+  String get farmDecorFlowerBed => 'Flower bed';
+
+  @override
+  String get farmDecorBench => 'Bench';
+
+  @override
+  String get farmDecorLantern => 'Lantern';
+
+  @override
+  String get farmDecorScarecrow => 'Scarecrow';
+
+  @override
+  String get farmDecorWell => 'Well';
+
+  @override
+  String get farmDecorFountain => 'Fountain';
+
+  @override
+  String get farmDecorWindmill => 'Windmill';
 }

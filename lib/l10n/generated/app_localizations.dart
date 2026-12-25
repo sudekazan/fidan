@@ -2410,6 +2410,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{fps} fps · {worst} ms'**
   String farmPreviewFrames(int fps, int worst);
+
+  /// Çiftlik düzenleme düğmesi
+  ///
+  /// In en, this message translates to:
+  /// **'Arrange'**
+  String get farmEdit;
+
+  /// Düzenleme başlığı
+  ///
+  /// In en, this message translates to:
+  /// **'Arrange your farm'**
+  String get farmEditTitle;
+
+  /// Düzenlemeyi bitirir
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get farmEditDone;
+
+  /// Süs dükkânı başlığı ve düğmesi
+  ///
+  /// In en, this message translates to:
+  /// **'Decorations'**
+  String get farmDecor;
+
+  /// Deponun üstündeki yazı
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an item in storage to place it'**
+  String get farmStorage;
+
+  /// Boş depo
+  ///
+  /// In en, this message translates to:
+  /// **'Your storage is empty'**
+  String get farmStorageEmpty;
+
+  /// Yerini onaylar
+  ///
+  /// In en, this message translates to:
+  /// **'Place here'**
+  String get farmPlaceHere;
+
+  /// Nesneyi depoya kaldırır
+  ///
+  /// In en, this message translates to:
+  /// **'Put in storage'**
+  String get farmStoreItem;
+
+  /// Nesnenin yönünü değiştirir
+  ///
+  /// In en, this message translates to:
+  /// **'Turn around'**
+  String get farmTurnItem;
+
+  /// Nesne sığmıyor
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s no free spot nearby'**
+  String get farmNoRoom;
+
+  /// Bölge adı
+  ///
+  /// In en, this message translates to:
+  /// **'Left Meadow'**
+  String get farmRegionLeftMeadow;
+
+  /// Bölge adı
+  ///
+  /// In en, this message translates to:
+  /// **'Right Meadow'**
+  String get farmRegionRightMeadow;
+
+  /// Bölge adı
+  ///
+  /// In en, this message translates to:
+  /// **'Forest Edge'**
+  String get farmRegionForestEdge;
+
+  /// Bölge adı
+  ///
+  /// In en, this message translates to:
+  /// **'Deep Forest'**
+  String get farmRegionDeepForest;
+
+  /// Bölge adı
+  ///
+  /// In en, this message translates to:
+  /// **'Far Bank'**
+  String get farmRegionFarBank;
+
+  /// Tabelada gereken seviye
+  ///
+  /// In en, this message translates to:
+  /// **'Level {n}'**
+  String farmRegionLevel(int n);
+
+  /// Tabelada fiyat
+  ///
+  /// In en, this message translates to:
+  /// **'Open · {n} coins'**
+  String farmRegionPrice(int n);
+
+  /// Bölge açma açıklaması
+  ///
+  /// In en, this message translates to:
+  /// **'The trees here become yours. Move them wherever you like or put them in storage.'**
+  String get farmRegionInfo;
+
+  /// Bölgeyi açan düğme
+  ///
+  /// In en, this message translates to:
+  /// **'Open for {n} coins'**
+  String farmRegionOpen(int n);
+
+  /// Seviye yetmiyor
+  ///
+  /// In en, this message translates to:
+  /// **'Opens at level {n}'**
+  String farmRegionNeedsLevel(int n);
+
+  /// Coin yetmiyor
+  ///
+  /// In en, this message translates to:
+  /// **'You need {n} more coins'**
+  String farmNeedsCoins(int n);
+
+  /// Süs adı
+  ///
+  /// In en, this message translates to:
+  /// **'Stone path'**
+  String get farmDecorPath;
+
+  /// Süs adı
+  ///
+  /// In en, this message translates to:
+  /// **'Fence'**
+  String get farmDecorFence;
+
+  /// Süs adı
+  ///
+  /// In en, this message translates to:
+  /// **'Flower bed'**
+  String get farmDecorFlowerBed;
+
+  /// Süs adı
+  ///
+  /// In en, this message translates to:
+  /// **'Bench'**
+  String get farmDecorBench;
+
+  /// Süs adı
+  ///
+  /// In en, this message translates to:
+  /// **'Lantern'**
+  String get farmDecorLantern;
+
+  /// Süs adı
+  ///
+  /// In en, this message translates to:
+  /// **'Scarecrow'**
+  String get farmDecorScarecrow;
+
+  /// Süs adı
+  ///
+  /// In en, this message translates to:
+  /// **'Well'**
+  String get farmDecorWell;
+
+  /// Süs adı
+  ///
+  /// In en, this message translates to:
+  /// **'Fountain'**
+  String get farmDecorFountain;
+
+  /// Süs adı
+  ///
+  /// In en, this message translates to:
+  /// **'Windmill'**
+  String get farmDecorWindmill;
 }
 
 class _AppLocalizationsDelegate

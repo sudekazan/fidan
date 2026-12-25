@@ -30,6 +30,17 @@ enum FarmArt {
   iconWheat,
   iconSunflower,
   iconGrapes,
+  path,
+  fence,
+  flowerBed,
+  bench,
+  lantern,
+  scarecrow,
+  well,
+  fountain,
+  fountainJets,
+  windmill,
+  windmillSail,
 }
 
 /// Bir çizim ve kapladığı alan (orijin nesnenin yere bastığı nokta).

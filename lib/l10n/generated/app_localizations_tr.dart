@@ -1349,4 +1349,105 @@ class AppLocalizationsTr extends AppLocalizations {
   String farmPreviewFrames(int fps, int worst) {
     return '$fps kare/sn · $worst ms';
   }
+
+  @override
+  String get farmEdit => 'Düzenle';
+
+  @override
+  String get farmEditTitle => 'Çiftliğini düzenle';
+
+  @override
+  String get farmEditDone => 'Bitti';
+
+  @override
+  String get farmDecor => 'Süsler';
+
+  @override
+  String get farmStorage => 'Depodan birine dokun, yerini seç';
+
+  @override
+  String get farmStorageEmpty => 'Depon boş';
+
+  @override
+  String get farmPlaceHere => 'Buraya koy';
+
+  @override
+  String get farmStoreItem => 'Depoya kaldır';
+
+  @override
+  String get farmTurnItem => 'Çevir';
+
+  @override
+  String get farmNoRoom => 'Boş yer kalmadı';
+
+  @override
+  String get farmRegionLeftMeadow => 'Sol Çayır';
+
+  @override
+  String get farmRegionRightMeadow => 'Sağ Çayır';
+
+  @override
+  String get farmRegionForestEdge => 'Orman Kenarı';
+
+  @override
+  String get farmRegionDeepForest => 'Derin Orman';
+
+  @override
+  String get farmRegionFarBank => 'Karşı Kıyı';
+
+  @override
+  String farmRegionLevel(int n) {
+    return 'Seviye $n';
+  }
+
+  @override
+  String farmRegionPrice(int n) {
+    return 'Aç · $n coin';
+  }
+
+  @override
+  String get farmRegionInfo =>
+      'Buradaki ağaçlar senin olur. İstediğin yere taşı ya da depoya kaldır.';
+
+  @override
+  String farmRegionOpen(int n) {
+    return '$n coin ile aç';
+  }
+
+  @override
+  String farmRegionNeedsLevel(int n) {
+    return '$n. seviyede açılır';
+  }
+
+  @override
+  String farmNeedsCoins(int n) {
+    return '$n coin daha gerekiyor';
+  }
+
+  @override
+  String get farmDecorPath => 'Taş yol';
+
+  @override
+  String get farmDecorFence => 'Çit';
+
+  @override
+  String get farmDecorFlowerBed => 'Çiçek tarhı';
+
+  @override
+  String get farmDecorBench => 'Bank';
+
+  @override
+  String get farmDecorLantern => 'Fener';
+
+  @override
+  String get farmDecorScarecrow => 'Korkuluk';
+
+  @override
+  String get farmDecorWell => 'Kuyu';
+
+  @override
+  String get farmDecorFountain => 'Çeşme';
+
+  @override
+  String get farmDecorWindmill => 'Yel değirmeni';
 }

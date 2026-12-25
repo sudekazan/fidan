@@ -1952,5 +1952,150 @@
         "type": "int"
       }
     }
+  },
+  "farmEdit": "Arrange",
+  "@farmEdit": {
+    "description": "Çiftlik düzenleme düğmesi"
+  },
+  "farmEditTitle": "Arrange your farm",
+  "@farmEditTitle": {
+    "description": "Düzenleme başlığı"
+  },
+  "farmEditDone": "Done",
+  "@farmEditDone": {
+    "description": "Düzenlemeyi bitirir"
+  },
+  "farmDecor": "Decorations",
+  "@farmDecor": {
+    "description": "Süs dükkânı başlığı ve düğmesi"
+  },
+  "farmStorage": "Tap an item in storage to place it",
+  "@farmStorage": {
+    "description": "Deponun üstündeki yazı"
+  },
+  "farmStorageEmpty": "Your storage is empty",
+  "@farmStorageEmpty": {
+    "description": "Boş depo"
+  },
+  "farmPlaceHere": "Place here",
+  "@farmPlaceHere": {
+    "description": "Yerini onaylar"
+  },
+  "farmStoreItem": "Put in storage",
+  "@farmStoreItem": {
+    "description": "Nesneyi depoya kaldırır"
+  },
+  "farmTurnItem": "Turn around",
+  "@farmTurnItem": {
+    "description": "Nesnenin yönünü değiştirir"
+  },
+  "farmNoRoom": "There's no free spot nearby",
+  "@farmNoRoom": {
+    "description": "Nesne sığmıyor"
+  },
+  "farmRegionLeftMeadow": "Left Meadow",
+  "@farmRegionLeftMeadow": {
+    "description": "Bölge adı"
+  },
+  "farmRegionRightMeadow": "Right Meadow",
+  "@farmRegionRightMeadow": {
+    "description": "Bölge adı"
+  },
+  "farmRegionForestEdge": "Forest Edge",
+  "@farmRegionForestEdge": {
+    "description": "Bölge adı"
+  },
+  "farmRegionDeepForest": "Deep Forest",
+  "@farmRegionDeepForest": {
+    "description": "Bölge adı"
+  },
+  "farmRegionFarBank": "Far Bank",
+  "@farmRegionFarBank": {
+    "description": "Bölge adı"
+  },
+  "farmRegionLevel": "Level {n}",
+  "@farmRegionLevel": {
+    "description": "Tabelada gereken seviye",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "farmRegionPrice": "Open · {n} coins",
+  "@farmRegionPrice": {
+    "description": "Tabelada fiyat",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "farmRegionInfo": "The trees here become yours. Move them wherever you like or put them in storage.",
+  "@farmRegionInfo": {
+    "description": "Bölge açma açıklaması"
+  },
+  "farmRegionOpen": "Open for {n} coins",
+  "@farmRegionOpen": {
+    "description": "Bölgeyi açan düğme",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "farmRegionNeedsLevel": "Opens at level {n}",
+  "@farmRegionNeedsLevel": {
+    "description": "Seviye yetmiyor",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "farmNeedsCoins": "You need {n} more coins",
+  "@farmNeedsCoins": {
+    "description": "Coin yetmiyor",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "farmDecorPath": "Stone path",
+  "@farmDecorPath": {
+    "description": "Süs adı"
+  },
+  "farmDecorFence": "Fence",
+  "@farmDecorFence": {
+    "description": "Süs adı"
+  },
+  "farmDecorFlowerBed": "Flower bed",
+  "@farmDecorFlowerBed": {
+    "description": "Süs adı"
+  },
+  "farmDecorBench": "Bench",
+  "@farmDecorBench": {
+    "description": "Süs adı"
+  },
+  "farmDecorLantern": "Lantern",
+  "@farmDecorLantern": {
+    "description": "Süs adı"
+  },
+  "farmDecorScarecrow": "Scarecrow",
+  "@farmDecorScarecrow": {
+    "description": "Süs adı"
+  },
+  "farmDecorWell": "Well",
+  "@farmDecorWell": {
+    "description": "Süs adı"
+  },
+  "farmDecorFountain": "Fountain",
+  "@farmDecorFountain": {
+    "description": "Süs adı"
+  },
+  "farmDecorWindmill": "Windmill",
+  "@farmDecorWindmill": {
+    "description": "Süs adı"
   }
 }

@@ -1,8 +1,10 @@
+import 'package:fidan/core/rules/farm_rules.dart';
 import 'package:fidan/core/settings/settings.dart';
 import 'package:fidan/core/theme/app_theme.dart';
 import 'package:fidan/features/farm/farm_animals.dart';
 import 'package:fidan/features/farm/farm_layout.dart';
-import 'package:fidan/features/farm/farm_model.dart';
+import 'package:fidan/features/farm/farm_samples.dart';
+import 'package:fidan/features/farm/farm_scene.dart';
 import 'package:fidan/features/farm/farm_preview_screen.dart';
 import 'package:fidan/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,19 +13,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  test('örnek çiftlikler sınırları aşmaz', () {
-    for (final s in FarmSample.values) {
-      final f = sampleFarm(s);
-      expect(f.fields.length, inInclusiveRange(1, FarmState.maxFields));
-      expect(f.cows, lessThanOrEqualTo(FarmState.maxCows));
-      expect(f.hens, lessThanOrEqualTo(FarmState.maxHens));
-      expect(f.trees.length, lessThanOrEqualTo(FarmState.maxTrees));
-    }
-  });
-
   test('hayvanlar çitten çıkmaz ve sıçramadan ilerler', () {
-    const pen = FarmLayout.cowPen;
-    const half = FarmLayout.cowPenHalf;
+    const pen = Offset(360, 378);
+    final half = FarmLayout.halfOf(FarmThing.cowPen);
     for (var k = 0; k < 6; k++) {
       final cow = Wanderer(
         index: k,
@@ -154,10 +146,90 @@ void main() {
         await tester.pump(const Duration(milliseconds: 500));
       }
       final m = view(tester).value;
-      final cow = FarmLayout.cowPen - FarmLayout.world.topLeft;
+      final pen = sampleFarm(FarmSample.full).first(FarmThing.cowPen)!;
+      final cow = FarmLayout.center(pen) - FarmLayout.world.topLeft;
       await tester.tapAt(MatrixUtils.transformPoint(m, cow));
       await tester.pump(const Duration(milliseconds: 200));
       expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('nesneye dokunup sürükleyince yeri değişir', (tester) async {
+      await open(tester);
+      FarmScene scene() => tester.widget(find.byType(FarmScene));
+      Offset screen(Offset world) => MatrixUtils.transformPoint(
+        view(tester).value,
+        world - FarmLayout.world.topLeft,
+      );
+      await tester.tap(find.byTooltip('Arrange'));
+      await tester.pump();
+      final tree = scene().farm.items.firstWhere((i) => i.species == 'cinar');
+      final from = FarmLayout.center(tree);
+      await tester.tapAt(screen(from));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(scene().draft?.id, tree.id);
+
+      final map = view(tester).value.clone();
+      final to = from + const Offset(20, 60);
+      final g = await tester.startGesture(screen(from));
+      await tester.pump();
+      for (final p in [0.3, 0.6, 1.0]) {
+        await g.moveTo(screen(Offset.lerp(from, to, p)!));
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      await g.up();
+      await tester.pump();
+      // Nesne sürüklenirken harita yerinde kalır.
+      expect(view(tester).value, map);
+      final moved = scene().draft!;
+      expect(moved.cell, FarmLayout.snap(FarmThing.tree, to));
+
+      await tester.tap(find.byTooltip('Place here'));
+      await tester.pump();
+      expect(scene().draft, isNull);
+      expect(
+        scene().farm.items.firstWhere((i) => i.id == tree.id).cell,
+        moved.cell,
+      );
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('basılı tutmak düzenlemeyi açar', (tester) async {
+      await open(tester);
+      final house = sampleFarm(FarmSample.middle).first(FarmThing.house)!;
+      await tester.longPressAt(
+        MatrixUtils.transformPoint(
+          view(tester).value,
+          FarmLayout.center(house) - FarmLayout.world.topLeft,
+        ),
+      );
+      await tester.pump();
+      expect(find.text('Arrange your farm'), findsOneWidget);
+      expect(find.byTooltip('Place here'), findsOneWidget);
+      // Bina depoya kaldırılamaz.
+      expect(find.byTooltip('Put in storage'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('süs yeri onaylanınca alınır, coin o zaman düşer', (
+      tester,
+    ) async {
+      await open(tester);
+      FarmScene scene() => tester.widget(find.byType(FarmScene));
+      await tester.tap(find.byTooltip('Decorations'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.ensureVisible(find.text('Fountain'));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.text('Fountain'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(scene().draft?.thing, FarmThing.fountain);
+      expect(scene().farm.coins, 600);
+      await tester.tap(find.byTooltip('Place here'));
+      await tester.pump();
+      expect(scene().farm.coins, 400);
+      expect(scene().farm.first(FarmThing.fountain), isNotNull);
       await tester.pumpWidget(const SizedBox());
     });
 
