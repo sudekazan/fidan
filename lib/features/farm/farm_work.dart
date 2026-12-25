@@ -63,13 +63,11 @@ extension FarmWork on FarmState {
     );
   }
 
-  /// Boş tarlaya ekilir. Daha hiç büyümemiş ekin değiştirilebilir; büyümeye
-  /// başlayan korunur ki odak süresi boşa gitmesin.
+  /// Yalnızca boş tarlaya ekilir. Ekilen ürün hasada kadar değişmez.
   bool canSow(FarmItem field, Crop crop) =>
       field.thing == FarmThing.field &&
       level >= crop.level &&
-      field.seconds == 0 &&
-      field.crop != crop;
+      field.crop == null;
 
   FarmState sow(String fieldId, Crop crop) {
     final field = fields.where((f) => f.id == fieldId).firstOrNull;

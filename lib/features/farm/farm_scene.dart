@@ -83,6 +83,15 @@ class FarmScene extends ConsumerStatefulWidget {
   ConsumerState<FarmScene> createState() => FarmSceneState();
 }
 
+/// Hazır mahsulün "beni topla" hareketi: iki kez hafifçe büyüyüp küçülür,
+/// sonra dinlenir. 1 olağan boydur.
+double ripePulse(double t) {
+  final p = t % 2.4;
+  if (p >= 1.2) return 1;
+  final swell = math.sin(p / 1.2 * 2 * math.pi);
+  return 1 + 0.13 * swell * swell * (1 - 0.3 * p);
+}
+
 /// Toplanınca yükselip kaybolan "+3".
 class _Pop {
   _Pop(this.at, int coins, this.start)
@@ -1060,7 +1069,13 @@ class _FarmPainter extends CustomPainter {
         if (_treeSpot(item) case final spot)
           (
             spot.dy,
-            (c, t) => _paintTree(c, item.species!, spot, _treeScale, t),
+            (c, t) => _paintTree(
+              c,
+              item.species!,
+              spot,
+              _treeScale * _ripe(item, spot, t),
+              t,
+            ),
           ),
       ],
       // Taş yolun üstünden geçilir; her şeyin altında kalır.
@@ -1144,6 +1159,12 @@ class _FarmPainter extends CustomPainter {
     canvas.restore();
   }
 
+  /// Hazır tarla ve ağacın boyu; komşular aynı anda kıpırdamaz.
+  double _ripe(FarmItem item, Offset at, double t) =>
+      animate && !editing && item.ready
+      ? ripePulse(t + at.dx * 0.013 + at.dy * 0.007)
+      : 1;
+
   /// Bir tarlanın bütün bitkileri tek çağrıda basılır.
   void _paintCrop(Canvas canvas, FarmItem field, Offset center, double t) {
     final g = field.growth.clamp(0.0, 1.0);
@@ -1158,6 +1179,7 @@ class _FarmPainter extends CustomPainter {
     final anchor = Offset(-sprite.box.left, -sprite.box.top);
     final pixels = sprite.image.width / sprite.box.width;
     final half = FarmLayout.halfOf(FarmThing.field);
+    final ripe = _ripe(field, center, t);
     final spots = [
       for (var j = 0; j < rows; j++)
         for (var i = 0; i < cols; i++)
@@ -1176,7 +1198,7 @@ class _FarmPainter extends CustomPainter {
           ? _wind(s.dx, t) * 1.3 +
                 math.sin(t * 1.7 - s.dx * 0.06 + s.dy * 0.04) * 0.045
           : 0.0;
-      final scale = base / pixels;
+      final scale = base * ripe / pixels;
       final cos = math.cos(bend) * scale, sin = math.sin(bend) * scale;
       final ax = anchor.dx * pixels, ay = anchor.dy * pixels;
       transforms

@@ -183,7 +183,7 @@ class _FarmBoardState extends State<FarmBoard> {
         _putDown();
         if (item.ready) {
           _tool = FarmTool.sickle;
-        } else if (item.seconds == 0) {
+        } else if (item.crop == null) {
           _tool = FarmTool.seed(_lastCrop);
         } else {
           _looking = item.id;

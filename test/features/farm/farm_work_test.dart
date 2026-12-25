@@ -1,5 +1,6 @@
 import 'package:fidan/core/rules/farm_rules.dart';
 import 'package:fidan/features/farm/farm_model.dart';
+import 'package:fidan/features/farm/farm_scene.dart';
 import 'package:fidan/features/farm/farm_work.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -18,7 +19,7 @@ void main() {
     expect(farm.gatherAll(), same(farm));
   });
 
-  test('büyümeye başlayan ekinin üstüne ekilmez', () {
+  test('ekili tarla hasada kadar değişmez', () {
     final farm = FarmState(
       level: 5,
       items: [
@@ -30,7 +31,7 @@ void main() {
     Crop? after(String id) =>
         farm.sow(id, Crop.sunflower).fields.firstWhere((f) => f.id == id).crop;
     expect(after('empty'), Crop.sunflower);
-    expect(after('fresh'), Crop.sunflower);
+    expect(after('fresh'), Crop.wheat);
     expect(after('growing'), Crop.wheat);
   });
 
@@ -70,5 +71,14 @@ void main() {
     expect(after.cows.map((c) => c.seconds), [0, 900, 0]);
     expect(farm.nearest(Gathering.eggs), isNull);
     expect(after.nearest(Gathering.milk), 900);
+  });
+
+  test('hazır mahsul hafifçe büyüyüp küçülür, arada dinlenir', () {
+    final sizes = [for (var t = 0.0; t < 2.4; t += 0.02) ripePulse(t)];
+    for (final s in sizes) {
+      expect(s, inInclusiveRange(1, 1.13));
+    }
+    expect(sizes.where((s) => s > 1.08), isNotEmpty);
+    expect(sizes.where((s) => s == 1).length, greaterThan(40));
   });
 }

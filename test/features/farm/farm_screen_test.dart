@@ -135,6 +135,12 @@ void main() {
     (coins, row) = await saved(tester);
     expect((coins, row.crop), (harvested, 'wheat'));
     expect(scene(tester).tool, isNull, reason: 'boş tarla kalmadı');
+
+    // Ekilen tarla değişmez: dokununca tohum değil, kalan süre çıkar.
+    await tester.tapAt(screen(tester, field(tester)));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(scene(tester).tool, isNull);
+    expect(find.text('0 / 15 min'), findsOneWidget);
     await close(tester);
   });
 
