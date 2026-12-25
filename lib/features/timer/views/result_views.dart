@@ -24,7 +24,11 @@ import '../focus_timer.dart';
 
 /// Seans tamamlandı: kazanılan coin, seri, yeni rozet/seviye ve mola butonları.
 class CompletedView extends ConsumerStatefulWidget {
-  const CompletedView({super.key});
+  const CompletedView({super.key, required this.state});
+
+  /// Bu ekranın gösterdiği durum. Geçişte kaybolan ekran son hâlini korur;
+  /// sağlayıcıyı kendisi izlerse boşalmış seansla çizilirdi.
+  final FocusState state;
 
   @override
   ConsumerState<CompletedView> createState() => _CompletedViewState();
@@ -88,7 +92,7 @@ class _CompletedViewState extends ConsumerState<CompletedView> {
   Future<void> _suggestPro() async {
     const key = 'pro.streakOffered';
     final prefs = ref.read(sharedPreferencesProvider);
-    final streak = ref.read(focusControllerProvider).result?.streak ?? 0;
+    final streak = widget.state.result?.streak ?? 0;
     if (streak < 7 ||
         ref.read(isProProvider) ||
         !ref.read(purchasesAvailableProvider) ||
@@ -116,7 +120,7 @@ class _CompletedViewState extends ConsumerState<CompletedView> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final c = context.colors;
-    final state = ref.watch(focusControllerProvider);
+    final state = widget.state;
     final ctrl = ref.read(focusControllerProvider.notifier);
     final settings = ref.watch(settingsProvider);
     final result = state.result!;
@@ -314,13 +318,16 @@ class _HighlightCard extends StatelessWidget {
 
 /// Ağaç kurudu: suçlamayan bir mesaj ve nedeni.
 class WitheredView extends ConsumerWidget {
-  const WitheredView({super.key});
+  const WitheredView({super.key, required this.state});
+
+  /// Bu ekranın gösterdiği durum. Geçişte kaybolan ekran son hâlini korur;
+  /// sağlayıcıyı kendisi izlerse boşalmış seansla çizilirdi.
+  final FocusState state;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final c = context.colors;
-    final state = ref.watch(focusControllerProvider);
     final grace = ref.watch(settingsProvider).graceSeconds;
     final reason = state.witherReason == WitherReason.leftApp
         ? (grace == 0 ? l10n.leftAppReasonNow : l10n.leftAppReason(grace))

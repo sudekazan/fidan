@@ -70,13 +70,25 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final phase = ref.watch(focusControllerProvider.select((s) => s.phase));
-    final child = switch (phase) {
+    final state = ref.watch(focusControllerProvider);
+    final child = switch (state.phase) {
       FocusPhase.idle => const IdleView(key: ValueKey('idle')),
-      FocusPhase.focusing => const ActiveView(key: ValueKey('focusing')),
-      FocusPhase.completed => const CompletedView(key: ValueKey('completed')),
-      FocusPhase.withered => const WitheredView(key: ValueKey('withered')),
-      FocusPhase.onBreak => const BreakView(key: ValueKey('break')),
+      FocusPhase.focusing => ActiveView(
+        key: const ValueKey('focusing'),
+        state: state,
+      ),
+      FocusPhase.completed => CompletedView(
+        key: const ValueKey('completed'),
+        state: state,
+      ),
+      FocusPhase.withered => WitheredView(
+        key: const ValueKey('withered'),
+        state: state,
+      ),
+      FocusPhase.onBreak => BreakView(
+        key: const ValueKey('break'),
+        state: state,
+      ),
     };
     return Scaffold(
       body: SafeArea(
@@ -84,6 +96,18 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
           duration: MediaQuery.disableAnimationsOf(context)
               ? Duration.zero
               : const Duration(milliseconds: 250),
+          // Kaybolmakta olan ekranın düğmeleri dokunuş almaz.
+          layoutBuilder: (current, previous) => Stack(
+            alignment: Alignment.center,
+            children: [
+              for (final w in [...previous, ?current])
+                IgnorePointer(
+                  key: w.key,
+                  ignoring: !identical(w, current),
+                  child: w,
+                ),
+            ],
+          ),
           child: child,
         ),
       ),

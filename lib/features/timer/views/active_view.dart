@@ -22,13 +22,16 @@ import '../sheets/sound_sheet.dart';
 
 /// Aktif odak seansı: yalnızca süre, halka, büyüyen ağaç ve vazgeç.
 class ActiveView extends ConsumerWidget {
-  const ActiveView({super.key});
+  const ActiveView({super.key, required this.state});
+
+  /// Bu ekranın gösterdiği durum. Geçişte kaybolan ekran son hâlini korur;
+  /// sağlayıcıyı kendisi izlerse boşalmış seansla çizilirdi.
+  final FocusState state;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final c = context.colors;
-    final state = ref.watch(focusControllerProvider);
     final ctrl = ref.read(focusControllerProvider.notifier);
     final settings = ref.watch(settingsProvider);
     final session = state.session!;

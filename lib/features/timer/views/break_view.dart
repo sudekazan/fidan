@@ -14,7 +14,11 @@ import '../focus_controller.dart';
 /// Mola: renkler mola rengine döner; isteğe bağlı nefes egzersizi.
 /// Molada uygulamadan çıkmak serbesttir.
 class BreakView extends ConsumerStatefulWidget {
-  const BreakView({super.key});
+  const BreakView({super.key, required this.state});
+
+  /// Bu ekranın gösterdiği durum. Geçişte kaybolan ekran son hâlini korur;
+  /// sağlayıcıyı kendisi izlerse boşalmış seansla çizilirdi.
+  final FocusState state;
 
   @override
   ConsumerState<BreakView> createState() => _BreakViewState();
@@ -30,7 +34,7 @@ class _BreakViewState extends ConsumerState<BreakView> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final c = context.colors;
-    final state = ref.watch(focusControllerProvider);
+    final state = widget.state;
     final ctrl = ref.read(focusControllerProvider.notifier);
     final settings = ref.watch(settingsProvider);
     final timer = state.timer!;
@@ -46,7 +50,12 @@ class _BreakViewState extends ConsumerState<BreakView> {
               settings.autoStartFocus &&
               !_autoStarted) {
             _autoStarted = true;
-            WidgetsBinding.instance.addPostFrameCallback((_) => ctrl.start());
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              // Mola bu arada elle bitirildiyse odak başlamasın.
+              if (!mounted) return;
+              final phase = ref.read(focusControllerProvider).phase;
+              if (phase == FocusPhase.onBreak) ctrl.start();
+            });
           }
           return LayoutBuilder(
             builder: (context, constraints) => SingleChildScrollView(
