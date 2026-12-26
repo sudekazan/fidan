@@ -82,6 +82,8 @@ open build/ios/archive/Runner.xcarchive
 
 İzin [Family Controls (Distribution)](https://developer.apple.com/contact/request/family-controls-distribution) sayfasından dört paket kimliği için istenir: `com.sudekazan.fidan`, `.FidanActivityMonitor`, `.FidanShieldAction`, `.FidanShieldConfiguration`.
 
+Önce sunucu kurulmuş ve uygulama `FIDAN_API_URL` ile derlenmiş olmalı: engellemeyi yayında açan anahtar sunucudan gelir. Sunucu yoksa izin gelse de özellik görünmez.
+
 Geldikten sonra Xcode'da Runner hedefinin **Release** ayarlarında:
 
 1. `CODE_SIGN_ENTITLEMENTS` değerini `Runner/Runner.entitlements` yap.
