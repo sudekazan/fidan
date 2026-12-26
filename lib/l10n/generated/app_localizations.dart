@@ -143,12 +143,6 @@ abstract class AppLocalizations {
   /// **'Keep going'**
   String get giveUpKeep;
 
-  /// Uygulamadan çıkınca giden bildirim
-  ///
-  /// In en, this message translates to:
-  /// **'Your farm is about to stop. Come back within {n} seconds.'**
-  String leaveWarning(int n);
-
   /// Seri bozulunca
   ///
   /// In en, this message translates to:
@@ -548,7 +542,7 @@ abstract class AppLocalizations {
   /// Aktif seans notu
   ///
   /// In en, this message translates to:
-  /// **'Locking your phone is fine. Leaving the app is not.'**
+  /// **'You can lock your phone or use other apps. Your focus keeps going.'**
   String get lockNote;
 
   /// Kronometre bitir
@@ -617,18 +611,6 @@ abstract class AppLocalizations {
   /// **'Saved to your stats'**
   String get noTreeTitle;
 
-  /// Kuruma nedeni
-  ///
-  /// In en, this message translates to:
-  /// **'You left the app for more than {n} seconds.'**
-  String leftAppReason(int n);
-
-  /// Kuruma nedeni (tanınan süre 0)
-  ///
-  /// In en, this message translates to:
-  /// **'You left the app during focus.'**
-  String get leftAppReasonNow;
-
   /// Mola başlığı
   ///
   /// In en, this message translates to:
@@ -670,12 +652,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not now'**
   String get notNow;
-
-  /// Geri dön bildirimi (tanınan süre 0)
-  ///
-  /// In en, this message translates to:
-  /// **'Your farm is about to stop. Come back now.'**
-  String get leaveWarningNow;
 
   /// Bildirim izni açıklaması
   ///
@@ -812,13 +788,13 @@ abstract class AppLocalizations {
   /// Onboarding page 2 title
   ///
   /// In en, this message translates to:
-  /// **'Leave the app and your farm stops.'**
+  /// **'Give up and your farm stops.'**
   String get onboardingTitle2;
 
   /// Onboarding page 2 text
   ///
   /// In en, this message translates to:
-  /// **'Locking your phone or taking a call is fine. You get a few seconds to come back.'**
+  /// **'Locking your phone, taking a call or using another app is fine.'**
   String get onboardingBody2;
 
   /// Onboarding page 3 title
@@ -1102,24 +1078,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Auto-start next focus'**
   String get settingAutoFocus;
-
-  /// Settings row
-  ///
-  /// In en, this message translates to:
-  /// **'Grace period'**
-  String get settingGrace;
-
-  /// Settings row hint
-  ///
-  /// In en, this message translates to:
-  /// **'How long you can leave the app before your session ends.'**
-  String get settingGraceHint;
-
-  /// Seconds value
-  ///
-  /// In en, this message translates to:
-  /// **'{n} s'**
-  String secondsShort(int n);
 
   /// Settings row
   ///
@@ -2720,7 +2678,7 @@ abstract class AppLocalizations {
   /// Aktif seans notu, iPad
   ///
   /// In en, this message translates to:
-  /// **'Locking your device is fine. Leaving the app is not.'**
+  /// **'You can lock your device or use other apps. Your focus keeps going.'**
   String get lockNoteTablet;
 
   /// Ekran okuyucu: haritanın özeti

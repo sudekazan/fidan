@@ -140,6 +140,8 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
+    await tester.ensureVisible(find.text('Delete all data'));
+    await settle(tester);
     await tester.tap(find.text('Delete all data'));
     await settle(tester);
 

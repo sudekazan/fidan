@@ -444,7 +444,7 @@ class _HighlightCard extends StatelessWidget {
   }
 }
 
-/// Vazgeçilen seans: suçlamayan bir mesaj ve nedeni. Çiftliğe bir şey olmaz.
+/// Vazgeçilen seans: suçlamayan bir mesaj. Çiftliğe bir şey olmaz.
 class WitheredView extends ConsumerWidget {
   const WitheredView({super.key, required this.state});
 
@@ -455,11 +455,6 @@ class WitheredView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final c = context.colors;
-    final grace = ref.watch(settingsProvider).graceSeconds;
-    final reason = state.witherReason == WitherReason.leftApp
-        ? (grace == 0 ? l10n.leftAppReasonNow : l10n.leftAppReason(grace))
-        : null;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(AppSpacing.screen),
@@ -479,14 +474,6 @@ class WitheredView extends ConsumerWidget {
             textAlign: TextAlign.center,
             style: AppTypography.titleMedium,
           ),
-          if (reason != null) ...[
-            const SizedBox(height: AppSpacing.s),
-            Text(
-              reason,
-              textAlign: TextAlign.center,
-              style: AppTypography.body.copyWith(color: c.textSecondary),
-            ),
-          ],
           const SizedBox(height: AppSpacing.xxl),
           FilledButton(
             onPressed: ref.read(focusControllerProvider.notifier).backToIdle,

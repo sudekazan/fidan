@@ -9,7 +9,7 @@ import '../farm/farm_samples.dart';
 
 /// Tanıtım sayfasının sahnesi: kart içinde canlı örnek çiftlik.
 /// - [page] 0: ekinler tohumdan hasada büyür, sonra baştan başlar.
-/// - [page] 1: çiftlik solar ve durur; uygulamadan çıkılmıştır.
+/// - [page] 1: çiftlik solar ve durur; odaktan vazgeçilmiştir.
 /// - [page] 2: binaları, hayvanları ve ağaçlarıyla büyümüş çiftlik.
 class OnboardingScene extends ConsumerStatefulWidget {
   const OnboardingScene({super.key, required this.page, this.active = true});

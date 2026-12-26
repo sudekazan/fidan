@@ -86,7 +86,7 @@ class _ActiveViewState extends ConsumerState<ActiveView> {
           await Future<void>.delayed(const Duration(milliseconds: 120));
           await HapticFeedback.lightImpact();
         }
-        await ctrl.wither(WitherReason.gaveUp);
+        await ctrl.wither();
       }
     }
 

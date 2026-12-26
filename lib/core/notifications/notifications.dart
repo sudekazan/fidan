@@ -14,10 +14,6 @@ abstract class FocusNotifications {
   Future<void> scheduleBreakDone(DateTime at);
   Future<void> cancelBreakDone();
 
-  /// Uygulamadan çıkınca "geri dön" uyarısı. Kilit algılanırsa iptal edilir.
-  Future<void> showLeaveWarning(int graceSeconds);
-  Future<void> cancelLeaveWarning();
-
   /// Günlük ve seri hatırlatmalarını yeniden planlar (günde en fazla 2).
   Future<void> scheduleReminders(List<Reminder> reminders);
 }
@@ -33,7 +29,6 @@ class Reminder {
 abstract final class _Ids {
   static const focusDone = 1;
   static const breakDone = 2;
-  static const leave = 3;
   static const reminderBase = 10; // 10–19
 }
 
@@ -144,23 +139,6 @@ class LocalFocusNotifications implements FocusNotifications {
 
   @override
   Future<void> cancelBreakDone() => _cancel(_Ids.breakDone);
-
-  @override
-  Future<void> showLeaveWarning(int graceSeconds) {
-    final body = graceSeconds == 0
-        ? _l10n.leaveWarningNow
-        : _l10n.leaveWarning(graceSeconds);
-    // Kilit olayının gelmesi için kısa bir bekleme; kilitlenirse iptal edilir.
-    return _at(
-      _Ids.leave,
-      DateTime.now().add(const Duration(milliseconds: 1500)),
-      body,
-      _reminder,
-    );
-  }
-
-  @override
-  Future<void> cancelLeaveWarning() => _cancel(_Ids.leave);
 
   @override
   Future<void> scheduleReminders(List<Reminder> reminders) async {

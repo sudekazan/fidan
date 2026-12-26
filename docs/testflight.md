@@ -68,8 +68,8 @@ open build/ios/archive/Runner.xcarchive
 ## 5. Neye bakılacak
 
 - [ ] 25 dakikalık seans ekran kilitliyken zamanında biter, ürünler hazır olur
-- [ ] Uygulamadan çıkıp 10 saniye içinde dönünce seans sürer, 11. saniyede biter
-- [ ] Ekranı kilitlemek seansı bozmaz; kilit ekranı kartı doğru süreyi gösterir
+- [ ] Seans sırasında başka uygulamaya geçip 1 dakikadan uzun kalınca seans sürer, uyarı bildirimi gelmez
+- [ ] Ekranı kilitlemek seansı bozmaz, uyarı bildirimi gelmez; kilit ekranı kartı doğru süreyi gösterir
 - [ ] Seans sırasında uygulama kapatılıp açılınca kaldığı yerden sürer
 - [ ] Bitiş bildirimi izin varken gelir, izin yokken uygulama sorunsuz çalışır
 - [ ] Çiftlik haritası takılmadan kayar, telefon ısınmaz

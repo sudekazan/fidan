@@ -24,13 +24,6 @@ class FakeNotifications implements FocusNotifications {
   Future<void> cancelBreakDone() async => calls.add('cancelBreakDone');
 
   @override
-  Future<void> showLeaveWarning(int graceSeconds) async =>
-      calls.add('leave:$graceSeconds');
-
-  @override
-  Future<void> cancelLeaveWarning() async => calls.add('cancelLeave');
-
-  @override
   Future<void> scheduleReminders(List<Reminder> reminders) async =>
       calls.add('reminders:${reminders.length}');
 }

@@ -21,7 +21,6 @@ class AppSettings {
     this.longBreakEvery = 4,
     this.autoStartBreak = true,
     this.autoStartFocus = true,
-    this.graceSeconds = 10,
     this.keepScreenOn = true,
     this.haptics = true,
     this.completionSound = 0,
@@ -54,7 +53,6 @@ class AppSettings {
   final bool autoStartFocus;
 
   /// Uygulamadan çıkınca tanınan süre: 0, 10 ya da 30 sn.
-  final int graceSeconds;
   final bool keepScreenOn;
   final bool haptics;
 
@@ -102,7 +100,6 @@ class AppSettings {
     int? longBreakEvery,
     bool? autoStartBreak,
     bool? autoStartFocus,
-    int? graceSeconds,
     bool? keepScreenOn,
     bool? haptics,
     int? completionSound,
@@ -126,7 +123,6 @@ class AppSettings {
       longBreakEvery: longBreakEvery ?? this.longBreakEvery,
       autoStartBreak: autoStartBreak ?? this.autoStartBreak,
       autoStartFocus: autoStartFocus ?? this.autoStartFocus,
-      graceSeconds: graceSeconds ?? this.graceSeconds,
       keepScreenOn: keepScreenOn ?? this.keepScreenOn,
       haptics: haptics ?? this.haptics,
       completionSound: completionSound ?? this.completionSound,
@@ -162,7 +158,6 @@ class SettingsController extends Notifier<AppSettings> {
       longBreakEvery: p.getInt('longBreakEvery') ?? d.longBreakEvery,
       autoStartBreak: p.getBool('autoStartBreak') ?? d.autoStartBreak,
       autoStartFocus: p.getBool('autoStartFocus') ?? d.autoStartFocus,
-      graceSeconds: p.getInt('graceSeconds') ?? d.graceSeconds,
       keepScreenOn: p.getBool('keepScreenOn') ?? d.keepScreenOn,
       haptics: p.getBool('haptics') ?? d.haptics,
       completionSound: p.getInt('completionSound') ?? d.completionSound,
@@ -190,7 +185,6 @@ class SettingsController extends Notifier<AppSettings> {
       _p.setInt('longBreakEvery', next.longBreakEvery),
       _p.setBool('autoStartBreak', next.autoStartBreak),
       _p.setBool('autoStartFocus', next.autoStartFocus),
-      _p.setInt('graceSeconds', next.graceSeconds),
       _p.setBool('keepScreenOn', next.keepScreenOn),
       _p.setBool('haptics', next.haptics),
       _p.setInt('completionSound', next.completionSound),

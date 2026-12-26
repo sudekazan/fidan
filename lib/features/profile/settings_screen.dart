@@ -138,22 +138,10 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ],
           ),
-          _Group(
-            title: l10n.settingsFocusRules,
-            children: [
-              _ValueRow(
-                label: l10n.settingGrace,
-                hint: l10n.settingGraceHint,
-                value: l10n.secondsShort(s.graceSeconds),
-                onTap: () => pick(
-                  l10n.settingGrace,
-                  const [0, 10, 30],
-                  s.graceSeconds,
-                  l10n.secondsShort,
-                  (v) => s.copyWith(graceSeconds: v),
-                ),
-              ),
-              if (ref.watch(blockingAvailableProvider))
+          if (ref.watch(blockingAvailableProvider))
+            _Group(
+              title: l10n.settingsFocusRules,
+              children: [
                 _ValueRow(
                   label: l10n.blockingTitle,
                   value: s.blockDuringFocus
@@ -161,8 +149,8 @@ class SettingsScreen extends ConsumerWidget {
                       : l10n.blockingModeOff,
                   onTap: () => context.go(AppRoutes.blocking),
                 ),
-            ],
-          ),
+              ],
+            ),
           _Group(
             title: l10n.settingsSoundHaptics,
             children: [
@@ -528,13 +516,11 @@ class _ValueRow extends StatelessWidget {
     required this.label,
     required this.onTap,
     this.value,
-    this.hint,
     this.danger = false,
   });
 
   final String label;
   final String? value;
-  final String? hint;
   final bool danger;
   final VoidCallback onTap;
 
@@ -549,10 +535,10 @@ class _ValueRow extends StatelessWidget {
         style: AppTypography.body.copyWith(color: danger ? c.error : c.text),
       ),
       // Büyük yazıda değer adın altına iner; ad kelime ortasından bölünmez.
-      subtitle: hint == null && !below
+      subtitle: !below
           ? null
           : Text(
-              [if (below) value!, ?hint].join('\n'),
+              value!,
               style: AppTypography.small.copyWith(color: c.textSecondary),
             ),
       trailing: danger

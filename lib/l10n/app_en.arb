@@ -32,15 +32,6 @@
   "@giveUpKeep": {
     "description": "Vazgeç onayı: devam"
   },
-  "leaveWarning": "Your farm is about to stop. Come back within {n} seconds.",
-  "@leaveWarning": {
-    "description": "Uygulamadan çıkınca giden bildirim",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "streakLost": "Today is the best day to start a new streak.",
   "@streakLost": {
     "description": "Seri bozulunca"
@@ -367,7 +358,7 @@
       }
     }
   },
-  "lockNote": "Locking your phone is fine. Leaving the app is not.",
+  "lockNote": "You can lock your phone or use other apps. Your focus keeps going.",
   "@lockNote": {
     "description": "Aktif seans notu"
   },
@@ -458,19 +449,6 @@
   "@noTreeTitle": {
     "description": "Kısa kronometre seansı başlığı"
   },
-  "leftAppReason": "You left the app for more than {n} seconds.",
-  "@leftAppReason": {
-    "description": "Kuruma nedeni",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "leftAppReasonNow": "You left the app during focus.",
-  "@leftAppReasonNow": {
-    "description": "Kuruma nedeni (tanınan süre 0)"
-  },
   "breakLong": "Long break",
   "@breakLong": {
     "description": "Mola başlığı"
@@ -506,10 +484,6 @@
   "notNow": "Not now",
   "@notNow": {
     "description": "Kapatma butonu"
-  },
-  "leaveWarningNow": "Your farm is about to stop. Come back now.",
-  "@leaveWarningNow": {
-    "description": "Geri dön bildirimi (tanınan süre 0)"
   },
   "notifPrimerTitle": "Want us to let you know when a session ends?",
   "@notifPrimerTitle": {
@@ -614,11 +588,11 @@
   "@onboardingBody1": {
     "description": "Onboarding page 1 text"
   },
-  "onboardingTitle2": "Leave the app and your farm stops.",
+  "onboardingTitle2": "Give up and your farm stops.",
   "@onboardingTitle2": {
     "description": "Onboarding page 2 title"
   },
-  "onboardingBody2": "Locking your phone or taking a call is fine. You get a few seconds to come back.",
+  "onboardingBody2": "Locking your phone, taking a call or using another app is fine.",
   "@onboardingBody2": {
     "description": "Onboarding page 2 text"
   },
@@ -882,23 +856,6 @@
   "settingAutoFocus": "Auto-start next focus",
   "@settingAutoFocus": {
     "description": "Settings row"
-  },
-  "settingGrace": "Grace period",
-  "@settingGrace": {
-    "description": "Settings row"
-  },
-  "settingGraceHint": "How long you can leave the app before your session ends.",
-  "@settingGraceHint": {
-    "description": "Settings row hint"
-  },
-  "secondsShort": "{n} s",
-  "@secondsShort": {
-    "description": "Seconds value",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
   },
   "settingHaptics": "Haptics",
   "@settingHaptics": {
@@ -2219,7 +2176,7 @@
   "@openFarm": {
     "description": "iPad'de odak ekranının yanındaki çiftlikten sekmeye geçiş"
   },
-  "lockNoteTablet": "Locking your device is fine. Leaving the app is not.",
+  "lockNoteTablet": "You can lock your device or use other apps. Your focus keeps going.",
   "@lockNoteTablet": {
     "description": "Aktif seans notu, iPad"
   },

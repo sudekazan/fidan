@@ -46,7 +46,7 @@ void main() {
     await tester.tap(find.text('Next'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('Leave the app and your farm stops.'), findsOneWidget);
+    expect(find.text('Give up and your farm stops.'), findsOneWidget);
 
     await tester.tap(find.text('Next'));
     await tester.pump();

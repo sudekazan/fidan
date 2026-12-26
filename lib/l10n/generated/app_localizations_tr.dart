@@ -34,11 +34,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get giveUpKeep => 'Devam et';
 
   @override
-  String leaveWarning(int n) {
-    return 'Çiftliğin durmak üzere, $n saniye içinde geri dön.';
-  }
-
-  @override
   String get streakLost => 'Yeni bir seri başlatmak için en iyi gün bugün.';
 
   @override
@@ -260,7 +255,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lockNote =>
-      'Telefonu kilitlemek sorun değil, uygulamadan çıkmak sorun.';
+      'Telefonu kilitleyebilir, başka uygulama kullanabilirsin. Odağın sürer.';
 
   @override
   String get finish => 'Bitir';
@@ -312,14 +307,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get noTreeTitle => 'İstatistiklerine eklendi';
 
   @override
-  String leftAppReason(int n) {
-    return 'Uygulamadan $n saniyeden uzun süre çıktın.';
-  }
-
-  @override
-  String get leftAppReasonNow => 'Odak sırasında uygulamadan çıktın.';
-
-  @override
   String get breakLong => 'Uzun mola';
 
   @override
@@ -341,9 +328,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notNow => 'Şimdi değil';
-
-  @override
-  String get leaveWarningNow => 'Çiftliğin durmak üzere, hemen geri dön.';
 
   @override
   String get notifPrimerTitle => 'Seans bitince haber verelim mi?';
@@ -419,11 +403,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Çiftlikte zaman yalnızca sen odaklanınca işler. Ekinler büyür, tavuklar yumurtlar, inekler süt verir.';
 
   @override
-  String get onboardingTitle2 => 'Uygulamadan çıkarsan çiftliğin durur.';
+  String get onboardingTitle2 => 'Odaktan vazgeçersen çiftliğin durur.';
 
   @override
   String get onboardingBody2 =>
-      'Telefonu kilitlemek ya da aramaya bakmak sorun değil. Geri dönmek için birkaç saniyen var.';
+      'Telefonu kilitlemek, aramaya bakmak ya da başka uygulama kullanmak sorun değil.';
 
   @override
   String get onboardingTitle3 => 'Her gün odaklan, çiftliğini büyüt.';
@@ -590,18 +574,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingAutoFocus => 'Sonraki odağı otomatik başlat';
-
-  @override
-  String get settingGrace => 'Tanınan süre';
-
-  @override
-  String get settingGraceHint =>
-      'Uygulamadan çıkınca seansın bitmeden önce tanınan süre.';
-
-  @override
-  String secondsShort(int n) {
-    return '$n sn';
-  }
 
   @override
   String get settingHaptics => 'Titreşim';
@@ -1524,7 +1496,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lockNoteTablet =>
-      'Cihazı kilitlemek sorun değil, uygulamadan çıkmak sorun.';
+      'Cihazı kilitleyebilir, başka uygulama kullanabilirsin. Odağın sürer.';
 
   @override
   String farmMapA11y(int n) {

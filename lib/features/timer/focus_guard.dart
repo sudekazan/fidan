@@ -8,8 +8,8 @@ import '../account/farm_backup.dart';
 import 'device_events.dart';
 import 'focus_controller.dart';
 
-/// Uygulamadan çıkışı, ekran kilidini ve aramaları izler; odak
-/// denetleyicisine iletir. Kuruma kararı denetleyicide verilir.
+/// Uygulamaya dönüşü ve telefon aramalarını izler; odak denetleyicisine
+/// iletir. Uygulamadan çıkmak ya da ekranı kapatmak seansı etkilemez.
 class FocusGuard extends ConsumerStatefulWidget {
   const FocusGuard({super.key, required this.child});
   final Widget child;
@@ -21,7 +21,6 @@ class FocusGuard extends ConsumerStatefulWidget {
 class _FocusGuardState extends ConsumerState<FocusGuard> {
   late final AppLifecycleListener _lifecycle;
   StreamSubscription<DeviceEvent>? _events;
-  bool _foreground = true;
 
   FocusController get _ctrl => ref.read(focusControllerProvider.notifier);
 
@@ -29,14 +28,8 @@ class _FocusGuardState extends ConsumerState<FocusGuard> {
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(
-      onHide: () {
-        _foreground = false;
-        _ctrl.onAppHidden();
-      },
-      onShow: () {
-        _foreground = true;
-        _ctrl.onAppResumed();
-      },
+      // Dışarıdayken süre dolduysa seans dönünce tamamlanır.
+      onShow: () => _ctrl.tick(),
     );
     try {
       _events = DeviceEvents.stream().listen(_onEvent, onError: (_) {});
@@ -47,14 +40,10 @@ class _FocusGuardState extends ConsumerState<FocusGuard> {
 
   void _onEvent(DeviceEvent e) {
     switch (e) {
-      case DeviceEvent.locked:
-        _ctrl.onLocked();
-      case DeviceEvent.unlocked:
-        _ctrl.onUnlocked(inForeground: _foreground);
       case DeviceEvent.callStarted:
-        _ctrl.onCallStarted();
+        _ctrl.pause();
       case DeviceEvent.callEnded:
-        _ctrl.onCallEnded(inForeground: _foreground);
+        _ctrl.resume();
     }
   }
 

@@ -34,11 +34,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get giveUpKeep => 'Keep going';
 
   @override
-  String leaveWarning(int n) {
-    return 'Your farm is about to stop. Come back within $n seconds.';
-  }
-
-  @override
   String get streakLost => 'Today is the best day to start a new streak.';
 
   @override
@@ -258,7 +253,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get lockNote => 'Locking your phone is fine. Leaving the app is not.';
+  String get lockNote =>
+      'You can lock your phone or use other apps. Your focus keeps going.';
 
   @override
   String get finish => 'Finish';
@@ -310,14 +306,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noTreeTitle => 'Saved to your stats';
 
   @override
-  String leftAppReason(int n) {
-    return 'You left the app for more than $n seconds.';
-  }
-
-  @override
-  String get leftAppReasonNow => 'You left the app during focus.';
-
-  @override
   String get breakLong => 'Long break';
 
   @override
@@ -339,9 +327,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notNow => 'Not now';
-
-  @override
-  String get leaveWarningNow => 'Your farm is about to stop. Come back now.';
 
   @override
   String get notifPrimerTitle => 'Want us to let you know when a session ends?';
@@ -417,11 +402,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Time on your farm only moves while you focus. Crops grow, hens lay eggs and cows give milk.';
 
   @override
-  String get onboardingTitle2 => 'Leave the app and your farm stops.';
+  String get onboardingTitle2 => 'Give up and your farm stops.';
 
   @override
   String get onboardingBody2 =>
-      'Locking your phone or taking a call is fine. You get a few seconds to come back.';
+      'Locking your phone, taking a call or using another app is fine.';
 
   @override
   String get onboardingTitle3 => 'Focus every day, grow your farm.';
@@ -593,18 +578,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingAutoFocus => 'Auto-start next focus';
-
-  @override
-  String get settingGrace => 'Grace period';
-
-  @override
-  String get settingGraceHint =>
-      'How long you can leave the app before your session ends.';
-
-  @override
-  String secondsShort(int n) {
-    return '$n s';
-  }
 
   @override
   String get settingHaptics => 'Haptics';
@@ -1549,7 +1522,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lockNoteTablet =>
-      'Locking your device is fine. Leaving the app is not.';
+      'You can lock your device or use other apps. Your focus keeps going.';
 
   @override
   String farmMapA11y(int n) {

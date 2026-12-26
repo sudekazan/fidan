@@ -1,19 +1,20 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 /// Yerel koddan gelen cihaz olayları.
-enum DeviceEvent { locked, unlocked, callStarted, callEnded }
+enum DeviceEvent { callStarted, callEnded }
 
-/// iOS: kilit (korumalı veri + ekran parlaklığı), arama (CallKit).
-/// Android: ekran kapanması ve kilit açılması.
+/// Telefon aramaları (yalnızca iOS, CallKit).
 class DeviceEvents {
   static const _channel = EventChannel('fidan/device_events');
 
-  static Stream<DeviceEvent> stream() => _channel.receiveBroadcastStream().map(
-    (e) => switch (e) {
-      'locked' => DeviceEvent.locked,
-      'unlocked' => DeviceEvent.unlocked,
-      'callStarted' => DeviceEvent.callStarted,
-      _ => DeviceEvent.callEnded,
-    },
-  );
+  static Stream<DeviceEvent> stream() {
+    if (defaultTargetPlatform != TargetPlatform.iOS) {
+      return const Stream.empty();
+    }
+    return _channel.receiveBroadcastStream().map(
+      (e) =>
+          e == 'callStarted' ? DeviceEvent.callStarted : DeviceEvent.callEnded,
+    );
+  }
 }

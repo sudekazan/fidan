@@ -99,12 +99,12 @@ void main() {
       final ctrl = c.read(focusControllerProvider.notifier);
       await ctrl.start();
       now = now.add(const Duration(minutes: 10));
-      await ctrl.onCallStarted();
+      await ctrl.pause();
       await flush();
       expect(live.calls.last, 'update');
       expect(live.last!.paused, isTrue);
       expect(live.last!.frozenClock, '15:00');
-      await ctrl.onCallEnded(inForeground: true);
+      await ctrl.resume();
       now = now.add(const Duration(minutes: 15));
       await ctrl.tick();
       await flush();
@@ -121,7 +121,7 @@ void main() {
     final ctrl = c.read(focusControllerProvider.notifier);
     await flush();
     await ctrl.start();
-    await ctrl.wither(WitherReason.gaveUp);
+    await ctrl.wither();
     await flush();
     expect(live.calls, ['start', 'end']);
     expect(live.last, isNull);
