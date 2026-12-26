@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/format.dart';
+import '../../core/layout.dart';
 import '../../core/period.dart';
 import '../../core/router.dart';
 import '../../core/rules/game_rules.dart';
@@ -89,40 +90,52 @@ class _LevelPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.m,
-        vertical: AppSpacing.s,
-      ),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(AppRadius.chip),
-        border: Border.all(color: c.line),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            context.l10n.farmRegionLevel(level.level),
-            style: AppTypography.small.copyWith(
-              color: c.text,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(width: AppSpacing.s),
-          SizedBox(
-            width: 56,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(AppRadius.chip),
-              child: LinearProgressIndicator(
-                value: level.fraction,
-                minHeight: 7,
-                color: c.primary,
-                backgroundColor: c.line,
+    final l10n = context.l10n;
+    return Semantics(
+      label: [
+        l10n.farmRegionLevel(level.level),
+        l10n.xpProgressA11y(level.xpIntoLevel, level.xpForNext),
+      ].join(', '),
+      excludeSemantics: true,
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.m,
+          vertical: AppSpacing.s,
+        ),
+        decoration: BoxDecoration(
+          color: c.surface,
+          borderRadius: BorderRadius.circular(AppRadius.chip),
+          border: Border.all(color: c.line),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                l10n.farmRegionLevel(level.level),
+                style: AppTypography.small.copyWith(
+                  color: c.text,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
             ),
-          ),
-        ],
+            if (!context.bigText) ...[
+              const SizedBox(width: AppSpacing.s),
+              SizedBox(
+                width: 56,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(AppRadius.chip),
+                  child: LinearProgressIndicator(
+                    value: level.fraction,
+                    minHeight: 7,
+                    color: c.primary,
+                    backgroundColor: c.line,
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }

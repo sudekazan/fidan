@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/layout.dart';
 import '../../core/rules/farm_rules.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
@@ -108,7 +109,14 @@ class _ShopSheetState extends State<_ShopSheet> {
               const gap = AppSpacing.s;
               final cards = _cards(context);
               // Az kart varsa geniş durur.
-              final columns = box.maxWidth > 560 ? 5 : cards.length.clamp(2, 3);
+              final columns = cards.length.clamp(
+                2,
+                box.maxWidth > 560
+                    ? 5
+                    : context.bigText
+                    ? 2
+                    : 3,
+              );
               // Aynı satırdaki kartlar eşit boyda durur.
               return Column(
                 spacing: gap,

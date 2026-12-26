@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/layout.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_typography.dart';
@@ -24,7 +25,10 @@ class TagsScreen extends ConsumerWidget {
       backgroundColor: c.background,
       appBar: AppBar(title: Text(l10n.myTags)),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.screen),
+        padding: context.pagePadding(
+          top: AppSpacing.screen,
+          bottom: AppSpacing.screen,
+        ),
         children: [
           FidanCard(
             padding: EdgeInsets.zero,

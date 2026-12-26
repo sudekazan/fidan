@@ -14,6 +14,7 @@ import '../../core/notifications/notifications.dart';
 import '../../core/notifications/reminder_plan.dart';
 import '../../core/router.dart';
 import '../../core/settings/settings.dart';
+import '../../core/layout.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_typography.dart';
@@ -76,12 +77,7 @@ class SettingsScreen extends ConsumerWidget {
       backgroundColor: c.background,
       appBar: AppBar(title: Text(l10n.settings)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.screen,
-          AppSpacing.s,
-          AppSpacing.screen,
-          AppSpacing.xxl,
-        ),
+        padding: context.pagePadding(top: AppSpacing.s, bottom: AppSpacing.xxl),
         children: [
           _Group(
             title: l10n.settingsTimer,
@@ -545,16 +541,18 @@ class _ValueRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final below = value != null && context.bigText;
     return ListTile(
       minTileHeight: AppSpacing.minTouch,
       title: Text(
         label,
         style: AppTypography.body.copyWith(color: danger ? c.error : c.text),
       ),
-      subtitle: hint == null
+      // Büyük yazıda değer adın altına iner; ad kelime ortasından bölünmez.
+      subtitle: hint == null && !below
           ? null
           : Text(
-              hint!,
+              [if (below) value!, ?hint].join('\n'),
               style: AppTypography.small.copyWith(color: c.textSecondary),
             ),
       trailing: danger
@@ -562,7 +560,7 @@ class _ValueRow extends StatelessWidget {
           : Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (value != null)
+                if (value != null && !below)
                   Text(
                     value!,
                     style: AppTypography.body.copyWith(color: c.textSecondary),

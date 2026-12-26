@@ -435,5 +435,14 @@
   "resultCollected": "Toplandı: +{n} coin",
   "breakHarvest": "Çiftliğinde toplanacak ürünler var",
   "liveReadyAtEnd": "Bitince hazır: {names}",
-  "farmShareCaption": "Seviye {level} · Bu hafta {time}"
+  "farmShareCaption": "Seviye {level} · Bu hafta {time}",
+  "openFarm": "Çiftliği aç",
+  "lockNoteTablet": "Cihazı kilitlemek sorun değil, uygulamadan çıkmak sorun.",
+  "farmMapA11y": "{n, plural, =0{Çiftlik haritası. Henüz toplanacak bir şey yok.} other{Çiftlik haritası. {n} ürün toplanmaya hazır.}}",
+  "farmList": "Çiftlik listesi",
+  "farmFieldNumber": "{n}. tarla",
+  "farmFieldEmpty": "Boş, tohum seç",
+  "farmCollectOne": "{name} topla",
+  "farmSow": "{name} ek",
+  "farmLandForSale": "Satılık arazi"
 }

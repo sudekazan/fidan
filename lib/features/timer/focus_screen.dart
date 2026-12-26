@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/layout.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/blocking/app_blocking.dart';
 import '../../core/api/remote_config.dart';
@@ -12,6 +13,7 @@ import '../../data/repositories/tag_repository.dart';
 import '../account/account_controller.dart';
 import '../pro/pro_controller.dart';
 import '../../l10n/l10n.dart';
+import '../farm/farm_pane.dart';
 import 'focus_controller.dart';
 import 'views/active_view.dart';
 import 'views/break_view.dart';
@@ -71,8 +73,38 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(focusControllerProvider);
-    Widget safe(Widget view) =>
-        SafeArea(key: ValueKey(state.phase.name), child: view);
+    // iPad'de zamanlayıcının yanında (dikeyde altında) canlı çiftlik durur.
+    final wide = context.sideBySide, tablet = context.isTablet;
+    Widget safe(Widget view) => KeyedSubtree(
+      key: ValueKey(state.phase.name),
+      child: !tablet
+          ? SafeArea(child: view)
+          : Flex(
+              direction: wide ? Axis.horizontal : Axis.vertical,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (wide)
+                  SizedBox(
+                    width: timerColumnWidth,
+                    child: SafeArea(right: false, child: view),
+                  )
+                else
+                  Expanded(
+                    flex: 2,
+                    child: ColoredBox(
+                      color: state.phase == FocusPhase.onBreak
+                          ? context.colors.breakBackground
+                          : context.colors.background,
+                      child: SafeArea(
+                        bottom: false,
+                        child: Center(child: SizedBox(width: 560, child: view)),
+                      ),
+                    ),
+                  ),
+                const Expanded(child: FarmPane()),
+              ],
+            ),
+    );
     final child = switch (state.phase) {
       FocusPhase.idle => safe(const IdleView()),
       // Çiftlik ekranın kenarlarına kadar uzanır.

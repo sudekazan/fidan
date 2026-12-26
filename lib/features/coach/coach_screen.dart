@@ -8,6 +8,7 @@ import '../../core/api/api.dart';
 import '../../core/api/remote_config.dart';
 import '../../core/router.dart';
 import '../../core/rules/game_rules.dart';
+import '../../core/layout.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_typography.dart';
@@ -128,7 +129,10 @@ class CoachScreen extends ConsumerWidget {
       backgroundColor: c.background,
       appBar: AppBar(title: Text(l10n.coachTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.screen),
+        padding: context.pagePadding(
+          top: AppSpacing.screen,
+          bottom: AppSpacing.screen,
+        ),
         children: [
           ...body,
           const SizedBox(height: AppSpacing.l),

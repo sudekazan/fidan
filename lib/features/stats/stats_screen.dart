@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/format.dart';
 import '../../core/rules/game_rules.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/layout.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_typography.dart';
@@ -105,12 +106,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
 
     return SafeArea(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.screen,
-          AppSpacing.l,
-          AppSpacing.screen,
-          AppSpacing.xl,
-        ),
+        padding: context.pagePadding(top: AppSpacing.l, bottom: AppSpacing.xl),
         children: [
           Semantics(
             header: true,
@@ -140,8 +136,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
               _ProLock(text: l10n.statsProLocked),
               const SizedBox(height: AppSpacing.cardGap),
             ],
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            StatRow(
               children: [
                 StatCard(
                   value: formatMinutes(l10n, stats.focusMinutes),
@@ -152,7 +147,6 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                       ? l10n.changeUp(change)
                       : l10n.changeDown(-change),
                 ),
-                const SizedBox(width: AppSpacing.cardGap),
                 StatCard(
                   value: '${stats.completed}',
                   label: l10n.statCompleted,
@@ -160,7 +154,6 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                       ? null
                       : l10n.completionRate((rate * 100).round()),
                 ),
-                const SizedBox(width: AppSpacing.cardGap),
                 StatCard(
                   value: l10n.daysCount(progress?.bestStreak ?? 0),
                   label: l10n.statBestStreak,

@@ -19,6 +19,8 @@ abstract final class AppTheme {
       onPrimaryContainer: c.text,
       secondary: c.breakColor,
       onSecondary: c.onPrimary,
+      secondaryContainer: c.primaryContainer,
+      onSecondaryContainer: c.primary,
       tertiary: c.coin,
       onTertiary: FidanColors.light.text,
       error: c.error,
@@ -107,6 +109,14 @@ abstract final class AppTheme {
           borderRadius: BorderRadius.vertical(
             top: Radius.circular(AppRadius.sheet),
           ),
+        ),
+      ),
+      // Seçili bölüm yeşildir (EK D 8).
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          foregroundColor: c.text,
+          selectedBackgroundColor: c.primary,
+          selectedForegroundColor: c.onPrimary,
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(

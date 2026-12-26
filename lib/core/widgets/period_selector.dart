@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../period.dart';
 import '../../l10n/l10n.dart';
 import '../format.dart';
+import '../layout.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
 
@@ -38,13 +39,22 @@ class PeriodSelector extends StatelessWidget {
         SegmentedButton<PeriodKind>(
           showSelectedIcon: false,
           segments: [
-            ButtonSegment(value: PeriodKind.day, label: Text(l10n.periodDay)),
-            ButtonSegment(value: PeriodKind.week, label: Text(l10n.periodWeek)),
+            ButtonSegment(
+              value: PeriodKind.day,
+              label: FitText(l10n.periodDay),
+            ),
+            ButtonSegment(
+              value: PeriodKind.week,
+              label: FitText(l10n.periodWeek),
+            ),
             ButtonSegment(
               value: PeriodKind.month,
-              label: Text(l10n.periodMonth),
+              label: FitText(l10n.periodMonth),
             ),
-            ButtonSegment(value: PeriodKind.year, label: Text(l10n.periodYear)),
+            ButtonSegment(
+              value: PeriodKind.year,
+              label: FitText(l10n.periodYear),
+            ),
           ],
           selected: {period.kind},
           onSelectionChanged: (s) => onKind(s.first),

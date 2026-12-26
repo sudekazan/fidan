@@ -1543,4 +1543,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String farmShareCaption(int level, String time) {
     return 'Level $level · This week $time';
   }
+
+  @override
+  String get openFarm => 'Open the farm';
+
+  @override
+  String get lockNoteTablet =>
+      'Locking your device is fine. Leaving the app is not.';
+
+  @override
+  String farmMapA11y(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Farm map. $n products are ready to collect.',
+      one: 'Farm map. 1 product is ready to collect.',
+      zero: 'Farm map. Nothing to collect yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get farmList => 'Farm list';
+
+  @override
+  String farmFieldNumber(int n) {
+    return 'Field $n';
+  }
+
+  @override
+  String get farmFieldEmpty => 'Empty, choose a seed';
+
+  @override
+  String farmCollectOne(String name) {
+    return 'Collect $name';
+  }
+
+  @override
+  String farmSow(String name) {
+    return 'Plant $name';
+  }
+
+  @override
+  String get farmLandForSale => 'Land for sale';
 }

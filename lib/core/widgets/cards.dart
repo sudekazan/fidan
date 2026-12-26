@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../layout.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_typography.dart';
@@ -31,6 +32,27 @@ class FidanCard extends StatelessWidget {
   }
 }
 
+/// Yan yana, eşit boyda kartlar; büyük yazıda alt alta dizilir.
+class StatRow extends StatelessWidget {
+  const StatRow({super.key, required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => context.bigText
+      ? Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.cardGap,
+          children: children,
+        )
+      : IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppSpacing.cardGap,
+            children: [for (final c in children) Expanded(child: c)],
+          ),
+        );
+}
+
 /// Özet kartı: büyük değer, altında açıklama. Satırda eşit genişlik alır.
 class StatCard extends StatelessWidget {
   const StatCard({
@@ -47,28 +69,26 @@ class StatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Expanded(
-      child: FidanCard(
-        padding: const EdgeInsets.all(AppSpacing.m),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(value, style: AppTypography.titleMedium),
-            ),
-            const SizedBox(height: AppSpacing.xs),
+    return FidanCard(
+      padding: const EdgeInsets.all(AppSpacing.m),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(value, style: AppTypography.titleMedium),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            label,
+            style: AppTypography.small.copyWith(color: c.textSecondary),
+          ),
+          if (detail != null)
             Text(
-              label,
+              detail!,
               style: AppTypography.small.copyWith(color: c.textSecondary),
             ),
-            if (detail != null)
-              Text(
-                detail!,
-                style: AppTypography.small.copyWith(color: c.textSecondary),
-              ),
-          ],
-        ),
+        ],
       ),
     );
   }

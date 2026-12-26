@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/format.dart';
+import '../../../core/layout.dart';
 import '../../../core/notifications/notifications.dart';
 import '../../../core/rules/game_rules.dart';
 import '../../../core/settings/settings.dart';
@@ -167,11 +168,11 @@ class IdleView extends ConsumerWidget {
                       segments: [
                         ButtonSegment(
                           value: false,
-                          label: Text(l10n.modePomodoro),
+                          label: FitText(l10n.modePomodoro),
                         ),
                         ButtonSegment(
                           value: true,
-                          label: Text(l10n.modeStopwatch),
+                          label: FitText(l10n.modeStopwatch),
                         ),
                       ],
                       selected: {settings.stopwatchMode},

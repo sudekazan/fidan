@@ -6,6 +6,7 @@ import '../../core/blocking/app_blocking.dart';
 import '../../core/api/api.dart';
 import '../../core/router.dart';
 import '../../core/rules/game_rules.dart';
+import '../../core/layout.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_typography.dart';
@@ -53,12 +54,7 @@ class ProfileScreen extends ConsumerWidget {
 
     return SafeArea(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.screen,
-          AppSpacing.l,
-          AppSpacing.screen,
-          AppSpacing.xl,
-        ),
+        padding: context.pagePadding(top: AppSpacing.l, bottom: AppSpacing.xl),
         children: [
           Row(
             children: [
@@ -80,10 +76,9 @@ class ProfileScreen extends ConsumerWidget {
           const SizedBox(height: AppSpacing.cardGap),
           _LevelCard(level: level),
           const SizedBox(height: AppSpacing.cardGap),
-          Row(
+          StatRow(
             children: [
               StatCard(value: '${progress?.coins ?? 0}', label: l10n.statCoins),
-              const SizedBox(width: AppSpacing.cardGap),
               StatCard(
                 value: l10n.daysCount(streak),
                 label: l10n.statStreak,
@@ -94,7 +89,6 @@ class ProfileScreen extends ConsumerWidget {
                       : FreezeRule.free.max,
                 ),
               ),
-              const SizedBox(width: AppSpacing.cardGap),
               StatCard(
                 value: l10n.daysCount(progress?.bestStreak ?? 0),
                 label: l10n.statBestStreak,
@@ -122,11 +116,15 @@ class ProfileScreen extends ConsumerWidget {
           const SizedBox(height: AppSpacing.m),
           FidanCard(
             padding: const EdgeInsets.all(AppSpacing.s),
-            child: GridView.count(
-              crossAxisCount: 3,
+            child: GridView(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              childAspectRatio: 0.95,
+              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                // Büyük yazıda iki sütuna iner; adlar kesilmez.
+                maxCrossAxisExtent: context.bigText ? 200 : 130,
+                // Daire, boşluklar ve iki satır ad.
+                mainAxisExtent: 90 + MediaQuery.textScalerOf(context).scale(38),
+              ),
               children: [
                 for (final id in BadgeId.values)
                   BadgeTile(id: id, earnedAt: earned[id]),

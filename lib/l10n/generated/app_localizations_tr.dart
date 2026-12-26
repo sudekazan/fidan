@@ -1518,4 +1518,46 @@ class AppLocalizationsTr extends AppLocalizations {
   String farmShareCaption(int level, String time) {
     return 'Seviye $level · Bu hafta $time';
   }
+
+  @override
+  String get openFarm => 'Çiftliği aç';
+
+  @override
+  String get lockNoteTablet =>
+      'Cihazı kilitlemek sorun değil, uygulamadan çıkmak sorun.';
+
+  @override
+  String farmMapA11y(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Çiftlik haritası. $n ürün toplanmaya hazır.',
+      zero: 'Çiftlik haritası. Henüz toplanacak bir şey yok.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get farmList => 'Çiftlik listesi';
+
+  @override
+  String farmFieldNumber(int n) {
+    return '$n. tarla';
+  }
+
+  @override
+  String get farmFieldEmpty => 'Boş, tohum seç';
+
+  @override
+  String farmCollectOne(String name) {
+    return '$name topla';
+  }
+
+  @override
+  String farmSow(String name) {
+    return '$name ek';
+  }
+
+  @override
+  String get farmLandForSale => 'Satılık arazi';
 }

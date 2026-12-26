@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/motion.dart';
 import '../../core/router.dart';
 import '../../core/settings/settings.dart';
+import '../../core/layout.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_typography.dart';
@@ -101,11 +102,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               child: _Dots(count: _pages, active: _page),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.screen,
-                AppSpacing.xl,
-                AppSpacing.screen,
-                AppSpacing.l,
+              padding: context.pagePadding(
+                top: AppSpacing.xl,
+                bottom: AppSpacing.l,
+                fullScreen: true,
               ),
               child: FilledButton(
                 onPressed: _next,

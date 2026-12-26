@@ -339,9 +339,13 @@ class FarmPanel extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: context.colors.surface,
-    borderRadius: BorderRadius.circular(AppRadius.card),
-    child: Padding(padding: const EdgeInsets.all(AppSpacing.s), child: child),
+  Widget build(BuildContext context) => ConstrainedBox(
+    // iPad'de haritayı boydan boya kapatmasın.
+    constraints: const BoxConstraints(maxWidth: 560),
+    child: Material(
+      color: context.colors.surface,
+      borderRadius: BorderRadius.circular(AppRadius.card),
+      child: Padding(padding: const EdgeInsets.all(AppSpacing.s), child: child),
+    ),
   );
 }

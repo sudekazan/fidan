@@ -111,7 +111,9 @@ class _LevelDialog extends StatelessWidget {
                   children: [
                     for (final MapEntry(key: name, value: art) in news.entries)
                       SizedBox(
-                        width: 84,
+                        width: MediaQuery.textScalerOf(context)
+                            .scale(84)
+                            .clamp(84, 132),
                         child: Column(
                           children: [
                             SizedBox(height: 56, child: art),

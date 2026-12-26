@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/layout.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_typography.dart';
@@ -58,6 +59,24 @@ class ProductRow extends StatelessWidget {
     final done = item.ready > 0;
     final total = item.product.produce;
     final name = productName(l10n, item.product);
+    final status = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (done) ...[
+          Icon(Icons.check_circle_rounded, size: 18, color: c.primary),
+          const SizedBox(width: AppSpacing.xs),
+        ],
+        Flexible(
+          child: Text(
+            done ? ready : l10n.focusWillNeed(item.minutesLeft),
+            style: AppTypography.small.copyWith(
+              color: done ? c.primary : c.textSecondary,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      ],
+    );
     return MergeSemantics(
       child: Row(
         children: [
@@ -85,21 +104,15 @@ class ProductRow extends StatelessWidget {
                     ),
                   ),
                 ],
+                // Büyük yazıda yanına sığmaz, altına iner.
+                if (context.bigText) status,
               ],
             ),
           ),
-          const SizedBox(width: AppSpacing.m),
-          if (done) ...[
-            Icon(Icons.check_circle_rounded, size: 18, color: c.primary),
-            const SizedBox(width: AppSpacing.xs),
+          if (!context.bigText) ...[
+            const SizedBox(width: AppSpacing.m),
+            status,
           ],
-          Text(
-            done ? ready : l10n.focusWillNeed(item.minutesLeft),
-            style: AppTypography.small.copyWith(
-              color: done ? c.primary : c.textSecondary,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
         ],
       ),
     );

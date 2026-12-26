@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/blocking/app_blocking.dart';
 import '../../core/settings/settings.dart';
+import '../../core/layout.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_typography.dart';
@@ -182,7 +183,10 @@ class _BlockingScreenState extends ConsumerState<BlockingScreen> {
       backgroundColor: c.background,
       appBar: AppBar(title: Text(l10n.blockingTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.screen),
+        padding: context.pagePadding(
+          top: AppSpacing.screen,
+          bottom: AppSpacing.screen,
+        ),
         children: [body],
       ),
     );

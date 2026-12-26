@@ -41,6 +41,7 @@ class FarmScene extends ConsumerStatefulWidget {
     this.onDraftMoved,
     this.onParcel,
     this.levelText,
+    this.label,
     this.tool,
     this.onItem,
     this.onWork,
@@ -77,6 +78,9 @@ class FarmScene extends ConsumerStatefulWidget {
 
   /// Seviyesi gelmemiş parselin tabelası.
   final String Function(int level)? levelText;
+
+  /// Ekran okuyucunun harita yerine okuduğu özet.
+  final String? label;
 
   /// Elde tutulan orak ya da tohum; tarlaların üstünde gezdirilir.
   final FarmTool? tool;
@@ -598,57 +602,63 @@ class FarmSceneState extends ConsumerState<FarmScene>
         return Stack(
           fit: StackFit.expand,
           children: [
-            Listener(
-              onPointerDown: _onPointerDown,
-              onPointerMove: _onPointerMove,
-              onPointerUp: _onPointerEnd,
-              onPointerCancel: _onPointerEnd,
-              child: InteractiveViewer(
-                transformationController: _view,
-                constrained: false,
-                panEnabled: _drag == null && _sweeper == null,
-                scaleEnabled: _drag == null && _sweeper == null,
-                minScale: minScale,
-                maxScale: math.max(2.6, minScale * 2),
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTapUp: (d) => _onTap(
-                    d.localPosition + FarmLayout.world.topLeft,
-                    animate: animate,
-                  ),
-                  onLongPressStart: (d) =>
-                      _onLongPress(d.localPosition + FarmLayout.world.topLeft),
-                  child: RepaintBoundary(
-                    child: CustomPaint(
-                      size: FarmLayout.world.size,
-                      isComplex: true,
-                      willChange: animate,
-                      painter: _FarmPainter(
-                        farm: widget.farm,
-                        items: _items.toList(),
-                        draft: draft,
-                        draftFits: draft != null && widget.farm.fits(draft),
-                        sprites: _sprites!,
-                        terrain: _terrain,
-                        layer: _layer ??= _recordLayer(
-                          widget.farm,
+            Semantics(
+              label: widget.label,
+              image: true,
+              excludeSemantics: true,
+              child: Listener(
+                onPointerDown: _onPointerDown,
+                onPointerMove: _onPointerMove,
+                onPointerUp: _onPointerEnd,
+                onPointerCancel: _onPointerEnd,
+                child: InteractiveViewer(
+                  transformationController: _view,
+                  constrained: false,
+                  panEnabled: _drag == null && _sweeper == null,
+                  scaleEnabled: _drag == null && _sweeper == null,
+                  minScale: minScale,
+                  maxScale: math.max(2.6, minScale * 2),
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTapUp: (d) => _onTap(
+                      d.localPosition + FarmLayout.world.topLeft,
+                      animate: animate,
+                    ),
+                    onLongPressStart: (d) => _onLongPress(
+                      d.localPosition + FarmLayout.world.topLeft,
+                    ),
+                    child: RepaintBoundary(
+                      child: CustomPaint(
+                        size: FarmLayout.world.size,
+                        isComplex: true,
+                        willChange: animate,
+                        painter: _FarmPainter(
+                          farm: widget.farm,
+                          items: _items.toList(),
+                          draft: draft,
+                          draftFits: draft != null && widget.farm.fits(draft),
+                          sprites: _sprites!,
+                          terrain: _terrain,
+                          layer: _layer ??= _recordLayer(
+                            widget.farm,
+                            editing: widget.editing,
+                            lifted: draft?.id,
+                          ),
+                          signs: _signs ??= _recordSigns(),
+                          cows: _cows,
+                          hens: _hens,
+                          hops: _hops,
+                          clock: _clock,
+                          view: _view,
+                          viewport: viewport,
+                          animate: animate,
+                          night: widget.night,
+                          calm: widget.calm,
                           editing: widget.editing,
-                          lifted: draft?.id,
+                          tool: widget.tool,
+                          hand: _hand,
+                          pops: _pops,
                         ),
-                        signs: _signs ??= _recordSigns(),
-                        cows: _cows,
-                        hens: _hens,
-                        hops: _hops,
-                        clock: _clock,
-                        view: _view,
-                        viewport: viewport,
-                        animate: animate,
-                        night: widget.night,
-                        calm: widget.calm,
-                        editing: widget.editing,
-                        tool: widget.tool,
-                        hand: _hand,
-                        pops: _pops,
                       ),
                     ),
                   ),
@@ -907,6 +917,8 @@ class _FarmPainter extends CustomPainter {
     _lifted = draft == null ? const [] : _parts(draft!);
   }
 
+  static const _houseScale = 0.92;
+
   final FarmState farm;
   final List<FarmItem> items;
   final FarmItem? draft;
@@ -974,9 +986,14 @@ class _FarmPainter extends CustomPainter {
       _paintSmoke(canvas, FarmLayout.center(house) - const Offset(11, 117), t);
     }
     canvas.drawPicture(signs);
-    if (!night) _paintButterflies(canvas, t);
+    if (night) {
+      _paintNight(canvas);
+      _paintFireflies(canvas, t);
+    } else {
+      _paintButterflies(canvas, t);
+    }
+    // Balon ve coin gecede de parlak kalır.
     _paintBubbles(canvas, t);
-    if (night) _paintNight(canvas);
     _paintPops(canvas, t);
     if ((tool, hand.value) case (final tool?, final at?)) {
       // Parmağın altında kalmasın diye biraz yukarıda durur.
@@ -1013,24 +1030,81 @@ class _FarmPainter extends CustomPainter {
     canvas.restore();
   }
 
-  /// Gece örtüsü ve fenerlerin ışığı.
+  /// Ay ışığı her şeyi maviye çeker; evin pencereleri ve fenerler yanar.
   void _paintNight(Canvas canvas) {
     canvas.drawRect(
       FarmLayout.world,
-      Paint()..color = ForestPalette.night.withValues(alpha: 0.28),
+      Paint()
+        ..color = FarmPalette.moonlight
+        ..blendMode = BlendMode.multiply,
+    );
+    void glow(Offset at, double radius, double strength) => canvas.drawCircle(
+      at,
+      radius,
+      Paint()
+        ..blendMode = BlendMode.plus
+        ..shader = ui.Gradient.radial(at, radius, [
+          FarmPalette.lanternGlow.withValues(alpha: strength),
+          FarmPalette.lanternGlow.withValues(alpha: 0),
+        ]),
     );
     for (final i in items) {
-      if (i.thing != FarmThing.lantern) continue;
-      final at = FarmLayout.center(i) - const Offset(0, 40);
-      canvas.drawCircle(
-        at,
-        64,
-        Paint()
-          ..shader = ui.Gradient.radial(at, 64, [
-            FarmPalette.lanternGlow.withValues(alpha: 0.6),
-            FarmPalette.lanternGlow.withValues(alpha: 0),
-          ]),
-      );
+      final at = FarmLayout.center(i);
+      switch (i.thing) {
+        case FarmThing.lantern:
+          glow(at - const Offset(0, 40), 74, 0.55);
+        case FarmThing.house:
+          canvas
+            ..save()
+            ..translate(at.dx, at.dy)
+            ..scale(_houseScale)
+            ..drawPath(_windows, Paint()..color = FarmPalette.lanternGlow)
+            ..restore();
+          glow(at + const Offset(-22, -18), 52, 0.35);
+          glow(at + const Offset(23, -52), 30, 0.3);
+        default:
+          break;
+      }
+    }
+  }
+
+  /// Ev çizimindeki camlar.
+  static final _windows = Path()
+    ..addPolygon(const [
+      Offset(-40, -18),
+      Offset(-40, -38),
+      Offset(-24, -30),
+      Offset(-24, -10),
+    ], true)
+    ..addPolygon(const [
+      Offset(-18, -7),
+      Offset(-18, -27),
+      Offset(-7, -21.5),
+      Offset(-7, -1.5),
+    ], true)
+    ..addOval(Rect.fromCircle(center: const Offset(25, -57), radius: 7));
+
+  /// Kelebeklerin yerine gece ateş böcekleri; hareket kapalıyken yerlerinde
+  /// yanık durur.
+  void _paintFireflies(Canvas canvas, double t) {
+    for (var k = 0; k < 14; k++) {
+      final u = (animate ? t * 0.22 : 0.0) + k * 1.7;
+      final at =
+          Offset(20.0 + k * 67 % 420, 330.0 + k * 131 % 380) +
+          Offset(math.sin(u) * 26, math.sin(u * 1.7 + 1) * 14);
+      final light = animate ? 0.5 + 0.5 * math.sin(t * 1.6 + k * 2.4) : 0.8;
+      canvas
+        ..drawCircle(
+          at,
+          6,
+          Paint()
+            ..color = FarmPalette.lanternGlow.withValues(alpha: 0.22 * light),
+        )
+        ..drawCircle(
+          at,
+          1.8,
+          Paint()..color = FarmPalette.lanternGlow.withValues(alpha: light),
+        );
     }
   }
 
@@ -1105,7 +1179,7 @@ class _FarmPainter extends CustomPainter {
           scale: 0.86 + 0.11 * (farm.barnTier - 1),
         ),
       ],
-      FarmThing.house => [art(FarmArt.house, scale: 0.92)],
+      FarmThing.house => [art(FarmArt.house, scale: _houseScale)],
       FarmThing.board => [
         art(FarmArt.board, shift: const Offset(0, 4), scale: 0.95),
       ],

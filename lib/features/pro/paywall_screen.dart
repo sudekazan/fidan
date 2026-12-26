@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/analytics.dart';
 import '../../core/api/remote_config.dart';
 import '../../core/router.dart';
+import '../../core/layout.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_typography.dart';
@@ -102,11 +103,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
               const _Thanks()
             else
               ListView(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.screen,
-                  AppSpacing.s + 44 + AppSpacing.m,
-                  AppSpacing.screen,
-                  AppSpacing.xl,
+                padding: context.pagePadding(
+                  top: AppSpacing.s + 44 + AppSpacing.m,
+                  bottom: AppSpacing.xl,
+                  fullScreen: true,
                 ),
                 children: [
                   Center(

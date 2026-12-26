@@ -2214,5 +2214,61 @@
         "type": "String"
       }
     }
+  },
+  "openFarm": "Open the farm",
+  "@openFarm": {
+    "description": "iPad'de odak ekranının yanındaki çiftlikten sekmeye geçiş"
+  },
+  "lockNoteTablet": "Locking your device is fine. Leaving the app is not.",
+  "@lockNoteTablet": {
+    "description": "Aktif seans notu, iPad"
+  },
+  "farmMapA11y": "{n, plural, =0{Farm map. Nothing to collect yet.} =1{Farm map. 1 product is ready to collect.} other{Farm map. {n} products are ready to collect.}}",
+  "@farmMapA11y": {
+    "description": "Ekran okuyucu: haritanın özeti",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "farmList": "Farm list",
+  "@farmList": {
+    "description": "Ekran okuyucu açıkken haritanın yerine kullanılan liste"
+  },
+  "farmFieldNumber": "Field {n}",
+  "@farmFieldNumber": {
+    "description": "Listede tarlanın adı",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "farmFieldEmpty": "Empty, choose a seed",
+  "@farmFieldEmpty": {
+    "description": "Listede boş tarla"
+  },
+  "farmCollectOne": "Collect {name}",
+  "@farmCollectOne": {
+    "description": "Listede tek ürünü toplama düğmesi",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "farmSow": "Plant {name}",
+  "@farmSow": {
+    "description": "Listede ekim düğmesi",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "farmLandForSale": "Land for sale",
+  "@farmLandForSale": {
+    "description": "Listede alınabilecek parsellerin başlığı"
   }
 }

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/audio/sounds.dart';
 import '../../../core/format.dart';
+import '../../../core/layout.dart';
 import '../../../core/settings/settings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -74,6 +75,7 @@ class _ActiveViewState extends ConsumerState<ActiveView> {
             .isNotEmpty;
     final ambient = ref.watch(activeAmbientProvider);
     final farm = _start ??= ref.watch(farmProvider).value;
+    final wide = context.sideBySide;
     const onScene = FarmPalette.signText;
     const shade = ForestPalette.night;
 
@@ -98,18 +100,167 @@ class _ActiveViewState extends ConsumerState<ActiveView> {
             final timer = state.timer!;
             final elapsed = timer.elapsed(now);
             final shown = timer.isStopwatch ? elapsed : timer.remaining(now)!;
+            final scene = farm == null
+                ? const SizedBox()
+                : ExcludeSemantics(
+                    child: IgnorePointer(
+                      child: ClipRect(
+                        child: FarmScene(
+                          farm: _farmAt(farm, elapsed),
+                          calm: true,
+                          night:
+                              Theme.of(context).brightness == Brightness.dark,
+                        ),
+                      ),
+                    ),
+                  );
+            final panel = SafeArea(
+              right: !wide,
+              child: LayoutBuilder(
+                builder: (context, constraints) => SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.screen,
+                  ),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight,
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Column(
+                          children: [
+                            const SizedBox(height: AppSpacing.l),
+                            SelectPill(
+                              showChevron: false,
+                              onTap: null,
+                              leading: tag == null
+                                  ? null
+                                  : ColorDot(color: tagColors[tag.colorIndex]),
+                              label: [
+                                tag?.name ?? l10n.noTag,
+                                if (!timer.isStopwatch)
+                                  l10n.focusOf(state.cyclePosition + 1, total),
+                              ].join(' · '),
+                            ),
+                            const SizedBox(height: AppSpacing.xl),
+                            Text(
+                              l10n.focusFarmWorking,
+                              textAlign: TextAlign.center,
+                              style: AppTypography.body.copyWith(
+                                color: onScene,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            Semantics(
+                              liveRegion: true,
+                              label: timer.isStopwatch
+                                  ? l10n.minutesElapsedA11y(shown.inMinutes)
+                                  : l10n.minutesLeftA11y(
+                                      (shown.inSeconds / 60).ceil(),
+                                    ),
+                              excludeSemantics: true,
+                              child: Text(
+                                formatClock(shown),
+                                style: AppTypography.timer.copyWith(
+                                  color: onScene,
+                                ),
+                              ),
+                            ),
+                            if (timer.progress(now) case final p?) ...[
+                              const SizedBox(height: AppSpacing.s),
+                              SizedBox(
+                                width: 220,
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(
+                                    AppRadius.chip,
+                                  ),
+                                  child: LinearProgressIndicator(
+                                    value: p.clamp(0, 1).toDouble(),
+                                    minHeight: 8,
+                                    color: c.coin,
+                                    backgroundColor: onScene.withValues(
+                                      alpha: 0.3,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            const SizedBox(height: AppSpacing.xl),
+                            if (hasSounds) ...[
+                              Center(
+                                child: SelectPill(
+                                  leading: Icon(
+                                    Icons.music_note_rounded,
+                                    size: 18,
+                                    color: ambient == null
+                                        ? c.textSecondary
+                                        : c.primary,
+                                  ),
+                                  label: ambient == null
+                                      ? l10n.soundPillOff
+                                      : l10n.soundPillOn(
+                                          ambientName(l10n, ambient),
+                                        ),
+                                  onTap: () => showSoundSheet(context, ref),
+                                ),
+                              ),
+                              const SizedBox(height: AppSpacing.m),
+                            ],
+                            if (farm != null) _Soon(farm.outlookAfter(elapsed)),
+                            if (timer.isStopwatch) ...[
+                              const SizedBox(height: AppSpacing.l),
+                              FilledButton(
+                                onPressed: ctrl.finishStopwatch,
+                                child: Text(l10n.finish),
+                              ),
+                            ],
+                            const SizedBox(height: AppSpacing.l),
+                            Text(
+                              context.isTablet
+                                  ? l10n.lockNoteTablet
+                                  : l10n.lockNote,
+                              textAlign: TextAlign.center,
+                              style: AppTypography.small.copyWith(
+                                color: onScene.withValues(alpha: 0.85),
+                              ),
+                            ),
+                            TextButton(
+                              style: TextButton.styleFrom(
+                                foregroundColor: onScene,
+                              ),
+                              onPressed: giveUp,
+                              child: Text(l10n.giveUp),
+                            ),
+                            const SizedBox(height: AppSpacing.s),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            );
+            // Yatay iPad: zamanlayıcı solda, çiftlik sağda açık durur.
+            if (wide) {
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(width: timerColumnWidth, child: panel),
+                  Expanded(child: scene),
+                ],
+              );
+            }
             return Stack(
               fit: StackFit.expand,
               children: [
-                if (farm != null)
-                  ExcludeSemantics(
-                    child: IgnorePointer(
-                      child: FarmScene(
-                        farm: _farmAt(farm, elapsed),
-                        calm: true,
-                      ),
-                    ),
-                  ),
+                scene,
                 IgnorePointer(
                   child: DecoratedBox(
                     decoration: BoxDecoration(
@@ -127,140 +278,10 @@ class _ActiveViewState extends ConsumerState<ActiveView> {
                     ),
                   ),
                 ),
-                SafeArea(
-                  child: LayoutBuilder(
-                    builder: (context, constraints) => SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.screen,
-                      ),
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minHeight: constraints.maxHeight,
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Column(
-                              children: [
-                                const SizedBox(height: AppSpacing.l),
-                                SelectPill(
-                                  showChevron: false,
-                                  onTap: null,
-                                  leading: tag == null
-                                      ? null
-                                      : ColorDot(
-                                          color: tagColors[tag.colorIndex],
-                                        ),
-                                  label: [
-                                    tag?.name ?? l10n.noTag,
-                                    if (!timer.isStopwatch)
-                                      l10n.focusOf(
-                                        state.cyclePosition + 1,
-                                        total,
-                                      ),
-                                  ].join(' · '),
-                                ),
-                                const SizedBox(height: AppSpacing.xl),
-                                Text(
-                                  l10n.focusFarmWorking,
-                                  textAlign: TextAlign.center,
-                                  style: AppTypography.body.copyWith(
-                                    color: onScene,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                Semantics(
-                                  liveRegion: true,
-                                  label: timer.isStopwatch
-                                      ? l10n.minutesElapsedA11y(shown.inMinutes)
-                                      : l10n.minutesLeftA11y(
-                                          (shown.inSeconds / 60).ceil(),
-                                        ),
-                                  excludeSemantics: true,
-                                  child: Text(
-                                    formatClock(shown),
-                                    style: AppTypography.timer.copyWith(
-                                      color: onScene,
-                                    ),
-                                  ),
-                                ),
-                                if (timer.progress(now) case final p?) ...[
-                                  const SizedBox(height: AppSpacing.s),
-                                  SizedBox(
-                                    width: 220,
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(
-                                        AppRadius.chip,
-                                      ),
-                                      child: LinearProgressIndicator(
-                                        value: p.clamp(0, 1).toDouble(),
-                                        minHeight: 8,
-                                        color: c.coin,
-                                        backgroundColor: onScene.withValues(
-                                          alpha: 0.3,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ],
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                const SizedBox(height: AppSpacing.xl),
-                                if (hasSounds) ...[
-                                  Center(
-                                    child: SelectPill(
-                                      leading: Icon(
-                                        Icons.music_note_rounded,
-                                        size: 18,
-                                        color: ambient == null
-                                            ? c.textSecondary
-                                            : c.primary,
-                                      ),
-                                      label: ambient == null
-                                          ? l10n.soundPillOff
-                                          : l10n.soundPillOn(
-                                              ambientName(l10n, ambient),
-                                            ),
-                                      onTap: () => showSoundSheet(context, ref),
-                                    ),
-                                  ),
-                                  const SizedBox(height: AppSpacing.m),
-                                ],
-                                if (farm != null)
-                                  _Soon(farm.outlookAfter(elapsed)),
-                                if (timer.isStopwatch) ...[
-                                  const SizedBox(height: AppSpacing.l),
-                                  FilledButton(
-                                    onPressed: ctrl.finishStopwatch,
-                                    child: Text(l10n.finish),
-                                  ),
-                                ],
-                                const SizedBox(height: AppSpacing.l),
-                                Text(
-                                  l10n.lockNote,
-                                  textAlign: TextAlign.center,
-                                  style: AppTypography.small.copyWith(
-                                    color: onScene.withValues(alpha: 0.85),
-                                  ),
-                                ),
-                                TextButton(
-                                  style: TextButton.styleFrom(
-                                    foregroundColor: onScene,
-                                  ),
-                                  onPressed: giveUp,
-                                  child: Text(l10n.giveUp),
-                                ),
-                                const SizedBox(height: AppSpacing.s),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 520),
+                    child: panel,
                   ),
                 ),
               ],

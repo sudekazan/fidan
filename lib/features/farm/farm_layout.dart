@@ -333,8 +333,15 @@ abstract final class FarmLayout {
   /// kaplarsa bir yönde kayacak yer kalmaz.
   static double minScale(Size viewport) => _cover(viewport, world) * 1.2;
 
-  static double homeScale(Size viewport) =>
-      math.max(_cover(viewport, frame), minScale(viewport));
+  /// Açılıştaki yakınlık. Yatay ekranda bölümün boyu sığar ki evin ve ahırın
+  /// tepesi kesilmesin; kısa ekranda nesneler dokunulamayacak kadar küçülmez.
+  static double homeScale(Size viewport) {
+    final cover = _cover(viewport, frame);
+    final scale = viewport.width > viewport.height
+        ? math.min(cover, math.max(0.7, viewport.height / frame.height))
+        : cover;
+    return math.max(scale, minScale(viewport));
+  }
 
   /// Açılışta ekranın sol üst köşesine gelen nokta: çiftliğin tamamı görünür.
   static Offset homeCorner(Size viewport) {

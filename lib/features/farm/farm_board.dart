@@ -11,6 +11,7 @@ import '../../core/widgets/pills.dart';
 import '../../l10n/l10n.dart';
 import 'farm_editing.dart';
 import 'farm_layout.dart';
+import 'farm_list_sheet.dart';
 import 'farm_level_dialog.dart';
 import 'farm_model.dart';
 import 'farm_names.dart';
@@ -394,6 +395,21 @@ class _FarmBoardState extends State<FarmBoard> {
     if (at != null) _scene.currentState?.lookAt(at);
   }
 
+  /// Haritayı görmeden kullananlar için aynı işler liste olarak.
+  Future<void> _openList() async {
+    setState(_putDown);
+    final parcel = await showFarmList(
+      context,
+      _farm,
+      isPro: widget.isPro,
+      change: (change) {
+        _apply(change);
+        return _farm;
+      },
+    );
+    if (parcel != null && mounted) await _openParcel(parcel);
+  }
+
   void _say(String text) =>
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 
@@ -421,6 +437,7 @@ class _FarmBoardState extends State<FarmBoard> {
             onPick: _pick,
             onDraftMoved: (item) => setState(() => _draft = item),
             onParcel: _openParcel,
+            label: l10n.farmMapA11y(_farm.readyIds.length),
             levelText: l10n.farmRegionLevel,
             tool: _tool,
             onItem: _onItem,
@@ -443,8 +460,13 @@ class _FarmBoardState extends State<FarmBoard> {
     return [
       Row(
         children: [
-          ?widget.leading,
-          const Spacer(),
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: widget.leading,
+            ),
+          ),
+          const SizedBox(width: AppSpacing.s),
           ?widget.meter,
           if (widget.onShare case final share?)
             Builder(
@@ -497,6 +519,14 @@ class _FarmBoardState extends State<FarmBoard> {
                       ),
                     ),
             ),
+            if (MediaQuery.accessibleNavigationOf(context)) ...[
+              const SizedBox(width: AppSpacing.s),
+              FarmRoundButton(
+                icon: Icons.list_rounded,
+                tooltip: l10n.farmList,
+                onPressed: _openList,
+              ),
+            ],
             const SizedBox(width: AppSpacing.s),
             FarmRoundButton(
               icon: Icons.storefront_rounded,
@@ -585,7 +615,7 @@ class _FarmBoardState extends State<FarmBoard> {
             ),
             if (groups.isNotEmpty)
               SizedBox(
-                height: 92,
+                height: 72 + MediaQuery.textScalerOf(context).scale(20),
                 child: ListView(
                   scrollDirection: Axis.horizontal,
                   children: [

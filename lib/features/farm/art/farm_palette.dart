@@ -39,6 +39,9 @@ abstract final class FarmPalette {
 
   static const lanternGlow = Color(0xFFFBE09A);
 
+  /// Gecenin çarpan rengi: beyazlar bu renge döner.
+  static const moonlight = Color(0xFF7D90B4);
+
   static const fenceRail = Color(0xFFE9D9B8);
   static const fencePost = Color(0xFFCDB588);
 

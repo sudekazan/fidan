@@ -2710,6 +2710,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Level {level} · This week {time}'**
   String farmShareCaption(int level, String time);
+
+  /// iPad'de odak ekranının yanındaki çiftlikten sekmeye geçiş
+  ///
+  /// In en, this message translates to:
+  /// **'Open the farm'**
+  String get openFarm;
+
+  /// Aktif seans notu, iPad
+  ///
+  /// In en, this message translates to:
+  /// **'Locking your device is fine. Leaving the app is not.'**
+  String get lockNoteTablet;
+
+  /// Ekran okuyucu: haritanın özeti
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Farm map. Nothing to collect yet.} =1{Farm map. 1 product is ready to collect.} other{Farm map. {n} products are ready to collect.}}'**
+  String farmMapA11y(int n);
+
+  /// Ekran okuyucu açıkken haritanın yerine kullanılan liste
+  ///
+  /// In en, this message translates to:
+  /// **'Farm list'**
+  String get farmList;
+
+  /// Listede tarlanın adı
+  ///
+  /// In en, this message translates to:
+  /// **'Field {n}'**
+  String farmFieldNumber(int n);
+
+  /// Listede boş tarla
+  ///
+  /// In en, this message translates to:
+  /// **'Empty, choose a seed'**
+  String get farmFieldEmpty;
+
+  /// Listede tek ürünü toplama düğmesi
+  ///
+  /// In en, this message translates to:
+  /// **'Collect {name}'**
+  String farmCollectOne(String name);
+
+  /// Listede ekim düğmesi
+  ///
+  /// In en, this message translates to:
+  /// **'Plant {name}'**
+  String farmSow(String name);
+
+  /// Listede alınabilecek parsellerin başlığı
+  ///
+  /// In en, this message translates to:
+  /// **'Land for sale'**
+  String get farmLandForSale;
 }
 
 class _AppLocalizationsDelegate
