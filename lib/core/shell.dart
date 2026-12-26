@@ -20,7 +20,7 @@ class AppShell extends ConsumerWidget {
       focusControllerProvider.select((s) => s.phase == FocusPhase.focusing),
     );
     return Scaffold(
-      body: SoundDirector(onForestTab: shell.currentIndex == 1, child: shell),
+      body: SoundDirector(onFarmTab: shell.currentIndex == 1, child: shell),
       bottomNavigationBar: focusing
           ? null
           : DecoratedBox(

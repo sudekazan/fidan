@@ -26,7 +26,7 @@ import '../account/account_controller.dart';
 import '../timer/sheets/sound_sheet.dart';
 import 'reset_data.dart';
 
-/// Ayarlar (belge 9, EK D 7). Bitiş sesi, orman sesleri, ekranı açık tut
+/// Ayarlar (belge 9, EK D 7). Bitiş sesi, çiftlik sesleri, ekranı açık tut
 /// ve uygulama engelleme satırları, özellikleri hazır olunca eklenir.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});

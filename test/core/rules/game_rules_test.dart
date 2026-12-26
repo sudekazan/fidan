@@ -71,10 +71,10 @@ void main() {
       expect(titleForLevel(5), LevelTitle.sprout);
       expect(titleForLevel(6), LevelTitle.sapling);
       expect(titleForLevel(9), LevelTitle.sapling);
-      expect(titleForLevel(10), LevelTitle.tree);
-      expect(titleForLevel(15), LevelTitle.grove);
-      expect(titleForLevel(19), LevelTitle.grove);
-      expect(titleForLevel(20), LevelTitle.forest);
+      expect(titleForLevel(10), LevelTitle.field);
+      expect(titleForLevel(15), LevelTitle.garden);
+      expect(titleForLevel(19), LevelTitle.garden);
+      expect(titleForLevel(20), LevelTitle.farm);
     });
   });
 

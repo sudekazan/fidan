@@ -39,21 +39,21 @@ void main() {
     tester,
   ) async {
     final prefs = await _pumpApp(tester);
-    expect(find.text('Focus. Grow a forest.'), findsOneWidget);
+    expect(find.text('Focus. Grow a farm.'), findsOneWidget);
     expect(find.text('Skip'), findsOneWidget);
     expect(find.text('Start focusing'), findsNothing);
 
     await tester.tap(find.text('Next'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('Leave the app and your tree withers.'), findsOneWidget);
+    expect(find.text('Leave the app and your farm stops.'), findsOneWidget);
 
     await tester.tap(find.text('Next'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('Focus every day, grow your forest.'), findsOneWidget);
+    expect(find.text('Focus every day, grow your farm.'), findsOneWidget);
 
-    await tester.tap(find.text('Plant your first tree'));
+    await tester.tap(find.text('Start your farm'));
     await tester.pump();
     await tester.pump();
     expect(find.text('Start focusing'), findsOneWidget);

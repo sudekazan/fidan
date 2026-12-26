@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
 
-import '../features/forest/forest_model.dart';
+import 'period.dart';
 import '../l10n/l10n.dart';
 
 /// Zamanlayıcı biçimi: 25:00, 1:05:00.

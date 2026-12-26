@@ -15,9 +15,6 @@ Future<void> resetLocalData(WidgetRef ref, AppLocalizations l10n) async {
     l10n.tagWork,
     l10n.tagReading,
   ]);
-  final prefs = ref.read(sharedPreferencesProvider);
-  await prefs.remove('forest.seenCreatures');
-  await prefs.remove('forest.lastDropped');
   final s = ref.read(settingsProvider);
   await ref
       .read(settingsProvider.notifier)

@@ -111,7 +111,7 @@ class AccountCard extends ConsumerWidget {
   }
 }
 
-/// 3. tamamlanan seanstan sonra bir kez: "Ormanın kaybolmasın, yedekle."
+/// 3. tamamlanan seanstan sonra bir kez: "Çiftliğin kaybolmasın, yedekle."
 Future<void> showSignInSuggestion(BuildContext context) {
   return showFidanSheet<void>(context, (context) {
     final l10n = context.l10n;

@@ -25,7 +25,7 @@ void main() {
     FocusPhase phase = FocusPhase.focusing,
     String? ambient,
     bool isPro = false,
-    bool forestTab = false,
+    bool farmTab = false,
     bool foreground = true,
     bool forestSounds = true,
   }) => desiredLoop(
@@ -33,7 +33,7 @@ void main() {
     settings: AppSettings(ambientSound: ambient, forestSounds: forestSounds),
     isPro: isPro,
     library: lib,
-    onForestTab: forestTab,
+    onFarmTab: farmTab,
     foreground: foreground,
   );
 
@@ -46,14 +46,14 @@ void main() {
   });
 
   test('orman sesleri odak dışında, orman sekmesinde ve açıksa', () {
-    final birds = loop(phase: FocusPhase.idle, forestTab: true);
+    final birds = loop(phase: FocusPhase.idle, farmTab: true);
     expect(birds?.volume, forestSoundsVolume);
     expect(loop(phase: FocusPhase.idle), isNull);
     expect(
-      loop(phase: FocusPhase.idle, forestTab: true, forestSounds: false),
+      loop(phase: FocusPhase.idle, farmTab: true, forestSounds: false),
       isNull,
     );
     // Odak seansında orman sesi çalmaz.
-    expect(loop(forestTab: true), isNull);
+    expect(loop(farmTab: true), isNull);
   });
 }

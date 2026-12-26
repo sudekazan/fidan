@@ -6,16 +6,15 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
-import '../../data/repositories/forest_repository.dart';
-import 'forest_scene.dart';
+import 'farm_model.dart';
+import 'farm_scene.dart';
 
 const shareSize = Size(1080, 1920);
 
-/// Ormanın Instagram hikâyesi boyutunda (1080×1920) görseli: orman,
-/// altında özet ve küçük Fidan logosu. Marka görünümü için hep açık tema.
+/// Çiftliğin Instagram hikâyesi boyutunda (1080×1920) görseli: çiftlik,
+/// altında seviye ile bu haftaki odak ve küçük Fidan logosu. Marka görünümü için hep açık tema.
 Future<ui.Image> renderShareImage({
-  required ForestData data,
-  required int baseGrid,
+  required FarmState farm,
   required String caption,
   required String wordmark,
 }) {
@@ -30,13 +29,7 @@ Future<ui.Image> renderShareImage({
   canvas.save();
   canvas.clipRRect(rr);
   canvas.translate(card.left, card.top);
-  paintForestStill(
-    canvas,
-    card.size,
-    data: data,
-    baseGrid: baseGrid,
-    night: false,
-  );
+  paintFarmStill(canvas, card.size, farm);
   canvas.restore();
 
   final text = TextPainter(
@@ -130,16 +123,14 @@ void paintLogo(Canvas canvas, Rect r, FidanColors c) {
 
 /// Görseli çizip iOS paylaşım menüsünü açar. [origin]: iPad'de menünün
 /// çıkacağı buton.
-Future<void> shareForest({
-  required ForestData data,
-  required int baseGrid,
+Future<void> shareFarm({
+  required FarmState farm,
   required String caption,
   required String wordmark,
   Rect? origin,
 }) async {
   final image = await renderShareImage(
-    data: data,
-    baseGrid: baseGrid,
+    farm: farm,
     caption: caption,
     wordmark: wordmark,
   );
@@ -150,7 +141,7 @@ Future<void> shareForest({
       files: [
         XFile.fromData(bytes!.buffer.asUint8List(), mimeType: 'image/png'),
       ],
-      fileNameOverrides: const ['fidan-forest.png'],
+      fileNameOverrides: const ['fidan-farm.png'],
       sharePositionOrigin: origin,
     ),
   );

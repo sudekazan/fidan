@@ -28,20 +28,21 @@ const speciesCatalog = [
   SpeciesInfo('morsalkim', 0, pro: true),
 ];
 
-/// Coin'le açılan 8 temel tür (Koleksiyoncu rozeti bunlara bakar).
+/// Coin'le açılan 8 temel tür (Meyve Bahçesi rozeti bunlara bakar).
 final baseSpecies = [
   for (final s in speciesCatalog)
     if (!s.pro) s,
 ];
 
+/// Açık türlerden kaçı temel? Meyve Bahçesi rozetinde Pro türleri sayılmaz.
+int openBaseSpecies(Iterable<String> open) =>
+    baseSpecies.where((s) => open.contains(s.id)).length;
+
 SpeciesInfo? speciesInfo(String id) =>
     speciesCatalog.where((s) => s.id == id).firstOrNull;
 
-/// Kronometrede ağaç dikmek için gereken en kısa süre.
+/// Kronometrede çiftliği ilerletmek için gereken en kısa süre.
 const minStopwatchTree = Duration(minutes: 10);
-
-/// Kuru ağacı ormandan temizleme bedeli.
-const clearWitheredCost = 20;
 
 // ---------------------------------------------------------------- Ağaç
 
@@ -83,12 +84,12 @@ int levelForXp(int xp) {
   return level;
 }
 
-enum LevelTitle { seed, sprout, sapling, tree, grove, forest }
+enum LevelTitle { seed, sprout, sapling, field, garden, farm }
 
 LevelTitle titleForLevel(int level) {
-  if (level >= 20) return LevelTitle.forest;
-  if (level >= 15) return LevelTitle.grove;
-  if (level >= 10) return LevelTitle.tree;
+  if (level >= 20) return LevelTitle.farm;
+  if (level >= 15) return LevelTitle.garden;
+  if (level >= 10) return LevelTitle.field;
   if (level >= 6) return LevelTitle.sapling;
   if (level >= 3) return LevelTitle.sprout;
   return LevelTitle.seed;

@@ -86,7 +86,7 @@ class AppSettings {
   /// Odakta çalan arka plan sesi; boşsa kapalı.
   final String? ambientSound;
 
-  /// Orman ekranında canlı sesleri (varsayılan açık).
+  /// Çiftlik sekmesinde kuş sesleri (varsayılan açık).
   final bool forestSounds;
 
   /// Uygulama engelleme modu: kapalı ya da yalnızca odak sırasında (varsayılan).

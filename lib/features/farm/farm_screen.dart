@@ -2,19 +2,26 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/format.dart';
+import '../../core/period.dart';
 import '../../core/router.dart';
 import '../../core/rules/game_rules.dart';
 import '../../core/settings/settings.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_typography.dart';
+import '../../core/widgets/period_selector.dart';
 import '../../data/repositories/farm_repository.dart';
 import '../../data/repositories/progress_repository.dart';
+import '../../data/repositories/session_repository.dart';
 import '../../l10n/l10n.dart';
 import '../pro/paywall_screen.dart';
 import '../pro/pro_controller.dart';
 import '../timer/focus_controller.dart';
+import '../timer/focus_timer.dart';
 import 'farm_board.dart';
+import 'farm_model.dart';
+import 'share_image.dart';
 
 /// Kullanıcının çiftliği (alt sekme).
 class FarmScreen extends ConsumerWidget {
@@ -33,6 +40,7 @@ class FarmScreen extends ConsumerWidget {
       onLevelSeen: (level) => ref
           .read(settingsProvider.notifier)
           .update(ref.read(settingsProvider).copyWith(farmLevelSeen: level)),
+      onShare: (farm, origin) => _share(context, ref, farm, origin),
       onFocus: (minutes) {
         ref.read(focusControllerProvider.notifier).start(minutes: minutes);
         context.go(AppRoutes.focus);
@@ -40,6 +48,35 @@ class FarmScreen extends ConsumerWidget {
       leading: _LevelPill(
         level: LevelProgress.fromXp(ref.watch(progressProvider).value?.xp ?? 0),
       ),
+    );
+  }
+
+  /// Altındaki yazı: seviye ve bu haftaki odak; hafta boşsa yalnızca seviye.
+  Future<void> _share(
+    BuildContext context,
+    WidgetRef ref,
+    FarmState farm,
+    Rect origin,
+  ) async {
+    final l10n = context.l10n;
+    final week = Period.containing(
+      PeriodKind.week,
+      ref.read(clockProvider)(),
+      firstWeekday: firstWeekdayOf(context),
+    );
+    final focus = await ref
+        .read(sessionRepositoryProvider)
+        .focusBetween(week.start, week.end);
+    await shareFarm(
+      farm: farm,
+      caption: focus.inMinutes == 0
+          ? l10n.farmRegionLevel(farm.level)
+          : l10n.farmShareCaption(
+              farm.level,
+              formatMinutes(l10n, focus.inMinutes),
+            ),
+      wordmark: l10n.appName.toLowerCase(),
+      origin: origin,
     );
   }
 }

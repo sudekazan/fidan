@@ -35,6 +35,7 @@ class FarmBoard extends StatefulWidget {
     required this.change,
     this.isPro = false,
     this.onFocus,
+    this.onShare,
     this.onPro,
     this.seenLevel,
     this.onLevelSeen,
@@ -51,6 +52,9 @@ class FarmBoard extends StatefulWidget {
 
   /// Eksik kalan ürün için bu kadar dakika odak başlatır.
   final ValueChanged<int>? onFocus;
+
+  /// Çiftliğin görselini paylaşır; ikinci değer düğmenin ekrandaki yeri.
+  final Future<void> Function(FarmState farm, Rect origin)? onShare;
 
   /// Pro'ya özel ağaca dokunuldu.
   final VoidCallback? onPro;
@@ -442,6 +446,17 @@ class _FarmBoardState extends State<FarmBoard> {
           ?widget.leading,
           const Spacer(),
           ?widget.meter,
+          if (widget.onShare case final share?)
+            Builder(
+              builder: (context) => FarmRoundButton(
+                icon: Icons.ios_share_rounded,
+                tooltip: l10n.share,
+                onPressed: () {
+                  final box = context.findRenderObject()! as RenderBox;
+                  share(_farm, box.localToGlobal(Offset.zero) & box.size);
+                },
+              ),
+            ),
           const SizedBox(width: AppSpacing.s),
           CoinPill(coins: _farm.coins),
         ],

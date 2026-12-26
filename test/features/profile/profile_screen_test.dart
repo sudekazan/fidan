@@ -91,16 +91,17 @@ void main() {
     expect(find.text('Freezes 1/2'), findsOneWidget);
     expect(find.text('1/14'), findsOneWidget);
 
-    await tester.tap(find.text('First Sapling'));
+    await tester.tap(find.text('First Sprout'));
     await settle(tester);
-    expect(find.text('Plant your first tree'), findsOneWidget);
+    expect(find.text('Complete your first focus session'), findsOneWidget);
     expect(find.text('Earned on December 10, 2026'), findsOneWidget);
-    Navigator.of(tester.element(find.text('Plant your first tree'))).pop();
+    Navigator.of(tester.element(find.text('Complete your first focus session')))
+        .pop();
     await settle(tester);
 
-    await tester.ensureVisible(find.text('Collector'));
+    await tester.ensureVisible(find.text('Orchard'));
     await tester.pump();
-    await tester.tap(find.text('Collector'));
+    await tester.tap(find.text('Orchard'));
     await settle(tester);
     expect(find.text('Unlock all 8 tree species'), findsOneWidget);
     expect(find.text('Not earned yet'), findsOneWidget);

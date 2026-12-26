@@ -19,9 +19,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tabFocus => 'Odak';
 
   @override
-  String get tabForest => 'Orman';
-
-  @override
   String get tabStats => 'İstatistik';
 
   @override
@@ -38,7 +35,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String leaveWarning(int n) {
-    return 'Ağacın kurumak üzere, $n saniye içinde geri dön.';
+    return 'Çiftliğin durmak üzere, $n saniye içinde geri dön.';
   }
 
   @override
@@ -51,13 +48,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get breakTitle => 'Esne, biraz su iç';
 
   @override
-  String get focusDoneNotif => 'Ağacın büyüdü! Molaya ne dersin?';
+  String get focusDoneNotif => 'Çiftliğin büyüdü! Molaya ne dersin?';
 
   @override
-  String get breakDoneNotif => 'Mola bitti. Bir ağaç daha dikelim mi?';
+  String get breakDoneNotif => 'Mola bitti. Bir odak daha yapalım mı?';
 
   @override
-  String get dailyReminder => 'Bugün ormanına bir ağaç eklemeye ne dersin?';
+  String get dailyReminder =>
+      'Bugün çiftliğine biraz zaman ayırmaya ne dersin?';
 
   @override
   String streakReminder(int n) {
@@ -65,13 +63,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get backupPrompt => 'Ormanın kaybolmasın, yedekle.';
-
-  @override
-  String get creatureNew => 'Ormanına bir kelebek geldi!';
-
-  @override
-  String get shieldText => 'Ağacın büyüyor, birazdan görüşürüz.';
+  String get shieldText => 'Çiftliğin çalışıyor, birazdan görüşürüz.';
 
   @override
   String get coachLimit => 'Koç yarın tekrar hazır.';
@@ -114,16 +106,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get levelSapling => 'Fidan';
 
   @override
-  String get levelTree => 'Ağaç';
+  String get levelField => 'Tarla';
 
   @override
-  String get levelGrove => 'Koru';
+  String get levelGarden => 'Bahçe';
 
   @override
-  String get levelForest => 'Orman';
+  String get levelFarm => 'Çiftlik';
 
   @override
-  String get badgeFirstTree => 'İlk Fidan';
+  String get badgeFirstTree => 'İlk Filiz';
 
   @override
   String get badgeEarlyBird => 'Erkenci';
@@ -159,10 +151,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get badgeHours100 => '100 Saat';
 
   @override
-  String get badgeGrove => 'Koru';
+  String get badgeGrove => 'Usta Çiftçi';
 
   @override
-  String get badgeCollector => 'Koleksiyoncu';
+  String get badgeCollector => 'Meyve Bahçesi';
 
   @override
   String get today => 'Bugün';
@@ -200,9 +192,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get modeStopwatch => 'Kronometre';
-
-  @override
-  String get chooseTree => 'Ağaç seç';
 
   @override
   String get randomTree => 'Rastgele';
@@ -354,7 +343,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get notNow => 'Şimdi değil';
 
   @override
-  String get leaveWarningNow => 'Ağacın kurumak üzere, hemen geri dön.';
+  String get leaveWarningNow => 'Çiftliğin durmak üzere, hemen geri dön.';
 
   @override
   String get notifPrimerTitle => 'Seans bitince haber verelim mi?';
@@ -381,28 +370,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get nextPeriod => 'Sonraki dönem';
 
   @override
-  String get statPlanted => 'Dikilen ağaç';
-
-  @override
-  String get statWithered => 'Kuruyan';
-
-  @override
   String get statFocusTime => 'Odak süresi';
-
-  @override
-  String get treeCollection => 'Ağaç koleksiyonu';
-
-  @override
-  String get forestHint => 'Seansını görmek için bir ağaca dokun.';
-
-  @override
-  String get forestEmpty => 'Ormanın burada büyüyecek';
-
-  @override
-  String get plantFirstTree => 'İlk ağacı dik';
-
-  @override
-  String get witheredTree => 'Kuru ağaç';
 
   @override
   String clearFor(int n) {
@@ -418,73 +386,10 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String forestA11y(int planted, int withered) {
-    return 'Orman: $planted ağaç, $withered kuru';
-  }
-
-  @override
-  String get creatureFlowers => 'Ormanında çiçekler açtı!';
-
-  @override
-  String get creatureBee => 'Ormanına bir arı geldi!';
-
-  @override
-  String get creaturePond => 'Ormanında bir gölet belirdi!';
-
-  @override
-  String get creatureBirds => 'Ormanına kuşlar geldi!';
-
-  @override
   String get share => 'Paylaş';
 
   @override
-  String get shareToday => 'Bugün';
-
-  @override
-  String get shareThisWeek => 'Bu hafta';
-
-  @override
-  String get shareThisMonth => 'Bu ay';
-
-  @override
-  String shareCaption(int n, String period, String time) {
-    return '$period $n ağaç · $time';
-  }
-
-  @override
   String get unlocked => 'Açık';
-
-  @override
-  String get storyPine =>
-      'Çam ormanları Türkiye\'nin kıyılarını ve dağlarını kaplar, havayı reçine kokusuyla doldurur.';
-
-  @override
-  String get storyOlive =>
-      'Zeytin ağaçları bin yıldan uzun yaşayabilir; dalı çok eskiden beri barışın simgesidir.';
-
-  @override
-  String get storyPlane =>
-      'Anadolu\'da çınarlar köy meydanlarını yüzyıllarca gölgeler.';
-
-  @override
-  String get storyLinden =>
-      'Ihlamur çiçekleri yaz başında sokakları kokutur, kurutulup sakinleştirici bir çay olur.';
-
-  @override
-  String get storyCedar =>
-      'Toros sedirleri Toros Dağları\'nın yükseklerinde geniş, yassı dal katlarıyla büyür.';
-
-  @override
-  String get storyOak =>
-      'Meşe yavaş büyür ve uzun yaşar; palamutları sincapları, alakargaları ve daha birçok hayvanı besler.';
-
-  @override
-  String get storyCherry =>
-      'Kiraz baharda beyaz ve pembe çiçek açar; adı bugünkü Giresun olan Kerasus\'tan gelir.';
-
-  @override
-  String get storyJudas =>
-      'Her nisan erguvanlar İstanbul Boğazı\'nın kıyılarını mora boyar.';
 
   @override
   String get liveFocusing => 'Odaklanıyor';
@@ -504,28 +409,28 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onboardingNext => 'İleri';
 
   @override
-  String get onboardingStart => 'İlk ağacını dik';
+  String get onboardingStart => 'Çiftliğine başla';
 
   @override
-  String get onboardingTitle1 => 'Odaklan, ağacın büyüsün.';
+  String get onboardingTitle1 => 'Odaklan, çiftliğin büyüsün.';
 
   @override
   String get onboardingBody1 =>
-      'Her odak seansı bir ağaç diker. Odakta kal, büyümesini izle.';
+      'Çiftlikte zaman yalnızca sen odaklanınca işler. Ekinler büyür, tavuklar yumurtlar, inekler süt verir.';
 
   @override
-  String get onboardingTitle2 => 'Uygulamadan çıkarsan ağacın kurur.';
+  String get onboardingTitle2 => 'Uygulamadan çıkarsan çiftliğin durur.';
 
   @override
   String get onboardingBody2 =>
       'Telefonu kilitlemek ya da aramaya bakmak sorun değil. Geri dönmek için birkaç saniyen var.';
 
   @override
-  String get onboardingTitle3 => 'Her gün odaklan, ormanını büyüt.';
+  String get onboardingTitle3 => 'Her gün odaklan, çiftliğini büyüt.';
 
   @override
   String get onboardingBody3 =>
-      'Ağaçların ormana dönüşür; çiçekler, kelebekler ve kuşlar gelir.';
+      'Topladıkların coin olur. Coin\'le hayvan, ağaç ve yeni arazi alırsın.';
 
   @override
   String onboardingPage(int n, int total) {
@@ -581,7 +486,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settings => 'Ayarlar';
 
   @override
-  String get badgeHowFirstTree => 'İlk ağacını dik';
+  String get badgeHowFirstTree => 'İlk odak seansını tamamla';
 
   @override
   String get badgeHowEarlyBird => 'Saat 09:00\'dan önce 5 seans tamamla';
@@ -610,7 +515,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get badgeHowLoyal =>
-      'Hiç ağaç kurutmadan arka arkaya 20 seans tamamla';
+      'Hiç yarıda bırakmadan arka arkaya 20 seans tamamla';
 
   @override
   String get badgeHowHours10 => 'Toplam 10 saat odaklan';
@@ -619,7 +524,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get badgeHowHours100 => 'Toplam 100 saat odaklan';
 
   @override
-  String get badgeHowGrove => '100 ağaç dik';
+  String get badgeHowGrove => '100 odak seansı tamamla';
 
   @override
   String get badgeHowCollector => '8 ağaç türünün hepsini aç';
@@ -691,7 +596,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingGraceHint =>
-      'Uygulamadan çıkınca ağacın kurumadan önce tanınan süre.';
+      'Uygulamadan çıkınca seansın bitmeden önce tanınan süre.';
 
   @override
   String secondsShort(int n) {
@@ -749,7 +654,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get deleteAllBody =>
-      'Ağaçların, seansların, coin\'lerin, rozetlerin ve etiketlerin bu cihazdan silinir. Bu işlem geri alınamaz.';
+      'Çiftliğin, seansların, coin\'lerin, rozetlerin ve etiketlerin bu cihazdan silinir. Bu işlem geri alınamaz.';
 
   @override
   String deleteAllPrompt(String word) {
@@ -831,11 +736,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get account => 'Hesap';
 
   @override
-  String get accountBackupTitle => 'Ormanını yedekle';
+  String get accountBackupTitle => 'Çiftliğini yedekle';
 
   @override
   String get accountBackupBody =>
-      'Telefonunu değiştirir ya da kaybedersen ağaçların kaybolmasın diye giriş yap.';
+      'Telefonunu değiştirir ya da kaybedersen çiftliğin kaybolmasın diye giriş yap.';
 
   @override
   String get signInWithApple => 'Apple ile giriş yap';
@@ -894,7 +799,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Hesap silinemedi. İnternet bağlantını kontrol edip tekrar dene.';
 
   @override
-  String get signInSuggestTitle => 'Ormanın kaybolmasın, yedekle.';
+  String get signInSuggestTitle => 'Çiftliğin kaybolmasın, yedekle.';
 
   @override
   String get treeMaple => 'Akçaağaç';
@@ -909,22 +814,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get treeWisteria => 'Mor Salkım';
 
   @override
-  String get storyMaple =>
-      'Anadolu akçaağaçları her sonbahar dağ yamaçlarını kızıla ve turuncuya boyar.';
-
-  @override
-  String get storyMagnolia =>
-      'Manolyalar arılardan bile önce çiçek açtı; ilk ziyaretçileri böceklerdi.';
-
-  @override
-  String get storySnowPine =>
-      'Kış zirvelerinde çamlar karı dallarında taşır, yıl boyu yeşil kalır.';
-
-  @override
-  String get storyWisteria =>
-      'Mor salkım eski bahçe duvarlarına tırmanır, baharda sokakları mor salkımlarla doldurur.';
-
-  @override
   String get proBadge => 'PRO';
 
   @override
@@ -934,7 +823,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get proTitle => 'Fidan Pro';
 
   @override
-  String get proSubtitle => 'Ormanını zenginleştir, daha derin odaklan.';
+  String get proSubtitle => 'Çiftliğini zenginleştir, daha derin odaklan.';
 
   @override
   String get proBenefitCoach => 'Odak koçu';
@@ -1038,7 +927,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get proThanksBody =>
-      'Fidan\'ı desteklediğin için teşekkürler. Ormanın artık daha zengin.';
+      'Fidan\'ı desteklediğin için teşekkürler. Çiftliğin artık daha zengin.';
 
   @override
   String get proThanksButton => 'Hadi odaklanalım';
@@ -1221,14 +1110,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingCompletionSound => 'Bitiş sesi';
 
   @override
-  String get settingForestSounds => 'Orman sesleri';
+  String get settingForestSounds => 'Çiftlik sesleri';
 
   @override
   String get blockingTitle => 'Uygulama engelleme';
 
   @override
   String get blockingIntro =>
-      'Ağacın büyürken dikkatini dağıtan uygulamaları engelle. iOS, Ekran Süresi izni isteyecek. Apple seçtiğin uygulamaları Fidan\'a hiçbir zaman söylemez.';
+      'Çiftliğin çalışırken dikkatini dağıtan uygulamaları engelle. iOS, Ekran Süresi izni isteyecek. Apple seçtiğin uygulamaları Fidan\'a hiçbir zaman söylemez.';
 
   @override
   String get blockingAllow => 'Ekran Süresi\'ne izin ver';
@@ -1623,5 +1512,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String liveReadyAtEnd(String names) {
     return 'Bitince hazır: $names';
+  }
+
+  @override
+  String farmShareCaption(int level, String time) {
+    return 'Seviye $level · Bu hafta $time';
   }
 }

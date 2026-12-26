@@ -17,6 +17,6 @@ Ticari kullanıma izin veren telifsiz kaynaklardan al (belge, karar 9).
 | `done/` | `chimes` | Rüzgâr çanları (2 sn'den kısa) | Herkes |
 | `done/` | `bird` | Kuş sesi (2 sn'den kısa) | Herkes |
 | `done/` | `gong` | Yumuşak gong (2 sn'den kısa) | Herkes |
-| `forest/` | `birds` | Orman ekranında hafif cıvıltı (döngü) | Herkes |
+| `forest/` | `birds` | Çiftlik sekmesinde hafif cıvıltı (döngü) | Herkes |
 
 Döngü sesleri başı ve sonu kesintisiz birleşecek şekilde kesilmeli (1–3 dk yeterli).

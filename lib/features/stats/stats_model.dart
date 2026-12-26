@@ -1,5 +1,5 @@
 import '../../data/database/app_database.dart';
-import '../forest/forest_model.dart';
+import '../../core/period.dart';
 
 /// Ücretsiz sürümde istatistiklerin kapsadığı gün sayısı (bugün dahil).
 const freeStatsDays = 30;

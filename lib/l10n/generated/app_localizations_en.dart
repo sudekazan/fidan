@@ -19,9 +19,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabFocus => 'Focus';
 
   @override
-  String get tabForest => 'Forest';
-
-  @override
   String get tabStats => 'Stats';
 
   @override
@@ -38,7 +35,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String leaveWarning(int n) {
-    return 'Your tree is about to wither — come back within $n seconds.';
+    return 'Your farm is about to stop. Come back within $n seconds.';
   }
 
   @override
@@ -51,13 +48,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get breakTitle => 'Stretch, sip some water';
 
   @override
-  String get focusDoneNotif => 'Your tree has grown! Time for a break?';
+  String get focusDoneNotif => 'Your farm grew! Time for a break?';
 
   @override
-  String get breakDoneNotif => 'Break\'s over. Plant another tree?';
+  String get breakDoneNotif => 'Break\'s over. Ready for another focus?';
 
   @override
-  String get dailyReminder => 'How about adding a tree to your forest today?';
+  String get dailyReminder => 'How about some time for your farm today?';
 
   @override
   String streakReminder(int n) {
@@ -65,13 +62,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get backupPrompt => 'Don\'t lose your forest — back it up.';
-
-  @override
-  String get creatureNew => 'A butterfly joined your forest!';
-
-  @override
-  String get shieldText => 'Your tree is growing. See you soon.';
+  String get shieldText => 'Your farm is at work. See you soon.';
 
   @override
   String get coachLimit => 'Your coach will be ready again tomorrow.';
@@ -114,16 +105,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get levelSapling => 'Sapling';
 
   @override
-  String get levelTree => 'Tree';
+  String get levelField => 'Field';
 
   @override
-  String get levelGrove => 'Grove';
+  String get levelGarden => 'Garden';
 
   @override
-  String get levelForest => 'Forest';
+  String get levelFarm => 'Farm';
 
   @override
-  String get badgeFirstTree => 'First Sapling';
+  String get badgeFirstTree => 'First Sprout';
 
   @override
   String get badgeEarlyBird => 'Early Bird';
@@ -159,10 +150,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get badgeHours100 => '100 Hours';
 
   @override
-  String get badgeGrove => 'Grove';
+  String get badgeGrove => 'Master Farmer';
 
   @override
-  String get badgeCollector => 'Collector';
+  String get badgeCollector => 'Orchard';
 
   @override
   String get today => 'Today';
@@ -200,9 +191,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modeStopwatch => 'Stopwatch';
-
-  @override
-  String get chooseTree => 'Choose a tree';
 
   @override
   String get randomTree => 'Random';
@@ -353,7 +341,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notNow => 'Not now';
 
   @override
-  String get leaveWarningNow => 'Your tree is about to wither — come back now.';
+  String get leaveWarningNow => 'Your farm is about to stop. Come back now.';
 
   @override
   String get notifPrimerTitle => 'Want us to let you know when a session ends?';
@@ -380,28 +368,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nextPeriod => 'Next period';
 
   @override
-  String get statPlanted => 'Trees planted';
-
-  @override
-  String get statWithered => 'Withered';
-
-  @override
   String get statFocusTime => 'Focus time';
-
-  @override
-  String get treeCollection => 'Tree collection';
-
-  @override
-  String get forestHint => 'Tap a tree to see that session.';
-
-  @override
-  String get forestEmpty => 'Your forest will grow here';
-
-  @override
-  String get plantFirstTree => 'Plant the first tree';
-
-  @override
-  String get witheredTree => 'Withered tree';
 
   @override
   String clearFor(int n) {
@@ -417,79 +384,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String forestA11y(int planted, int withered) {
-    return 'Forest: $planted trees, $withered withered';
-  }
-
-  @override
-  String get creatureFlowers => 'Flowers bloomed in your forest!';
-
-  @override
-  String get creatureBee => 'A bee joined your forest!';
-
-  @override
-  String get creaturePond => 'A pond appeared in your forest!';
-
-  @override
-  String get creatureBirds => 'Birds came to your forest!';
-
-  @override
   String get share => 'Share';
 
   @override
-  String get shareToday => 'Today';
-
-  @override
-  String get shareThisWeek => 'This week';
-
-  @override
-  String get shareThisMonth => 'This month';
-
-  @override
-  String shareCaption(int n, String period, String time) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n trees',
-      one: '1 tree',
-    );
-    return '$period $_temp0 · $time';
-  }
-
-  @override
   String get unlocked => 'Unlocked';
-
-  @override
-  String get storyPine =>
-      'Pine forests cover Turkey\'s coasts and mountains, filling the air with the scent of resin.';
-
-  @override
-  String get storyOlive =>
-      'Olive trees can live for more than a thousand years; their branch has long been a sign of peace.';
-
-  @override
-  String get storyPlane =>
-      'In Anatolia, plane trees shade village squares for centuries.';
-
-  @override
-  String get storyLinden =>
-      'Linden blossoms scent the streets in early summer and are dried for a calming tea.';
-
-  @override
-  String get storyCedar =>
-      'Taurus cedars grow high in the Taurus Mountains in wide, flat layers of branches.';
-
-  @override
-  String get storyOak =>
-      'Oaks grow slowly and live long; their acorns feed squirrels, jays and many other animals.';
-
-  @override
-  String get storyCherry =>
-      'Cherry trees bloom white and pink in spring; the fruit\'s name comes from Kerasus, today\'s Giresun.';
-
-  @override
-  String get storyJudas =>
-      'Every April, Judas trees paint the shores of the Bosphorus purple.';
 
   @override
   String get liveFocusing => 'Focusing';
@@ -509,28 +407,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingNext => 'Next';
 
   @override
-  String get onboardingStart => 'Plant your first tree';
+  String get onboardingStart => 'Start your farm';
 
   @override
-  String get onboardingTitle1 => 'Focus. Grow a forest.';
+  String get onboardingTitle1 => 'Focus. Grow a farm.';
 
   @override
   String get onboardingBody1 =>
-      'Every focus session plants a tree. Stay with it and watch it grow.';
+      'Time on your farm only moves while you focus. Crops grow, hens lay eggs and cows give milk.';
 
   @override
-  String get onboardingTitle2 => 'Leave the app and your tree withers.';
+  String get onboardingTitle2 => 'Leave the app and your farm stops.';
 
   @override
   String get onboardingBody2 =>
       'Locking your phone or taking a call is fine. You get a few seconds to come back.';
 
   @override
-  String get onboardingTitle3 => 'Focus every day, grow your forest.';
+  String get onboardingTitle3 => 'Focus every day, grow your farm.';
 
   @override
   String get onboardingBody3 =>
-      'Your trees turn into a forest, and flowers, butterflies and birds move in.';
+      'What you collect turns into coins for animals, trees and new land.';
 
   @override
   String onboardingPage(int n, int total) {
@@ -592,7 +490,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings => 'Settings';
 
   @override
-  String get badgeHowFirstTree => 'Plant your first tree';
+  String get badgeHowFirstTree => 'Complete your first focus session';
 
   @override
   String get badgeHowEarlyBird => 'Complete 5 sessions before 9 AM';
@@ -620,8 +518,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Finish a 4-focus Pomodoro cycle without stopping';
 
   @override
-  String get badgeHowLoyal =>
-      'Complete 20 sessions in a row without a withered tree';
+  String get badgeHowLoyal => 'Complete 20 sessions in a row without giving up';
 
   @override
   String get badgeHowHours10 => 'Focus for 10 hours in total';
@@ -630,7 +527,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get badgeHowHours100 => 'Focus for 100 hours in total';
 
   @override
-  String get badgeHowGrove => 'Plant 100 trees';
+  String get badgeHowGrove => 'Complete 100 focus sessions';
 
   @override
   String get badgeHowCollector => 'Unlock all 8 tree species';
@@ -702,7 +599,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingGraceHint =>
-      'How long you can leave the app before your tree withers.';
+      'How long you can leave the app before your session ends.';
 
   @override
   String secondsShort(int n) {
@@ -760,7 +657,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAllBody =>
-      'Your trees, sessions, coins, badges and tags will be deleted from this device. This can\'t be undone.';
+      'Your farm, sessions, coins, badges and tags will be deleted from this device. This can\'t be undone.';
 
   @override
   String deleteAllPrompt(String word) {
@@ -848,11 +745,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get account => 'Account';
 
   @override
-  String get accountBackupTitle => 'Back up your forest';
+  String get accountBackupTitle => 'Back up your farm';
 
   @override
   String get accountBackupBody =>
-      'Sign in so your trees stay safe if you change or lose your phone.';
+      'Sign in so your farm stays safe if you change or lose your phone.';
 
   @override
   String get signInWithApple => 'Sign in with Apple';
@@ -911,7 +808,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t delete your account. Check your connection and try again.';
 
   @override
-  String get signInSuggestTitle => 'Don\'t lose your forest. Back it up.';
+  String get signInSuggestTitle => 'Don\'t lose your farm. Back it up.';
 
   @override
   String get treeMaple => 'Maple';
@@ -926,22 +823,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treeWisteria => 'Wisteria';
 
   @override
-  String get storyMaple =>
-      'Anatolian maples paint mountain slopes red and orange every autumn.';
-
-  @override
-  String get storyMagnolia =>
-      'Magnolias bloomed before bees existed; beetles were their first visitors.';
-
-  @override
-  String get storySnowPine =>
-      'On winter peaks, pines carry snow on their branches and stay green all year.';
-
-  @override
-  String get storyWisteria =>
-      'Wisteria climbs old garden walls and fills spring streets with purple clusters.';
-
-  @override
   String get proBadge => 'PRO';
 
   @override
@@ -951,7 +832,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proTitle => 'Fidan Pro';
 
   @override
-  String get proSubtitle => 'Grow a richer forest, focus deeper.';
+  String get proSubtitle => 'Grow a richer farm, focus deeper.';
 
   @override
   String get proBenefitCoach => 'Focus Coach';
@@ -1055,7 +936,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proThanksBody =>
-      'Thanks for supporting Fidan. Your forest just got richer.';
+      'Thanks for supporting Fidan. Your farm just got richer.';
 
   @override
   String get proThanksButton => 'Let\'s focus';
@@ -1236,14 +1117,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingCompletionSound => 'Completion sound';
 
   @override
-  String get settingForestSounds => 'Forest sounds';
+  String get settingForestSounds => 'Farm sounds';
 
   @override
   String get blockingTitle => 'App blocking';
 
   @override
   String get blockingIntro =>
-      'Block distracting apps while your tree grows. iOS will ask for Screen Time permission. Apple never tells Fidan which apps you choose.';
+      'Block distracting apps while your farm is at work. iOS will ask for Screen Time permission. Apple never tells Fidan which apps you choose.';
 
   @override
   String get blockingAllow => 'Allow Screen Time';
@@ -1656,5 +1537,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String liveReadyAtEnd(String names) {
     return 'Ready at the end: $names';
+  }
+
+  @override
+  String farmShareCaption(int level, String time) {
+    return 'Level $level · This week $time';
   }
 }

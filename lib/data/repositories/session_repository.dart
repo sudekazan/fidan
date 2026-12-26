@@ -91,6 +91,20 @@ class SessionRepository {
     return row != null;
   }
 
+  /// [from, to) aralığında başlayan bitmiş seanslar, başlangıç sırasıyla.
+  Stream<List<Session>> watchSessions(DateTime from, DateTime to) {
+    final q = _db.select(_db.sessions)
+      ..where(
+        (s) =>
+            s.status.equalsValue(SessionStatus.running).not() &
+            s.deletedAt.isNull() &
+            s.startedAt.isBiggerOrEqualValue(from) &
+            s.startedAt.isSmallerThanValue(to),
+      )
+      ..orderBy([(s) => OrderingTerm.asc(s.startedAt)]);
+    return q.watch();
+  }
+
   /// Verilen aralıkta başlayan tamamlanmış seansların toplam odak süresi.
   /// Gece yarısını geçen seans başladığı güne yazılır; kuruyanlar sayılmaz.
   Stream<Duration> watchFocusBetween(DateTime from, DateTime to) {
@@ -328,7 +342,7 @@ class SessionRepository {
         fullCycleCompleted: completesCycle || alreadyFullCycle,
         consecutiveCompleted: consecutive,
         totalFocus: total,
-        unlockedSpecies: unlocked.length,
+        unlockedSpecies: openBaseSpecies(unlocked.map((s) => s.id)),
       ),
     );
     final fresh = [
@@ -361,6 +375,14 @@ final todayFocusProvider = StreamProvider<Duration>((ref) {
       .watch(sessionRepositoryProvider)
       .watchFocusBetween(from, from.add(const Duration(days: 1)));
 });
+
+/// Tarih aralığı: [from] dahil, [to] hariç.
+typedef DateRange = ({DateTime from, DateTime to});
+
+/// Aralıktaki bitmiş seanslar (İstatistik).
+final sessionsInRangeProvider = StreamProvider.family<List<Session>, DateRange>(
+  (ref, r) => ref.watch(sessionRepositoryProvider).watchSessions(r.from, r.to),
+);
 
 final hasSessionsProvider = StreamProvider<bool>(
   (ref) => ref.watch(sessionRepositoryProvider).watchHasAny(),

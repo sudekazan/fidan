@@ -11,6 +11,8 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_typography.dart';
 import '../../l10n/l10n.dart';
+import '../farm/farm_card.dart';
+import '../farm/farm_samples.dart';
 import '../forest/tree_view.dart';
 import '../timer/focus_timer.dart';
 import 'pro_controller.dart';
@@ -67,6 +69,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     }
   }
 
+  /// Pro ağaçları da dikilmiş örnek çiftlik.
+  final _sample = sampleFarm(FarmSample.full);
+
   Future<void> _restore() async {
     final l10n = context.l10n;
     setState(() => _busy = true);
@@ -99,16 +104,18 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
               ListView(
                 padding: const EdgeInsets.fromLTRB(
                   AppSpacing.screen,
-                  AppSpacing.xxxl,
+                  AppSpacing.s + 44 + AppSpacing.m,
                   AppSpacing.screen,
                   AppSpacing.xl,
                 ),
                 children: [
-                  const Center(
-                    child: TreeView(
-                      speciesId: 'kiraz',
-                      stage: TreeStage.mature,
-                      size: 120,
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 420),
+                      child: SizedBox(
+                        height: 190,
+                        child: FarmCard(farm: _sample),
+                      ),
                     ),
                   ),
                   const SizedBox(height: AppSpacing.m),

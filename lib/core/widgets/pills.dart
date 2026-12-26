@@ -77,7 +77,7 @@ class StreakPill extends StatelessWidget {
   }
 }
 
-/// Dokunulabilir hap (ağaç seç, etiket seç).
+/// Dokunulabilir hap (ses seç, etiket seç).
 class SelectPill extends StatelessWidget {
   const SelectPill({
     super.key,

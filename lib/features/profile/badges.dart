@@ -23,7 +23,7 @@ IconData badgeIcon(BadgeId id) => switch (id) {
   BadgeId.loyal => Icons.favorite_rounded,
   BadgeId.hours10 => Icons.schedule_rounded,
   BadgeId.hours100 => Icons.hourglass_bottom_rounded,
-  BadgeId.grove => Icons.forest_rounded,
+  BadgeId.grove => Icons.agriculture_rounded,
   BadgeId.collector => Icons.park_rounded,
 };
 

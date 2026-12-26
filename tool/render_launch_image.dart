@@ -6,7 +6,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:fidan/core/theme/app_colors.dart';
-import 'package:fidan/features/forest/share_image.dart';
+import 'package:fidan/features/farm/share_image.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _dir = 'ios/Runner/Assets.xcassets/LaunchImage.imageset';

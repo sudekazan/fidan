@@ -33,6 +33,7 @@ class FarmScene extends ConsumerStatefulWidget {
     required this.farm,
     this.night = false,
     this.calm = false,
+    this.signs = true,
     this.editing = false,
     this.draft,
     this.controls,
@@ -54,6 +55,9 @@ class FarmScene extends ConsumerStatefulWidget {
   /// Odak sırasında: balon, tabela ve "beni topla" hareketi yok; pil için
   /// saniyede 30 kare çizilir.
   final bool calm;
+
+  /// Satılık parsellerin tabelaları görünsün mü?
+  final bool signs;
 
   /// Kare çizgileri görünür; dokunmak nesneyi seçer.
   final bool editing;
@@ -218,7 +222,7 @@ class FarmSceneState extends ConsumerState<FarmScene>
     final viewport = _viewport;
     if (viewport == null || item.cell == null) return;
     final m = _view.value.clone();
-    final scale = m.getMaxScaleOnAxis();
+    final scale = m.entry(0, 0);
     final at = (FarmLayout.center(item) - FarmLayout.world.topLeft) * scale;
     final now = m.getTranslation();
     final safe = const EdgeInsets.fromLTRB(
@@ -321,51 +325,12 @@ class FarmSceneState extends ConsumerState<FarmScene>
     _signs = null;
   }
 
-  ui.Picture _recordLayer() {
-    final farm = widget.farm;
-    final recorder = ui.PictureRecorder();
-    final canvas = Canvas(recorder);
-    final ground = FarmGround(canvas);
-    final locked = [
-      for (final p in FarmParcel.values)
-        if (!farm.parcels.contains(p)) p,
-    ];
-    for (final zone in FarmZone.values) {
-      final here = locked.where((p) => p.zone == zone);
-      if (here.isEmpty) continue;
-      canvas
-        ..save()
-        ..clipPath(FarmLayout.shore(zone));
-      for (final p in here) {
-        ground.wild(p, next: farm.reaches(p));
-      }
-      canvas.restore();
-    }
-    ground.tufts([
-      for (final e in FarmLayout.land.entries)
-        if (!farm.parcels.contains(e.value)) e.key,
-    ]);
-    // İki yanı da satılmamış çitlerin önünde ya da arkasında bir şey duramaz;
-    // her karede yeniden sıralanmasınlar diye zemine çizilir.
-    ground.parcelFences([
-      for (final e in FarmLayout.borders)
-        if (!farm.parcels.contains(e.$3) && !farm.parcels.contains(e.$4))
-          (e.$1, e.$2),
-    ]);
-    if (farm.parcels.contains(FarmParcel.far1)) ground.bridge();
-    if (widget.editing) ground.grid(farm.parcels);
-    for (final item in farm.placed) {
-      item.id == widget.draft?.id ? ground.origin(item) : ground.item(item);
-    }
-    return recorder.endRecording();
-  }
-
   /// Sıradaki parsellerin tabelaları; hiçbir şeyin arkasında kalmaz.
   ui.Picture _recordSigns() {
     final farm = widget.farm;
     final recorder = ui.PictureRecorder();
     final ground = FarmGround(Canvas(recorder));
-    if (widget.calm) return recorder.endRecording();
+    if (widget.calm || !widget.signs) return recorder.endRecording();
     for (final p in FarmParcel.values.where(farm.reaches)) {
       ground.sign(
         FarmLayout.signs[p]!,
@@ -378,56 +343,8 @@ class FarmSceneState extends ConsumerState<FarmScene>
   }
 
   void _placeAnimals() {
-    final farm = widget.farm;
-    List<Wanderer> herd(
-      FarmThing pen,
-      List<Wanderer> now,
-      int count,
-      Wanderer Function(int k, Offset center, Size half) make,
-    ) {
-      final item = _items.where((i) => i.thing == pen).firstOrNull;
-      if (item == null) return const [];
-      final center = FarmLayout.center(item);
-      // Çit yerinde durdukça hayvanlar da kaldığı gibi gezer.
-      if (now.length == count && (count == 0 || now.first.pen == center)) {
-        return now;
-      }
-      // Çitin kenarına değmesinler.
-      final half = FarmLayout.halfOf(pen) * 0.92;
-      return [for (var k = 0; k < count; k++) make(k, center, half)];
-    }
-
-    _cows = herd(
-      FarmThing.cowPen,
-      _cows,
-      farm.cows.length,
-      (k, center, half) => Wanderer(
-        index: k,
-        count: farm.cows.length,
-        pen: center,
-        half: half,
-        period: 13 + k * 1.3,
-        speed: 9,
-        strideLength: 13,
-        pecks: false,
-      ),
-    );
-    _hens = herd(
-      FarmThing.henPen,
-      _hens,
-      farm.hens.length,
-      (k, center, half) => Wanderer(
-        index: k,
-        count: farm.hens.length,
-        pen: center,
-        half: half,
-        period: 6 + (k * 0.7) % 3,
-        speed: 17,
-        strideLength: 7,
-        pecks: true,
-        backMargin: 0.38,
-      ),
-    );
+    _cows = _herdOf(widget.farm, _items, cows: true, now: _cows);
+    _hens = _herdOf(widget.farm, _items, cows: false, now: _hens);
     _hops.removeWhere((a, _) => !_cows.contains(a) && !_hens.contains(a));
   }
 
@@ -442,36 +359,10 @@ class FarmSceneState extends ConsumerState<FarmScene>
 
   void _resetView(Size viewport) {
     _viewport = viewport;
-    const world = FarmLayout.world;
-    const frame = FarmLayout.frame;
-    // Açılışta çiftliğin tamamı görünsün.
     final scale = FarmLayout.homeScale(viewport);
-    // Bakış açılış bölümünün içinde kalır; ekran ondan genişse ortalanır.
-    double start(double view, double from, double to, double home) {
-      final size = view / scale;
-      if (size >= to - from) return (from + to - size) / 2;
-      return (home - size / 2).clamp(from, to - size);
-    }
-
-    final left = start(
-      viewport.width,
-      frame.left,
-      frame.right,
-      FarmLayout.home.dx,
-    );
-    final top = start(
-      viewport.height,
-      frame.top,
-      frame.bottom,
-      FarmLayout.home.dy,
-    );
+    final at = FarmLayout.homeCorner(viewport) - FarmLayout.world.topLeft;
     _view.value = Matrix4.identity()
-      ..translateByDouble(
-        (world.left - left) * scale,
-        (world.top - top) * scale,
-        0,
-        1,
-      )
+      ..translateByDouble(-at.dx * scale, -at.dy * scale, 0, 1)
       ..scaleByDouble(scale, scale, 1, 1);
   }
 
@@ -678,7 +569,7 @@ class FarmSceneState extends ConsumerState<FarmScene>
     );
     if (push == Offset.zero) return;
     final m = _view.value.clone();
-    final scale = m.getMaxScaleOnAxis();
+    final scale = m.entry(0, 0);
     final at = m.getTranslation();
     final world = FarmLayout.world.size * scale;
     final x = (at.x + push.dx * 260 * dt).clamp(
@@ -739,7 +630,11 @@ class FarmSceneState extends ConsumerState<FarmScene>
                         draftFits: draft != null && widget.farm.fits(draft),
                         sprites: _sprites!,
                         terrain: _terrain,
-                        layer: _layer ??= _recordLayer(),
+                        layer: _layer ??= _recordLayer(
+                          widget.farm,
+                          editing: widget.editing,
+                          lifted: draft?.id,
+                        ),
                         signs: _signs ??= _recordSigns(),
                         cows: _cows,
                         hens: _hens,
@@ -787,6 +682,147 @@ class FarmSceneState extends ConsumerState<FarmScene>
       },
     );
   }
+}
+
+/// Satılmamış arazi, tarlalar ve öbür kıpırdamayan zemin.
+ui.Picture _recordLayer(
+  FarmState farm, {
+  bool editing = false,
+  String? lifted,
+}) {
+  final recorder = ui.PictureRecorder();
+  final canvas = Canvas(recorder);
+  final ground = FarmGround(canvas);
+  final locked = [
+    for (final p in FarmParcel.values)
+      if (!farm.parcels.contains(p)) p,
+  ];
+  for (final zone in FarmZone.values) {
+    final here = locked.where((p) => p.zone == zone);
+    if (here.isEmpty) continue;
+    canvas
+      ..save()
+      ..clipPath(FarmLayout.shore(zone));
+    for (final p in here) {
+      ground.wild(p, next: farm.reaches(p));
+    }
+    canvas.restore();
+  }
+  ground.tufts([
+    for (final e in FarmLayout.land.entries)
+      if (!farm.parcels.contains(e.value)) e.key,
+  ]);
+  // İki yanı da satılmamış çitlerin önünde ya da arkasında bir şey duramaz;
+  // her karede yeniden sıralanmasınlar diye zemine çizilir.
+  ground.parcelFences([
+    for (final e in FarmLayout.borders)
+      if (!farm.parcels.contains(e.$3) && !farm.parcels.contains(e.$4))
+        (e.$1, e.$2),
+  ]);
+  if (farm.parcels.contains(FarmParcel.far1)) ground.bridge();
+  if (editing) ground.grid(farm.parcels);
+  for (final item in farm.placed) {
+    item.id == lifted ? ground.origin(item) : ground.item(item);
+  }
+  return recorder.endRecording();
+}
+
+/// Ağılında ya da kümesinde gezen hayvanlar. Çit yerinde durdukça [now]
+/// kaldığı gibi gezer.
+List<Wanderer> _herdOf(
+  FarmState farm,
+  Iterable<FarmItem> items, {
+  required bool cows,
+  List<Wanderer> now = const [],
+}) {
+  final pen = cows ? FarmThing.cowPen : FarmThing.henPen;
+  final count = cows ? farm.cows.length : farm.hens.length;
+  final item = items.where((i) => i.thing == pen).firstOrNull;
+  if (item == null) return const [];
+  final center = FarmLayout.center(item);
+  if (now.length == count && (count == 0 || now.first.pen == center)) {
+    return now;
+  }
+  // Çitin kenarına değmesinler.
+  final half = FarmLayout.halfOf(pen) * 0.92;
+  return [
+    for (var k = 0; k < count; k++)
+      cows
+          ? Wanderer(
+              index: k,
+              count: count,
+              pen: center,
+              half: half,
+              period: 13 + k * 1.3,
+              speed: 9,
+              strideLength: 13,
+              pecks: false,
+            )
+          : Wanderer(
+              index: k,
+              count: count,
+              pen: center,
+              half: half,
+              period: 6 + (k * 0.7) % 3,
+              speed: 17,
+              strideLength: 7,
+              pecks: true,
+              backMargin: 0.38,
+            ),
+  ];
+}
+
+/// Çiftliğin tek karelik resmi (paylaşım görseli): açılıştaki bakış, balon ve
+/// tabela yok.
+void paintFarmStill(Canvas canvas, Size size, FarmState farm) {
+  final scale = FarmLayout.homeScale(size);
+  final empty = ui.PictureRecorder();
+  Canvas(empty);
+  final terrain = recordTerrain();
+  final layer = _recordLayer(farm);
+  final signs = empty.endRecording();
+  final sprites = FarmSprites(scale);
+  final items = farm.placed.toList();
+  final clock = ValueNotifier<double>(0);
+  final hand = ValueNotifier<Offset?>(null);
+  final view = TransformationController();
+  final at = FarmLayout.homeCorner(size) - FarmLayout.world.topLeft;
+  canvas
+    ..save()
+    ..clipRect(Offset.zero & size)
+    ..scale(scale)
+    ..translate(-at.dx, -at.dy);
+  _FarmPainter(
+    farm: farm,
+    items: items,
+    draft: null,
+    draftFits: false,
+    sprites: sprites,
+    terrain: terrain,
+    layer: layer,
+    signs: signs,
+    cows: _herdOf(farm, items, cows: true),
+    hens: _herdOf(farm, items, cows: false),
+    hops: const {},
+    clock: clock,
+    view: view,
+    viewport: size,
+    animate: false,
+    night: false,
+    calm: true,
+    editing: false,
+    tool: null,
+    hand: hand,
+    pops: const [],
+  ).paint(canvas, FarmLayout.world.size);
+  canvas.restore();
+  for (final p in [terrain, layer, signs]) {
+    p.dispose();
+  }
+  sprites.dispose();
+  clock.dispose();
+  hand.dispose();
+  view.dispose();
 }
 
 const _treeScale = 0.56;
@@ -906,7 +942,8 @@ class _FarmPainter extends CustomPainter {
 
   Rect _visibleWorld() {
     if (!animate) return FarmLayout.world.inflate(200);
-    final scale = view.value.getMaxScaleOnAxis();
+    // getMaxScaleOnAxis 1'in altını göstermez (z ekseni hep 1).
+    final scale = view.value.entry(0, 0);
     final shift = view.value.getTranslation();
     final at = Offset(-shift.x, -shift.y) / scale + FarmLayout.world.topLeft;
     // Ağaç, dibinden yukarı ve yanlara taşar.

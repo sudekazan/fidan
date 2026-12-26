@@ -230,7 +230,7 @@ final class LiveActivityController {
       title: a["title"] as? String ?? "",
       detail: a["detail"] as? String ?? "",
       subtitle: a["subtitle"] as? String ?? "",
-      image: a["image"] as? String ?? "tree_seed"
+      image: a["image"] as? String ?? "farm_field"
     )
   }
 }

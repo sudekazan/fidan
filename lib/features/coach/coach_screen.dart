@@ -14,13 +14,13 @@ import '../../core/theme/app_typography.dart';
 import '../../core/widgets/cards.dart';
 import '../../core/widgets/period_selector.dart';
 import '../../data/database/app_database.dart';
-import '../../data/repositories/forest_repository.dart';
+import '../../data/repositories/session_repository.dart';
 import '../../data/repositories/progress_repository.dart';
 import '../../data/repositories/tag_repository.dart';
 import '../../l10n/l10n.dart';
 import '../account/account_controller.dart';
 import '../account/account_widgets.dart';
-import '../forest/forest_model.dart';
+import '../../core/period.dart';
 import '../pro/paywall_screen.dart';
 import '../pro/pro_controller.dart';
 import '../stats/stats_model.dart';
@@ -40,7 +40,7 @@ final weeklyReviewProvider = FutureProvider.autoDispose
         now,
         firstWeekday: k.firstWeekday,
       ).previous;
-      final repo = ref.read(forestRepositoryProvider);
+      final repo = ref.read(sessionRepositoryProvider);
       final sessions = await repo.watchSessions(week.start, week.end).first;
       final stats = PeriodStats.from(week, sessions);
       if (stats.completed == 0) return null;

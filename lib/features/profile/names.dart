@@ -23,7 +23,7 @@ String levelTitleName(AppLocalizations l10n, LevelTitle title) =>
       LevelTitle.seed => l10n.levelSeed,
       LevelTitle.sprout => l10n.levelSprout,
       LevelTitle.sapling => l10n.levelSapling,
-      LevelTitle.tree => l10n.levelTree,
-      LevelTitle.grove => l10n.levelGrove,
-      LevelTitle.forest => l10n.levelForest,
+      LevelTitle.field => l10n.levelField,
+      LevelTitle.garden => l10n.levelGarden,
+      LevelTitle.farm => l10n.levelFarm,
     };

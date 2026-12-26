@@ -116,12 +116,6 @@ abstract class AppLocalizations {
   /// Alt sekme
   ///
   /// In en, this message translates to:
-  /// **'Forest'**
-  String get tabForest;
-
-  /// Alt sekme
-  ///
-  /// In en, this message translates to:
   /// **'Stats'**
   String get tabStats;
 
@@ -152,7 +146,7 @@ abstract class AppLocalizations {
   /// Uygulamadan çıkınca giden bildirim
   ///
   /// In en, this message translates to:
-  /// **'Your tree is about to wither — come back within {n} seconds.'**
+  /// **'Your farm is about to stop. Come back within {n} seconds.'**
   String leaveWarning(int n);
 
   /// Seri bozulunca
@@ -176,19 +170,19 @@ abstract class AppLocalizations {
   /// Odak bitti bildirimi
   ///
   /// In en, this message translates to:
-  /// **'Your tree has grown! Time for a break?'**
+  /// **'Your farm grew! Time for a break?'**
   String get focusDoneNotif;
 
   /// Mola bitti bildirimi
   ///
   /// In en, this message translates to:
-  /// **'Break\'s over. Plant another tree?'**
+  /// **'Break\'s over. Ready for another focus?'**
   String get breakDoneNotif;
 
   /// Günlük hatırlatma
   ///
   /// In en, this message translates to:
-  /// **'How about adding a tree to your forest today?'**
+  /// **'How about some time for your farm today?'**
   String get dailyReminder;
 
   /// Seri hatırlatması
@@ -197,22 +191,10 @@ abstract class AppLocalizations {
   /// **'Keep your {n}-day streak alive — 25 minutes is enough.'**
   String streakReminder(int n);
 
-  /// Giriş önerisi
-  ///
-  /// In en, this message translates to:
-  /// **'Don\'t lose your forest — back it up.'**
-  String get backupPrompt;
-
-  /// Yeni canlı baloncuğu
-  ///
-  /// In en, this message translates to:
-  /// **'A butterfly joined your forest!'**
-  String get creatureNew;
-
   /// iOS shield screen text (EK E shield_text)
   ///
   /// In en, this message translates to:
-  /// **'Your tree is growing. See you soon.'**
+  /// **'Your farm is at work. See you soon.'**
   String get shieldText;
 
   /// Daily limit reached (EK E)
@@ -296,25 +278,25 @@ abstract class AppLocalizations {
   /// Seviye 10–14
   ///
   /// In en, this message translates to:
-  /// **'Tree'**
-  String get levelTree;
+  /// **'Field'**
+  String get levelField;
 
   /// Seviye 15–19
   ///
   /// In en, this message translates to:
-  /// **'Grove'**
-  String get levelGrove;
+  /// **'Garden'**
+  String get levelGarden;
 
   /// Seviye 20+
   ///
   /// In en, this message translates to:
-  /// **'Forest'**
-  String get levelForest;
+  /// **'Farm'**
+  String get levelFarm;
 
   /// Rozet
   ///
   /// In en, this message translates to:
-  /// **'First Sapling'**
+  /// **'First Sprout'**
   String get badgeFirstTree;
 
   /// Rozet
@@ -386,13 +368,13 @@ abstract class AppLocalizations {
   /// Rozet
   ///
   /// In en, this message translates to:
-  /// **'Grove'**
+  /// **'Master Farmer'**
   String get badgeGrove;
 
   /// Rozet
   ///
   /// In en, this message translates to:
-  /// **'Collector'**
+  /// **'Orchard'**
   String get badgeCollector;
 
   /// Odak ekranı üst satırı
@@ -448,12 +430,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stopwatch'**
   String get modeStopwatch;
-
-  /// Ağaç seç alt sayfası
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a tree'**
-  String get chooseTree;
 
   /// Rastgele ağaç
   ///
@@ -698,7 +674,7 @@ abstract class AppLocalizations {
   /// Geri dön bildirimi (tanınan süre 0)
   ///
   /// In en, this message translates to:
-  /// **'Your tree is about to wither — come back now.'**
+  /// **'Your farm is about to stop. Come back now.'**
   String get leaveWarningNow;
 
   /// Bildirim izni açıklaması
@@ -752,50 +728,8 @@ abstract class AppLocalizations {
   /// Orman özet kartı
   ///
   /// In en, this message translates to:
-  /// **'Trees planted'**
-  String get statPlanted;
-
-  /// Orman özet kartı
-  ///
-  /// In en, this message translates to:
-  /// **'Withered'**
-  String get statWithered;
-
-  /// Orman özet kartı
-  ///
-  /// In en, this message translates to:
   /// **'Focus time'**
   String get statFocusTime;
-
-  /// Orman ekranı butonu
-  ///
-  /// In en, this message translates to:
-  /// **'Tree collection'**
-  String get treeCollection;
-
-  /// Orman ekranı ipucu
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a tree to see that session.'**
-  String get forestHint;
-
-  /// Orman boş durum
-  ///
-  /// In en, this message translates to:
-  /// **'Your forest will grow here'**
-  String get forestEmpty;
-
-  /// Orman boş durum butonu
-  ///
-  /// In en, this message translates to:
-  /// **'Plant the first tree'**
-  String get plantFirstTree;
-
-  /// Seans detayı başlığı
-  ///
-  /// In en, this message translates to:
-  /// **'Withered tree'**
-  String get witheredTree;
 
   /// Kuru ağacı temizleme butonu
   ///
@@ -815,119 +749,17 @@ abstract class AppLocalizations {
   /// **'You need {n} coins to clear it.'**
   String clearNotEnough(int n);
 
-  /// Orman çiziminin ekran okuyucu etiketi
-  ///
-  /// In en, this message translates to:
-  /// **'Forest: {planted} trees, {withered} withered'**
-  String forestA11y(int planted, int withered);
-
-  /// Yeni canlı baloncuğu
-  ///
-  /// In en, this message translates to:
-  /// **'Flowers bloomed in your forest!'**
-  String get creatureFlowers;
-
-  /// Yeni canlı baloncuğu
-  ///
-  /// In en, this message translates to:
-  /// **'A bee joined your forest!'**
-  String get creatureBee;
-
-  /// Yeni canlı baloncuğu
-  ///
-  /// In en, this message translates to:
-  /// **'A pond appeared in your forest!'**
-  String get creaturePond;
-
-  /// Yeni canlı baloncuğu
-  ///
-  /// In en, this message translates to:
-  /// **'Birds came to your forest!'**
-  String get creatureBirds;
-
   /// Orman ekranı paylaş butonu
   ///
   /// In en, this message translates to:
   /// **'Share'**
   String get share;
 
-  /// Paylaşım görseli: içinde bulunulan gün
-  ///
-  /// In en, this message translates to:
-  /// **'Today'**
-  String get shareToday;
-
-  /// Paylaşım görseli: içinde bulunulan hafta
-  ///
-  /// In en, this message translates to:
-  /// **'This week'**
-  String get shareThisWeek;
-
-  /// Paylaşım görseli: içinde bulunulan ay
-  ///
-  /// In en, this message translates to:
-  /// **'This month'**
-  String get shareThisMonth;
-
-  /// Paylaşım görselinin altındaki özet, örn. This week 17 trees · 7 h 05 min
-  ///
-  /// In en, this message translates to:
-  /// **'{period} {n, plural, =1{1 tree} other{{n} trees}} · {time}'**
-  String shareCaption(int n, String period, String time);
-
   /// Koleksiyonda açılmış tür
   ///
   /// In en, this message translates to:
   /// **'Unlocked'**
   String get unlocked;
-
-  /// Ağaç koleksiyonu hikâyesi
-  ///
-  /// In en, this message translates to:
-  /// **'Pine forests cover Turkey\'s coasts and mountains, filling the air with the scent of resin.'**
-  String get storyPine;
-
-  /// Ağaç koleksiyonu hikâyesi
-  ///
-  /// In en, this message translates to:
-  /// **'Olive trees can live for more than a thousand years; their branch has long been a sign of peace.'**
-  String get storyOlive;
-
-  /// Ağaç koleksiyonu hikâyesi (EN belgeden)
-  ///
-  /// In en, this message translates to:
-  /// **'In Anatolia, plane trees shade village squares for centuries.'**
-  String get storyPlane;
-
-  /// Ağaç koleksiyonu hikâyesi
-  ///
-  /// In en, this message translates to:
-  /// **'Linden blossoms scent the streets in early summer and are dried for a calming tea.'**
-  String get storyLinden;
-
-  /// Ağaç koleksiyonu hikâyesi
-  ///
-  /// In en, this message translates to:
-  /// **'Taurus cedars grow high in the Taurus Mountains in wide, flat layers of branches.'**
-  String get storyCedar;
-
-  /// Ağaç koleksiyonu hikâyesi
-  ///
-  /// In en, this message translates to:
-  /// **'Oaks grow slowly and live long; their acorns feed squirrels, jays and many other animals.'**
-  String get storyOak;
-
-  /// Ağaç koleksiyonu hikâyesi
-  ///
-  /// In en, this message translates to:
-  /// **'Cherry trees bloom white and pink in spring; the fruit\'s name comes from Kerasus, today\'s Giresun.'**
-  String get storyCherry;
-
-  /// Ağaç koleksiyonu hikâyesi
-  ///
-  /// In en, this message translates to:
-  /// **'Every April, Judas trees paint the shores of the Bosphorus purple.'**
-  String get storyJudas;
 
   /// Live Activity başlığı (etiket yoksa)
   ///
@@ -962,25 +794,25 @@ abstract class AppLocalizations {
   /// Onboarding: last page button
   ///
   /// In en, this message translates to:
-  /// **'Plant your first tree'**
+  /// **'Start your farm'**
   String get onboardingStart;
 
   /// Onboarding page 1 title
   ///
   /// In en, this message translates to:
-  /// **'Focus. Grow a forest.'**
+  /// **'Focus. Grow a farm.'**
   String get onboardingTitle1;
 
   /// Onboarding page 1 text
   ///
   /// In en, this message translates to:
-  /// **'Every focus session plants a tree. Stay with it and watch it grow.'**
+  /// **'Time on your farm only moves while you focus. Crops grow, hens lay eggs and cows give milk.'**
   String get onboardingBody1;
 
   /// Onboarding page 2 title
   ///
   /// In en, this message translates to:
-  /// **'Leave the app and your tree withers.'**
+  /// **'Leave the app and your farm stops.'**
   String get onboardingTitle2;
 
   /// Onboarding page 2 text
@@ -992,13 +824,13 @@ abstract class AppLocalizations {
   /// Onboarding page 3 title
   ///
   /// In en, this message translates to:
-  /// **'Focus every day, grow your forest.'**
+  /// **'Focus every day, grow your farm.'**
   String get onboardingTitle3;
 
   /// Onboarding page 3 text
   ///
   /// In en, this message translates to:
-  /// **'Your trees turn into a forest, and flowers, butterflies and birds move in.'**
+  /// **'What you collect turns into coins for animals, trees and new land.'**
   String get onboardingBody3;
 
   /// Onboarding page indicator (screen reader)
@@ -1082,7 +914,7 @@ abstract class AppLocalizations {
   /// Badge: how to earn
   ///
   /// In en, this message translates to:
-  /// **'Plant your first tree'**
+  /// **'Complete your first focus session'**
   String get badgeHowFirstTree;
 
   /// Badge: how to earn
@@ -1136,7 +968,7 @@ abstract class AppLocalizations {
   /// Badge: how to earn
   ///
   /// In en, this message translates to:
-  /// **'Complete 20 sessions in a row without a withered tree'**
+  /// **'Complete 20 sessions in a row without giving up'**
   String get badgeHowLoyal;
 
   /// Badge: how to earn
@@ -1154,7 +986,7 @@ abstract class AppLocalizations {
   /// Badge: how to earn
   ///
   /// In en, this message translates to:
-  /// **'Plant 100 trees'**
+  /// **'Complete 100 focus sessions'**
   String get badgeHowGrove;
 
   /// Badge: how to earn
@@ -1280,7 +1112,7 @@ abstract class AppLocalizations {
   /// Settings row hint
   ///
   /// In en, this message translates to:
-  /// **'How long you can leave the app before your tree withers.'**
+  /// **'How long you can leave the app before your session ends.'**
   String get settingGraceHint;
 
   /// Seconds value
@@ -1388,7 +1220,7 @@ abstract class AppLocalizations {
   /// Delete confirmation text
   ///
   /// In en, this message translates to:
-  /// **'Your trees, sessions, coins, badges and tags will be deleted from this device. This can\'t be undone.'**
+  /// **'Your farm, sessions, coins, badges and tags will be deleted from this device. This can\'t be undone.'**
   String get deleteAllBody;
 
   /// Delete confirmation field label
@@ -1514,13 +1346,13 @@ abstract class AppLocalizations {
   /// Account card (signed out), from spec
   ///
   /// In en, this message translates to:
-  /// **'Back up your forest'**
+  /// **'Back up your farm'**
   String get accountBackupTitle;
 
   /// Account card (signed out)
   ///
   /// In en, this message translates to:
-  /// **'Sign in so your trees stay safe if you change or lose your phone.'**
+  /// **'Sign in so your farm stays safe if you change or lose your phone.'**
   String get accountBackupBody;
 
   /// Sign in button
@@ -1628,7 +1460,7 @@ abstract class AppLocalizations {
   /// Sign-in suggestion after the 3rd session (from spec)
   ///
   /// In en, this message translates to:
-  /// **'Don\'t lose your forest. Back it up.'**
+  /// **'Don\'t lose your farm. Back it up.'**
   String get signInSuggestTitle;
 
   /// Pro tree name
@@ -1655,30 +1487,6 @@ abstract class AppLocalizations {
   /// **'Wisteria'**
   String get treeWisteria;
 
-  /// Collection story
-  ///
-  /// In en, this message translates to:
-  /// **'Anatolian maples paint mountain slopes red and orange every autumn.'**
-  String get storyMaple;
-
-  /// Collection story
-  ///
-  /// In en, this message translates to:
-  /// **'Magnolias bloomed before bees existed; beetles were their first visitors.'**
-  String get storyMagnolia;
-
-  /// Collection story
-  ///
-  /// In en, this message translates to:
-  /// **'On winter peaks, pines carry snow on their branches and stay green all year.'**
-  String get storySnowPine;
-
-  /// Collection story
-  ///
-  /// In en, this message translates to:
-  /// **'Wisteria climbs old garden walls and fills spring streets with purple clusters.'**
-  String get storyWisteria;
-
   /// Small badge on Pro features
   ///
   /// In en, this message translates to:
@@ -1700,7 +1508,7 @@ abstract class AppLocalizations {
   /// Paywall subtitle (EK D)
   ///
   /// In en, this message translates to:
-  /// **'Grow a richer forest, focus deeper.'**
+  /// **'Grow a richer farm, focus deeper.'**
   String get proSubtitle;
 
   /// Paywall benefit
@@ -1868,7 +1676,7 @@ abstract class AppLocalizations {
   /// Thank-you screen body
   ///
   /// In en, this message translates to:
-  /// **'Thanks for supporting Fidan. Your forest just got richer.'**
+  /// **'Thanks for supporting Fidan. Your farm just got richer.'**
   String get proThanksBody;
 
   /// Thank-you screen button
@@ -2186,7 +1994,7 @@ abstract class AppLocalizations {
   /// Settings row (EK D settings)
   ///
   /// In en, this message translates to:
-  /// **'Forest sounds'**
+  /// **'Farm sounds'**
   String get settingForestSounds;
 
   /// Profile row and screen title
@@ -2198,7 +2006,7 @@ abstract class AppLocalizations {
   /// Blocking intro before Screen Time permission
   ///
   /// In en, this message translates to:
-  /// **'Block distracting apps while your tree grows. iOS will ask for Screen Time permission. Apple never tells Fidan which apps you choose.'**
+  /// **'Block distracting apps while your farm is at work. iOS will ask for Screen Time permission. Apple never tells Fidan which apps you choose.'**
   String get blockingIntro;
 
   /// Button that opens iOS Screen Time permission
@@ -2896,6 +2704,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ready at the end: {names}'**
   String liveReadyAtEnd(String names);
+
+  /// Caption under the shared farm picture
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} · This week {time}'**
+  String farmShareCaption(int level, String time);
 }
 
 class _AppLocalizationsDelegate

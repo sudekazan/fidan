@@ -22,8 +22,8 @@ class ProgressRepository {
 
   Stream<List<Badge>> watchBadges() => _db.select(_db.badges).watch();
 
-  /// Coin harcayarak bir ağaç türünü açar. 8 türün hepsi açılınca
-  /// Koleksiyoncu rozeti verilir.
+  /// Coin harcayarak bir ağaç türünü açar. 8 temel türün hepsi açılınca
+  /// Meyve Bahçesi rozeti verilir.
   Future<UnlockResult> unlockSpecies(String id) {
     return _db.transaction(() async {
       final species = await (_db.select(
@@ -45,7 +45,7 @@ class ProgressRepository {
   }
 }
 
-/// Türü açık işaretler; 8 temel türün hepsi açılınca Koleksiyoncu rozetini
+/// Türü açık işaretler; 8 temel türün hepsi açılınca Meyve Bahçesi rozetini
 /// verir. Coin'i düşen işlemin içinde çağrılır.
 Future<void> openSpecies(
   AppDatabase db,
@@ -66,7 +66,7 @@ Future<void> openSpecies(
   final unlocked = await (db.select(
     db.species,
   )..where((s) => s.isUnlocked)).get();
-  if (unlocked.length < baseSpecies.length) return;
+  if (openBaseSpecies(unlocked.map((s) => s.id)) < baseSpecies.length) return;
   final exists = await (db.select(
     db.badges,
   )..where((b) => b.id.equals(BadgeId.collector.id))).getSingleOrNull();

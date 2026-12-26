@@ -12,10 +12,6 @@
   "@tabFocus": {
     "description": "Alt sekme"
   },
-  "tabForest": "Forest",
-  "@tabForest": {
-    "description": "Alt sekme"
-  },
   "tabStats": "Stats",
   "@tabStats": {
     "description": "Alt sekme"
@@ -36,7 +32,7 @@
   "@giveUpKeep": {
     "description": "Vazgeç onayı: devam"
   },
-  "leaveWarning": "Your tree is about to wither — come back within {n} seconds.",
+  "leaveWarning": "Your farm is about to stop. Come back within {n} seconds.",
   "@leaveWarning": {
     "description": "Uygulamadan çıkınca giden bildirim",
     "placeholders": {
@@ -57,15 +53,15 @@
   "@breakTitle": {
     "description": "Mola alt başlığı"
   },
-  "focusDoneNotif": "Your tree has grown! Time for a break?",
+  "focusDoneNotif": "Your farm grew! Time for a break?",
   "@focusDoneNotif": {
     "description": "Odak bitti bildirimi"
   },
-  "breakDoneNotif": "Break's over. Plant another tree?",
+  "breakDoneNotif": "Break's over. Ready for another focus?",
   "@breakDoneNotif": {
     "description": "Mola bitti bildirimi"
   },
-  "dailyReminder": "How about adding a tree to your forest today?",
+  "dailyReminder": "How about some time for your farm today?",
   "@dailyReminder": {
     "description": "Günlük hatırlatma"
   },
@@ -78,15 +74,7 @@
       }
     }
   },
-  "backupPrompt": "Don't lose your forest — back it up.",
-  "@backupPrompt": {
-    "description": "Giriş önerisi"
-  },
-  "creatureNew": "A butterfly joined your forest!",
-  "@creatureNew": {
-    "description": "Yeni canlı baloncuğu"
-  },
-  "shieldText": "Your tree is growing. See you soon.",
+  "shieldText": "Your farm is at work. See you soon.",
   "@shieldText": {
     "description": "iOS shield screen text (EK E shield_text)"
   },
@@ -142,19 +130,19 @@
   "@levelSapling": {
     "description": "Seviye 6–9"
   },
-  "levelTree": "Tree",
-  "@levelTree": {
+  "levelField": "Field",
+  "@levelField": {
     "description": "Seviye 10–14"
   },
-  "levelGrove": "Grove",
-  "@levelGrove": {
+  "levelGarden": "Garden",
+  "@levelGarden": {
     "description": "Seviye 15–19"
   },
-  "levelForest": "Forest",
-  "@levelForest": {
+  "levelFarm": "Farm",
+  "@levelFarm": {
     "description": "Seviye 20+"
   },
-  "badgeFirstTree": "First Sapling",
+  "badgeFirstTree": "First Sprout",
   "@badgeFirstTree": {
     "description": "Rozet"
   },
@@ -202,11 +190,11 @@
   "@badgeHours100": {
     "description": "Rozet"
   },
-  "badgeGrove": "Grove",
+  "badgeGrove": "Master Farmer",
   "@badgeGrove": {
     "description": "Rozet"
   },
-  "badgeCollector": "Collector",
+  "badgeCollector": "Orchard",
   "@badgeCollector": {
     "description": "Rozet"
   },
@@ -276,10 +264,6 @@
   "modeStopwatch": "Stopwatch",
   "@modeStopwatch": {
     "description": "Mod"
-  },
-  "chooseTree": "Choose a tree",
-  "@chooseTree": {
-    "description": "Ağaç seç alt sayfası"
   },
   "randomTree": "Random",
   "@randomTree": {
@@ -523,7 +507,7 @@
   "@notNow": {
     "description": "Kapatma butonu"
   },
-  "leaveWarningNow": "Your tree is about to wither — come back now.",
+  "leaveWarningNow": "Your farm is about to stop. Come back now.",
   "@leaveWarningNow": {
     "description": "Geri dön bildirimi (tanınan süre 0)"
   },
@@ -559,37 +543,9 @@
   "@nextPeriod": {
     "description": "Ok butonu erişilebilirlik etiketi"
   },
-  "statPlanted": "Trees planted",
-  "@statPlanted": {
-    "description": "Orman özet kartı"
-  },
-  "statWithered": "Withered",
-  "@statWithered": {
-    "description": "Orman özet kartı"
-  },
   "statFocusTime": "Focus time",
   "@statFocusTime": {
     "description": "Orman özet kartı"
-  },
-  "treeCollection": "Tree collection",
-  "@treeCollection": {
-    "description": "Orman ekranı butonu"
-  },
-  "forestHint": "Tap a tree to see that session.",
-  "@forestHint": {
-    "description": "Orman ekranı ipucu"
-  },
-  "forestEmpty": "Your forest will grow here",
-  "@forestEmpty": {
-    "description": "Orman boş durum"
-  },
-  "plantFirstTree": "Plant the first tree",
-  "@plantFirstTree": {
-    "description": "Orman boş durum butonu"
-  },
-  "witheredTree": "Withered tree",
-  "@witheredTree": {
-    "description": "Seans detayı başlığı"
   },
   "clearFor": "Clear for {n} coins",
   "@clearFor": {
@@ -613,100 +569,13 @@
       }
     }
   },
-  "forestA11y": "Forest: {planted} trees, {withered} withered",
-  "@forestA11y": {
-    "description": "Orman çiziminin ekran okuyucu etiketi",
-    "placeholders": {
-      "planted": {
-        "type": "int"
-      },
-      "withered": {
-        "type": "int"
-      }
-    }
-  },
-  "creatureFlowers": "Flowers bloomed in your forest!",
-  "@creatureFlowers": {
-    "description": "Yeni canlı baloncuğu"
-  },
-  "creatureBee": "A bee joined your forest!",
-  "@creatureBee": {
-    "description": "Yeni canlı baloncuğu"
-  },
-  "creaturePond": "A pond appeared in your forest!",
-  "@creaturePond": {
-    "description": "Yeni canlı baloncuğu"
-  },
-  "creatureBirds": "Birds came to your forest!",
-  "@creatureBirds": {
-    "description": "Yeni canlı baloncuğu"
-  },
   "share": "Share",
   "@share": {
     "description": "Orman ekranı paylaş butonu"
   },
-  "shareToday": "Today",
-  "@shareToday": {
-    "description": "Paylaşım görseli: içinde bulunulan gün"
-  },
-  "shareThisWeek": "This week",
-  "@shareThisWeek": {
-    "description": "Paylaşım görseli: içinde bulunulan hafta"
-  },
-  "shareThisMonth": "This month",
-  "@shareThisMonth": {
-    "description": "Paylaşım görseli: içinde bulunulan ay"
-  },
-  "shareCaption": "{period} {n, plural, =1{1 tree} other{{n} trees}} · {time}",
-  "@shareCaption": {
-    "description": "Paylaşım görselinin altındaki özet, örn. This week 17 trees · 7 h 05 min",
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "period": {
-        "type": "String"
-      },
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "unlocked": "Unlocked",
   "@unlocked": {
     "description": "Koleksiyonda açılmış tür"
-  },
-  "storyPine": "Pine forests cover Turkey's coasts and mountains, filling the air with the scent of resin.",
-  "@storyPine": {
-    "description": "Ağaç koleksiyonu hikâyesi"
-  },
-  "storyOlive": "Olive trees can live for more than a thousand years; their branch has long been a sign of peace.",
-  "@storyOlive": {
-    "description": "Ağaç koleksiyonu hikâyesi"
-  },
-  "storyPlane": "In Anatolia, plane trees shade village squares for centuries.",
-  "@storyPlane": {
-    "description": "Ağaç koleksiyonu hikâyesi (EN belgeden)"
-  },
-  "storyLinden": "Linden blossoms scent the streets in early summer and are dried for a calming tea.",
-  "@storyLinden": {
-    "description": "Ağaç koleksiyonu hikâyesi"
-  },
-  "storyCedar": "Taurus cedars grow high in the Taurus Mountains in wide, flat layers of branches.",
-  "@storyCedar": {
-    "description": "Ağaç koleksiyonu hikâyesi"
-  },
-  "storyOak": "Oaks grow slowly and live long; their acorns feed squirrels, jays and many other animals.",
-  "@storyOak": {
-    "description": "Ağaç koleksiyonu hikâyesi"
-  },
-  "storyCherry": "Cherry trees bloom white and pink in spring; the fruit's name comes from Kerasus, today's Giresun.",
-  "@storyCherry": {
-    "description": "Ağaç koleksiyonu hikâyesi"
-  },
-  "storyJudas": "Every April, Judas trees paint the shores of the Bosphorus purple.",
-  "@storyJudas": {
-    "description": "Ağaç koleksiyonu hikâyesi"
   },
   "liveFocusing": "Focusing",
   "@liveFocusing": {
@@ -733,19 +602,19 @@
   "@onboardingNext": {
     "description": "Onboarding: next page button"
   },
-  "onboardingStart": "Plant your first tree",
+  "onboardingStart": "Start your farm",
   "@onboardingStart": {
     "description": "Onboarding: last page button"
   },
-  "onboardingTitle1": "Focus. Grow a forest.",
+  "onboardingTitle1": "Focus. Grow a farm.",
   "@onboardingTitle1": {
     "description": "Onboarding page 1 title"
   },
-  "onboardingBody1": "Every focus session plants a tree. Stay with it and watch it grow.",
+  "onboardingBody1": "Time on your farm only moves while you focus. Crops grow, hens lay eggs and cows give milk.",
   "@onboardingBody1": {
     "description": "Onboarding page 1 text"
   },
-  "onboardingTitle2": "Leave the app and your tree withers.",
+  "onboardingTitle2": "Leave the app and your farm stops.",
   "@onboardingTitle2": {
     "description": "Onboarding page 2 title"
   },
@@ -753,11 +622,11 @@
   "@onboardingBody2": {
     "description": "Onboarding page 2 text"
   },
-  "onboardingTitle3": "Focus every day, grow your forest.",
+  "onboardingTitle3": "Focus every day, grow your farm.",
   "@onboardingTitle3": {
     "description": "Onboarding page 3 title"
   },
-  "onboardingBody3": "Your trees turn into a forest, and flowers, butterflies and birds move in.",
+  "onboardingBody3": "What you collect turns into coins for animals, trees and new land.",
   "@onboardingBody3": {
     "description": "Onboarding page 3 text"
   },
@@ -866,7 +735,7 @@
   "@settings": {
     "description": "Profile row and screen title"
   },
-  "badgeHowFirstTree": "Plant your first tree",
+  "badgeHowFirstTree": "Complete your first focus session",
   "@badgeHowFirstTree": {
     "description": "Badge: how to earn"
   },
@@ -902,7 +771,7 @@
   "@badgeHowFullCycle": {
     "description": "Badge: how to earn"
   },
-  "badgeHowLoyal": "Complete 20 sessions in a row without a withered tree",
+  "badgeHowLoyal": "Complete 20 sessions in a row without giving up",
   "@badgeHowLoyal": {
     "description": "Badge: how to earn"
   },
@@ -914,7 +783,7 @@
   "@badgeHowHours100": {
     "description": "Badge: how to earn"
   },
-  "badgeHowGrove": "Plant 100 trees",
+  "badgeHowGrove": "Complete 100 focus sessions",
   "@badgeHowGrove": {
     "description": "Badge: how to earn"
   },
@@ -1018,7 +887,7 @@
   "@settingGrace": {
     "description": "Settings row"
   },
-  "settingGraceHint": "How long you can leave the app before your tree withers.",
+  "settingGraceHint": "How long you can leave the app before your session ends.",
   "@settingGraceHint": {
     "description": "Settings row hint"
   },
@@ -1095,7 +964,7 @@
   "@deleteAllTitle": {
     "description": "Delete confirmation title"
   },
-  "deleteAllBody": "Your trees, sessions, coins, badges and tags will be deleted from this device. This can't be undone.",
+  "deleteAllBody": "Your farm, sessions, coins, badges and tags will be deleted from this device. This can't be undone.",
   "@deleteAllBody": {
     "description": "Delete confirmation text"
   },
@@ -1233,11 +1102,11 @@
   "@account": {
     "description": "Profile row, settings group and screen title"
   },
-  "accountBackupTitle": "Back up your forest",
+  "accountBackupTitle": "Back up your farm",
   "@accountBackupTitle": {
     "description": "Account card (signed out), from spec"
   },
-  "accountBackupBody": "Sign in so your trees stay safe if you change or lose your phone.",
+  "accountBackupBody": "Sign in so your farm stays safe if you change or lose your phone.",
   "@accountBackupBody": {
     "description": "Account card (signed out)"
   },
@@ -1314,7 +1183,7 @@
   "@accountDeleteFailed": {
     "description": "Delete account error"
   },
-  "signInSuggestTitle": "Don't lose your forest. Back it up.",
+  "signInSuggestTitle": "Don't lose your farm. Back it up.",
   "@signInSuggestTitle": {
     "description": "Sign-in suggestion after the 3rd session (from spec)"
   },
@@ -1334,22 +1203,6 @@
   "@treeWisteria": {
     "description": "Pro tree name"
   },
-  "storyMaple": "Anatolian maples paint mountain slopes red and orange every autumn.",
-  "@storyMaple": {
-    "description": "Collection story"
-  },
-  "storyMagnolia": "Magnolias bloomed before bees existed; beetles were their first visitors.",
-  "@storyMagnolia": {
-    "description": "Collection story"
-  },
-  "storySnowPine": "On winter peaks, pines carry snow on their branches and stay green all year.",
-  "@storySnowPine": {
-    "description": "Collection story"
-  },
-  "storyWisteria": "Wisteria climbs old garden walls and fills spring streets with purple clusters.",
-  "@storyWisteria": {
-    "description": "Collection story"
-  },
   "proBadge": "PRO",
   "@proBadge": {
     "description": "Small badge on Pro features"
@@ -1362,7 +1215,7 @@
   "@proTitle": {
     "description": "Paywall title"
   },
-  "proSubtitle": "Grow a richer forest, focus deeper.",
+  "proSubtitle": "Grow a richer farm, focus deeper.",
   "@proSubtitle": {
     "description": "Paywall subtitle (EK D)"
   },
@@ -1517,7 +1370,7 @@
   "@proThanksTitle": {
     "description": "Thank-you screen title"
   },
-  "proThanksBody": "Thanks for supporting Fidan. Your forest just got richer.",
+  "proThanksBody": "Thanks for supporting Fidan. Your farm just got richer.",
   "@proThanksBody": {
     "description": "Thank-you screen body"
   },
@@ -1764,7 +1617,7 @@
   "@settingCompletionSound": {
     "description": "Settings row (EK D settings)"
   },
-  "settingForestSounds": "Forest sounds",
+  "settingForestSounds": "Farm sounds",
   "@settingForestSounds": {
     "description": "Settings row (EK D settings)"
   },
@@ -1772,7 +1625,7 @@
   "@blockingTitle": {
     "description": "Profile row and screen title"
   },
-  "blockingIntro": "Block distracting apps while your tree grows. iOS will ask for Screen Time permission. Apple never tells Fidan which apps you choose.",
+  "blockingIntro": "Block distracting apps while your farm is at work. iOS will ask for Screen Time permission. Apple never tells Fidan which apps you choose.",
   "@blockingIntro": {
     "description": "Blocking intro before Screen Time permission"
   },
@@ -2346,6 +2199,18 @@
     "description": "Kilit ekranı kartı",
     "placeholders": {
       "names": {
+        "type": "String"
+      }
+    }
+  },
+  "farmShareCaption": "Level {level} · This week {time}",
+  "@farmShareCaption": {
+    "description": "Caption under the shared farm picture",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "time": {
         "type": "String"
       }
     }

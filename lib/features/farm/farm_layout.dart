@@ -335,4 +335,20 @@ abstract final class FarmLayout {
 
   static double homeScale(Size viewport) =>
       math.max(_cover(viewport, frame), minScale(viewport));
+
+  /// Açılışta ekranın sol üst köşesine gelen nokta: çiftliğin tamamı görünür.
+  static Offset homeCorner(Size viewport) {
+    final scale = homeScale(viewport);
+    // Bakış açılış bölümünün içinde kalır; ekran ondan genişse ortalanır.
+    double start(double view, double from, double to, double home) {
+      final size = view / scale;
+      if (size >= to - from) return (from + to - size) / 2;
+      return (home - size / 2).clamp(from, to - size);
+    }
+
+    return Offset(
+      start(viewport.width, frame.left, frame.right, home.dx),
+      start(viewport.height, frame.top, frame.bottom, home.dy),
+    );
+  }
 }

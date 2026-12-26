@@ -16,20 +16,3 @@ String speciesName(AppLocalizations l10n, String id) => switch (id) {
   'morsalkim' => l10n.treeWisteria,
   _ => id,
 };
-
-/// Koleksiyondaki kısa hikâye.
-String speciesStory(AppLocalizations l10n, String id) => switch (id) {
-  'cam' => l10n.storyPine,
-  'zeytin' => l10n.storyOlive,
-  'cinar' => l10n.storyPlane,
-  'ihlamur' => l10n.storyLinden,
-  'sedir' => l10n.storyCedar,
-  'mese' => l10n.storyOak,
-  'kiraz' => l10n.storyCherry,
-  'erguvan' => l10n.storyJudas,
-  'akcaagac' => l10n.storyMaple,
-  'manolya' => l10n.storyMagnolia,
-  'karlicam' => l10n.storySnowPine,
-  'morsalkim' => l10n.storyWisteria,
-  _ => '',
-};

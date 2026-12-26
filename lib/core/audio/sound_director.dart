@@ -7,20 +7,20 @@ import '../../features/timer/focus_timer.dart';
 import '../settings/settings.dart';
 import 'sounds.dart';
 
-/// Orman canlı sesinin ses düzeyi (belge: hafif sesle).
+/// Çiftlikteki kuş sesinin ses düzeyi (belge: hafif sesle).
 const forestSoundsVolume = 0.35;
 
 typedef LoopChoice = ({String path, double volume});
 
 /// Şu an hangi döngü sesi çalmalı? Hiçbiri değilse null.
-/// Odakta seçili arka plan sesi (Pro sesi yalnızca Pro'da); odak dışında orman
-/// sekmesindeyse canlı sesleri. Uygulama arka plandayken hiçbiri.
+/// Odakta seçili arka plan sesi (Pro sesi yalnızca Pro'da); odak dışında çiftlik
+/// sekmesindeyse kuş sesleri. Uygulama arka plandayken hiçbiri.
 LoopChoice? desiredLoop({
   required FocusPhase phase,
   required AppSettings settings,
   required bool isPro,
   required SoundLibrary library,
-  required bool onForestTab,
+  required bool onFarmTab,
   required bool foreground,
 }) {
   if (!foreground) return null;
@@ -30,7 +30,7 @@ LoopChoice? desiredLoop({
     final path = library.ambient(s);
     return path == null ? null : (path: path, volume: 1);
   }
-  if (onForestTab && settings.forestSounds) {
+  if (onFarmTab && settings.forestSounds) {
     final path = library.forestBirds;
     return path == null ? null : (path: path, volume: forestSoundsVolume);
   }
@@ -41,10 +41,10 @@ LoopChoice? desiredLoop({
 class SoundDirector extends ConsumerStatefulWidget {
   const SoundDirector({
     super.key,
-    required this.onForestTab,
+    required this.onFarmTab,
     required this.child,
   });
-  final bool onForestTab;
+  final bool onFarmTab;
   final Widget child;
 
   @override
@@ -107,7 +107,7 @@ class _SoundDirectorState extends ConsumerState<SoundDirector>
       settings: ref.watch(settingsProvider),
       isPro: ref.watch(isProProvider),
       library: ref.watch(soundLibraryProvider).value ?? SoundLibrary.empty,
-      onForestTab: widget.onForestTab,
+      onFarmTab: widget.onFarmTab,
       foreground: _foreground,
     );
     WidgetsBinding.instance.addPostFrameCallback((_) {

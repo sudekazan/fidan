@@ -26,7 +26,7 @@ enum AmbientSound {
 /// Bitiş sesleri; ayardaki sıra numarası (0–2) bu listedeki yerdir.
 const completionSoundIds = ['chimes', 'bird', 'gong'];
 
-/// Orman ekranındaki canlı sesi.
+/// Çiftlik sekmesindeki kuş sesi.
 const forestBirdsId = 'birds';
 
 /// Uygulamaya eklenmiş ses dosyaları. Dosyası olmayan ses gösterilmez.

@@ -54,7 +54,7 @@ class FidanColors extends ThemeExtension<FidanColors> {
   /// Açıklamalar, eksen yazıları.
   final Color textSecondary;
 
-  /// Vazgeç, sil, uyarılar ve kuru ağaç.
+  /// Vazgeç, sil, uyarılar.
   final Color error;
 
   /// Ayırıcılar, kart kenarları.
@@ -63,7 +63,7 @@ class FidanColors extends ThemeExtension<FidanColors> {
   /// Seri rozeti zemini (EK D).
   final Color streakBackground;
 
-  /// Açık yeşil sahne ve orman kartı zemini (EK D).
+  /// Açık yeşil sahne zemini (EK D).
   final Color scene;
 
   /// Mola ekranı zemini (EK D).

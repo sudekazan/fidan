@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../features/forest/forest_model.dart';
+import '../period.dart';
 import '../../l10n/l10n.dart';
 import '../format.dart';
 import '../theme/app_spacing.dart';
@@ -13,7 +13,7 @@ int firstWeekdayOf(BuildContext context) {
 }
 
 /// Gün / Hafta / Ay / Yıl seçici ve önceki/sonraki okları
-/// (Orman ve İstatistik ekranlarında ortak).
+/// (İstatistik ekranında).
 class PeriodSelector extends StatelessWidget {
   const PeriodSelector({
     super.key,

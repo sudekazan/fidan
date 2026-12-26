@@ -159,7 +159,17 @@ void main() {
       );
     });
 
-    test('8 türün hepsi açılınca Koleksiyoncu rozeti', () async {
+    test('Pro türleri Meyve Bahçesi rozetine sayılmaz', () async {
+      final p = await db.select(db.userProgress).getSingle();
+      await db.update(db.userProgress).replace(p.copyWith(coins: 10000));
+      // Bir temel tür eksik, bütün Pro türleri açık.
+      for (final s in speciesCatalog.skip(1)) {
+        if (s.id != baseSpecies.last.id) await progress.unlockSpecies(s.id);
+      }
+      expect(await db.select(db.badges).get(), isEmpty);
+    });
+
+    test('8 temel türün hepsi açılınca Meyve Bahçesi rozeti', () async {
       final p = await db.select(db.userProgress).getSingle();
       await db.update(db.userProgress).replace(p.copyWith(coins: 10000));
       for (final s in speciesCatalog.skip(1)) {
