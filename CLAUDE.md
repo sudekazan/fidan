@@ -34,11 +34,10 @@ Belgede olmayan bir şeyi icat etme, sor.
 - 2026-12-20: Belgede tek dili olan metinlerin eksik dilini Claude yazar; her aşama sonunda yeni metinlerin listesi Sude'ye gösterilir.
 - 2026-12-20: Başlangıç etiketleri: Study/Ders, Work/İş, Reading/Okuma.
 - 2026-12-20: Rozet adı Early Bird (Erkenci).
-- 2026-12-20: Geri dön bildirimi seçilen tanınan süreyi yazar (0 sn için ayrı metin).
 - 2026-12-20: Erkenci/Gece Kuşu seansın bitiş saatine bakar: 04:00–08:59 Erkenci, 22:00–03:59 Gece Kuşu.
 - 2026-12-20: Kronometrede 10 dk altı seans XP verir, coin vermez. Kuruyan seans XP ve coin vermez.
 - 2026-12-20: Seri koruyucu yalnızca 1 kaçırılan günü kurtarır; 2+ gün kaçınca seri bozulur.
-- 2026-12-20: Varsayılanlar: odak 25, kısa mola 5, uzun mola 15 dk, uzun mola her 4 odakta; molayı ve sonraki odağı otomatik başlat açık; ekranı açık tut açık; tanınan süre 10 sn.
+- 2026-12-20: Varsayılanlar: odak 25, kısa mola 5, uzun mola 15 dk, uzun mola her 4 odakta; molayı ve sonraki odağı otomatik başlat açık; ekranı açık tut açık.
 - 2026-12-20: Kronometrede "Bitir" butonu var (Claude seçti): 10 dk+ ise ağaç dikilir, altıysa yalnızca istatistik. Vazgeç kurutur.
 - 2026-12-20: "Özel" süre: 5 dk adımlı tekerlek (5–120).
 - 2026-12-20: Ağaçlar ve canlılar CustomPainter ile çizilir (flutter_svg/flutter_animate yok); EK A SVG'leri `tool/gen_art.py` ile Dart'a çevrilir, tüm animasyonlar EK B'ye göre.
@@ -49,6 +48,7 @@ Belgede olmayan bir şeyi icat etme, sor.
 - 2026-12-22: RevenueCat yetki kimliği `pro`; planlar current offering'den okunur. Koşullar ve gizlilik bağlantıları sunucunun `/config` yanıtından gelir.
 - 2026-12-22: Sesler just_audio + audio_session ile, iOS "ambient" modunda (sessiz modda ses yok, müzik kesilmez, kilitlenince durur); ses dosyası eklenince görünür.
 - 2026-12-26: Mağaza adı "Fidan: Focus Timer & Farm" (EN) / "Fidan: Odak ve Pomodoro" (TR); alt başlık "Pomodoro for study and work" / "Odaklan, çiftliğin büyüsün".
+- 2026-12-26: Uygulamadan çıkmak ya da ekranı kapatmak seansı bitirmez; seans yalnızca Vazgeç ile biter. Tanınan süre ve geri dön bildirimi kalktı (yapım belgesindeki 10 sn kuralı geçersiz).
 
 ## Açık sorular (Sude'nin cevabı bekleniyor)
 - Ücretsiz arka plan sesi 1 mi, 2 mi (yağmur + orman)?
