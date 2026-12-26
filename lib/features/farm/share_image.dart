@@ -58,7 +58,12 @@ Future<ui.Image> renderShareImage({
   final total = logo + 24 + word.width;
   final x = (shareSize.width - total) / 2;
   const y = 1700.0;
-  paintLogo(canvas, Rect.fromLTWH(x, y, logo, logo), c);
+  paintLogo(
+    canvas,
+    Rect.fromLTWH(x, y, logo, logo),
+    ground: c.primary,
+    ink: c.background,
+  );
   word.paint(canvas, Offset(x + logo + 24, y + (logo - word.height) / 2));
 
   return rec.endRecording().toImage(
@@ -68,40 +73,46 @@ Future<ui.Image> renderShareImage({
 }
 
 /// EK A.1 uygulama ikonu: yeşil zemin, %75 dolu krem halka, iki yapraklı fidan.
-void paintLogo(Canvas canvas, Rect r, FidanColors c) {
+/// Uygulama simgesinde [corner] 0'dır: köşeleri iOS yuvarlar.
+void paintLogo(
+  Canvas canvas,
+  Rect r, {
+  required Color ground,
+  required Color ink,
+  double corner = 44,
+}) {
   canvas.save();
   canvas.translate(r.left, r.top);
   canvas.scale(r.width / 200);
   canvas.drawRRect(
     RRect.fromRectAndRadius(
       const Rect.fromLTWH(0, 0, 200, 200),
-      const Radius.circular(44),
+      Radius.circular(corner),
     ),
-    Paint()..color = c.primary,
+    Paint()..color = ground,
   );
-  final cream = c.background;
   final ring = Paint()
     ..style = PaintingStyle.stroke
     ..strokeWidth = 10
     ..strokeCap = StrokeCap.round;
   const center = Offset(100, 100);
-  canvas.drawCircle(center, 62, ring..color = cream.withValues(alpha: 0.22));
+  canvas.drawCircle(center, 62, ring..color = ink.withValues(alpha: 0.22));
   canvas.drawArc(
     Rect.fromCircle(center: center, radius: 62),
     -math.pi / 2,
     1.5 * math.pi,
     false,
-    ring..color = cream,
+    ring..color = ink,
   );
   canvas.drawLine(
     const Offset(100, 134),
     const Offset(100, 92),
     Paint()
-      ..color = cream
+      ..color = ink
       ..strokeWidth = 7
       ..strokeCap = StrokeCap.round,
   );
-  final leaf = Paint()..color = cream;
+  final leaf = Paint()..color = ink;
   canvas.drawPath(
     Path()
       ..moveTo(100, 104)

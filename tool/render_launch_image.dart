@@ -20,7 +20,8 @@ void main() {
       paintLogo(
         ui.Canvas(rec),
         ui.Rect.fromLTWH(0, 0, px, px),
-        FidanColors.light,
+        ground: FidanColors.light.primary,
+        ink: FidanColors.light.background,
       );
       final img = await rec.endRecording().toImage(px.toInt(), px.toInt());
       final png = await img.toByteData(format: ui.ImageByteFormat.png);
