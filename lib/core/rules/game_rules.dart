@@ -41,15 +41,16 @@ int openBaseSpecies(Iterable<String> open) =>
 SpeciesInfo? speciesInfo(String id) =>
     speciesCatalog.where((s) => s.id == id).firstOrNull;
 
-/// Kronometrede çiftliği ilerletmek için gereken en kısa süre.
-const minStopwatchTree = Duration(minutes: 10);
+/// Kronometrede ve erken bitirilen seansta çiftliği ilerletmek için gereken
+/// en kısa süre.
+const minOpenFocus = Duration(minutes: 10);
 
 // ---------------------------------------------------------------- Ağaç
 
-/// Tamamlanan seans ağaç diker mi? Pomodoro'da her zaman, kronometrede
-/// en az 10 dakikada.
-bool plantsTree({required bool isStopwatch, required Duration focused}) =>
-    !isStopwatch || focused >= minStopwatchTree;
+/// Biten seans çiftliği ilerletir mi? [planned] süre dolduysa her zaman;
+/// kronometrede (planned boş) ve erken bitirilende en az 10 dakikada.
+bool plantsTree({required Duration? planned, required Duration focused}) =>
+    focused >= minOpenFocus || planned != null && focused >= planned;
 
 // ---------------------------------------------------------------- Coin
 

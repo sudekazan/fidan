@@ -420,7 +420,7 @@
   "focusTryAgain": "Yeniden dene",
   "resultHarvest": "Hasat vakti!",
   "resultGrew": "Çiftliğin büyüdü!",
-  "resultTooShort": "Kronometrede 10 dakikadan kısa seanslar çiftliği ilerletmez.",
+  "resultTooShort": "Çiftliğin en az 10 dakikalık odakla büyür.",
   "resultCollect": "Toplanacaklar",
   "resultOnTheWay": "Yolda",
   "resultKept": "Ara versen de biriken dakikalar kaybolmaz.",
@@ -439,5 +439,10 @@
   "farmLandForSale": "Satılık arazi",
   "breakOver": "Mola bitti",
   "resultGift": "Çiftliğine hediye: bir çam ağacı!",
-  "resultGiftBody": "Her {n} dakikalık odakta sana toplanacak meyve verir."
+  "resultGiftBody": "Her {n} dakikalık odakta sana toplanacak meyve verir.",
+  "endEarly": "Erken bitir",
+  "endEarlyQuestion": "Seansı erken bitirmek istiyor musun?",
+  "endEarlyCounts": "Odaklandığın {n} dakika çiftliğine yazılır.",
+  "endEarlyShort": "Henüz 10 dakika olmadı. Süren istatistiklerine yazılır ama çiftliğin büyümez.",
+  "giveUpUnsaved": "Kaydetmeden vazgeç"
 }

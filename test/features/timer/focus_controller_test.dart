@@ -124,10 +124,35 @@ void main() {
     now = now.add(const Duration(minutes: 12));
     await ctrl(c).tick();
     expect(st(c).phase, FocusPhase.focusing);
-    await ctrl(c).finishStopwatch();
+    await ctrl(c).finish();
     expect(st(c).phase, FocusPhase.completed);
     expect(st(c).result!.plantedTree, isTrue);
     expect(st(c).cyclePosition, 0);
+  });
+
+  test('erken bitirince geçen süre sayılır, döngü ilerlemez', () async {
+    final c = await make();
+    await ctrl(c).start();
+    now = now.add(const Duration(minutes: 20));
+    await ctrl(c).finish();
+    expect(st(c).phase, FocusPhase.completed);
+    expect(st(c).cyclePosition, 0);
+    expect(st(c).isLongBreak, isFalse);
+    final r = st(c).result!;
+    expect(r.session.status, SessionStatus.completed);
+    expect(r.session.actualSeconds, 20 * 60);
+    expect((r.plantedTree, r.xp, r.streak), (true, 20, 1));
+  });
+
+  test('10 dakikadan önce bitirince yalnızca istatistiğe yazılır', () async {
+    final c = await make();
+    await ctrl(c).start();
+    now = now.add(const Duration(minutes: 9));
+    await ctrl(c).finish();
+    final r = st(c).result!;
+    expect(r.session.status, SessionStatus.completed);
+    expect((r.plantedTree, r.farm, r.coins, r.gift), (false, null, 0, false));
+    expect(r.xp, 9);
   });
 
   test('arama sırasında sayaç durur', () async {

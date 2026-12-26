@@ -1457,8 +1457,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get resultGrew => 'Çiftliğin büyüdü!';
 
   @override
-  String get resultTooShort =>
-      'Kronometrede 10 dakikadan kısa seanslar çiftliği ilerletmez.';
+  String get resultTooShort => 'Çiftliğin en az 10 dakikalık odakla büyür.';
 
   @override
   String get resultCollect => 'Toplanacaklar';
@@ -1539,4 +1538,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String resultGiftBody(int n) {
     return 'Her $n dakikalık odakta sana toplanacak meyve verir.';
   }
+
+  @override
+  String get endEarly => 'Erken bitir';
+
+  @override
+  String get endEarlyQuestion => 'Seansı erken bitirmek istiyor musun?';
+
+  @override
+  String endEarlyCounts(int n) {
+    return 'Odaklandığın $n dakika çiftliğine yazılır.';
+  }
+
+  @override
+  String get endEarlyShort =>
+      'Henüz 10 dakika olmadı. Süren istatistiklerine yazılır ama çiftliğin büyümez.';
+
+  @override
+  String get giveUpUnsaved => 'Kaydetmeden vazgeç';
 }

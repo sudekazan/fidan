@@ -5,10 +5,12 @@ void main() {
   const m = Duration(minutes: 1);
 
   group('Ağaç dikme', () {
-    test('Pomodoro her zaman, kronometre en az 10 dk', () {
-      expect(plantsTree(isStopwatch: false, focused: m * 5), isTrue);
-      expect(plantsTree(isStopwatch: true, focused: m * 9), isFalse);
-      expect(plantsTree(isStopwatch: true, focused: m * 10), isTrue);
+    test('süresi dolan her zaman; kronometre ve erken biten en az 10 dk', () {
+      expect(plantsTree(planned: m * 5, focused: m * 5), isTrue);
+      expect(plantsTree(planned: null, focused: m * 9), isFalse);
+      expect(plantsTree(planned: null, focused: m * 10), isTrue);
+      expect(plantsTree(planned: m * 25, focused: m * 9), isFalse);
+      expect(plantsTree(planned: m * 25, focused: m * 10), isTrue);
     });
   });
 

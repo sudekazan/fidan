@@ -2618,7 +2618,7 @@ abstract class AppLocalizations {
   /// Kısa kronometre seansı
   ///
   /// In en, this message translates to:
-  /// **'Stopwatch sessions under 10 minutes don\'t move your farm forward.'**
+  /// **'Your farm grows when you focus for at least 10 minutes.'**
   String get resultTooShort;
 
   /// Sonuç ekranında hazır ürünler
@@ -2734,6 +2734,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every {n} minutes of focus, it gives you fruit to collect.'**
   String resultGiftBody(int n);
+
+  /// Geri sayım seansını süre dolmadan bitirme düğmesi
+  ///
+  /// In en, this message translates to:
+  /// **'End early'**
+  String get endEarly;
+
+  /// Erken bitirme onayı
+  ///
+  /// In en, this message translates to:
+  /// **'End this session early?'**
+  String get endEarlyQuestion;
+
+  /// Erken bitirme onayı: 10 dakika ve üstü
+  ///
+  /// In en, this message translates to:
+  /// **'The {n} minutes you focused will count for your farm.'**
+  String endEarlyCounts(int n);
+
+  /// Erken bitirme onayı: 10 dakikanın altı
+  ///
+  /// In en, this message translates to:
+  /// **'It hasn\'t been 10 minutes yet. Your time goes into your stats, but your farm won\'t grow.'**
+  String get endEarlyShort;
+
+  /// Erken bitirme onayı: seansı sil
+  ///
+  /// In en, this message translates to:
+  /// **'Give up without saving'**
+  String get giveUpUnsaved;
 }
 
 class _AppLocalizationsDelegate

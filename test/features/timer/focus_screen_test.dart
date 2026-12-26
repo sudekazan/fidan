@@ -25,6 +25,7 @@ import '../../helpers/fake_notifications.dart';
 /// Durumu testin verdiği denetleyici.
 class _FakeFocus extends FocusController {
   int breakStarts = 0;
+  int finishes = 0;
 
   @override
   FocusState build() => const FocusState();
@@ -34,6 +35,9 @@ class _FakeFocus extends FocusController {
 
   @override
   Future<void> startBreak() async => breakStarts++;
+
+  @override
+  Future<void> finish() async => finishes++;
 
   void show(FocusState next) => state = next;
 }
@@ -244,6 +248,23 @@ void main() {
     // Buğdaya 10, süte 15 dakika var.
     expect(find.text('10 min'), findsOneWidget);
     expect(find.text('15 min'), findsOneWidget);
+  }, farm: growing);
+
+  screenTest('erken bitirirken ne olacağı yazar', (tester, focus) async {
+    focus.show(focusing);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.ensureVisible(find.text('End early'));
+    await tester.tap(find.text('End early'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    // 5 dakika geçti: çiftlik büyümez.
+    expect(find.textContaining("hasn't been 10 minutes"), findsOneWidget);
+    expect(find.text('Give up without saving'), findsOneWidget);
+    await tester.tap(find.text('End early').last);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(focus.finishes, 1);
   }, farm: growing);
 
   screenTest('sonuç ekranında hepsi toplanır, yoldakiler görünür', (

@@ -80,14 +80,18 @@ class _ActiveViewState extends ConsumerState<ActiveView> {
     const shade = ForestPalette.night;
 
     Future<void> giveUp() async {
-      if (await confirmGiveUp(context)) {
-        if (settings.haptics) {
-          await HapticFeedback.lightImpact();
-          await Future<void>.delayed(const Duration(milliseconds: 120));
-          await HapticFeedback.lightImpact();
-        }
-        await ctrl.wither();
+      if (settings.haptics) {
+        await HapticFeedback.lightImpact();
+        await Future<void>.delayed(const Duration(milliseconds: 120));
+        await HapticFeedback.lightImpact();
       }
+      await ctrl.wither();
+    }
+
+    Future<void> endEarly(Duration elapsed) async {
+      final choice = await askEndEarly(context, elapsed);
+      if (choice == EndChoice.finish) await ctrl.finish();
+      if (choice == EndChoice.giveUp) await giveUp();
     }
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -217,7 +221,7 @@ class _ActiveViewState extends ConsumerState<ActiveView> {
                             if (timer.isStopwatch) ...[
                               const SizedBox(height: AppSpacing.l),
                               FilledButton(
-                                onPressed: ctrl.finishStopwatch,
+                                onPressed: ctrl.finish,
                                 child: Text(l10n.finish),
                               ),
                             ],
@@ -235,8 +239,16 @@ class _ActiveViewState extends ConsumerState<ActiveView> {
                               style: TextButton.styleFrom(
                                 foregroundColor: onScene,
                               ),
-                              onPressed: giveUp,
-                              child: Text(l10n.giveUp),
+                              onPressed: () async {
+                                if (!timer.isStopwatch) {
+                                  await endEarly(elapsed);
+                                } else if (await confirmGiveUp(context)) {
+                                  await giveUp();
+                                }
+                              },
+                              child: Text(
+                                timer.isStopwatch ? l10n.giveUp : l10n.endEarly,
+                              ),
                             ),
                             const SizedBox(height: AppSpacing.s),
                           ],

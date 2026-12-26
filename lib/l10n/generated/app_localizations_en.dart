@@ -1483,7 +1483,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resultTooShort =>
-      'Stopwatch sessions under 10 minutes don\'t move your farm forward.';
+      'Your farm grows when you focus for at least 10 minutes.';
 
   @override
   String get resultCollect => 'Ready to collect';
@@ -1566,4 +1566,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String resultGiftBody(int n) {
     return 'Every $n minutes of focus, it gives you fruit to collect.';
   }
+
+  @override
+  String get endEarly => 'End early';
+
+  @override
+  String get endEarlyQuestion => 'End this session early?';
+
+  @override
+  String endEarlyCounts(int n) {
+    return 'The $n minutes you focused will count for your farm.';
+  }
+
+  @override
+  String get endEarlyShort =>
+      'It hasn\'t been 10 minutes yet. Your time goes into your stats, but your farm won\'t grow.';
+
+  @override
+  String get giveUpUnsaved => 'Give up without saving';
 }

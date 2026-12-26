@@ -167,10 +167,7 @@ class SessionRepository {
       final now = _clock();
       final s = await _byId(id);
       if (s.status != SessionStatus.running) return _alreadyEnded(s);
-      final planted = plantsTree(
-        isStopwatch: s.mode == SessionMode.stopwatch,
-        focused: focused,
-      );
+      final planted = plantsTree(planned: _planned(s), focused: focused);
       final firstToday = planted && !await _plantedOn(s.startedAt);
       final coins = coinsForSession(
         plantedTree: planted,
@@ -221,7 +218,7 @@ class SessionRepository {
           );
       await _db.enqueueSync('user_progress', p.id, 'update');
 
-      // Çiftlik yalnızca ağaç diken seansla ilerler: kronometrede 10 dk.
+      // Çiftlik yalnızca sayılan seansla ilerler (bkz. [plantsTree]).
       final farm = planted ? await _farm.advance(focused) : null;
 
       final newBadges = await _awardBadges(
@@ -295,9 +292,14 @@ class SessionRepository {
   static bool _isTree(Session s) =>
       s.status == SessionStatus.completed &&
       plantsTree(
-        isStopwatch: s.mode == SessionMode.stopwatch,
+        planned: _planned(s),
         focused: Duration(seconds: s.actualSeconds),
       );
+
+  static Duration? _planned(Session s) => switch (s.plannedSeconds) {
+    final n? => Duration(seconds: n),
+    null => null,
+  };
 
   Future<List<BadgeId>> _awardBadges({
     required int currentStreak,

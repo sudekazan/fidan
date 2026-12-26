@@ -188,9 +188,9 @@ class FocusController extends Notifier<FocusState> {
     }
   }
 
-  /// Kronometrede "Bitir".
-  Future<void> finishStopwatch() async {
-    if (state.phase == FocusPhase.focusing && state.isStopwatch) {
+  /// Kronometrede "Bitir", geri sayımda "Erken bitir": geçen süre sayılır.
+  Future<void> finish() async {
+    if (state.phase == FocusPhase.focusing) {
       await _endOnce(_complete);
     }
   }
@@ -205,7 +205,7 @@ class FocusController extends Notifier<FocusState> {
     }
   }
 
-  /// Vazgeçme onaylandı. Seans yalnızca böyle kurur: ekranı kapatmak ya da
+  /// Vazgeçme onaylandı. Emek yalnızca böyle silinir: ekranı kapatmak ya da
   /// başka uygulamaya geçmek serbesttir.
   Future<void> wither() => _endOnce(_wither);
 
@@ -302,8 +302,10 @@ class FocusController extends Notifier<FocusState> {
     final focused = timer.elapsed(_now());
     final every = _settings.longBreakEvery;
     final isPomodoro = !timer.isStopwatch;
+    // Erken bitirilen odak süre olarak sayılır ama döngüyü ilerletmez.
+    final wholeFocus = isPomodoro && timer.isFinished(_now());
     final position = state.cyclePosition;
-    final completesCycle = isPomodoro && position + 1 >= every;
+    final completesCycle = wholeFocus && position + 1 >= every;
 
     final result = await _sessions.complete(
       session.id,
@@ -312,7 +314,7 @@ class FocusController extends Notifier<FocusState> {
       isPro: ref.read(isProProvider),
     );
     await _shieldOff();
-    final nextPosition = isPomodoro ? (position + 1) % every : position;
+    final nextPosition = wholeFocus ? (position + 1) % every : position;
     await _prefs.setInt(_kCycle, nextPosition);
     await _savePause(null);
     await _notify.cancelFocusDone();

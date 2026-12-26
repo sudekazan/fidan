@@ -2118,7 +2118,7 @@
   "@resultGrew": {
     "description": "Seans bitti, hazır ürün yok"
   },
-  "resultTooShort": "Stopwatch sessions under 10 minutes don't move your farm forward.",
+  "resultTooShort": "Your farm grows when you focus for at least 10 minutes.",
   "@resultTooShort": {
     "description": "Kısa kronometre seansı"
   },
@@ -2240,5 +2240,30 @@
         "type": "int"
       }
     }
+  },
+  "endEarly": "End early",
+  "@endEarly": {
+    "description": "Geri sayım seansını süre dolmadan bitirme düğmesi"
+  },
+  "endEarlyQuestion": "End this session early?",
+  "@endEarlyQuestion": {
+    "description": "Erken bitirme onayı"
+  },
+  "endEarlyCounts": "The {n} minutes you focused will count for your farm.",
+  "@endEarlyCounts": {
+    "description": "Erken bitirme onayı: 10 dakika ve üstü",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "endEarlyShort": "It hasn't been 10 minutes yet. Your time goes into your stats, but your farm won't grow.",
+  "@endEarlyShort": {
+    "description": "Erken bitirme onayı: 10 dakikanın altı"
+  },
+  "giveUpUnsaved": "Give up without saving",
+  "@giveUpUnsaved": {
+    "description": "Erken bitirme onayı: seansı sil"
   }
 }
