@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import '../../core/rules/farm_rules.dart';
 import 'art/farm_art.dart';
 import 'farm_model.dart';
@@ -41,13 +43,13 @@ class ProductOutlook {
   const ProductOutlook(this.product, {this.ready = 0, this.nearest});
   final FarmProduct product;
 
-  /// Kaç tanesi hazır.
+  /// Kaç ürün hazır. Uzun bir seansta aynı inek birkaç süt verebilir.
   final int ready;
 
-  /// Hazır olmayanlardan bitmeye en yakın olanın biriken süresi (saniye).
+  /// Sıradaki üründe en çok ilerleyenin biriken süresi (saniye).
   final int? nearest;
 
-  /// En yakının hazır olması için gereken dakika.
+  /// Sıradaki ürünün hazır olması için gereken dakika.
   int get minutesLeft => switch (nearest) {
     final s? => ((product.produce.seconds - s) / 60).ceil(),
     null => 0,
@@ -81,23 +83,24 @@ extension FarmOutlook on FarmState {
       if (all.isNotEmpty)
         ProductOutlook(
           p,
-          ready: all.where((s) => s >= p.produce.seconds).length,
-          nearest: all
-              .where((s) => s < p.produce.seconds)
-              .fold<int?>(null, (a, s) => a == null || s > a ? s : a),
+          ready: all.fold(0, (n, s) => n + batchesOf(s, p.produce)),
+          nearest: [for (final s in all) leftoverOf(s, p.produce)]
+              .reduce(math.max),
         ),
   ];
 
   /// [focus] kadar odaklanınca ne olur? Yalnızca bu sürede hazır olanlar
-  /// sayılır; zaten toplanmayı bekleyenler listeye girmez. Önce hazır
+  /// sayılır; zaten toplanmayı bekleyenler sayıya girmez. Önce hazır
   /// olacaklar, sonra en az süresi kalanlar gelir.
   List<ProductOutlook> outlookAfter(Duration focus) {
     final waiting = {for (final o in outlook) o.product: o.ready};
     return [
       for (final o in grow(focus).outlook)
-        if (o.ready - waiting[o.product]! case final gained
-            when gained > 0 || o.nearest != null)
-          ProductOutlook(o.product, ready: gained, nearest: o.nearest),
+        ProductOutlook(
+          o.product,
+          ready: o.ready - waiting[o.product]!,
+          nearest: o.nearest,
+        ),
     ]..sort((a, b) {
       int rank(ProductOutlook o) => o.ready > 0 ? 0 : o.minutesLeft;
       final byTime = rank(a).compareTo(rank(b));

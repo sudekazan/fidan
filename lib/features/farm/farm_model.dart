@@ -33,7 +33,8 @@ class FarmItem {
   /// Yalnızca tarlada: ekili ürün. Boşsa tarla ekilmeyi bekler.
   final Crop? crop;
 
-  /// Tarlada ve ağaçta üründe biriken odak süresi.
+  /// Tarlada ve ağaçta biriken odak süresi. Ürün hazır olunca durmaz:
+  /// artanı sıradaki ürünündür.
   final int seconds;
 
   /// Ne üretiyor? Süs, boş tarla ve depodaki ağaç bir şey üretmez.
@@ -45,13 +46,16 @@ class FarmItem {
 
   /// 0–1 arası büyüme.
   double get growth => switch (produce) {
-    final p? => seconds / p.seconds,
+    final p? => (seconds / p.seconds).clamp(0, 1).toDouble(),
     null => 0,
   };
 
-  bool get ready => switch (produce) {
-    final p? => seconds >= p.seconds,
-    null => false,
+  bool get ready => batches > 0;
+
+  /// Toplanmayı bekleyen ürün sayısı.
+  int get batches => switch (produce) {
+    final p? => batchesOf(seconds, p),
+    null => 0,
   };
 
   /// Kapladığı kareler.
@@ -69,8 +73,9 @@ class FarmItem {
   FarmItem flip() => _copy(cell, !flipped, crop, seconds);
   FarmItem grown(int seconds) => _copy(cell, flipped, crop, seconds);
 
-  /// Tarlaya [crop] ekilir; null ise tarla boşalır.
-  FarmItem sown(Crop? crop) => _copy(cell, flipped, crop, 0);
+  /// Tarlaya [crop] ekilir; null ise tarla boşalır. [seconds] önceki
+  /// üründen artan süredir.
+  FarmItem sown(Crop? crop, int seconds) => _copy(cell, flipped, crop, seconds);
 
   FarmItem _copy(Cell? cell, bool flipped, Crop? crop, int seconds) => FarmItem(
     id: id,

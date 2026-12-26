@@ -130,12 +130,16 @@ const henProduce = Produce(15, 1);
 const cowProduce = Produce(30, 3);
 const treeProduce = Produce(60, 4);
 
-/// Odak süresi kadar ilerler. Hazır ürün toplanana kadar yenisi başlamaz,
-/// artan süre yazılmaz.
-int growSeconds(int progress, int focusedSeconds, Produce produce) {
-  final next = progress + (focusedSeconds < 0 ? 0 : focusedSeconds);
-  return next > produce.seconds ? produce.seconds : next;
-}
+/// Odak süresi kadar ilerler. Üst sınır yoktur: ürün hazır olunca artan
+/// dakikalar sıradakine yazılır, hiçbir dakika boşa gitmez.
+int growSeconds(int progress, int focusedSeconds) =>
+    progress + (focusedSeconds < 0 ? 0 : focusedSeconds);
+
+/// Biriken süreden kaç ürün çıktı?
+int batchesOf(int seconds, Produce produce) => seconds ~/ produce.seconds;
+
+/// Toplandıktan sonra sıradaki ürüne kalan süre.
+int leftoverOf(int seconds, Produce produce) => seconds % produce.seconds;
 
 /// Toplanan ürünün coin'i; Pro'da 2 kat.
 int harvestCoins(Produce produce, {bool isPro = false}) =>

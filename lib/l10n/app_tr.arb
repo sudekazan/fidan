@@ -412,7 +412,6 @@
   "focusWillBeReady": "Hazır olur",
   "focusWillNeed": "{n} dk kalır",
   "focusReadyNow": "Hazır",
-  "focusWaiting": "Toplanmayı bekleyen ürünlerin var. Toplarsan yenisi büyümeye başlar.",
   "focusEmptyField": "Boş tarlan var. Tohum ekersen sen odaklanırken büyür.",
   "focusFirstPrompt": "İlk odağına hazır mısın?",
   "focusFarmWorking": "Çiftlik çalışıyor",

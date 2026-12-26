@@ -1430,10 +1430,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get focusReadyNow => 'Hazır';
 
   @override
-  String get focusWaiting =>
-      'Toplanmayı bekleyen ürünlerin var. Toplarsan yenisi büyümeye başlar.';
-
-  @override
   String get focusEmptyField =>
       'Boş tarlan var. Tohum ekersen sen odaklanırken büyür.';
 

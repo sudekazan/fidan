@@ -2567,12 +2567,6 @@ abstract class AppLocalizations {
   /// **'Ready'**
   String get focusReadyNow;
 
-  /// Seanstan önce: hazır ürün toplanmamış
-  ///
-  /// In en, this message translates to:
-  /// **'Some produce is ready. Collect it so the next one can grow.'**
-  String get focusWaiting;
-
   /// Seanstan önce: ekilmemiş tarla
   ///
   /// In en, this message translates to:

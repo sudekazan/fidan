@@ -78,10 +78,10 @@ void main() {
     final second = await focus(15);
     expect(second.farmReady, {'cow_1'});
     expect((await farm.watch().first).readyIds, contains('cow_1'));
-    // Toplanmadan yenisi başlamaz.
+    // Toplanmasa da sonraki dakikalar boşa gitmez.
     final third = await focus(25);
     expect(third.farmReady, isEmpty);
-    expect(await progress('cow_1'), cowProduce.seconds);
+    expect(await progress('cow_1'), 55 * 60);
   });
 
   test('vazgeçilen seans çiftliği ilerletmez, eskisini silmez', () async {

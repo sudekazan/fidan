@@ -1456,10 +1456,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get focusReadyNow => 'Ready';
 
   @override
-  String get focusWaiting =>
-      'Some produce is ready. Collect it so the next one can grow.';
-
-  @override
   String get focusEmptyField =>
       'A field is empty. Plant seeds and they\'ll grow while you focus.';
 

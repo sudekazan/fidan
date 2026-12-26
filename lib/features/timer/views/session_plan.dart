@@ -28,10 +28,9 @@ class SessionPlan extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.m,
       children: [
-        // Hazır ürün toplanmadan yenisi büyümez; boşa odaklanılmasın.
         if (farm.hasReady)
           FarmNudge(
-            text: l10n.focusWaiting,
+            text: l10n.breakHarvest,
             icon: const FarmIcon(FarmArt.sickle),
             onTap: openFarm,
           )

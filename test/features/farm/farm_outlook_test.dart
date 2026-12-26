@@ -28,8 +28,10 @@ void main() {
     expect(
       [for (final o in after) (o.product, o.ready, o.minutesLeft)],
       [
-        // Zaten hazır olan buğday sayılmaz, yalnızca yeni olgunlaşan.
-        (FarmProduct.wheat, 1, 0),
+        // Zaten hazır olan buğday ve yumurta sayılmaz; o tarla ve tavuk
+        // bu sürede birer tane daha verir.
+        (FarmProduct.wheat, 2, 15),
+        (FarmProduct.eggs, 1, 15),
         (FarmProduct.sunflower, 0, 5),
         (FarmProduct.milk, 0, 5),
       ],
@@ -38,14 +40,17 @@ void main() {
     expect(farm.hasEmptyField, isTrue);
   });
 
-  test('yalnızca toplanmayı bekleyen ürün listeye girmez', () {
+  test('uzun seansta aynı hayvan birkaç kez ürün verir', () {
     final after = farm.outlookAfter(const Duration(hours: 2));
-    expect(after.map((o) => o.product), isNot(contains(FarmProduct.eggs)));
-    expect(
-      after.firstWhere((o) => o.product == FarmProduct.milk).ready,
-      2,
-      reason: 'iki inek de bu sürede süt verir',
-    );
+    int ready(FarmProduct p) => after.firstWhere((o) => o.product == p).ready;
+    expect(ready(FarmProduct.eggs), 8);
+    expect(ready(FarmProduct.milk), 8);
+  });
+
+  test('bekleyen ürün, yenisi yetişmeyecekse kalan süresiyle görünür', () {
+    final after = farm.outlookAfter(const Duration(minutes: 5));
+    final eggs = after.firstWhere((o) => o.product == FarmProduct.eggs);
+    expect((eggs.ready, eggs.minutesLeft), (0, 10));
   });
 
   test('şimdiki hazır ürünler ve getirecekleri coin', () {

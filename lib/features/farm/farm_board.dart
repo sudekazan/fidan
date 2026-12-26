@@ -212,17 +212,14 @@ class _FarmBoardState extends State<FarmBoard> {
   /// Her ürünün üstünde kendi coin'i yükselir.
   void _collectAll() {
     final isPro = widget.isPro;
-    final ready = _farm.readyIds;
     final scene = _scene.currentState;
     for (final item in _farm.placed) {
       final what = Gathering.of(item.thing);
       final coins = switch (what) {
         Gathering.milk ||
         Gathering.eggs => _farm.gather(what!, isPro: isPro).coins - _farm.coins,
-        _ when ready.contains(item.id) => harvestCoins(
-          item.produce!,
-          isPro: isPro,
-        ),
+        _ when item.ready =>
+          item.batches * harvestCoins(item.produce!, isPro: isPro),
         _ => 0,
       };
       scene?.pop(item, coins);

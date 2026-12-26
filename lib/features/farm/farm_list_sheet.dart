@@ -84,7 +84,11 @@ class _FarmListState extends State<_FarmList> {
                         '${cropName(l10n, field.crop!)}',
               state: field.crop == null
                   ? l10n.farmFieldEmpty
-                  : _state(l10n, field.produce!, field.seconds),
+                  : field.ready
+                  ? '${l10n.focusReadyNow} ×${field.batches}'
+                  : l10n.focusWillNeed(
+                      ((field.produce!.seconds - field.seconds) / 60).ceil(),
+                    ),
               actions: {
                 if (field.ready)
                   l10n.farmCollectOne(cropName(l10n, field.crop!)): () =>
@@ -130,11 +134,6 @@ class _FarmListState extends State<_FarmList> {
       ),
     );
   }
-
-  String _state(AppLocalizations l10n, Produce p, int seconds) =>
-      seconds >= p.seconds
-      ? l10n.focusReadyNow
-      : l10n.focusWillNeed(((p.seconds - seconds) / 60).ceil());
 
   static Gathering? _gathering(FarmProduct p) => switch (p) {
     FarmProduct.eggs => Gathering.eggs,

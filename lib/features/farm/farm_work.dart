@@ -23,20 +23,19 @@ enum Gathering {
 extension FarmWork on FarmState {
   /// Bütün ürünler odak süresi kadar ilerler.
   FarmState grow(Duration focused) {
-    List<FarmAnimal> fed(List<FarmAnimal> animals, Produce produce) => [
+    List<FarmAnimal> fed(List<FarmAnimal> animals) => [
       for (final a in animals)
-        FarmAnimal(a.id, growSeconds(a.seconds, focused.inSeconds, produce)),
+        FarmAnimal(a.id, growSeconds(a.seconds, focused.inSeconds)),
     ];
     return copyWith(
       items: [
         for (final i in items)
-          if (i.produce case final p?)
-            i.grown(growSeconds(i.seconds, focused.inSeconds, p))
-          else
-            i,
+          i.produce == null
+              ? i
+              : i.grown(growSeconds(i.seconds, focused.inSeconds)),
       ],
-      cows: fed(cows, cowProduce),
-      hens: fed(hens, henProduce),
+      cows: fed(cows),
+      hens: fed(hens),
     );
   }
 
@@ -53,13 +52,20 @@ extension FarmWork on FarmState {
   Iterable<FarmItem> get fields =>
       items.where((i) => i.thing == FarmThing.field);
 
-  /// Hazır ekini biçer; tarla boşalır. [resow] ise aynı ekin yeniden ekilir.
+  /// Hazır ekini biçer; tarla boşalır, artan süre bir sonraki ekime kalır.
+  /// [resow] ise aynı ekin yeniden ekilir.
   FarmState reap(String fieldId, {bool isPro = false, bool resow = false}) {
     final field = fields.where((f) => f.id == fieldId).firstOrNull;
     if (field == null || !field.ready) return this;
+    final produce = field.produce!;
     return copyWith(
-      items: _with(field.sown(resow ? field.crop : null)),
-      coins: coins + harvestCoins(field.produce!, isPro: isPro),
+      items: _with(
+        field.sown(
+          resow ? field.crop : null,
+          leftoverOf(field.seconds, produce),
+        ),
+      ),
+      coins: coins + field.batches * harvestCoins(produce, isPro: isPro),
     );
   }
 
@@ -72,7 +78,7 @@ extension FarmWork on FarmState {
   FarmState sow(String fieldId, Crop crop) {
     final field = fields.where((f) => f.id == fieldId).firstOrNull;
     if (field == null || !canSow(field, crop)) return this;
-    return copyWith(items: _with(field.sown(crop)));
+    return copyWith(items: _with(field.sown(crop, field.seconds)));
   }
 
   /// Hazır süt, yumurta ya da meyvenin tamamını toplar.
@@ -84,17 +90,24 @@ extension FarmWork on FarmState {
       return copyWith(
         items: [
           for (final i in items)
-            i.thing == FarmThing.tree && i.ready ? i.grown(0) : i,
+            i.thing == FarmThing.tree && i.ready
+                ? i.grown(leftoverOf(i.seconds, treeProduce))
+                : i,
         ],
-        coins: coins + trees.length * each,
+        coins: coins + trees.fold(0, (n, t) => n + t.batches) * each,
       );
     }
     final milk = what == Gathering.milk;
     final animals = milk ? cows : hens;
-    bool done(FarmAnimal a) => a.seconds >= what.produce.seconds;
-    final count = animals.where(done).length;
+    final count = animals.fold(
+      0,
+      (n, a) => n + batchesOf(a.seconds, what.produce),
+    );
     if (count == 0) return this;
-    final left = [for (final a in animals) done(a) ? FarmAnimal(a.id) : a];
+    final left = [
+      for (final a in animals)
+        FarmAnimal(a.id, leftoverOf(a.seconds, what.produce)),
+    ];
     return copyWith(
       cows: milk ? left : null,
       hens: milk ? null : left,

@@ -7,18 +7,16 @@ void main() {
       farmOffers.singleWhere((o) => o.kind == kind && o.number == number);
 
   test('15 dk + 15 dk = 1 süt; ilk 15 dakikada hazır değil', () {
-    final half = growSeconds(0, 15 * 60, cowProduce);
-    expect(half, lessThan(cowProduce.seconds));
-    expect(growSeconds(half, 15 * 60, cowProduce), cowProduce.seconds);
+    final half = growSeconds(0, 15 * 60);
+    expect(batchesOf(half, cowProduce), 0);
+    expect(batchesOf(growSeconds(half, 15 * 60), cowProduce), 1);
   });
 
-  test('hazır ürün bekler, artan süre yazılmaz', () {
-    expect(growSeconds(0, 25 * 60, henProduce), henProduce.seconds);
-    expect(
-      growSeconds(henProduce.seconds, 25 * 60, henProduce),
-      henProduce.seconds,
-    );
-    expect(growSeconds(100, -5, henProduce), 100);
+  test('artan süre sıradaki ürüne kalır', () {
+    final grown = growSeconds(henProduce.seconds, 25 * 60);
+    expect(batchesOf(grown, henProduce), 2);
+    expect(leftoverOf(grown, henProduce), 10 * 60);
+    expect(growSeconds(100, -5), 100);
   });
 
   test('ürün coinleri plandaki gibi, Pro 2 kat', () {

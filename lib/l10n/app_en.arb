@@ -2086,10 +2086,6 @@
   "@focusReadyNow": {
     "description": "Odak sırasında hazır olan ürün (sesli okuma)"
   },
-  "focusWaiting": "Some produce is ready. Collect it so the next one can grow.",
-  "@focusWaiting": {
-    "description": "Seanstan önce: hazır ürün toplanmamış"
-  },
   "focusEmptyField": "A field is empty. Plant seeds and they'll grow while you focus.",
   "@focusEmptyField": {
     "description": "Seanstan önce: ekilmemiş tarla"

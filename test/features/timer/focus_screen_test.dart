@@ -67,8 +67,12 @@ void main() {
   final withered = FocusState(phase: FocusPhase.withered, result: result);
   final onBreak = FocusState(phase: FocusPhase.onBreak, timer: timer);
 
-  Future<_FakeFocus> open(WidgetTester tester, {FarmState? farm}) async {
-    SharedPreferences.setMockInitialValues({});
+  Future<_FakeFocus> open(
+    WidgetTester tester, {
+    FarmState? farm,
+    Map<String, Object> settings = const {},
+  }) async {
+    SharedPreferences.setMockInitialValues(settings);
     final prefs = await SharedPreferences.getInstance();
     db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
@@ -104,8 +108,9 @@ void main() {
     String name,
     Future<void> Function(WidgetTester tester, _FakeFocus focus) body, {
     FarmState? farm,
+    Map<String, Object> settings = const {},
   }) => testWidgets(name, (tester) async {
-    final focus = await open(tester, farm: farm);
+    final focus = await open(tester, farm: farm, settings: settings);
     try {
       await body(tester, focus);
     } finally {
@@ -220,7 +225,7 @@ void main() {
   ) async {
     await tester.pump();
     expect(find.byType(FarmNudge), findsOneWidget);
-    expect(find.textContaining('Some produce is ready'), findsOneWidget);
+    expect(find.text('You have produce to collect'), findsOneWidget);
   }, farm: const FarmState(hens: [FarmAnimal('hen_1', 15 * 60)]));
 
   screenTest('odakta çiftlik görünür, dokunulmaz ve büyür', (
@@ -288,4 +293,47 @@ void main() {
     );
     expect(coins!.coins, startingCoins + 3);
   });
+
+  screenTest(
+    'mola kendiliğinden başlarken ürünler toplanır',
+    (tester, focus) async {
+      await tester.runAsync(
+        () => (db.update(db.farmItems)..where((r) => r.id.equals('field_1')))
+            .write(const FarmItemsCompanion(progressSeconds: Value(20 * 60))),
+      );
+      focus.show(
+        FocusState(
+          phase: FocusPhase.completed,
+          result: SessionResult(
+            session: session,
+            plantedTree: true,
+            farm: growing.grow(const Duration(minutes: 20)),
+          ),
+        ),
+      );
+      await tester.pump();
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
+      for (var i = 0; i < 4; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(focus.breakStarts, 1);
+      final (coins, field) = (await tester.runAsync(
+        () async => (
+          (await db.select(db.userProgress).getSingle()).coins,
+          await (db.select(
+            db.farmItems,
+          )..where((r) => r.id.equals('field_1'))).getSingle(),
+        ),
+      ))!;
+      expect(coins, startingCoins + 3);
+      expect(field.progressSeconds, 5 * 60);
+    },
+    farm: growing,
+    settings: {'autoBreak': true},
+  );
 }

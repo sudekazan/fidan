@@ -19,6 +19,34 @@ void main() {
     expect(farm.gatherAll(), same(farm));
   });
 
+  test('60 dakika buğdayda 4 ürün; artan süre sıradakine kalır', () {
+    final farm = FarmState(items: [field('a', Crop.wheat, 70)]);
+    final after = farm.reap('a', resow: true);
+    expect(after.coins, 4 * 3);
+    expect(after.fields.single.seconds, 10 * 60);
+    // Tarla boş kalsa da artan süre yeni ekilene geçer.
+    final sown = farm.reap('a').sow('a', Crop.wheat);
+    expect(sown.fields.single.seconds, 10 * 60);
+    expect(farm.fields.single.growth, 1);
+  });
+
+  test('tek uzun seans, aynı süredeki kısa seanslar kadar kazandırır', () {
+    FarmState run(int sessions, int minutes) {
+      var farm = FarmState(
+        items: [field('a', Crop.wheat, 0)],
+        cows: const [FarmAnimal('cow_1')],
+        hens: const [FarmAnimal('hen_1')],
+      );
+      for (var i = 0; i < sessions; i++) {
+        farm = farm.grow(Duration(minutes: minutes)).gatherAll();
+      }
+      return farm;
+    }
+
+    expect(run(1, 60).coins, run(4, 15).coins);
+    expect(run(1, 60).coins, 4 * 3 + 4 * 1 + 2 * 3);
+  });
+
   test('ekili tarla hasada kadar değişmez', () {
     final farm = FarmState(
       level: 5,
@@ -63,12 +91,12 @@ void main() {
       cows: [
         FarmAnimal('a', 1800),
         FarmAnimal('b', 900),
-        FarmAnimal('c', 1800),
+        FarmAnimal('c', 3900),
       ],
     );
     final after = farm.gather(Gathering.milk);
-    expect(after.coins, farm.coins + 2 * cowProduce.coins);
-    expect(after.cows.map((c) => c.seconds), [0, 900, 0]);
+    expect(after.coins, farm.coins + 3 * cowProduce.coins);
+    expect(after.cows.map((c) => c.seconds), [0, 900, 300]);
     expect(farm.nearest(Gathering.eggs), isNull);
     expect(after.nearest(Gathering.milk), 900);
   });
