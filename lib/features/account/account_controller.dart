@@ -4,7 +4,9 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import '../../core/analytics.dart';
 import '../../core/api/api.dart';
+import '../../core/rules/game_rules.dart';
 import '../../core/settings/settings.dart';
+import '../../data/database/app_database.dart';
 import '../pro/pro_controller.dart';
 import 'sync_service.dart';
 
@@ -150,7 +152,7 @@ class AccountController extends Notifier<AccountState> {
     if (!state.signedIn || state.busy) return false;
     state = state.copyWith(busy: true);
     try {
-      await _sync.sync();
+      if (await _sync.sync()) await _skipOldLevels();
       state = state.copyWith(
         busy: false,
         failed: false,
@@ -166,7 +168,18 @@ class AccountController extends Notifier<AccountState> {
     }
   }
 
-  /// Arka planda sessiz yedekleme (seans sonu, açılış).
+  /// Sunucudan gelen seviye yeni kazanılmadı; çiftlikte kutlanmasın.
+  Future<void> _skipOldLevels() async {
+    final db = ref.read(appDatabaseProvider);
+    final p = await db.select(db.userProgress).getSingle();
+    await ref
+        .read(settingsProvider.notifier)
+        .update(
+          ref.read(settingsProvider).copyWith(farmLevelSeen: levelForXp(p.xp)),
+        );
+  }
+
+  /// Arka planda sessiz yedekleme (seans sonu, açılış, çiftlik değişince).
   Future<void> backupQuietly() async {
     if (state.signedIn) await backup();
   }

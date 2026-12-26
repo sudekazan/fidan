@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/live_activity/live_activity.dart';
+import '../account/farm_backup.dart';
 import 'device_events.dart';
 import 'focus_controller.dart';
 
@@ -68,6 +69,7 @@ class _FocusGuardState extends ConsumerState<FocusGuard> {
   Widget build(BuildContext context) {
     // Kilit ekranı kartı odak durumunu izler.
     ref.watch(liveActivitySyncProvider);
+    ref.watch(farmBackupProvider);
     return widget.child;
   }
 }

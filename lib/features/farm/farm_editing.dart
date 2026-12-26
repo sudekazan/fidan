@@ -58,6 +58,26 @@ extension FarmEditing on FarmState {
   FarmState store(FarmItem item) =>
       item.thing.storable ? put(item.at(null)) : this;
 
+  /// İki cihazın çiftliği birleşince üst üste gelenleri ayırır: süs ve ağaç
+  /// depoya, öbürleri en yakın boş yere gider. Sorun yoksa kendisini döndürür.
+  FarmState settled() {
+    var farm = this;
+    final taken = <Cell>{};
+    for (final storable in [false, true]) {
+      for (final item in placed.where((i) => i.thing.storable == storable)) {
+        var at = item;
+        if (!_free(item, taken)) {
+          at = storable
+              ? item.at(null)
+              : farm.placeNear(item, FarmLayout.center(item)) ?? item;
+          farm = farm.put(at);
+        }
+        taken.addAll(at.cells);
+      }
+    }
+    return farm;
+  }
+
   bool canAfford(FarmThing decor) => coins >= decor.price!;
 
   /// Kimliği `fence_3` gibi olan, henüz yeri olmayan nesne.

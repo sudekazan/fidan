@@ -1,6 +1,7 @@
 import 'package:drift/native.dart';
 import 'package:fidan/core/api/api.dart';
 import 'package:fidan/core/api/token_store.dart';
+import 'package:fidan/core/rules/game_rules.dart';
 import 'package:fidan/core/settings/settings.dart';
 import 'package:fidan/data/database/app_database.dart';
 import 'package:fidan/features/account/account_controller.dart';
@@ -95,5 +96,27 @@ void main() {
     expect(await ctrl().deleteAccount(), isTrue);
     expect(api.deleted, isTrue);
     expect(state().signedIn, isFalse);
+  });
+
+  test('yedekten gelen seviye yeni kazanılmış gibi kutlanmaz', () async {
+    apple.next = (identityToken: 'tok', authorizationCode: null, name: null);
+    final at = DateTime(2026, 12, 20).toUtc();
+    api.rows['user_progress/progress'] = {
+      'table': 'user_progress',
+      'id': 'progress',
+      'updatedAt': at.toIso8601String(),
+      'deletedAt': null,
+      'seq': ++api.seq,
+      'data': {
+        ...(await container
+                .read(appDatabaseProvider)
+                .select(container.read(appDatabaseProvider).userProgress)
+                .getSingle())
+            .toJson(),
+        'xp': totalXpForLevel(8),
+      },
+    };
+    await ctrl().signIn();
+    expect(container.read(settingsProvider).farmLevelSeen, 8);
   });
 }

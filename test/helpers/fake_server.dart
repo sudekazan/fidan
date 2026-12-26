@@ -6,8 +6,12 @@ class FakeServer implements FidanApi {
   var seq = 0;
   var pushes = 0;
 
+  /// Gönderme başarısız olur.
+  var offline = false;
+
   @override
   Future<void> push(List<Map<String, dynamic>> changes) async {
+    if (offline) throw StateError('offline');
     pushes++;
     for (final c in changes) {
       final key = '${c['table']}/${c['id']}';
