@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/motion.dart';
 import '../../core/rules/farm_rules.dart';
+import '../../core/theme/app_spacing.dart';
 import '../../core/settings/settings.dart';
 import '../../core/theme/app_typography.dart';
 import '../forest/art/art.dart';
@@ -676,11 +677,9 @@ class FarmSceneState extends ConsumerState<FarmScene>
                     _view.value,
                     top - FarmLayout.world.topLeft,
                   );
-                  return Positioned(
-                    left: at.dx.clamp(116, math.max(116, viewport.width - 116)),
-                    top: at.dy.clamp(170, math.max(170, viewport.height - 220)),
-                    child: FractionalTranslation(
-                      translation: const Offset(-0.5, -1),
+                  return Positioned.fill(
+                    child: CustomSingleChildLayout(
+                      delegate: _AboveDraft(at),
                       child: child,
                     ),
                   );
@@ -692,6 +691,32 @@ class FarmSceneState extends ConsumerState<FarmScene>
       },
     );
   }
+}
+
+/// Düğmeleri nesnenin üstüne ortalar; yazı büyüse de ekrandan taşırmaz.
+class _AboveDraft extends SingleChildLayoutDelegate {
+  const _AboveDraft(this.at);
+  final Offset at;
+
+  @override
+  BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
+      constraints.loosen();
+
+  @override
+  Offset getPositionForChild(Size size, Size child) {
+    const edge = AppSpacing.s;
+    final bottom = at.dy.clamp(170.0, math.max(170.0, size.height - 220));
+    return Offset(
+      (at.dx - child.width / 2).clamp(
+        edge,
+        math.max(edge, size.width - child.width - edge),
+      ),
+      math.max(bottom - child.height, 122),
+    );
+  }
+
+  @override
+  bool shouldRelayout(_AboveDraft old) => old.at != at;
 }
 
 /// Satılmamış arazi, tarlalar ve öbür kıpırdamayan zemin.

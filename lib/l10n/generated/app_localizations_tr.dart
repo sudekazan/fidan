@@ -1177,7 +1177,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get farmStorageEmpty => 'Depon boş';
 
   @override
-  String get farmPlaceHere => 'Buraya koy';
+  String get farmPlaceHere => 'Koy';
 
   @override
   String get farmStoreItem => 'Depola';
