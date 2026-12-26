@@ -19,8 +19,8 @@ class AppSettings {
     this.shortBreakMinutes = 5,
     this.longBreakMinutes = 15,
     this.longBreakEvery = 4,
-    this.autoStartBreak = true,
-    this.autoStartFocus = true,
+    this.autoStartBreak = false,
+    this.autoStartFocus = false,
     this.keepScreenOn = true,
     this.haptics = true,
     this.completionSound = 0,
@@ -49,10 +49,10 @@ class AppSettings {
 
   /// Kaç odakta bir uzun mola (2–8).
   final int longBreakEvery;
+
+  /// Kendiliğinden başlatma (varsayılan kapalı): sıradaki adım düğmeyi bekler.
   final bool autoStartBreak;
   final bool autoStartFocus;
-
-  /// Uygulamadan çıkınca tanınan süre: 0, 10 ya da 30 sn.
   final bool keepScreenOn;
   final bool haptics;
 
@@ -145,6 +145,11 @@ class AppSettings {
 }
 
 class SettingsController extends Notifier<AppSettings> {
+  /// Eskiden açık gelirdi ve her ayar değişince kaydedilirdi. Seçilmemiş
+  /// "açık" değerler taşınmasın diye anahtarların adı yeni.
+  static const _kAutoBreak = 'autoBreak';
+  static const _kAutoFocus = 'autoFocus';
+
   SharedPreferences get _p => ref.read(sharedPreferencesProvider);
 
   @override
@@ -156,8 +161,8 @@ class SettingsController extends Notifier<AppSettings> {
       shortBreakMinutes: p.getInt('shortBreakMinutes') ?? d.shortBreakMinutes,
       longBreakMinutes: p.getInt('longBreakMinutes') ?? d.longBreakMinutes,
       longBreakEvery: p.getInt('longBreakEvery') ?? d.longBreakEvery,
-      autoStartBreak: p.getBool('autoStartBreak') ?? d.autoStartBreak,
-      autoStartFocus: p.getBool('autoStartFocus') ?? d.autoStartFocus,
+      autoStartBreak: p.getBool(_kAutoBreak) ?? d.autoStartBreak,
+      autoStartFocus: p.getBool(_kAutoFocus) ?? d.autoStartFocus,
       keepScreenOn: p.getBool('keepScreenOn') ?? d.keepScreenOn,
       haptics: p.getBool('haptics') ?? d.haptics,
       completionSound: p.getInt('completionSound') ?? d.completionSound,
@@ -183,8 +188,8 @@ class SettingsController extends Notifier<AppSettings> {
       _p.setInt('shortBreakMinutes', next.shortBreakMinutes),
       _p.setInt('longBreakMinutes', next.longBreakMinutes),
       _p.setInt('longBreakEvery', next.longBreakEvery),
-      _p.setBool('autoStartBreak', next.autoStartBreak),
-      _p.setBool('autoStartFocus', next.autoStartFocus),
+      _p.setBool(_kAutoBreak, next.autoStartBreak),
+      _p.setBool(_kAutoFocus, next.autoStartFocus),
       _p.setBool('keepScreenOn', next.keepScreenOn),
       _p.setBool('haptics', next.haptics),
       _p.setInt('completionSound', next.completionSound),

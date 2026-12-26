@@ -111,10 +111,10 @@ void main() {
   testWidgets('ayar anahtarı kaydedilir', (tester) async {
     await tester.pumpWidget(app(const SettingsScreen()));
     await settle(tester);
-    expect(prefs.getBool('autoStartBreak'), isNull);
+    expect(prefs.getBool('autoBreak'), isNull);
     await tester.tap(find.text('Auto-start breaks'));
     await settle(tester);
-    expect(prefs.getBool('autoStartBreak'), isFalse);
+    expect(prefs.getBool('autoBreak'), isTrue);
 
     await tester.scrollUntilVisible(
       find.text('Theme'),

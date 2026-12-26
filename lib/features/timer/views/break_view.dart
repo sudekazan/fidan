@@ -64,102 +64,135 @@ class _BreakViewState extends ConsumerState<BreakView> {
               if (phase == FocusPhase.onBreak) ctrl.start();
             });
           }
-          return LayoutBuilder(
-            builder: (context, constraints) => SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.screen,
-              ),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Column(
-                      children: [
-                        const SizedBox(height: AppSpacing.xl),
-                        Text(
-                          state.isLongBreak ? l10n.breakLong : l10n.breakShort,
-                          style: AppTypography.small.copyWith(
-                            color: c.breakColor,
-                            fontSize: 15,
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.xs),
-                        Text(
-                          l10n.breakTitle,
-                          textAlign: TextAlign.center,
-                          style: AppTypography.titleLarge,
-                        ),
-                      ],
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, constraints) => SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.screen,
                     ),
-                    Column(
-                      children: [
-                        const SizedBox(height: AppSpacing.xl),
-                        TimerRing(
-                          progress: timer.progress(now) ?? 0,
-                          color: c.breakRing,
-                          trackColor: c.breakTrack,
-                          child: const _Breath(),
-                        ),
-                        const SizedBox(height: AppSpacing.l),
-                        Semantics(
-                          liveRegion: true,
-                          label: l10n.minutesLeftA11y(
-                            (timer.remaining(now)!.inSeconds / 60).ceil(),
-                          ),
-                          excludeSemantics: true,
-                          child: Text(
-                            formatClock(timer.remaining(now)!),
-                            style: AppTypography.timer,
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.l),
-                        if (ref.watch(farmProvider).value?.hasReady ??
-                            false) ...[
-                          FarmNudge(
-                            text: l10n.breakHarvest,
-                            icon: const FarmIcon(FarmArt.sickle),
-                            onTap: () => context.go(AppRoutes.farm),
-                          ),
-                          const SizedBox(height: AppSpacing.m),
-                        ],
-                        Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(AppSpacing.l),
-                            child: Text(
-                              l10n.upNext(
-                                state.cyclePosition + 1,
-                                settings.longBreakEvery,
-                              ),
-                              textAlign: TextAlign.center,
-                              style: AppTypography.body,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: constraints.maxHeight,
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const SizedBox(height: AppSpacing.l),
+                          Text(
+                            state.isLongBreak
+                                ? l10n.breakLong
+                                : l10n.breakShort,
+                            textAlign: TextAlign.center,
+                            style: AppTypography.small.copyWith(
+                              color: c.breakColor,
+                              fontSize: 15,
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const SizedBox(height: AppSpacing.xl),
-                        FilledButton(
-                          style: FilledButton.styleFrom(
-                            backgroundColor: c.breakRing,
-                            foregroundColor: c.onPrimary,
+                          const SizedBox(height: AppSpacing.xs),
+                          Text(
+                            finished ? l10n.breakOver : l10n.breakTitle,
+                            textAlign: TextAlign.center,
+                            style: AppTypography.titleLarge,
                           ),
-                          onPressed: finished ? ctrl.start : ctrl.backToIdle,
-                          child: Text(
-                            finished ? l10n.startNextFocus : l10n.endBreak,
+                          const SizedBox(height: AppSpacing.l),
+                          Center(
+                            child: SizedBox.square(
+                              // Kısa ekranda halka küçülür, süre görünür kalır.
+                              dimension: (constraints.maxHeight * 0.45).clamp(
+                                150,
+                                280,
+                              ),
+                              child: FittedBox(
+                                child: TimerRing(
+                                  progress: timer.progress(now) ?? 0,
+                                  color: c.breakRing,
+                                  trackColor: c.breakTrack,
+                                  child: const _Breath(),
+                                ),
+                              ),
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: AppSpacing.l),
-                      ],
+                          const SizedBox(height: AppSpacing.m),
+                          Semantics(
+                            liveRegion: true,
+                            label: l10n.minutesLeftA11y(
+                              (timer.remaining(now)!.inSeconds / 60).ceil(),
+                            ),
+                            excludeSemantics: true,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                formatClock(timer.remaining(now)!),
+                                style: AppTypography.timer,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.m),
+                          if (ref.watch(farmProvider).value?.hasReady ??
+                              false) ...[
+                            FarmNudge(
+                              text: l10n.breakHarvest,
+                              icon: const FarmIcon(FarmArt.sickle),
+                              onTap: () => context.go(AppRoutes.farm),
+                            ),
+                            const SizedBox(height: AppSpacing.m),
+                          ],
+                          Card(
+                            child: Padding(
+                              padding: const EdgeInsets.all(AppSpacing.l),
+                              child: Text(
+                                l10n.upNext(
+                                  state.cyclePosition + 1,
+                                  settings.longBreakEvery,
+                                ),
+                                textAlign: TextAlign.center,
+                                style: AppTypography.body,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.s),
+                        ],
+                      ),
                     ),
+                  ),
+                ),
+              ),
+              // Düğme sabit: büyük yazıda da her zaman görünür.
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.screen,
+                  AppSpacing.s,
+                  AppSpacing.screen,
+                  AppSpacing.s,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: c.breakRing,
+                        foregroundColor: c.onPrimary,
+                      ),
+                      onPressed: finished ? ctrl.start : ctrl.backToIdle,
+                      child: Text(
+                        finished ? l10n.startNextFocus : l10n.endBreak,
+                      ),
+                    ),
+                    if (finished) ...[
+                      const SizedBox(height: AppSpacing.s),
+                      TextButton(
+                        onPressed: ctrl.backToIdle,
+                        child: Text(l10n.notNow),
+                      ),
+                    ],
                   ],
                 ),
               ),
-            ),
+            ],
           );
         },
       ),

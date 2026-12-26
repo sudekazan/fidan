@@ -162,6 +162,31 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
   });
 
+  screenTest('seans bitince ekran bekler, mola kendiliğinden başlamaz', (
+    tester,
+    focus,
+  ) async {
+    focus.show(completed);
+    await tester.pump();
+    await tester.pump(const Duration(minutes: 1));
+    expect(find.textContaining('Break starts in'), findsNothing);
+    expect(focus.breakStarts, 0);
+  });
+
+  screenTest('mola bitince odak kendiliğinden başlamaz', (tester, focus) async {
+    focus.show(
+      FocusState(
+        phase: FocusPhase.onBreak,
+        timer: FocusTimer.start(start, planned: const Duration(minutes: 5)),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 5));
+    expect(find.text("Break's over"), findsOneWidget);
+    expect(find.text('Start next focus').hitTestable(), findsOneWidget);
+    expect(find.text('Not now').hitTestable(), findsOneWidget);
+  });
+
   /// Buğdayı yeni ekilmiş, ineği 10 dakikada olan çiftlik.
   const growing = FarmState(
     items: [
@@ -240,8 +265,9 @@ void main() {
     expect(find.text('+3 coins'), findsOneWidget);
     expect(find.text('5 min to go'), findsOneWidget);
 
-    await tester.ensureVisible(find.text('Collect all'));
-    await tester.pump();
+    // Tek ana düğme: önce toplar, sonra molayı başlatır.
+    expect(find.text('Start 5-min break'), findsNothing);
+    expect(find.text('Skip break'), findsOneWidget);
     await tester.tap(find.text('Collect all'));
     for (var i = 0; i < 4; i++) {
       await tester.runAsync(
@@ -251,6 +277,12 @@ void main() {
     }
     expect(find.text('Collected: +3 coins'), findsOneWidget);
     expect(find.text('Collect all'), findsNothing);
+    // Çift dokunuşun ikincisi molayı başlatmaz.
+    await tester.tap(find.text('Start 5-min break'));
+    expect(focus.breakStarts, 0);
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.tap(find.text('Start 5-min break'));
+    expect(focus.breakStarts, 1);
     final coins = await tester.runAsync(
       () => db.select(db.userProgress).getSingle(),
     );

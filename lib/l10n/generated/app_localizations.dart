@@ -2722,6 +2722,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Land for sale'**
   String get farmLandForSale;
+
+  /// Mola süresi dolunca mola ekranının başlığı
+  ///
+  /// In en, this message translates to:
+  /// **'Break\'s over'**
+  String get breakOver;
 }
 
 class _AppLocalizationsDelegate

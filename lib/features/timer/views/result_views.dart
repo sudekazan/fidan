@@ -27,8 +27,8 @@ import '../../forest/leaf_burst.dart';
 import '../../profile/names.dart';
 import '../focus_controller.dart';
 
-/// Seans tamamlandı: toplanacak ve yoldaki ürünler, seri, yeni rozet/seviye
-/// ve mola butonları.
+/// Seans tamamlandı: toplanacak ve yoldaki ürünler, seri, yeni rozet/seviye.
+/// Altta tek ana düğme durur: önce toplar, sonra molayı başlatır.
 class CompletedView extends ConsumerStatefulWidget {
   const CompletedView({super.key, required this.state});
 
@@ -50,6 +50,11 @@ class _CompletedViewState extends ConsumerState<CompletedView> {
   /// "Hepsini topla" ile kazanılan coin.
   int? _collected;
 
+  /// Toplama sürerken ve hemen sonrasında açık. Aynı düğme molaya dönüştüğü
+  /// için çift dokunuş molayı başlatmasın.
+  var _collecting = false;
+  Timer? _settle;
+
   @override
   void initState() {
     super.initState();
@@ -62,7 +67,7 @@ class _CompletedViewState extends ConsumerState<CompletedView> {
         final next = _secondsLeft! - 1;
         if (next <= 0) {
           t.cancel();
-          ref.read(focusControllerProvider.notifier).startBreak();
+          unawaited(_autoBreak());
         } else {
           setState(() => _secondsLeft = next);
         }
@@ -120,6 +125,7 @@ class _CompletedViewState extends ConsumerState<CompletedView> {
   @override
   void dispose() {
     _countdown?.cancel();
+    _settle?.cancel();
     super.dispose();
   }
 
@@ -128,8 +134,25 @@ class _CompletedViewState extends ConsumerState<CompletedView> {
     if (_secondsLeft != null) setState(() => _secondsLeft = null);
   }
 
+  /// Mola kendiliğinden başlarken ürünler de toplanır.
+  Future<void> _autoBreak() async {
+    if (_farm?.hasReady ?? false) await _collect();
+    if (!mounted) return;
+    // Bu arada elle geçildiyse mola ikinci kez başlamasın.
+    if (ref.read(focusControllerProvider).phase == FocusPhase.completed) {
+      await ref.read(focusControllerProvider.notifier).startBreak();
+    }
+  }
+
+  void _startBreak() {
+    if (_collecting) return;
+    _cancelCountdown();
+    ref.read(focusControllerProvider.notifier).startBreak();
+  }
+
   Future<void> _collect() async {
-    if (_collected != null) return;
+    if (_collecting) return;
+    _collecting = true;
     final isPro = ref.read(isProProvider);
     var earned = 0;
     final farm = await ref.read(farmRepositoryProvider).change((farm) {
@@ -145,6 +168,10 @@ class _CompletedViewState extends ConsumerState<CompletedView> {
       _farm = farm;
       _collected = (_collected ?? 0) + earned;
     });
+    _settle = Timer(
+      const Duration(milliseconds: 500),
+      () => _collecting = false,
+    );
   }
 
   @override
@@ -258,15 +285,6 @@ class _CompletedViewState extends ConsumerState<CompletedView> {
                             ready: l10n.coinsEarned(o.coins(isPro: isPro)),
                           ),
                       ],
-                      // Asıl düğme mola; bu ondan hafif durur.
-                      footer: FilledButton(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: c.primaryContainer,
-                          foregroundColor: c.primary,
-                        ),
-                        onPressed: _collect,
-                        child: Text(l10n.farmCollectAll),
-                      ),
                     ),
                     const SizedBox(height: AppSpacing.cardGap),
                   ],
@@ -351,11 +369,12 @@ class _CompletedViewState extends ConsumerState<CompletedView> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 FilledButton(
-                  onPressed: () {
-                    _cancelCountdown();
-                    ctrl.startBreak();
-                  },
-                  child: Text(l10n.startBreakMinutes(breakMinutes)),
+                  onPressed: ready.isEmpty ? _startBreak : _collect,
+                  child: Text(
+                    ready.isEmpty
+                        ? l10n.startBreakMinutes(breakMinutes)
+                        : l10n.farmCollectAll,
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.s),
                 TextButton(

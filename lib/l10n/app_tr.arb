@@ -437,5 +437,6 @@
   "farmFieldEmpty": "Boş, tohum seç",
   "farmCollectOne": "{name} topla",
   "farmSow": "{name} ek",
-  "farmLandForSale": "Satılık arazi"
+  "farmLandForSale": "Satılık arazi",
+  "breakOver": "Mola bitti"
 }

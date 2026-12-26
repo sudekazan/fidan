@@ -1559,4 +1559,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get farmLandForSale => 'Land for sale';
+
+  @override
+  String get breakOver => 'Break\'s over';
 }

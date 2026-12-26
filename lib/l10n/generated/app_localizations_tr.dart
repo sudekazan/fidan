@@ -1532,4 +1532,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get farmLandForSale => 'Satılık arazi';
+
+  @override
+  String get breakOver => 'Mola bitti';
 }

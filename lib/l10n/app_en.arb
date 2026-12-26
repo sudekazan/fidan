@@ -2227,5 +2227,9 @@
   "farmLandForSale": "Land for sale",
   "@farmLandForSale": {
     "description": "Listede alınabilecek parsellerin başlığı"
+  },
+  "breakOver": "Break's over",
+  "@breakOver": {
+    "description": "Mola süresi dolunca mola ekranının başlığı"
   }
 }
