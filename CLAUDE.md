@@ -48,6 +48,7 @@ Belgede olmayan bir şeyi icat etme, sor.
 - 2026-12-22: Odak koçu Claude Haiku 5.5 (`claude-haiku-5-5`), yalnızca sunucuda; günde 20 istek.
 - 2026-12-22: RevenueCat yetki kimliği `pro`; planlar current offering'den okunur. Koşullar ve gizlilik bağlantıları sunucunun `/config` yanıtından gelir.
 - 2026-12-22: Sesler just_audio + audio_session ile, iOS "ambient" modunda (sessiz modda ses yok, müzik kesilmez, kilitlenince durur); ses dosyası eklenince görünür.
+- 2026-12-26: Mağaza adı "Fidan: Focus Timer & Farm" (EN) / "Fidan: Odak ve Pomodoro" (TR); alt başlık "Pomodoro for study and work" / "Odaklan, çiftliğin büyüsün".
 
 ## Açık sorular (Sude'nin cevabı bekleniyor)
 - Ücretsiz arka plan sesi 1 mi, 2 mi (yağmur + orman)?

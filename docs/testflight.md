@@ -16,7 +16,13 @@ Aşağıdakiler Apple hesabı gerektirdiği için Sude yapar. Yayın arşivi 26 
 
 1. [App Store Connect](https://appstoreconnect.apple.com) > Uygulamalar > **+** > Yeni Uygulama.
 2. Platform iOS, birincil dil English (U.S.), paket kimliği `com.sudekazan.fidan`.
-3. Ad ve SKU (yalnızca senin gördüğün takip kodu) alanlarını doldur.
+3. Ad: `Fidan: Focus Timer & Farm`. SKU (yalnızca senin gördüğün takip kodu) alanını doldur.
+4. Kayıt açılınca Türkçe dilini ekle ve metinleri gir:
+
+| Dil | Ad | Alt başlık |
+|---|---|---|
+| English (U.S.) | Fidan: Focus Timer & Farm | Pomodoro for study and work |
+| Türkçe | Fidan: Odak ve Pomodoro | Odaklan, çiftliğin büyüsün |
 
 Paket kimliği listede yoksa önce 2. adımdaki Xcode kontrolünü yap; Xcode onu Apple'a kaydeder.
 
