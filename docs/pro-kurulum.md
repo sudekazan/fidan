@@ -26,7 +26,7 @@ derleme komutuna girer; repoya girmez.
 4. **API keys** > Apple public SDK key'i al (`appl_...`). Derlerken ver:
 
    ```bash
-   flutter build ipa --dart-define=REVENUECAT_IOS_KEY=appl_xxx --dart-define=FIDAN_API_URL=https://api.alanadin.com
+   flutter build ipa --dart-define=REVENUECAT_IOS_KEY=appl_xxx --dart-define=FIDAN_API_URL=https://fidan-api.sudenurkazan.com.tr
    ```
 
    Anahtar verilmezse Pro ekranı satın alma göstermez, uygulama yine çalışır.

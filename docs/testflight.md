@@ -8,7 +8,7 @@ Aşağıdakiler Apple hesabı gerektirdiği için Sude yapar. Yayın arşivi 26 
 |---|---|
 | Zamanlayıcı, çiftlik, istatistik, rozetler, kilit ekranı kartı | Çalışır, anahtar gerekmez |
 | Uygulama engelleme | Pakette var ama gizli. Sunucudaki anahtar açılınca görünür (aşağıda) |
-| Hesap, yedekleme, odak koçu | Sunucu kurulup `FIDAN_API_URL` verilince açılır |
+| Hesap, yedekleme, odak koçu | Sunucu yayında (26 Aralık 2026). `FIDAN_API_URL` ile derleyince hesap ve yedekleme açılır; koç kapalı, sunucuda `CONFIG_COACH_ENABLED` ve `ANTHROPIC_API_KEY` ister |
 | Pro satın alma | `REVENUECAT_IOS_KEY` ve sunucu gerekir ([pro-kurulum.md](pro-kurulum.md)) |
 | Çökme raporu | `GoogleService-Info.plist` eklenince açılır ([kurulum](engelleme-ve-crashlytics-kurulum.md)) |
 
@@ -36,7 +36,13 @@ Anahtarsız ilk sürüm:
 flutter build ipa --release
 ```
 
-Sunucu ve anahtarlar hazır olunca (`env/prod.json` git'e girmez):
+Sunucuya bağlı sürüm (hesap ve yedekleme görünür, engelleme sunucudaki anahtarla açılır):
+
+```bash
+flutter build ipa --release --dart-define=FIDAN_API_URL=https://fidan-api.sudenurkazan.com.tr
+```
+
+RevenueCat gibi öbür anahtarlar da hazır olunca hepsi `env/prod.json` dosyasından verilir (git'e girmez):
 
 ```bash
 flutter build ipa --release --dart-define-from-file=env/prod.json
@@ -82,6 +88,6 @@ open build/ios/archive/Runner.xcarchive
 
 Family Controls (Distribution) izni 26 Aralık 2026'da Apple hesabında "Assigned" göründü, engelleme eklentileri yayın sürümüne eklendi. İznin dört paket kimliğini de kapsadığı, 3. adımdaki **Distribute** imzalamasında kesinleşir. Orada "Family Controls" ile ilgili hata çıkarsa hatada adı geçen kimlik için [Identifiers](https://developer.apple.com/account/resources/identifiers/list) > kimlik > **Capability Requests** sekmesinden başvur.
 
-1. Sunucuyu kur, uygulamayı `FIDAN_API_URL` ile derle. Engellemeyi yayında açan anahtar sunucudan gelir; sunucu yoksa özellik görünmez.
+1. Uygulamayı 2. adımdaki `FIDAN_API_URL` komutuyla derle. Engellemeyi yayında açan anahtar sunucudan gelir; sunucu yoksa özellik görünmez.
 2. Bu sürümü TestFlight'a yükle.
-3. Sunucuda `CONFIG_BLOCKING_ENABLED=true` yap ve kendi iPhone'unda dene: uygulama seç, seans başlat, seçilen uygulama açılmamalı; seans bitince açılmalı.
+3. `sunucu` reposunda `compose.yml` içindeki Fidan'ın `CONFIG_BLOCKING_ENABLED` değerini `"true"` yapıp `main`'e gönder ve kendi iPhone'unda dene: uygulama seç, seans başlat, seçilen uygulama açılmamalı; seans bitince açılmalı.
