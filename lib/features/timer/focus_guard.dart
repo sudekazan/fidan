@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/live_activity/live_activity.dart';
 import '../account/farm_backup.dart';
 import 'device_events.dart';
+import '../../data/repositories/session_repository.dart';
 import 'focus_controller.dart';
 
 /// Uygulamaya dönüşü ve telefon aramalarını izler; odak denetleyicisine
@@ -28,8 +29,12 @@ class _FocusGuardState extends ConsumerState<FocusGuard> {
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(
-      // Dışarıdayken süre dolduysa seans dönünce tamamlanır.
-      onShow: () => _ctrl.tick(),
+      // Dışarıdayken süre dolduysa seans dönünce tamamlanır; gün
+      // değiştiyse "Bugün" sıfırdan başlar.
+      onShow: () {
+        ref.invalidate(todayProvider);
+        _ctrl.tick();
+      },
     );
     try {
       _events = DeviceEvents.stream().listen(_onEvent, onError: (_) {});

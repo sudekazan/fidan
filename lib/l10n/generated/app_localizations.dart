@@ -404,7 +404,7 @@ abstract class AppLocalizations {
   /// Coin hapı ekran okuyucu
   ///
   /// In en, this message translates to:
-  /// **'{n} coins'**
+  /// **'{n, plural, =1{1 coin} other{{n} coins}}'**
   String coinsA11y(int n);
 
   /// Özel süre çipi
@@ -434,7 +434,7 @@ abstract class AppLocalizations {
   /// Kilitli ağacı açma butonu
   ///
   /// In en, this message translates to:
-  /// **'Unlock for {price} coins'**
+  /// **'{price, plural, =1{Unlock for 1 coin} other{Unlock for {price} coins}}'**
   String unlockFor(int price);
 
   /// Etiket seç alt sayfası
@@ -554,25 +554,25 @@ abstract class AppLocalizations {
   /// Zamanlayıcı ekran okuyucu
   ///
   /// In en, this message translates to:
-  /// **'{n} minutes left'**
+  /// **'{n, plural, =1{1 minute left} other{{n} minutes left}}'**
   String minutesLeftA11y(int n);
 
   /// Kronometre ekran okuyucu
   ///
   /// In en, this message translates to:
-  /// **'{n} minutes'**
+  /// **'{n, plural, =1{1 minute} other{{n} minutes}}'**
   String minutesElapsedA11y(int n);
 
   /// Seans tamamlandı
   ///
   /// In en, this message translates to:
-  /// **'{n} minutes of focus'**
+  /// **'{n, plural, =1{1 minute of focus} other{{n} minutes of focus}}'**
   String focusMinutesDone(int n);
 
   /// Kazanılan coin
   ///
   /// In en, this message translates to:
-  /// **'+{n} coins'**
+  /// **'{n, plural, =1{+1 coin} other{+{n} coins}}'**
   String coinsEarned(int n);
 
   /// Yeni rozet kartı
@@ -710,7 +710,7 @@ abstract class AppLocalizations {
   /// Kuru ağacı temizleme butonu
   ///
   /// In en, this message translates to:
-  /// **'Clear for {n} coins'**
+  /// **'{n, plural, =1{Clear for 1 coin} other{Clear for {n} coins}}'**
   String clearFor(int n);
 
   /// Temizleme açıklaması
@@ -722,7 +722,7 @@ abstract class AppLocalizations {
   /// Coin yetmediğinde
   ///
   /// In en, this message translates to:
-  /// **'You need {n} coins to clear it.'**
+  /// **'{n, plural, =1{You need 1 coin to clear it.} other{You need {n} coins to clear it.}}'**
   String clearNotEnough(int n);
 
   /// Orman ekranı paylaş butonu
@@ -2192,7 +2192,7 @@ abstract class AppLocalizations {
   /// Parseli satın alan düğme
   ///
   /// In en, this message translates to:
-  /// **'Buy for {n} coins'**
+  /// **'{n, plural, =1{Buy for 1 coin} other{Buy for {n} coins}}'**
   String farmRegionOpen(int n);
 
   /// Seviye yetmiyor
@@ -2204,7 +2204,7 @@ abstract class AppLocalizations {
   /// Coin yetmiyor
   ///
   /// In en, this message translates to:
-  /// **'You need {n} more coins'**
+  /// **'{n, plural, =1{You need 1 more coin} other{You need {n} more coins}}'**
   String farmNeedsCoins(int n);
 
   /// Süs adı
@@ -2438,7 +2438,7 @@ abstract class AppLocalizations {
   /// Ürünün kazancı ve gereken odak süresi
   ///
   /// In en, this message translates to:
-  /// **'{coins} coins every {n} min'**
+  /// **'{coins, plural, =1{1 coin every {n} min} other{{coins} coins every {n} min}}'**
   String farmYield(int coins, int n);
 
   /// Kümesin ilk katı
@@ -2642,7 +2642,7 @@ abstract class AppLocalizations {
   /// Hepsini topla sonrası
   ///
   /// In en, this message translates to:
-  /// **'Collected: +{n} coins'**
+  /// **'{n, plural, =1{Collected: +1 coin} other{Collected: +{n} coins}}'**
   String resultCollected(int n);
 
   /// Molada çiftliğe götüren düğme
@@ -2782,6 +2782,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stats show the last {n} days.'**
   String statsWindow(int n);
+
+  /// Ayarlar: günlük odak hedefi
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get settingDailyGoal;
 }
 
 class _AppLocalizationsDelegate

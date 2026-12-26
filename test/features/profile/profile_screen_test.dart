@@ -160,6 +160,24 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('günlük hedef ayarlardan değişir', (tester) async {
+    await tester.pumpWidget(app(const SettingsScreen()));
+    await settle(tester);
+    await tester.tap(find.text('Daily goal'));
+    await settle(tester);
+    // Tekerlekte bir satır aşağısı: 2 h 15 min.
+    await tester.drag(find.byType(ListWheelScrollView), const Offset(0, -80));
+    await settle(tester);
+    await tester.tap(find.byType(FilledButton));
+    await settle(tester);
+    final p = await tester.runAsync(
+      () => db.select(db.userProgress).getSingle(),
+    );
+    expect(p!.dailyGoalMinutes, greaterThan(120));
+    expect(find.text('2 h'), findsNothing);
+    await close(tester);
+  });
+
   testWidgets('ayar anahtarı kaydedilir', (tester) async {
     await tester.pumpWidget(app(const SettingsScreen()));
     await settle(tester);
@@ -173,6 +191,8 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
+    await tester.ensureVisible(find.text('Theme'));
+    await tester.pump();
     await tester.tap(find.text('Theme'));
     await settle(tester);
     await tester.tap(find.text('Dark'));

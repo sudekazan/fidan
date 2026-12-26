@@ -344,13 +344,15 @@ class _CompletedViewState extends ConsumerState<CompletedView> {
                         ),
                         const SizedBox(width: AppSpacing.cardGap),
                       ],
-                      Expanded(
-                        child: _StatCard(
-                          icon: Icons.local_fire_department_rounded,
-                          iconColor: c.breakColor,
-                          text: l10n.streakDays(result.streak),
+                      // Henüz serisi yoksa "0 günlük seri" yazmaz.
+                      if (result.streak > 0)
+                        Expanded(
+                          child: _StatCard(
+                            icon: Icons.local_fire_department_rounded,
+                            iconColor: c.breakColor,
+                            text: l10n.streakDays(result.streak),
+                          ),
                         ),
-                      ),
                     ],
                   ),
                   for (final badge in result.newBadges) ...[

@@ -3,6 +3,7 @@ import 'package:fidan/core/blocking/app_blocking.dart';
 import 'package:fidan/core/notifications/notifications.dart';
 import 'package:fidan/core/settings/settings.dart';
 import 'package:fidan/data/database/app_database.dart';
+import 'package:fidan/data/repositories/session_repository.dart';
 import 'package:fidan/features/timer/focus_controller.dart';
 import 'package:fidan/features/timer/focus_timer.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -128,6 +129,20 @@ void main() {
     expect(st(c).phase, FocusPhase.completed);
     expect(st(c).result!.plantedTree, isTrue);
     expect(st(c).cyclePosition, 0);
+  });
+
+  testWidgets('gece yarısı "bugün" yenilenir', (tester) async {
+    var clock = DateTime(2026, 12, 21, 23, 50);
+    final c = ProviderContainer(
+      overrides: [clockProvider.overrideWithValue(() => clock)],
+    );
+    addTearDown(c.dispose);
+    c.listen(todayProvider, (_, _) {});
+    expect(c.read(todayProvider), DateTime(2026, 12, 21));
+    clock = DateTime(2026, 12, 22);
+    await tester.pump(const Duration(minutes: 10));
+    expect(c.read(todayProvider), DateTime(2026, 12, 22));
+    c.dispose();
   });
 
   test('erken bitirince geçen süre sayılır, döngü ilerlemez', () async {

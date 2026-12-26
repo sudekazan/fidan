@@ -235,7 +235,7 @@
       }
     }
   },
-  "coinsA11y": "{n} coins",
+  "coinsA11y": "{n, plural, =1{1 coin} other{{n} coins}}",
   "@coinsA11y": {
     "description": "Coin hapı ekran okuyucu",
     "placeholders": {
@@ -260,7 +260,7 @@
   "@randomTree": {
     "description": "Rastgele ağaç"
   },
-  "unlockFor": "Unlock for {price} coins",
+  "unlockFor": "{price, plural, =1{Unlock for 1 coin} other{Unlock for {price} coins}}",
   "@unlockFor": {
     "description": "Kilitli ağacı açma butonu",
     "placeholders": {
@@ -366,7 +366,7 @@
   "@finish": {
     "description": "Kronometre bitir"
   },
-  "minutesLeftA11y": "{n} minutes left",
+  "minutesLeftA11y": "{n, plural, =1{1 minute left} other{{n} minutes left}}",
   "@minutesLeftA11y": {
     "description": "Zamanlayıcı ekran okuyucu",
     "placeholders": {
@@ -375,7 +375,7 @@
       }
     }
   },
-  "minutesElapsedA11y": "{n} minutes",
+  "minutesElapsedA11y": "{n, plural, =1{1 minute} other{{n} minutes}}",
   "@minutesElapsedA11y": {
     "description": "Kronometre ekran okuyucu",
     "placeholders": {
@@ -384,7 +384,7 @@
       }
     }
   },
-  "focusMinutesDone": "{n} minutes of focus",
+  "focusMinutesDone": "{n, plural, =1{1 minute of focus} other{{n} minutes of focus}}",
   "@focusMinutesDone": {
     "description": "Seans tamamlandı",
     "placeholders": {
@@ -393,7 +393,7 @@
       }
     }
   },
-  "coinsEarned": "+{n} coins",
+  "coinsEarned": "{n, plural, =1{+1 coin} other{+{n} coins}}",
   "@coinsEarned": {
     "description": "Kazanılan coin",
     "placeholders": {
@@ -521,7 +521,7 @@
   "@statFocusTime": {
     "description": "Orman özet kartı"
   },
-  "clearFor": "Clear for {n} coins",
+  "clearFor": "{n, plural, =1{Clear for 1 coin} other{Clear for {n} coins}}",
   "@clearFor": {
     "description": "Kuru ağacı temizleme butonu",
     "placeholders": {
@@ -534,7 +534,7 @@
   "@clearHint": {
     "description": "Temizleme açıklaması"
   },
-  "clearNotEnough": "You need {n} coins to clear it.",
+  "clearNotEnough": "{n, plural, =1{You need 1 coin to clear it.} other{You need {n} coins to clear it.}}",
   "@clearNotEnough": {
     "description": "Coin yetmediğinde",
     "placeholders": {
@@ -1760,7 +1760,7 @@
       }
     }
   },
-  "farmRegionOpen": "Buy for {n} coins",
+  "farmRegionOpen": "{n, plural, =1{Buy for 1 coin} other{Buy for {n} coins}}",
   "@farmRegionOpen": {
     "description": "Parseli satın alan düğme",
     "placeholders": {
@@ -1778,7 +1778,7 @@
       }
     }
   },
-  "farmNeedsCoins": "You need {n} more coins",
+  "farmNeedsCoins": "{n, plural, =1{You need 1 more coin} other{You need {n} more coins}}",
   "@farmNeedsCoins": {
     "description": "Coin yetmiyor",
     "placeholders": {
@@ -1965,7 +1965,7 @@
       }
     }
   },
-  "farmYield": "{coins} coins every {n} min",
+  "farmYield": "{coins, plural, =1{1 coin every {n} min} other{{coins} coins every {n} min}}",
   "@farmYield": {
     "description": "Ürünün kazancı ve gereken odak süresi",
     "placeholders": {
@@ -2134,7 +2134,7 @@
   "@resultKept": {
     "description": "Yolda listesinin altı"
   },
-  "resultCollected": "Collected: +{n} coins",
+  "resultCollected": "{n, plural, =1{Collected: +1 coin} other{Collected: +{n} coins}}",
   "@resultCollected": {
     "description": "Hepsini topla sonrası",
     "placeholders": {
@@ -2292,5 +2292,9 @@
         "type": "int"
       }
     }
+  },
+  "settingDailyGoal": "Daily goal",
+  "@settingDailyGoal": {
+    "description": "Ayarlar: günlük odak hedefi"
   }
 }

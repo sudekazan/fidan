@@ -48,6 +48,8 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final c = context.colors;
+    // Gün değişince yenilensin.
+    ref.watch(todayProvider);
     final now = ref.watch(clockProvider)();
     final period = _current(now);
     final first = firstWeekdayOf(context);

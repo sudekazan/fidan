@@ -10,6 +10,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../core/api/api.dart';
 import '../../core/audio/sounds.dart';
 import '../../core/blocking/app_blocking.dart';
+import '../../core/format.dart';
 import '../../core/notifications/notifications.dart';
 import '../../core/notifications/reminder_plan.dart';
 import '../../core/router.dart';
@@ -22,6 +23,7 @@ import '../../core/widgets/cards.dart';
 import '../../core/widgets/sheet.dart';
 import '../../core/widgets/wheel_sheet.dart';
 import '../../data/database/app_database.dart';
+import '../../data/repositories/progress_repository.dart';
 import '../../l10n/l10n.dart';
 import '../account/account_controller.dart';
 import '../timer/sheets/sound_sheet.dart';
@@ -39,6 +41,7 @@ class SettingsScreen extends ConsumerWidget {
     final s = ref.watch(settingsProvider);
     final sounds = ref.watch(soundLibraryProvider).value ?? SoundLibrary.empty;
     final ctrl = ref.read(settingsProvider.notifier);
+    final goal = ref.watch(progressProvider).value?.dailyGoalMinutes ?? 120;
 
     Future<void> set(AppSettings next) => ctrl.update(next);
 
@@ -92,6 +95,22 @@ class SettingsScreen extends ConsumerWidget {
                   l10n.minutes,
                   (v) => s.copyWith(focusMinutes: v),
                 ),
+              ),
+              _ValueRow(
+                label: l10n.settingDailyGoal,
+                value: formatMinutes(l10n, goal),
+                onTap: () async {
+                  final v = await pickFromWheel(
+                    context,
+                    title: l10n.settingDailyGoal,
+                    values: [for (var m = 15; m <= 480; m += 15) m],
+                    current: goal,
+                    label: (m) => formatMinutes(l10n, m),
+                  );
+                  if (v != null) {
+                    await ref.read(progressRepositoryProvider).setDailyGoal(v);
+                  }
+                },
               ),
               _ValueRow(
                 label: l10n.settingShortBreak,

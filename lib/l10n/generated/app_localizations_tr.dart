@@ -1570,4 +1570,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String statsWindow(int n) {
     return 'İstatistikler son $n günü gösterir.';
   }
+
+  @override
+  String get settingDailyGoal => 'Günlük hedef';
 }

@@ -447,5 +447,6 @@
   "giveUpUnsaved": "Kaydetmeden vazgeç",
   "proBenefitSounds": "{n} arka plan sesinin hepsi",
   "tagLimitOnly": "En fazla {n} etiketin olabilir.",
-  "statsWindow": "İstatistikler son {n} günü gösterir."
+  "statsWindow": "İstatistikler son {n} günü gösterir.",
+  "settingDailyGoal": "Günlük hedef"
 }

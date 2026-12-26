@@ -22,6 +22,16 @@ class ProgressRepository {
 
   Stream<List<Badge>> watchBadges() => _db.select(_db.badges).watch();
 
+  /// Günlük odak hedefi (dakika).
+  Future<void> setDailyGoal(int minutes) => _db.transaction(() async {
+    final p = await _db.select(_db.userProgress).getSingle();
+    if (p.dailyGoalMinutes == minutes) return;
+    await _db
+        .update(_db.userProgress)
+        .replace(p.copyWith(dailyGoalMinutes: minutes, updatedAt: _clock()));
+    await _db.enqueueSync('user_progress', p.id, 'update');
+  });
+
   /// Coin harcayarak bir ağaç türünü açar. 8 temel türün hepsi açılınca
   /// Meyve Bahçesi rozeti verilir.
   Future<UnlockResult> unlockSpecies(String id) {

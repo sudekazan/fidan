@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -374,13 +376,22 @@ final sessionRepositoryProvider = Provider<SessionRepository>(
   ),
 );
 
+/// Bugünün başlangıcı. Gece yarısı kendiliğinden yenilenir; telefon uyurken
+/// zamanlayıcı durabildiği için uygulamaya dönünce de yenilenir (FocusGuard).
+final todayProvider = Provider<DateTime>((ref) {
+  final now = ref.watch(clockProvider)();
+  final next = DateTime(now.year, now.month, now.day + 1);
+  final timer = Timer(next.difference(now), ref.invalidateSelf);
+  ref.onDispose(timer.cancel);
+  return DateTime(now.year, now.month, now.day);
+});
+
 /// Bugünkü toplam odak süresi.
 final todayFocusProvider = StreamProvider<Duration>((ref) {
-  final now = ref.watch(clockProvider)();
-  final from = DateTime(now.year, now.month, now.day);
+  final from = ref.watch(todayProvider);
   return ref
       .watch(sessionRepositoryProvider)
-      .watchFocusBetween(from, from.add(const Duration(days: 1)));
+      .watchFocusBetween(from, DateTime(from.year, from.month, from.day + 1));
 });
 
 /// Tarih aralığı: [from] dahil, [to] hariç.

@@ -17,7 +17,6 @@ import '../../../data/repositories/session_repository.dart';
 import '../../../data/repositories/tag_repository.dart';
 import '../../../l10n/l10n.dart';
 import '../focus_controller.dart';
-import '../focus_timer.dart';
 import '../sheets/duration_sheet.dart';
 import '../sheets/tag_sheets.dart';
 import 'session_plan.dart';
@@ -39,7 +38,6 @@ class IdleView extends ConsumerWidget {
     final hasAny = ref.watch(hasSessionsProvider).value ?? true;
     final tags = ref.watch(activeTagsProvider).value ?? const [];
     final tag = tags.where((t) => t.id == settings.tagId).firstOrNull;
-    final now = ref.watch(clockProvider)();
     final streak = progress == null
         ? 0
         : visibleStreak(
@@ -49,7 +47,7 @@ class IdleView extends ConsumerWidget {
               freezes: progress.streakFreezes,
               lastFocusDate: progress.lastFocusDate,
             ),
-            now,
+            ref.watch(todayProvider),
           );
     final goal = progress?.dailyGoalMinutes ?? 120;
     final custom = !_quickMinutes.contains(settings.focusMinutes);

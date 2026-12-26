@@ -175,7 +175,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String coinsA11y(int n) {
-    return '$n coins';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n coins',
+      one: '1 coin',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -192,7 +198,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String unlockFor(int price) {
-    return 'Unlock for $price coins';
+    String _temp0 = intl.Intl.pluralLogic(
+      price,
+      locale: localeName,
+      other: 'Unlock for $price coins',
+      one: 'Unlock for 1 coin',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -261,22 +273,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String minutesLeftA11y(int n) {
-    return '$n minutes left';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n minutes left',
+      one: '1 minute left',
+    );
+    return '$_temp0';
   }
 
   @override
   String minutesElapsedA11y(int n) {
-    return '$n minutes';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
   }
 
   @override
   String focusMinutesDone(int n) {
-    return '$n minutes of focus';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n minutes of focus',
+      one: '1 minute of focus',
+    );
+    return '$_temp0';
   }
 
   @override
   String coinsEarned(int n) {
-    return '+$n coins';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '+$n coins',
+      one: '+1 coin',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -357,7 +393,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String clearFor(int n) {
-    return 'Clear for $n coins';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Clear for $n coins',
+      one: 'Clear for 1 coin',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -365,7 +407,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String clearNotEnough(int n) {
-    return 'You need $n coins to clear it.';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'You need $n coins to clear it.',
+      one: 'You need 1 coin to clear it.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1236,7 +1284,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String farmRegionOpen(int n) {
-    return 'Buy for $n coins';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Buy for $n coins',
+      one: 'Buy for 1 coin',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1246,7 +1300,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String farmNeedsCoins(int n) {
-    return 'You need $n more coins';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'You need $n more coins',
+      one: 'You need 1 more coin',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1379,7 +1439,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String farmYield(int coins, int n) {
-    return '$coins coins every $n min';
+    String _temp0 = intl.Intl.pluralLogic(
+      coins,
+      locale: localeName,
+      other: '$coins coins every $n min',
+      one: '1 coin every $n min',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1497,7 +1563,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String resultCollected(int n) {
-    return 'Collected: +$n coins';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Collected: +$n coins',
+      one: 'Collected: +1 coin',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1599,4 +1671,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String statsWindow(int n) {
     return 'Stats show the last $n days.';
   }
+
+  @override
+  String get settingDailyGoal => 'Daily goal';
 }
