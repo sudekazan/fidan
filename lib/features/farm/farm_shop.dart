@@ -44,6 +44,22 @@ extension FarmShop on FarmState {
     _ => null,
   };
 
+  /// İlk ağacı hediye eder: evin yakınına dikilir, yer yoksa depoya gider.
+  /// Çiftlikte zaten varsa bir şey değişmez.
+  FarmState withGift() {
+    if (items.any((i) => i.id == 'tree_$giftTree')) return this;
+    const tree = FarmItem(
+      id: 'tree_$giftTree',
+      thing: FarmThing.tree,
+      species: giftTree,
+    );
+    final house = first(FarmThing.house);
+    return put(
+      (house == null ? null : placeNear(tree, FarmLayout.center(house))) ??
+          tree,
+    );
+  }
+
   /// Satın alır. Yeri olan nesne [at] ile, seçilen yerinde gelir. Kümesin ilk
   /// katı bir tavuk, ahırınki bir inek ve ahıra en yakın yerde ağıl getirir.
   FarmState buyOffer(FarmOffer o, {FarmItem? at, bool isPro = false}) {

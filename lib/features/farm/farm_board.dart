@@ -137,6 +137,7 @@ class _FarmBoardState extends State<FarmBoard> {
           context,
           from: seen,
           to: level,
+          owned: _farm.owned,
           isPro: widget.isPro,
         );
         if (shop && mounted) unawaited(_shop());

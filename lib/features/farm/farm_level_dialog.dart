@@ -16,11 +16,13 @@ Future<bool> showLevelDialog(
   BuildContext context, {
   required int from,
   required int to,
+  required FarmOwned owned,
   bool isPro = false,
 }) async =>
     await showDialog<bool>(
       context: context,
-      builder: (context) => _LevelDialog(from: from, to: to, isPro: isPro),
+      builder: (context) =>
+          _LevelDialog(from: from, to: to, owned: owned, isPro: isPro),
     ) ??
     false;
 
@@ -28,20 +30,22 @@ class _LevelDialog extends StatelessWidget {
   const _LevelDialog({
     required this.from,
     required this.to,
+    required this.owned,
     required this.isPro,
   });
 
   final int from;
   final int to;
+  final FarmOwned owned;
   final bool isPro;
 
-  /// Açılanların adı ve resmi; aynı ad bir kez.
+  /// Açılanların adı ve resmi; aynı ad bir kez. Hediye gelen ağaç zaten var.
   Map<String, Widget> _news(AppLocalizations l10n) => {
     for (final crop in Crop.values)
       if (crop.level > from && crop.level <= to)
         cropName(l10n, crop): FarmIcon(iconOfCrop(crop)),
     for (final o in offersUnlocked(from, to))
-      if (!o.pro || isPro)
+      if ((!o.pro || isPro) && !owned.has(o))
         offerName(l10n, o): FarmOfferView(kind: o.kind, species: o.species),
     if (parcelLevel > from && parcelLevel <= to)
       l10n.farmNewLand: const FarmLandView(),

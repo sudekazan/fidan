@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/rules/farm_rules.dart';
 import '../../core/rules/game_rules.dart';
 import '../../features/farm/farm_model.dart';
+import '../../features/farm/farm_shop.dart';
 import '../../features/farm/farm_work.dart';
 import '../../features/timer/focus_timer.dart';
 import '../database/app_database.dart';
@@ -194,17 +195,21 @@ class FarmRepository {
   }
 
   /// Çiftlikteki bütün ürünler [focused] kadar ilerler. Yeni durumu ve yeni
-  /// hazır olanların kimliklerini döndürür. Seans kaydıyla aynı işlem içinde
-  /// çağrılır.
-  Future<({FarmState farm, Set<String> ready})> advance(
+  /// hazır olanların kimliklerini döndürür. İlk ağaç da burada hediye edilir.
+  /// Seans kaydıyla aynı işlem içinde çağrılır.
+  Future<({FarmState farm, Set<String> ready, bool gift})> advance(
     Duration focused,
   ) async {
     var already = <String>{};
+    var gift = false;
     final after = await change((farm) {
       already = farm.readyIds;
-      return farm.grow(focused);
+      final grown = farm.grow(focused);
+      final next = grown.withGift();
+      gift = !identical(next, grown);
+      return next;
     });
-    return (farm: after, ready: after.readyIds.difference(already));
+    return (farm: after, ready: after.readyIds.difference(already), gift: gift);
   }
 }
 

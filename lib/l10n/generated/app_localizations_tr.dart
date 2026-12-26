@@ -1531,4 +1531,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get breakOver => 'Mola bitti';
+
+  @override
+  String get resultGift => 'Çiftliğine hediye: bir çam ağacı!';
+
+  @override
+  String resultGiftBody(int n) {
+    return 'Her $n dakikalık odakta sana toplanacak meyve verir.';
+  }
 }

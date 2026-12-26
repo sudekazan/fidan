@@ -2722,6 +2722,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Break\'s over'**
   String get breakOver;
+
+  /// İlk seansın sonunda gelen ağaç
+  ///
+  /// In en, this message translates to:
+  /// **'A gift for your farm: a pine tree!'**
+  String get resultGift;
+
+  /// Hediye ağacın ne işe yaradığı
+  ///
+  /// In en, this message translates to:
+  /// **'Every {n} minutes of focus, it gives you fruit to collect.'**
+  String resultGiftBody(int n);
 }
 
 class _AppLocalizationsDelegate

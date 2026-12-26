@@ -173,6 +173,9 @@ class FarmOffer {
   final bool pro;
 }
 
+/// İlk seansın sonunda hediye gelen ağaç; dükkânda da ücretsizdir.
+const giftTree = 'cam';
+
 /// Meyve bahçesinin açıldığı seviye.
 const orchardLevel = 6;
 
@@ -184,7 +187,7 @@ const farmOffers = [
   FarmOffer(OfferKind.barn, 1, 4, 80),
   FarmOffer(OfferKind.cow, 2, 4, 90),
   FarmOffer(OfferKind.field, 3, 5, 120),
-  FarmOffer.tree('cam', orchardLevel, 0),
+  FarmOffer.tree(giftTree, orchardLevel, 0),
   FarmOffer.tree('zeytin', orchardLevel, 30),
   FarmOffer.tree('cinar', orchardLevel, 60),
   FarmOffer.tree('ihlamur', orchardLevel, 100),

@@ -84,6 +84,24 @@ void main() {
     expect(await progress('cow_1'), 55 * 60);
   });
 
+  test(
+    'ilk seansın sonunda bir çam hediye gelir, sonra yenisi gelmez',
+    () async {
+      final first = await focus(25);
+      expect(first.gift, isTrue);
+      final tree = (await farm.watch().first).first(FarmThing.tree)!;
+      expect((tree.id, tree.species, tree.seconds), ('tree_cam', 'cam', 0));
+      expect((await focus(25)).gift, isFalse);
+      final after = await farm.watch().first;
+      expect(after.items.where((i) => i.thing == FarmThing.tree), hasLength(1));
+      // Hediyeden sonraki seansla o da büyür.
+      expect(await progress('tree_cam'), 25 * 60);
+      // Depoya kaldırılan ağaç da sayılır.
+      await farm.change((f) => f.store(f.first(FarmThing.tree)!));
+      expect((await focus(25)).gift, isFalse);
+    },
+  );
+
   test('vazgeçilen seans çiftliği ilerletmez, eskisini silmez', () async {
     await add('cow_1', 'cow');
     await focus(15);

@@ -437,5 +437,7 @@
   "farmCollectOne": "{name} topla",
   "farmSow": "{name} ek",
   "farmLandForSale": "Satılık arazi",
-  "breakOver": "Mola bitti"
+  "breakOver": "Mola bitti",
+  "resultGift": "Çiftliğine hediye: bir çam ağacı!",
+  "resultGiftBody": "Her {n} dakikalık odakta sana toplanacak meyve verir."
 }

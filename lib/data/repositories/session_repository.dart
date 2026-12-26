@@ -19,6 +19,7 @@ class SessionResult {
     this.newBadges = const [],
     this.farmReady = const {},
     this.farm,
+    this.gift = false,
   });
 
   final Session session;
@@ -36,6 +37,9 @@ class SessionResult {
 
   /// Seansın sonundaki çiftlik; seans çiftliği ilerletmediyse boş.
   final FarmState? farm;
+
+  /// Bu seansla ilk ağaç hediye geldi mi?
+  final bool gift;
 }
 
 /// Seansları yazar ve her seans sonunda coin, XP, seri ve rozetleri
@@ -235,6 +239,7 @@ class SessionRepository {
         newBadges: newBadges,
         farmReady: farm?.ready ?? const {},
         farm: farm?.farm,
+        gift: farm?.gift ?? false,
       );
     });
   }

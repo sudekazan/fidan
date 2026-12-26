@@ -297,6 +297,22 @@ class _CompletedViewState extends ConsumerState<CompletedView> {
                     ),
                     const SizedBox(height: AppSpacing.cardGap),
                   ],
+                  if (result.gift) ...[
+                    Pop(
+                      child: _HighlightCard(
+                        leading: const SizedBox.square(
+                          dimension: 56,
+                          child: FarmThingView(
+                            thing: FarmThing.tree,
+                            species: giftTree,
+                          ),
+                        ),
+                        text: l10n.resultGift,
+                        detail: l10n.resultGiftBody(treeProduce.minutes),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.cardGap),
+                  ],
                   if (growing.isNotEmpty) ...[
                     ProductCard(
                       title: l10n.resultOnTheWay,
@@ -431,11 +447,20 @@ class _StatCard extends StatelessWidget {
   }
 }
 
-/// Altın kart: yeni rozet ya da seviye.
+/// Altın kart: hediye, yeni rozet ya da seviye.
 class _HighlightCard extends StatelessWidget {
-  const _HighlightCard({required this.icon, required this.text});
-  final IconData icon;
+  const _HighlightCard({
+    this.icon,
+    this.leading,
+    required this.text,
+    this.detail,
+  });
+  final IconData? icon;
+
+  /// Simge yerine resim.
+  final Widget? leading;
   final String text;
+  final String? detail;
 
   @override
   Widget build(BuildContext context) {
@@ -449,12 +474,24 @@ class _HighlightCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(icon, color: c.coin),
+          leading ?? Icon(icon, color: c.coin),
           const SizedBox(width: AppSpacing.m),
           Expanded(
-            child: Text(
-              text,
-              style: AppTypography.body.copyWith(fontWeight: FontWeight.w700),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  text,
+                  style: AppTypography.body.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                if (detail case final d?)
+                  Text(
+                    d,
+                    style: AppTypography.small.copyWith(color: c.textSecondary),
+                  ),
+              ],
             ),
           ),
         ],

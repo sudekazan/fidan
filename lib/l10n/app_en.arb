@@ -2227,5 +2227,18 @@
   "breakOver": "Break's over",
   "@breakOver": {
     "description": "Mola süresi dolunca mola ekranının başlığı"
+  },
+  "resultGift": "A gift for your farm: a pine tree!",
+  "@resultGift": {
+    "description": "İlk seansın sonunda gelen ağaç"
+  },
+  "resultGiftBody": "Every {n} minutes of focus, it gives you fruit to collect.",
+  "@resultGiftBody": {
+    "description": "Hediye ağacın ne işe yaradığı",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

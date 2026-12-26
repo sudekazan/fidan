@@ -1558,4 +1558,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get breakOver => 'Break\'s over';
+
+  @override
+  String get resultGift => 'A gift for your farm: a pine tree!';
+
+  @override
+  String resultGiftBody(int n) {
+    return 'Every $n minutes of focus, it gives you fruit to collect.';
+  }
 }
