@@ -1,3 +1,4 @@
+import 'package:fidan/core/widgets/sheet.dart';
 import 'package:fidan/core/rules/farm_rules.dart';
 import 'package:fidan/core/settings/settings.dart';
 import 'package:fidan/core/theme/app_theme.dart';
@@ -16,6 +17,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Ekran okuyucu açıkken harita yerine kullanılan liste.
 void main() {
+  // Düğmede de aynı ad yazar; açık olan sayfanın başlığı.
+  final listTitle = find.widgetWithText(SheetBody, 'Çiftlik listesi');
+
   late FarmState farm;
 
   Future<void> open(
@@ -103,7 +107,7 @@ void main() {
     expect(FarmLayout.sizes[first], greaterThan(0));
     await press(tester, '${first.price} coin ile satın al');
     // Liste kapanır, arazinin kendi sayfası açılır.
-    expect(find.text('Çiftlik listesi'), findsNothing);
+    expect(listTitle, findsNothing);
     await tester.tap(find.text('${first.price} coin ile satın al'));
     await tester.pumpAndSettle();
     expect(farm.parcels.length, owned + 1);
@@ -126,7 +130,7 @@ void main() {
     await tester.pumpAndSettle();
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
-    Navigator.pop(tester.element(find.text('Çiftlik listesi')));
+    Navigator.pop(tester.element(listTitle));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Dükkân'));
     await tester.pumpAndSettle();

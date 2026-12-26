@@ -87,51 +87,36 @@ void main() {
   Offset field(WidgetTester tester) =>
       FarmLayout.center(scene(tester).farm.fields.first);
 
-  testWidgets('orakla biçilir, tohumla ekilir, ikisi de kaydedilir', (
+  testWidgets('dokununca biçilir, tohumla ekilir, ikisi de kaydedilir', (
     tester,
   ) async {
     await open(tester, wheat: 15);
     final harvested = startingCoins + Crop.wheat.produce.coins;
 
-    // Tarlaya dokununca orak gelir.
+    // Hazır tarla tek dokunuşla biçilir.
     await tester.tapAt(screen(tester, field(tester)));
     await tester.pump(const Duration(milliseconds: 400));
-    expect(scene(tester).tool, FarmTool.sickle);
+    await settle(tester);
+    var (coins, row) = await saved(tester);
+    expect(coins, harvested);
+    expect(row.crop, isNull);
+    expect(find.text('$harvested'), findsOneWidget);
 
-    final view = tester
+    // Sıra tohumda: tarlaya basıp sürükleyince ekilir, harita kaymaz.
+    expect(scene(tester).tool, FarmTool.wheat);
+    Matrix4 view() => tester
         .widget<InteractiveViewer>(find.byType(InteractiveViewer))
         .transformationController!
         .value
         .clone();
+    final before = view();
     final g = await tester.startGesture(screen(tester, field(tester)));
     await tester.pump();
     await g.moveBy(const Offset(30, 10));
     await g.moveBy(const Offset(-50, 0));
     await g.up();
     await settle(tester);
-    expect(
-      tester
-          .widget<InteractiveViewer>(find.byType(InteractiveViewer))
-          .transformationController!
-          .value,
-      view,
-      reason: 'biçerken harita kaymaz',
-    );
-    var (coins, row) = await saved(tester);
-    expect(coins, harvested);
-    expect(row.crop, isNull);
-    expect(find.text('$harvested'), findsOneWidget);
-
-    // Sıra tohumda: kutudan tarlaya sürüklenir.
-    expect(scene(tester).tool, FarmTool.wheat);
-    final seed = await tester.startGesture(
-      tester.getCenter(find.text('15 min')),
-    );
-    final target = screen(tester, field(tester));
-    await seed.moveTo(target + const Offset(0, 60));
-    await seed.moveTo(target);
-    await seed.up();
-    await settle(tester);
+    expect(view(), before, reason: 'ekerken harita kaymaz');
     (coins, row) = await saved(tester);
     expect((coins, row.crop), (harvested, 'wheat'));
     expect(scene(tester).tool, isNull, reason: 'boş tarla kalmadı');
@@ -141,6 +126,23 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     expect(scene(tester).tool, isNull);
     expect(find.text('0 / 15 min'), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('tohum kutudan tarlaya da sürüklenir', (tester) async {
+    await open(tester, wheat: 15);
+    await tester.tapAt(screen(tester, field(tester)));
+    await tester.pump(const Duration(milliseconds: 400));
+    await settle(tester);
+    final seed = await tester.startGesture(
+      tester.getCenter(find.text('15 min')),
+    );
+    final target = screen(tester, field(tester));
+    await seed.moveTo(target + const Offset(0, 60));
+    await seed.moveTo(target);
+    await seed.up();
+    await settle(tester);
+    expect((await saved(tester)).$2.crop, 'wheat');
     await close(tester);
   });
 
@@ -206,7 +208,7 @@ void main() {
     expect(scene(tester).draft?.thing, FarmThing.henPen);
     expect((await saved(tester)).$1, 40, reason: 'yeri seçilmeden ödenmez');
 
-    await tester.tap(find.byTooltip('Place here'));
+    await tester.tap(find.byTooltip('Place'));
     await settle(tester);
     expect((await saved(tester)).$1, 25);
     expect(scene(tester).farm.hens.length, 1);

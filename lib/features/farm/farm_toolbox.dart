@@ -299,6 +299,84 @@ class _PanelHeader extends StatelessWidget {
   }
 }
 
+/// Haritanın üstündeki düğme: simge ve altında ne yaptığı.
+class FarmLabelButton extends StatelessWidget {
+  const FarmLabelButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+    this.color,
+    this.filled = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onPressed;
+  final Color? color;
+  final bool filled;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final ink = onPressed == null
+        ? c.textSecondary
+        : filled
+        ? c.onPrimary
+        : color ?? c.text;
+    return Tooltip(
+      message: label,
+      child: Semantics(
+        button: true,
+        enabled: onPressed != null,
+        child: Material(
+          color: onPressed == null
+              ? c.line
+              : filled
+              ? c.primary
+              : c.surface,
+          borderRadius: BorderRadius.circular(AppRadius.button),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onPressed,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                minWidth: 56,
+                minHeight: AppSpacing.minTouch,
+                maxWidth: 104,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.s,
+                  vertical: AppSpacing.xs,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(icon, color: ink, size: 22),
+                    // Ekran okuyucu adı ipucundan alır; iki kez okunmasın.
+                    ExcludeSemantics(
+                      child: Text(
+                        label,
+                        textAlign: TextAlign.center,
+                        style: AppTypography.small.copyWith(
+                          color: ink,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class FarmRoundButton extends StatelessWidget {
   const FarmRoundButton({
     super.key,

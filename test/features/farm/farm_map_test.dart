@@ -185,7 +185,7 @@ void main() {
       final moved = scene().draft!;
       expect(moved.cell, FarmLayout.snap(FarmThing.tree, to));
 
-      await tester.tap(find.byTooltip('Place here'));
+      await tester.tap(find.byTooltip('Place'));
       await tester.pump();
       expect(scene().draft, isNull);
       expect(
@@ -206,9 +206,9 @@ void main() {
       );
       await tester.pump();
       expect(find.text('Arrange your farm'), findsOneWidget);
-      expect(find.byTooltip('Place here'), findsOneWidget);
+      expect(find.byTooltip('Place'), findsOneWidget);
       // Bina depoya kaldırılamaz.
-      expect(find.byTooltip('Put in storage'), findsNothing);
+      expect(find.byTooltip('Store'), findsNothing);
       await tester.pumpWidget(const SizedBox());
     });
 
@@ -229,7 +229,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       expect(scene().draft?.thing, FarmThing.fountain);
       expect(scene().farm.coins, 600);
-      await tester.tap(find.byTooltip('Place here'));
+      await tester.tap(find.byTooltip('Place'));
       await tester.pump();
       expect(scene().farm.coins, 400);
       expect(scene().farm.first(FarmThing.fountain), isNotNull);

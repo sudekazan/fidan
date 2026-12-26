@@ -413,10 +413,10 @@ abstract class AppLocalizations {
   /// **'Custom'**
   String get custom;
 
-  /// Mod
+  /// Odak modu: süreyi geri sayar (Pomodoro)
   ///
   /// In en, this message translates to:
-  /// **'Pomodoro'**
+  /// **'Countdown'**
   String get modePomodoro;
 
   /// Mod
@@ -938,7 +938,7 @@ abstract class AppLocalizations {
   /// Badge: how to earn
   ///
   /// In en, this message translates to:
-  /// **'Finish a 4-focus Pomodoro cycle without stopping'**
+  /// **'Finish a full round of 4 focuses without stopping'**
   String get badgeHowFullCycle;
 
   /// Badge: how to earn
@@ -2126,19 +2126,19 @@ abstract class AppLocalizations {
   /// Yerini onaylar
   ///
   /// In en, this message translates to:
-  /// **'Place here'**
+  /// **'Place'**
   String get farmPlaceHere;
 
   /// Nesneyi depoya kaldırır
   ///
   /// In en, this message translates to:
-  /// **'Put in storage'**
+  /// **'Store'**
   String get farmStoreItem;
 
   /// Nesnenin yönünü değiştirir
   ///
   /// In en, this message translates to:
-  /// **'Turn around'**
+  /// **'Turn'**
   String get farmTurnItem;
 
   /// Nesne sığmıyor
@@ -2288,13 +2288,13 @@ abstract class AppLocalizations {
   /// Orak seçiliyken alet kutusunun başlığı
   ///
   /// In en, this message translates to:
-  /// **'Drag the sickle over the field'**
+  /// **'Tap a ready field, or drag the sickle'**
   String get farmDragSickle;
 
   /// Tohum seçiliyken alet kutusunun başlığı
   ///
   /// In en, this message translates to:
-  /// **'Drag the seeds over the field'**
+  /// **'Pick a seed, then tap the field'**
   String get farmDragSeed;
 
   /// Orak düğmesinin adı

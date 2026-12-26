@@ -248,9 +248,9 @@
   "@custom": {
     "description": "Özel süre çipi"
   },
-  "modePomodoro": "Pomodoro",
+  "modePomodoro": "Countdown",
   "@modePomodoro": {
-    "description": "Mod"
+    "description": "Odak modu: süreyi geri sayar (Pomodoro)"
   },
   "modeStopwatch": "Stopwatch",
   "@modeStopwatch": {
@@ -741,7 +741,7 @@
   "@badgeHowMarathon": {
     "description": "Badge: how to earn"
   },
-  "badgeHowFullCycle": "Finish a 4-focus Pomodoro cycle without stopping",
+  "badgeHowFullCycle": "Finish a full round of 4 focuses without stopping",
   "@badgeHowFullCycle": {
     "description": "Badge: how to earn"
   },
@@ -1706,15 +1706,15 @@
   "@farmStorageEmpty": {
     "description": "Boş depo"
   },
-  "farmPlaceHere": "Place here",
+  "farmPlaceHere": "Place",
   "@farmPlaceHere": {
     "description": "Yerini onaylar"
   },
-  "farmStoreItem": "Put in storage",
+  "farmStoreItem": "Store",
   "@farmStoreItem": {
     "description": "Nesneyi depoya kaldırır"
   },
-  "farmTurnItem": "Turn around",
+  "farmTurnItem": "Turn",
   "@farmTurnItem": {
     "description": "Nesnenin yönünü değiştirir"
   },
@@ -1839,11 +1839,11 @@
   "@farmCollectAll": {
     "description": "Çiftlikte hazır olan her şeyi toplayan düğme"
   },
-  "farmDragSickle": "Drag the sickle over the field",
+  "farmDragSickle": "Tap a ready field, or drag the sickle",
   "@farmDragSickle": {
     "description": "Orak seçiliyken alet kutusunun başlığı"
   },
-  "farmDragSeed": "Drag the seeds over the field",
+  "farmDragSeed": "Pick a seed, then tap the field",
   "@farmDragSeed": {
     "description": "Tohum seçiliyken alet kutusunun başlığı"
   },

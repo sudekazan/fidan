@@ -183,7 +183,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get custom => 'Özel';
 
   @override
-  String get modePomodoro => 'Pomodoro';
+  String get modePomodoro => 'Geri sayım';
 
   @override
   String get modeStopwatch => 'Kronometre';
@@ -494,8 +494,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get badgeHowMarathon => 'Tek seferde 90 dk odaklan';
 
   @override
-  String get badgeHowFullCycle =>
-      '4 odaklık bir Pomodoro döngüsünü kesintisiz tamamla';
+  String get badgeHowFullCycle => '4 odaklık bir turu kesintisiz tamamla';
 
   @override
   String get badgeHowLoyal =>
@@ -1181,7 +1180,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get farmPlaceHere => 'Buraya koy';
 
   @override
-  String get farmStoreItem => 'Depoya kaldır';
+  String get farmStoreItem => 'Depola';
 
   @override
   String get farmTurnItem => 'Çevir';
@@ -1269,10 +1268,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get farmCollectAll => 'Hepsini topla';
 
   @override
-  String get farmDragSickle => 'Orağı tarlada sürükle';
+  String get farmDragSickle => 'Hazır tarlaya dokun ya da orağı sürükle';
 
   @override
-  String get farmDragSeed => 'Tohumu tarlada sürükle';
+  String get farmDragSeed => 'Tohumu seç, sonra tarlaya dokun';
 
   @override
   String get farmSickle => 'Biç';

@@ -195,6 +195,11 @@ class _FarmBoardState extends State<FarmBoard> {
           _looking = item.id;
         }
       });
+      // Hazır tarla dokununca biçilir; sıra sonraki tarlada ya da tohumda.
+      if (item.ready) {
+        _work(item);
+        _workEnd();
+      }
     } else if (what != null) {
       final after = _farm.gather(what, isPro: widget.isPro);
       setState(() {
@@ -469,9 +474,9 @@ class _FarmBoardState extends State<FarmBoard> {
           ?widget.meter,
           if (widget.onShare case final share?)
             Builder(
-              builder: (context) => FarmRoundButton(
+              builder: (context) => FarmLabelButton(
                 icon: Icons.ios_share_rounded,
-                tooltip: l10n.share,
+                label: l10n.share,
                 onPressed: () {
                   final box = context.findRenderObject()! as RenderBox;
                   share(_farm, box.localToGlobal(Offset.zero) & box.size);
@@ -520,22 +525,22 @@ class _FarmBoardState extends State<FarmBoard> {
             ),
             if (MediaQuery.accessibleNavigationOf(context)) ...[
               const SizedBox(width: AppSpacing.s),
-              FarmRoundButton(
+              FarmLabelButton(
                 icon: Icons.list_rounded,
-                tooltip: l10n.farmList,
+                label: l10n.farmList,
                 onPressed: _openList,
               ),
             ],
             const SizedBox(width: AppSpacing.s),
-            FarmRoundButton(
+            FarmLabelButton(
               icon: Icons.storefront_rounded,
-              tooltip: l10n.farmShop,
+              label: l10n.farmShop,
               onPressed: _shop,
             ),
             const SizedBox(width: AppSpacing.s),
-            FarmRoundButton(
+            FarmLabelButton(
               icon: Icons.edit_rounded,
-              tooltip: l10n.farmEdit,
+              label: l10n.farmEdit,
               onPressed: () => setState(() => _editing = true),
             ),
           ],
@@ -640,27 +645,27 @@ class _FarmBoardState extends State<FarmBoard> {
       mainAxisSize: MainAxisSize.min,
       spacing: AppSpacing.s,
       children: [
-        FarmRoundButton(
+        FarmLabelButton(
           icon: Icons.close_rounded,
-          tooltip: l10n.cancel,
+          label: l10n.cancel,
           color: c.error,
           onPressed: () => setState(_drop),
         ),
         if (draft.thing.flips)
-          FarmRoundButton(
+          FarmLabelButton(
             icon: Icons.flip_rounded,
-            tooltip: l10n.farmTurnItem,
+            label: l10n.farmTurnItem,
             onPressed: () => setState(() => _draft = draft.flip()),
           ),
         if (draft.thing.storable && !_buying)
-          FarmRoundButton(
+          FarmLabelButton(
             icon: Icons.inventory_2_outlined,
-            tooltip: l10n.farmStoreItem,
+            label: l10n.farmStoreItem,
             onPressed: _store,
           ),
-        FarmRoundButton(
+        FarmLabelButton(
           icon: Icons.check_rounded,
-          tooltip: l10n.farmPlaceHere,
+          label: l10n.farmPlaceHere,
           filled: true,
           onPressed: _farm.fits(draft) ? _confirm : null,
         ),

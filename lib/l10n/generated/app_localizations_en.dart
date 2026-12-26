@@ -182,7 +182,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get custom => 'Custom';
 
   @override
-  String get modePomodoro => 'Pomodoro';
+  String get modePomodoro => 'Countdown';
 
   @override
   String get modeStopwatch => 'Stopwatch';
@@ -500,7 +500,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get badgeHowFullCycle =>
-      'Finish a 4-focus Pomodoro cycle without stopping';
+      'Finish a full round of 4 focuses without stopping';
 
   @override
   String get badgeHowLoyal => 'Complete 20 sessions in a row without giving up';
@@ -1198,13 +1198,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get farmStorageEmpty => 'Your storage is empty';
 
   @override
-  String get farmPlaceHere => 'Place here';
+  String get farmPlaceHere => 'Place';
 
   @override
-  String get farmStoreItem => 'Put in storage';
+  String get farmStoreItem => 'Store';
 
   @override
-  String get farmTurnItem => 'Turn around';
+  String get farmTurnItem => 'Turn';
 
   @override
   String get farmNoRoom => 'There\'s no free spot nearby';
@@ -1289,10 +1289,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get farmCollectAll => 'Collect all';
 
   @override
-  String get farmDragSickle => 'Drag the sickle over the field';
+  String get farmDragSickle => 'Tap a ready field, or drag the sickle';
 
   @override
-  String get farmDragSeed => 'Drag the seeds over the field';
+  String get farmDragSeed => 'Pick a seed, then tap the field';
 
   @override
   String get farmSickle => 'Harvest';
