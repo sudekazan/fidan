@@ -1,3 +1,5 @@
+import 'dart:ui' show Offset;
+
 import '../../core/rules/farm_rules.dart';
 import 'farm_editing.dart';
 import 'farm_layout.dart';
@@ -44,7 +46,7 @@ extension FarmShop on FarmState {
     _ => null,
   };
 
-  /// İlk ağacı hediye eder: evin yakınına dikilir, yer yoksa depoya gider.
+  /// İlk ağacı hediye eder: tarlanın yanına dikilir, yer yoksa depoya gider.
   /// Çiftlikte zaten varsa bir şey değişmez.
   FarmState withGift() {
     if (items.any((i) => i.id == 'tree_$giftTree')) return this;
@@ -53,11 +55,12 @@ extension FarmShop on FarmState {
       thing: FarmThing.tree,
       species: giftTree,
     );
-    final house = first(FarmThing.house);
-    return put(
-      (house == null ? null : placeNear(tree, FarmLayout.center(house))) ??
-          tree,
-    );
+    // Tarlanın sağı: evin arkasında kalmasın, çiftlik açılınca görünsün.
+    final field = first(FarmThing.field);
+    final near = field == null
+        ? Offset.zero
+        : FarmLayout.center(field) + const Offset(120, 0);
+    return put(placeNear(tree, near) ?? tree);
   }
 
   /// Satın alır. Yeri olan nesne [at] ile, seçilen yerinde gelir. Kümesin ilk
