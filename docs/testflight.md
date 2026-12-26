@@ -1,6 +1,6 @@
 # TestFlight adımları
 
-Aşağıdakiler Apple hesabı gerektirdiği için Sude yapar. Yayın derlemesi 26 Aralık 2026'da disk dolduğu için tamamlanamadı; ilk derlemede 2. adımın sonundaki kontrolü yap.
+Aşağıdakiler Apple hesabı gerektirdiği için Sude yapar. Yayın arşivi 26 Aralık 2026'da imzasız olarak derlendi (1.0.0+1): simge, gizlilik bildirimi ve engellemenin dışarıda kaldığı kontrol edildi. İmzalama ve yükleme denenmedi.
 
 ## Bu sürümde ne var, ne yok
 
