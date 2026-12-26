@@ -1681,4 +1681,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get blockingLimitOnlyTitle => 'Choose up to 3 apps';
+
+  @override
+  String get settingsLegal => 'Legal';
 }

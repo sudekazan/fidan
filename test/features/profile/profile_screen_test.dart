@@ -201,6 +201,29 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('gizlilik ve koşullar sunucudan gelince ayarlarda görünür', (
+    tester,
+  ) async {
+    await tester.pumpWidget(app(const SettingsScreen()));
+    await settle(tester);
+    expect(find.text('Legal', skipOffstage: false), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+
+    await prefs.setString(
+      'remoteConfig',
+      '{"privacyUrl":"https://ornek.com/p","termsUrl":"https://ornek.com/t"}',
+    );
+    await tester.pumpWidget(app(const SettingsScreen()));
+    await settle(tester);
+    await tester.scrollUntilVisible(
+      find.text('Terms'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Privacy'), findsOneWidget);
+    await close(tester);
+  });
+
   testWidgets('tüm verileri sil: DELETE yazılınca her şey sıfırlanır', (
     tester,
   ) async {

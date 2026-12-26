@@ -1580,4 +1580,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get blockingLimitOnlyTitle => 'En fazla 3 uygulama seç';
+
+  @override
+  String get settingsLegal => 'Yasal';
 }

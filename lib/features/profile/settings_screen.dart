@@ -6,8 +6,10 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/api/api.dart';
+import '../../core/api/remote_config.dart';
 import '../../core/audio/sounds.dart';
 import '../../core/blocking/app_blocking.dart';
 import '../../core/format.dart';
@@ -41,6 +43,7 @@ class SettingsScreen extends ConsumerWidget {
     final s = ref.watch(settingsProvider);
     final sounds = ref.watch(soundLibraryProvider).value ?? SoundLibrary.empty;
     final ctrl = ref.read(settingsProvider.notifier);
+    final legal = ref.watch(remoteConfigProvider);
     final goal = ref.watch(progressProvider).value?.dailyGoalMinutes ?? 120;
 
     Future<void> set(AppSettings next) => ctrl.update(next);
@@ -323,6 +326,20 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ],
           ),
+          // Apple, politikaya uygulama içinden ulaşılmasını ister.
+          if (legal.privacyUrl != null || legal.termsUrl != null)
+            _Group(
+              title: l10n.settingsLegal,
+              children: [
+                if (legal.privacyUrl case final url?)
+                  _ValueRow(
+                    label: l10n.privacyPolicy,
+                    onTap: () => _openUrl(url),
+                  ),
+                if (legal.termsUrl case final url?)
+                  _ValueRow(label: l10n.termsOfUse, onTap: () => _openUrl(url)),
+              ],
+            ),
           // Harita denemesi mağaza sürümünde görünmez.
           if (!kReleaseMode)
             _Group(
@@ -339,6 +356,9 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 }
+
+Future<void> _openUrl(String url) =>
+    launchUrl(Uri.parse(url), mode: LaunchMode.inAppBrowserView);
 
 String _formatTime(BuildContext context, int minutes) =>
     MaterialLocalizations.of(context).formatTimeOfDay(

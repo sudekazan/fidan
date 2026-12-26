@@ -450,5 +450,6 @@
   "statsWindow": "İstatistikler son {n} günü gösterir.",
   "settingDailyGoal": "Günlük hedef",
   "blockingLimitOnly": "En fazla 3 uygulama engelleyebilirsin. Kategoriler henüz seçilemiyor.",
-  "blockingLimitOnlyTitle": "En fazla 3 uygulama seç"
+  "blockingLimitOnlyTitle": "En fazla 3 uygulama seç",
+  "settingsLegal": "Yasal"
 }

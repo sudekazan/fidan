@@ -2800,6 +2800,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose up to 3 apps'**
   String get blockingLimitOnlyTitle;
+
+  /// Ayarlar: gizlilik ve koşullar grubunun başlığı
+  ///
+  /// In en, this message translates to:
+  /// **'Legal'**
+  String get settingsLegal;
 }
 
 class _AppLocalizationsDelegate

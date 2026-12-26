@@ -2304,5 +2304,9 @@
   "blockingLimitOnlyTitle": "Choose up to 3 apps",
   "@blockingLimitOnlyTitle": {
     "description": "Pro satın alınamıyorken sınır aşılınca çıkan pencerenin başlığı"
+  },
+  "settingsLegal": "Legal",
+  "@settingsLegal": {
+    "description": "Ayarlar: gizlilik ve koşullar grubunun başlığı"
   }
 }
