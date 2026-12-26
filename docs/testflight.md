@@ -7,7 +7,7 @@ Aşağıdakiler Apple hesabı gerektirdiği için Sude yapar. Yayın arşivi 26 
 | Özellik | Durum |
 |---|---|
 | Zamanlayıcı, çiftlik, istatistik, rozetler, kilit ekranı kartı | Çalışır, anahtar gerekmez |
-| Uygulama engelleme | Kapalı. Apple'ın dağıtım izni gerekir (aşağıda) |
+| Uygulama engelleme | Pakette var ama gizli. Sunucudaki anahtar açılınca görünür (aşağıda) |
 | Hesap, yedekleme, odak koçu | Sunucu kurulup `FIDAN_API_URL` verilince açılır |
 | Pro satın alma | `REVENUECAT_IOS_KEY` ve sunucu gerekir ([pro-kurulum.md](pro-kurulum.md)) |
 | Çökme raporu | `GoogleService-Info.plist` eklenince açılır ([kurulum](engelleme-ve-crashlytics-kurulum.md)) |
@@ -44,7 +44,7 @@ flutter build ipa --release --dart-define-from-file=env/prod.json
 
 Komut en sonda "dağıtım sertifikası yok" derse sorun değil, arşiv yine oluşur. 3. adımda Xcode sertifikayı kendisi hazırlar.
 
-Engellemenin gerçekten dışarıda kaldığını kontrol et. Listede yalnızca `FidanLiveActivityExtension.appex` görünmeli:
+Eklentilerin pakete girdiğini kontrol et. Listede dört dosya görünmeli: `FidanLiveActivityExtension`, `FidanActivityMonitor`, `FidanShieldAction`, `FidanShieldConfiguration`:
 
 ```bash
 ls build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app/PlugIns
@@ -78,14 +78,10 @@ open build/ios/archive/Runner.xcarchive
 - [ ] Yazı boyutu en büyükken hiçbir metin kesilmez
 - [ ] Hareketi Azalt açıkken çiftlik durur
 
-## Apple'ın engelleme izni gelince
+## Engellemeyi açmak
 
-İzin [Family Controls (Distribution)](https://developer.apple.com/contact/request/family-controls-distribution) sayfasından dört paket kimliği için istenir: `com.sudekazan.fidan`, `.FidanActivityMonitor`, `.FidanShieldAction`, `.FidanShieldConfiguration`.
+Family Controls (Distribution) izni 26 Aralık 2026'da Apple hesabında "Assigned" göründü, engelleme eklentileri yayın sürümüne eklendi. İznin dört paket kimliğini de kapsadığı, 3. adımdaki **Distribute** imzalamasında kesinleşir. Orada "Family Controls" ile ilgili hata çıkarsa hatada adı geçen kimlik için [Identifiers](https://developer.apple.com/account/resources/identifiers/list) > kimlik > **Capability Requests** sekmesinden başvur.
 
-Önce sunucu kurulmuş ve uygulama `FIDAN_API_URL` ile derlenmiş olmalı: engellemeyi yayında açan anahtar sunucudan gelir. Sunucu yoksa izin gelse de özellik görünmez.
-
-Geldikten sonra Xcode'da Runner hedefinin **Release** ayarlarında:
-
-1. `CODE_SIGN_ENTITLEMENTS` değerini `Runner/Runner.entitlements` yap.
-2. `EXCLUDED_SOURCE_FILE_NAMES` satırlarını kaldır.
-3. Yeni sürümü yükle, sonra sunucuda `CONFIG_BLOCKING_ENABLED` anahtarını aç. Anahtar izinden önce açılırsa özellik görünür ama çalışmaz.
+1. Sunucuyu kur, uygulamayı `FIDAN_API_URL` ile derle. Engellemeyi yayında açan anahtar sunucudan gelir; sunucu yoksa özellik görünmez.
+2. Bu sürümü TestFlight'a yükle.
+3. Sunucuda `CONFIG_BLOCKING_ENABLED=true` yap ve kendi iPhone'unda dene: uygulama seç, seans başlat, seçilen uygulama açılmamalı; seans bitince açılmalı.
