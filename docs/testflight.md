@@ -7,7 +7,7 @@ Aşağıdakiler Apple hesabı gerektirdiği için Sude yapar. Yayın arşivi 26 
 | Özellik | Durum |
 |---|---|
 | Zamanlayıcı, çiftlik, istatistik, rozetler, kilit ekranı kartı | Çalışır, anahtar gerekmez |
-| Uygulama engelleme | Pakette var ama gizli. Sunucudaki anahtar açılınca görünür (aşağıda) |
+| Uygulama engelleme | Sunucudaki anahtar 26 Aralık 2026'da açıldı. Yalnızca `FIDAN_API_URL` ile derlenen sürümde görünür (aşağıda) |
 | Hesap, yedekleme, odak koçu | Sunucu yayında (26 Aralık 2026). `FIDAN_API_URL` ile derleyince hesap ve yedekleme açılır; koç kapalı, sunucuda `CONFIG_COACH_ENABLED` ve `ANTHROPIC_API_KEY` ister |
 | Pro satın alma | `REVENUECAT_IOS_KEY` ve sunucu gerekir ([pro-kurulum.md](pro-kurulum.md)) |
 | Çökme raporu | `GoogleService-Info.plist` eklenince açılır ([kurulum](engelleme-ve-crashlytics-kurulum.md)) |
@@ -90,4 +90,4 @@ Family Controls (Distribution) izni 26 Aralık 2026'da Apple hesabında "Assigne
 
 1. Uygulamayı 2. adımdaki `FIDAN_API_URL` komutuyla derle. Engellemeyi yayında açan anahtar sunucudan gelir; sunucu yoksa özellik görünmez.
 2. Bu sürümü TestFlight'a yükle.
-3. `sunucu` reposunda `compose.yml` içindeki Fidan'ın `CONFIG_BLOCKING_ENABLED` değerini `"true"` yapıp `main`'e gönder ve kendi iPhone'unda dene: uygulama seç, seans başlat, seçilen uygulama açılmamalı; seans bitince açılmalı.
+3. Sunucudaki anahtar açık (kapatmak için `sunucu` reposunda `compose.yml` içindeki `CONFIG_BLOCKING_ENABLED` değerini `"false"` yapıp `main`'e gönder). Uygulamayı aç, ana ekran açılınca Profil'e bak ve kendi iPhone'unda dene: uygulama seç, seans başlat, seçilen uygulama açılmamalı; seans bitince açılmalı.

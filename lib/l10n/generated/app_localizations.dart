@@ -2788,6 +2788,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Daily goal'**
   String get settingDailyGoal;
+
+  /// Pro satın alınamıyorken engelleme sınırı
+  ///
+  /// In en, this message translates to:
+  /// **'You can block up to 3 apps. Categories can\'t be selected yet.'**
+  String get blockingLimitOnly;
+
+  /// Pro satın alınamıyorken sınır aşılınca çıkan pencerenin başlığı
+  ///
+  /// In en, this message translates to:
+  /// **'Choose up to 3 apps'**
+  String get blockingLimitOnlyTitle;
 }
 
 class _AppLocalizationsDelegate

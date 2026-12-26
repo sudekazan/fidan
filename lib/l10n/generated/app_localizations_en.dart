@@ -1674,4 +1674,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingDailyGoal => 'Daily goal';
+
+  @override
+  String get blockingLimitOnly =>
+      'You can block up to 3 apps. Categories can\'t be selected yet.';
+
+  @override
+  String get blockingLimitOnlyTitle => 'Choose up to 3 apps';
 }

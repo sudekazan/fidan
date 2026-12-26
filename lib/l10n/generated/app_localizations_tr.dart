@@ -1573,4 +1573,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingDailyGoal => 'Günlük hedef';
+
+  @override
+  String get blockingLimitOnly =>
+      'En fazla 3 uygulama engelleyebilirsin. Kategoriler henüz seçilemiyor.';
+
+  @override
+  String get blockingLimitOnlyTitle => 'En fazla 3 uygulama seç';
 }

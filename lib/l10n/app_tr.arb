@@ -448,5 +448,7 @@
   "proBenefitSounds": "{n} arka plan sesinin hepsi",
   "tagLimitOnly": "En fazla {n} etiketin olabilir.",
   "statsWindow": "İstatistikler son {n} günü gösterir.",
-  "settingDailyGoal": "Günlük hedef"
+  "settingDailyGoal": "Günlük hedef",
+  "blockingLimitOnly": "En fazla 3 uygulama engelleyebilirsin. Kategoriler henüz seçilemiyor.",
+  "blockingLimitOnlyTitle": "En fazla 3 uygulama seç"
 }

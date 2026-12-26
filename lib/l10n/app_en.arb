@@ -2296,5 +2296,13 @@
   "settingDailyGoal": "Daily goal",
   "@settingDailyGoal": {
     "description": "Ayarlar: günlük odak hedefi"
+  },
+  "blockingLimitOnly": "You can block up to 3 apps. Categories can't be selected yet.",
+  "@blockingLimitOnly": {
+    "description": "Pro satın alınamıyorken engelleme sınırı"
+  },
+  "blockingLimitOnlyTitle": "Choose up to 3 apps",
+  "@blockingLimitOnlyTitle": {
+    "description": "Pro satın alınamıyorken sınır aşılınca çıkan pencerenin başlığı"
   }
 }

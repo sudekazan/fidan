@@ -50,8 +50,25 @@ class _BlockingScreenState extends ConsumerState<BlockingScreen> {
   }
 
   /// Seçim ücretsiz sınırı aşıyor: Pro önerilir; alınmazsa seçim atılır.
+  /// Pro satılmıyorken yalnızca sınır söylenir.
   Future<bool> _offerPro() async {
     final l10n = context.l10n;
+    if (!ref.read(proVisibleProvider)) {
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(l10n.blockingLimitOnlyTitle),
+          content: Text(l10n.blockingLimitOnly),
+          actions: [
+            FilledButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(l10n.close),
+            ),
+          ],
+        ),
+      );
+      return false;
+    }
     final go = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -80,6 +97,7 @@ class _BlockingScreenState extends ConsumerState<BlockingScreen> {
     final status = ref.watch(blockingStatusProvider);
     final settings = ref.watch(settingsProvider);
     final isPro = ref.watch(isProProvider);
+    final proVisible = ref.watch(proVisibleProvider);
 
     Widget body;
     switch (status) {
@@ -160,11 +178,15 @@ class _BlockingScreenState extends ConsumerState<BlockingScreen> {
               const SizedBox(height: AppSpacing.s),
               Row(
                 children: [
-                  const ProBadge(),
-                  const SizedBox(width: AppSpacing.s),
+                  if (proVisible) ...[
+                    const ProBadge(),
+                    const SizedBox(width: AppSpacing.s),
+                  ],
                   Expanded(
                     child: Text(
-                      l10n.blockingFreeNote,
+                      proVisible
+                          ? l10n.blockingFreeNote
+                          : l10n.blockingLimitOnly,
                       style: AppTypography.small.copyWith(
                         color: c.textSecondary,
                       ),

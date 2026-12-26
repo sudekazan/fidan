@@ -17,7 +17,7 @@ import '../../helpers/fake_purchases.dart';
 void main() {
   late FakeBlocking blocking;
 
-  Future<Widget> app() async {
+  Future<Widget> app({bool proVisible = true}) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     final db = AppDatabase(NativeDatabase.memory());
@@ -28,6 +28,7 @@ void main() {
         appDatabaseProvider.overrideWithValue(db),
         appBlockingProvider.overrideWithValue(blocking),
         purchaseGatewayProvider.overrideWithValue(FakePurchases()),
+        proVisibleProvider.overrideWithValue(proVisible),
       ],
       child: MaterialApp(
         theme: AppTheme.light,
@@ -81,5 +82,21 @@ void main() {
     await tester.tap(find.text('Apps to block'));
     await settle(tester);
     expect(find.text('3 apps · 0 categories'), findsOneWidget);
+  });
+
+  testWidgets("Pro satılmıyorken Pro'dan söz edilmez, sınır yine uygulanır", (
+    tester,
+  ) async {
+    blocking.nextPick = const BlockingSelection(apps: 4);
+    await tester.pumpWidget(await app(proVisible: false));
+    await settle(tester);
+    expect(find.textContaining('Pro'), findsNothing);
+    await tester.tap(find.text('Apps to block'));
+    await settle(tester);
+    expect(find.text('Choose up to 3 apps'), findsOneWidget);
+    expect(find.textContaining('Pro'), findsNothing);
+    await tester.tap(find.text('Close'));
+    await settle(tester);
+    expect(blocking.selection, const BlockingSelection(apps: 2));
   });
 }
