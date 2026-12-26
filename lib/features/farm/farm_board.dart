@@ -57,7 +57,7 @@ class FarmBoard extends StatefulWidget {
   /// Çiftliğin görselini paylaşır; ikinci değer düğmenin ekrandaki yeri.
   final Future<void> Function(FarmState farm, Rect origin)? onShare;
 
-  /// Pro'ya özel ağaca dokunuldu.
+  /// Pro'ya özel ağaca dokunuldu. Boşsa Pro ağaçları dükkânda görünmez.
   final VoidCallback? onPro;
 
   /// Kutlaması gösterilen son seviye; null ise kutlama yapılmaz.
@@ -363,6 +363,7 @@ class _FarmBoardState extends State<FarmBoard> {
       tab: _shopTab,
       onTab: (t) => _shopTab = t,
       isPro: widget.isPro,
+      showPro: widget.onPro != null,
     );
     if (!mounted) return;
     switch (choice) {

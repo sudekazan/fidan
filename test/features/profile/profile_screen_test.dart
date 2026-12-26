@@ -1,19 +1,26 @@
 import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
+import 'package:fidan/core/api/remote_config.dart';
+import 'package:fidan/core/audio/sounds.dart';
+import 'package:fidan/core/blocking/app_blocking.dart';
 import 'package:fidan/core/notifications/notifications.dart';
 import 'package:fidan/core/settings/settings.dart';
 import 'package:fidan/core/theme/app_theme.dart';
 import 'package:fidan/data/database/app_database.dart';
+import 'package:fidan/features/pro/paywall_screen.dart';
+import 'package:fidan/features/pro/pro_controller.dart';
 import 'package:fidan/features/profile/profile_screen.dart';
 import 'package:fidan/features/profile/settings_screen.dart';
 import 'package:fidan/features/timer/focus_timer.dart';
 import 'package:fidan/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/fake_notifications.dart';
+import '../../helpers/fake_purchases.dart';
 
 void main() {
   final now = DateTime(2026, 12, 17, 15);
@@ -26,20 +33,22 @@ void main() {
     db = AppDatabase(NativeDatabase.memory());
   });
 
-  Widget app(Widget home) => ProviderScope(
-    overrides: [
-      sharedPreferencesProvider.overrideWithValue(prefs),
-      appDatabaseProvider.overrideWithValue(db),
-      clockProvider.overrideWithValue(() => now),
-      focusNotificationsProvider.overrideWithValue(FakeNotifications()),
-    ],
-    child: MaterialApp(
-      theme: AppTheme.light,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Scaffold(body: home),
-    ),
-  );
+  Widget app(Widget home, {List<Override> overrides = const []}) =>
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          appDatabaseProvider.overrideWithValue(db),
+          clockProvider.overrideWithValue(() => now),
+          focusNotificationsProvider.overrideWithValue(FakeNotifications()),
+          ...overrides,
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: home),
+        ),
+      );
 
   Future<void> settle(WidgetTester tester) async {
     for (var i = 0; i < 4; i++) {
@@ -105,6 +114,49 @@ void main() {
     await settle(tester);
     expect(find.text('Unlock all 8 tree species'), findsOneWidget);
     expect(find.text('Not earned yet'), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('satın alınamayan Pro ve kapalı koç görünmez', (tester) async {
+    await tester.pumpWidget(app(const ProfileScreen()));
+    await settle(tester);
+    expect(find.text('Try Fidan Pro'), findsNothing);
+    expect(find.text('Focus Coach', skipOffstage: false), findsNothing);
+    await close(tester);
+
+    db = AppDatabase(NativeDatabase.memory());
+    await tester.pumpWidget(
+      app(
+        const ProfileScreen(),
+        overrides: [
+          purchaseGatewayProvider.overrideWithValue(FakePurchases()),
+          coachAvailableProvider.overrideWithValue(true),
+        ],
+      ),
+    );
+    await settle(tester);
+    expect(find.text('Try Fidan Pro'), findsOneWidget);
+    expect(find.text('Focus Coach', skipOffstage: false), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('Pro sayfası yalnızca çalışan özellikleri yazar', (tester) async {
+    await tester.pumpWidget(
+      app(
+        const PaywallScreen(),
+        overrides: [
+          purchaseGatewayProvider.overrideWithValue(FakePurchases()),
+          soundLibraryProvider.overrideWith((ref) async => SoundLibrary.empty),
+          blockingAvailableProvider.overrideWithValue(false),
+        ],
+      ),
+    );
+    await settle(tester);
+    expect(find.text('Exclusive trees & 2× coins'), findsOneWidget);
+    expect(find.text('Full stats'), findsOneWidget);
+    expect(find.text('Focus Coach'), findsNothing);
+    expect(find.text('Unlimited app blocking'), findsNothing);
+    expect(find.textContaining('sounds'), findsNothing);
     await close(tester);
   });
 

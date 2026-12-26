@@ -75,3 +75,9 @@ final isProProvider = Provider<bool>((ref) => ref.watch(proProvider).active);
 final purchasesAvailableProvider = Provider<bool>(
   (ref) => ref.watch(purchaseGatewayProvider).available,
 );
+
+/// Pro'ya götüren kapılar görünsün mü? Satın alınamayan Pro önerilmez; zaten
+/// Pro olan ise her şeyini görür.
+final proVisibleProvider = Provider<bool>(
+  (ref) => ref.watch(isProProvider) || ref.watch(purchasesAvailableProvider),
+);

@@ -67,6 +67,13 @@ class RemoteConfigController extends Notifier<RemoteConfig> {
   }
 }
 
+/// Koç çalışıyor mu? Sunucu adresi yoksa ya da koç sunucuda kapalıysa değil.
+final coachAvailableProvider = Provider<bool>(
+  (ref) =>
+      ref.watch(accountAvailableProvider) &&
+      ref.watch(remoteConfigProvider).coachEnabled,
+);
+
 final remoteConfigProvider =
     NotifierProvider<RemoteConfigController, RemoteConfig>(
       RemoteConfigController.new,

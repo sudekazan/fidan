@@ -146,7 +146,7 @@ void main() {
       router.go(AppRoutes.pro);
       await settle(tester);
       if (size.width > 1000) {
-        final card = tester.getRect(find.byIcon(Icons.psychology_outlined));
+        final card = tester.getRect(find.byIcon(Icons.park_outlined));
         expect(card.left, greaterThan(350));
       }
       router.go('/profile/settings');

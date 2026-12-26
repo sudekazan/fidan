@@ -807,7 +807,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get proBenefitTrees => 'Özel ağaçlar ve 2 kat coin';
 
   @override
-  String get proBenefitStats => 'Tüm istatistikler ve 8 ses';
+  String get proBenefitStats => 'Tüm istatistikler';
 
   @override
   String get planYearly => 'Yıllık';
@@ -911,7 +911,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tryPro => 'Fidan Pro\'yu dene';
 
   @override
-  String get tryProBody => 'Özel ağaçlar, tüm istatistikler, koç ve fazlası.';
+  String get tryProBody => 'Özel ağaçlar, 2 kat coin ve tüm istatistikler.';
 
   @override
   String proPlanLabel(String plan) {
@@ -1556,4 +1556,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get giveUpUnsaved => 'Kaydetmeden vazgeç';
+
+  @override
+  String proBenefitSounds(int n) {
+    return '$n arka plan sesinin hepsi';
+  }
+
+  @override
+  String tagLimitOnly(int n) {
+    return 'En fazla $n etiketin olabilir.';
+  }
+
+  @override
+  String statsWindow(int n) {
+    return 'İstatistikler son $n günü gösterir.';
+  }
 }

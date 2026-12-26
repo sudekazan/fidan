@@ -3,6 +3,7 @@ import 'package:drift/native.dart';
 import 'package:fidan/core/settings/settings.dart';
 import 'package:fidan/core/theme/app_theme.dart';
 import 'package:fidan/data/database/app_database.dart';
+import 'package:fidan/features/pro/pro_controller.dart';
 import 'package:fidan/features/stats/stats_screen.dart';
 import 'package:fidan/features/timer/focus_timer.dart';
 import 'package:fidan/l10n/generated/app_localizations.dart';
@@ -10,6 +11,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../helpers/fake_purchases.dart';
 
 void main() {
   final now = DateTime(2026, 12, 17, 15);
@@ -22,11 +25,12 @@ void main() {
     db = AppDatabase(NativeDatabase.memory());
   });
 
-  Widget app() => ProviderScope(
+  Widget app({bool store = true}) => ProviderScope(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
       appDatabaseProvider.overrideWithValue(db),
       clockProvider.overrideWithValue(() => now),
+      if (store) purchaseGatewayProvider.overrideWithValue(FakePurchases()),
     ],
     child: MaterialApp(
       theme: AppTheme.light,
@@ -94,6 +98,13 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('Most productive hours'), findsOneWidget);
+    // Satın alınamıyorsa Pro'ya götüren bölümler görünmez.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(app(store: false));
+    await settle(tester);
+    expect(find.text('By tag', skipOffstage: false), findsOneWidget);
+    expect(find.text('Get Pro', skipOffstage: false), findsNothing);
+    expect(find.text('Export CSV', skipOffstage: false), findsNothing);
     await close(tester);
   });
 }

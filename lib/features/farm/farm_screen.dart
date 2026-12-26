@@ -36,7 +36,7 @@ class FarmScreen extends ConsumerWidget {
       farm: farm,
       change: ref.read(farmRepositoryProvider).change,
       isPro: ref.watch(isProProvider),
-      onPro: () => showPaywall(context),
+      onPro: ref.watch(proVisibleProvider) ? () => showPaywall(context) : null,
       seenLevel: ref.watch(settingsProvider.select((s) => s.farmLevelSeen)),
       onLevelSeen: (level) => ref
           .read(settingsProvider.notifier)

@@ -1188,7 +1188,7 @@
   "@proBenefitTrees": {
     "description": "Paywall benefit"
   },
-  "proBenefitStats": "Full stats & 8 sounds",
+  "proBenefitStats": "Full stats",
   "@proBenefitStats": {
     "description": "Paywall benefit"
   },
@@ -1343,7 +1343,7 @@
   "@tryPro": {
     "description": "Profile card (not Pro)"
   },
-  "tryProBody": "Exclusive trees, full stats, coach and more.",
+  "tryProBody": "Exclusive trees, 2× coins and full stats.",
   "@tryProBody": {
     "description": "Profile card (not Pro)"
   },
@@ -2265,5 +2265,32 @@
   "giveUpUnsaved": "Give up without saving",
   "@giveUpUnsaved": {
     "description": "Erken bitirme onayı: seansı sil"
+  },
+  "proBenefitSounds": "All {n} background sounds",
+  "@proBenefitSounds": {
+    "description": "Pro avantajı; yalnızca ses dosyaları varken görünür",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tagLimitOnly": "You can have up to {n} tags.",
+  "@tagLimitOnly": {
+    "description": "Etiket sınırı, Pro satışta değilken",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "statsWindow": "Stats show the last {n} days.",
+  "@statsWindow": {
+    "description": "İstatistik sınırı, Pro satışta değilken",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

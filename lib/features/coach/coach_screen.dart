@@ -92,9 +92,7 @@ class CoachScreen extends ConsumerWidget {
     final c = context.colors;
     final isPro = ref.watch(isProProvider);
     final signedIn = ref.watch(accountProvider.select((a) => a.signedIn));
-    final enabled =
-        ref.watch(accountAvailableProvider) &&
-        ref.watch(remoteConfigProvider).coachEnabled;
+    final enabled = ref.watch(coachAvailableProvider);
 
     final List<Widget> body;
     if (!isPro) {

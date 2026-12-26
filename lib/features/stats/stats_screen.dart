@@ -53,6 +53,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
     final first = firstWeekdayOf(context);
     final hasAny = ref.watch(hasSessionsProvider).value ?? true;
     final isPro = ref.watch(isProProvider);
+    final showPro = ref.watch(proVisibleProvider);
     final today = DateTime(now.year, now.month, now.day);
     // Ücretsiz sürümün gördüğü ilk gün (bugünle birlikte 30 gün).
     final cutoff = today.subtract(const Duration(days: freeStatsDays - 1));
@@ -133,7 +134,12 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
             )
           else ...[
             if (locked) ...[
-              _ProLock(text: l10n.statsProLocked),
+              _ProLock(
+                text: showPro
+                    ? l10n.statsProLocked
+                    : l10n.statsWindow(freeStatsDays),
+                offer: showPro,
+              ),
               const SizedBox(height: AppSpacing.cardGap),
             ],
             StatRow(
@@ -183,14 +189,14 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                 ),
               ),
             ],
-            if (!isPro) ...[
+            if (!isPro && showPro) ...[
               const SizedBox(height: AppSpacing.cardGap),
               _Section(
                 title: l10n.statsHours,
                 pro: true,
                 child: _ProLock(text: l10n.statsHoursLocked, flat: true),
               ),
-            ] else if (hours != null) ...[
+            ] else if (isPro && hours != null) ...[
               const SizedBox(height: AppSpacing.cardGap),
               _Section(
                 title: l10n.statsHours,
@@ -198,28 +204,29 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                 child: _Heatmap(grid: hours, firstWeekday: first),
               ),
             ],
-            const SizedBox(height: AppSpacing.l),
-            Center(
-              child: Builder(
-                builder: (context) => OutlinedButton.icon(
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(48, 48),
-                  ),
-                  onPressed: () => _export(context, isPro),
-                  icon: const Icon(Icons.ios_share_rounded, size: 18),
-                  label: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(l10n.exportCsv),
-                      if (!isPro) ...[
-                        const SizedBox(width: AppSpacing.s),
-                        const ProBadge(),
+            if (showPro) const SizedBox(height: AppSpacing.l),
+            if (showPro)
+              Center(
+                child: Builder(
+                  builder: (context) => OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                    ),
+                    onPressed: () => _export(context, isPro),
+                    icon: const Icon(Icons.ios_share_rounded, size: 18),
+                    label: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(l10n.exportCsv),
+                        if (!isPro) ...[
+                          const SizedBox(width: AppSpacing.s),
+                          const ProBadge(),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                 ),
               ),
-            ),
           ],
         ],
       ),
@@ -295,12 +302,15 @@ class _Section extends StatelessWidget {
 
 /// Pro'ya yönlendiren kilit kartı (ücretsiz sınırın dışı).
 class _ProLock extends StatelessWidget {
-  const _ProLock({required this.text, this.flat = false});
+  const _ProLock({required this.text, this.flat = false, this.offer = true});
 
   final String text;
 
   /// Bir bölümün içindeyse kart çerçevesi çizilmez.
   final bool flat;
+
+  /// "Pro'ya geç" düğmesi görünsün mü?
+  final bool offer;
 
   @override
   Widget build(BuildContext context) {
@@ -315,11 +325,13 @@ class _ProLock extends StatelessWidget {
             style: AppTypography.small.copyWith(color: c.textSecondary),
           ),
         ),
-        const SizedBox(width: AppSpacing.s),
-        TextButton(
-          onPressed: () => showPaywall(context),
-          child: Text(context.l10n.getPro),
-        ),
+        if (offer) ...[
+          const SizedBox(width: AppSpacing.s),
+          TextButton(
+            onPressed: () => showPaywall(context),
+            child: Text(context.l10n.getPro),
+          ),
+        ],
       ],
     );
     return flat ? body : FidanCard(child: body);

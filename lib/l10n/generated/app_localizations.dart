@@ -1490,7 +1490,7 @@ abstract class AppLocalizations {
   /// Paywall benefit
   ///
   /// In en, this message translates to:
-  /// **'Full stats & 8 sounds'**
+  /// **'Full stats'**
   String get proBenefitStats;
 
   /// Plan card
@@ -1658,7 +1658,7 @@ abstract class AppLocalizations {
   /// Profile card (not Pro)
   ///
   /// In en, this message translates to:
-  /// **'Exclusive trees, full stats, coach and more.'**
+  /// **'Exclusive trees, 2× coins and full stats.'**
   String get tryProBody;
 
   /// Profile card (Pro)
@@ -2764,6 +2764,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Give up without saving'**
   String get giveUpUnsaved;
+
+  /// Pro avantajı; yalnızca ses dosyaları varken görünür
+  ///
+  /// In en, this message translates to:
+  /// **'All {n} background sounds'**
+  String proBenefitSounds(int n);
+
+  /// Etiket sınırı, Pro satışta değilken
+  ///
+  /// In en, this message translates to:
+  /// **'You can have up to {n} tags.'**
+  String tagLimitOnly(int n);
+
+  /// İstatistik sınırı, Pro satışta değilken
+  ///
+  /// In en, this message translates to:
+  /// **'Stats show the last {n} days.'**
+  String statsWindow(int n);
 }
 
 class _AppLocalizationsDelegate

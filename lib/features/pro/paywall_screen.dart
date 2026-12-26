@@ -6,6 +6,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/analytics.dart';
 import '../../core/api/remote_config.dart';
+import '../../core/audio/sounds.dart';
+import '../../core/blocking/app_blocking.dart';
 import '../../core/router.dart';
 import '../../core/layout.dart';
 import '../../core/theme/app_spacing.dart';
@@ -31,7 +33,7 @@ final proPlansProvider = FutureProvider.autoDispose<List<ProPlan>>((ref) async {
   return gateway.plans();
 });
 
-/// Pro ekranı (belge 11 ve EK D.6): 4 avantaj, 3 plan, deneme butonu,
+/// Pro ekranı (belge 11 ve EK D.6): çalışan avantajlar, 3 plan, deneme butonu,
 /// geri yükleme ve zorunlu bağlantılar. Kapatma (X) her zaman görünür.
 class PaywallScreen extends ConsumerStatefulWidget {
   const PaywallScreen({super.key});
@@ -93,6 +95,8 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     final c = context.colors;
     final plans = ref.watch(proPlansProvider);
     final config = ref.watch(remoteConfigProvider);
+    final sounds =
+        ref.watch(soundLibraryProvider).value?.ambientSounds ?? const [];
 
     return Scaffold(
       backgroundColor: c.background,
@@ -131,10 +135,18 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: AppSpacing.xl),
-                  _Benefit(Icons.psychology_outlined, l10n.proBenefitCoach),
-                  _Benefit(Icons.block_rounded, l10n.proBenefitBlocking),
+                  // Yalnızca bu sürümde gerçekten çalışanlar yazar.
                   _Benefit(Icons.park_outlined, l10n.proBenefitTrees),
                   _Benefit(Icons.insights_rounded, l10n.proBenefitStats),
+                  if (ref.watch(coachAvailableProvider))
+                    _Benefit(Icons.psychology_outlined, l10n.proBenefitCoach),
+                  if (ref.watch(blockingAvailableProvider))
+                    _Benefit(Icons.block_rounded, l10n.proBenefitBlocking),
+                  if (sounds.any((s) => s.pro))
+                    _Benefit(
+                      Icons.music_note_rounded,
+                      l10n.proBenefitSounds(sounds.length),
+                    ),
                   const SizedBox(height: AppSpacing.l),
                   ...switch (plans) {
                     AsyncData(:final value) when value.isNotEmpty => _plans(

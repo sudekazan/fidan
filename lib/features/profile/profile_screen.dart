@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/api/remote_config.dart';
 import '../../core/blocking/app_blocking.dart';
 import '../../core/api/api.dart';
 import '../../core/router.dart';
@@ -72,8 +73,10 @@ class ProfileScreen extends ConsumerWidget {
             AccountCard(onOpen: () => context.go(AppRoutes.account)),
             const SizedBox(height: AppSpacing.cardGap),
           ],
-          const ProCard(),
-          const SizedBox(height: AppSpacing.cardGap),
+          if (ref.watch(proVisibleProvider)) ...[
+            const ProCard(),
+            const SizedBox(height: AppSpacing.cardGap),
+          ],
           _LevelCard(level: level),
           const SizedBox(height: AppSpacing.cardGap),
           StatRow(
@@ -136,12 +139,15 @@ class ProfileScreen extends ConsumerWidget {
             padding: EdgeInsets.zero,
             child: Column(
               children: [
-                _NavRow(
-                  icon: Icons.psychology_outlined,
-                  label: l10n.coachTitle,
-                  onTap: () => context.go(AppRoutes.coach),
-                ),
-                Divider(height: 1, color: c.line),
+                if (ref.watch(coachAvailableProvider) &&
+                    ref.watch(proVisibleProvider)) ...[
+                  _NavRow(
+                    icon: Icons.psychology_outlined,
+                    label: l10n.coachTitle,
+                    onTap: () => context.go(AppRoutes.coach),
+                  ),
+                  Divider(height: 1, color: c.line),
+                ],
                 if (ref.watch(blockingAvailableProvider)) ...[
                   _NavRow(
                     icon: Icons.block_rounded,

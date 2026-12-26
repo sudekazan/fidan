@@ -44,9 +44,16 @@ Future<ShopChoice?> showShopSheet(
   required ShopTab tab,
   required ValueChanged<ShopTab> onTab,
   bool isPro = false,
+  bool showPro = true,
 }) => showFidanSheet<ShopChoice>(
   context,
-  (context) => _ShopSheet(farm: farm, tab: tab, onTab: onTab, isPro: isPro),
+  (context) => _ShopSheet(
+    farm: farm,
+    tab: tab,
+    onTab: onTab,
+    isPro: isPro,
+    showPro: isPro || showPro,
+  ),
 );
 
 class _ShopSheet extends StatefulWidget {
@@ -55,6 +62,7 @@ class _ShopSheet extends StatefulWidget {
     required this.tab,
     required this.onTab,
     required this.isPro,
+    required this.showPro,
   });
 
   final FarmState farm;
@@ -63,6 +71,9 @@ class _ShopSheet extends StatefulWidget {
   /// Dükkân yeniden açılınca son sekmede kalsın diye.
   final ValueChanged<ShopTab> onTab;
   final bool isPro;
+
+  /// Pro ağaçları listelensin mi?
+  final bool showPro;
 
   @override
   State<_ShopSheet> createState() => _ShopSheetState();
@@ -157,7 +168,7 @@ class _ShopSheetState extends State<_ShopSheet> {
     ],
     ShopTab.trees => [
       // Coin'le alınanlar önce, Pro ağaçları sonda.
-      for (final pro in const [false, true])
+      for (final pro in [false, if (widget.showPro) true])
         for (final o in farmOffers)
           if (o.kind == OfferKind.tree && o.pro == pro) _offer(context, o),
     ],

@@ -93,20 +93,24 @@ Future<Tag?> createTag(BuildContext context, WidgetRef ref) async {
   final count = ref.read(activeTagsProvider).value?.length ?? 0;
   if (!ref.read(isProProvider) && count >= freeTagLimit) {
     final l10n = context.l10n;
+    final offer = ref.read(proVisibleProvider);
     final go = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        content: Text(l10n.tagLimit(freeTagLimit)),
+        content: Text(
+          offer ? l10n.tagLimit(freeTagLimit) : l10n.tagLimitOnly(freeTagLimit),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text(l10n.notNow),
+            child: Text(offer ? l10n.notNow : l10n.close),
           ),
-          FilledButton(
-            style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(l10n.getPro),
-          ),
+          if (offer)
+            FilledButton(
+              style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(l10n.getPro),
+            ),
         ],
       ),
     );

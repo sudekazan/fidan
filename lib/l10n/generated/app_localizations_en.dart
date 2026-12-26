@@ -817,7 +817,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proBenefitTrees => 'Exclusive trees & 2× coins';
 
   @override
-  String get proBenefitStats => 'Full stats & 8 sounds';
+  String get proBenefitStats => 'Full stats';
 
   @override
   String get planYearly => 'Yearly';
@@ -921,7 +921,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tryPro => 'Try Fidan Pro';
 
   @override
-  String get tryProBody => 'Exclusive trees, full stats, coach and more.';
+  String get tryProBody => 'Exclusive trees, 2× coins and full stats.';
 
   @override
   String proPlanLabel(String plan) {
@@ -1584,4 +1584,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get giveUpUnsaved => 'Give up without saving';
+
+  @override
+  String proBenefitSounds(int n) {
+    return 'All $n background sounds';
+  }
+
+  @override
+  String tagLimitOnly(int n) {
+    return 'You can have up to $n tags.';
+  }
+
+  @override
+  String statsWindow(int n) {
+    return 'Stats show the last $n days.';
+  }
 }
