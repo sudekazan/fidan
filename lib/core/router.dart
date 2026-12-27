@@ -30,6 +30,9 @@ abstract final class AppRoutes {
   static const pro = '/pro';
   static const coach = '/profile/coach';
   static const blocking = '/profile/blocking';
+
+  /// Aynı ekran, odak sekmesinden açılınca: geri dönünce odak ekranı gelir.
+  static const focusBlocking = '/blocking';
   static const farmPreview = '/farm-preview';
 }
 
@@ -66,6 +69,12 @@ GoRouter createRouter(SharedPreferences prefs) => GoRouter(
             GoRoute(
               path: AppRoutes.focus,
               builder: (context, state) => const FocusScreen(),
+              routes: [
+                GoRoute(
+                  path: 'blocking',
+                  builder: (context, state) => const BlockingScreen(),
+                ),
+              ],
             ),
           ],
         ),

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/blocking/app_blocking.dart';
 import '../../core/live_activity/live_activity.dart';
 import '../account/farm_backup.dart';
 import 'device_events.dart';
@@ -30,9 +31,11 @@ class _FocusGuardState extends ConsumerState<FocusGuard> {
     super.initState();
     _lifecycle = AppLifecycleListener(
       // Dışarıdayken süre dolduysa seans dönünce tamamlanır; gün
-      // değiştiyse "Bugün" sıfırdan başlar.
+      // değiştiyse "Bugün" sıfırdan başlar. Ekran Süresi izni iPhone
+      // ayarlarından değişmiş olabilir, yeniden okunur.
       onShow: () {
         ref.invalidate(todayProvider);
+        ref.invalidate(blockingStatusProvider);
         _ctrl.tick();
       },
     );

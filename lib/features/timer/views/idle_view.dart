@@ -1,10 +1,13 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/blocking/app_blocking.dart';
 import '../../../core/format.dart';
 import '../../../core/layout.dart';
 import '../../../core/notifications/notifications.dart';
+import '../../../core/router.dart';
 import '../../../core/rules/game_rules.dart';
 import '../../../core/settings/settings.dart';
 import '../../../core/theme/app_colors.dart';
@@ -184,6 +187,8 @@ class IdleView extends ConsumerWidget {
                       label: tag?.name ?? l10n.noTag,
                       onTap: () => showTagPicker(context),
                     ),
+                    if (ref.watch(blockingAvailableProvider))
+                      const _BlockingPill(),
                   ],
                 ),
                 const SizedBox(height: AppSpacing.l),
@@ -215,6 +220,40 @@ class IdleView extends ConsumerWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Uygulama engellemenin durumu; dokununca engelleme ekranı açılır.
+class _BlockingPill extends ConsumerWidget {
+  const _BlockingPill();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final c = context.colors;
+    final status = ref.watch(blockingStatusProvider).value;
+    if (status == null) return const SizedBox();
+    final sel = status.selection;
+    final ready = status.authorized && !sel.isEmpty;
+    final on = ready && ref.watch(blockingActiveProvider);
+    return SelectPill(
+      leading: Icon(
+        Icons.block_rounded,
+        size: 18,
+        color: on ? c.primary : c.textSecondary,
+      ),
+      label: switch (sel) {
+        _ when !ready => l10n.focusBlockSetUp,
+        _ when !on => l10n.focusBlockOff,
+        BlockingSelection(:final apps, categories: 0, domains: 0) =>
+          l10n.focusBlockApps(apps),
+        BlockingSelection(apps: 0, :final categories, domains: 0) =>
+          l10n.focusBlockCategories(categories),
+        _ => l10n.focusBlockOn,
+      },
+      showChevron: false,
+      onTap: () => context.go(AppRoutes.focusBlocking),
     );
   }
 }

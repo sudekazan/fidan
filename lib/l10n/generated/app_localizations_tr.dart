@@ -1603,4 +1603,23 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get endEarlySave => 'Bitir ve kaydet';
+
+  @override
+  String get focusBlockSetUp => 'Uygulama engelle';
+
+  @override
+  String get focusBlockOff => 'Engelleme kapalı';
+
+  @override
+  String get focusBlockOn => 'Engelleme açık';
+
+  @override
+  String focusBlockApps(int count) {
+    return '$count uygulama engelli';
+  }
+
+  @override
+  String focusBlockCategories(int count) {
+    return '$count kategori engelli';
+  }
 }

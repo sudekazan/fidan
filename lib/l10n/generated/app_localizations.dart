@@ -2842,6 +2842,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'End and save'**
   String get endEarlySave;
+
+  /// Focus screen button: app blocking not set up yet
+  ///
+  /// In en, this message translates to:
+  /// **'Block apps'**
+  String get focusBlockSetUp;
+
+  /// Focus screen button: apps are chosen but blocking is turned off
+  ///
+  /// In en, this message translates to:
+  /// **'Blocking off'**
+  String get focusBlockOff;
+
+  /// Focus screen button: a mix of apps, categories or sites will be blocked
+  ///
+  /// In en, this message translates to:
+  /// **'Blocking on'**
+  String get focusBlockOn;
+
+  /// Focus screen button: number of apps blocked during focus
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 app blocked} other{{count} apps blocked}}'**
+  String focusBlockApps(int count);
+
+  /// Focus screen button: number of app categories blocked during focus
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 category blocked} other{{count} categories blocked}}'**
+  String focusBlockCategories(int count);
 }
 
 class _AppLocalizationsDelegate

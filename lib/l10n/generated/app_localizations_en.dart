@@ -1704,4 +1704,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get endEarlySave => 'End and save';
+
+  @override
+  String get focusBlockSetUp => 'Block apps';
+
+  @override
+  String get focusBlockOff => 'Blocking off';
+
+  @override
+  String get focusBlockOn => 'Blocking on';
+
+  @override
+  String focusBlockApps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count apps blocked',
+      one: '1 app blocked',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String focusBlockCategories(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count categories blocked',
+      one: '1 category blocked',
+    );
+    return '$_temp0';
+  }
 }

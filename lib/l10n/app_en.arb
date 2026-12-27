@@ -2332,5 +2332,35 @@
   "endEarlySave": "End and save",
   "@endEarlySave": {
     "description": "End early sheet: stop now and keep the focused minutes"
+  },
+  "focusBlockSetUp": "Block apps",
+  "@focusBlockSetUp": {
+    "description": "Focus screen button: app blocking not set up yet"
+  },
+  "focusBlockOff": "Blocking off",
+  "@focusBlockOff": {
+    "description": "Focus screen button: apps are chosen but blocking is turned off"
+  },
+  "focusBlockOn": "Blocking on",
+  "@focusBlockOn": {
+    "description": "Focus screen button: a mix of apps, categories or sites will be blocked"
+  },
+  "focusBlockApps": "{count, plural, =1{1 app blocked} other{{count} apps blocked}}",
+  "@focusBlockApps": {
+    "description": "Focus screen button: number of apps blocked during focus",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focusBlockCategories": "{count, plural, =1{1 category blocked} other{{count} categories blocked}}",
+  "@focusBlockCategories": {
+    "description": "Focus screen button: number of app categories blocked during focus",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

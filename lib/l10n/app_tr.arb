@@ -457,5 +457,10 @@
   "backupRetry": "Tekrar dene",
   "signOutTitle": "Çıkış yapılsın mı?",
   "signOutBody": "Çiftliğin bu telefonda kalır ama yeniden giriş yapana kadar yedeklenmez.",
-  "endEarlySave": "Bitir ve kaydet"
+  "endEarlySave": "Bitir ve kaydet",
+  "focusBlockSetUp": "Uygulama engelle",
+  "focusBlockOff": "Engelleme kapalı",
+  "focusBlockOn": "Engelleme açık",
+  "focusBlockApps": "{count} uygulama engelli",
+  "focusBlockCategories": "{count} kategori engelli"
 }
