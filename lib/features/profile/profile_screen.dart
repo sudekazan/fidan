@@ -22,7 +22,8 @@ import '../timer/focus_timer.dart';
 import 'badges.dart';
 import 'names.dart';
 
-/// Profil (belge 8): seviye, coin ve seri, 14 rozet, Etiketlerim, Ayarlar.
+/// Profil (belge 8): seviye, coin ve seri, 14 rozet, Etiketlerim; Ayarlar
+/// sağ üstte.
 /// Hesap, Pro, Odak koçu, Uygulama engelleme ve bağlantılar kendi
 /// aşamalarında eklenir.
 class ProfileScreen extends ConsumerWidget {
@@ -66,6 +67,12 @@ class ProfileScreen extends ConsumerWidget {
                 ),
               ),
               CoinPill(coins: progress?.coins ?? 0),
+              const SizedBox(width: AppSpacing.xs),
+              IconButton(
+                tooltip: l10n.settings,
+                icon: Icon(Icons.settings_outlined, color: c.primary),
+                onPressed: () => context.go(AppRoutes.settings),
+              ),
             ],
           ),
           const SizedBox(height: AppSpacing.l),
@@ -161,20 +168,14 @@ class ProfileScreen extends ConsumerWidget {
                   label: l10n.myTags,
                   onTap: () => context.go(AppRoutes.tags),
                 ),
-                Divider(height: 1, color: c.line),
                 if (ref.watch(accountAvailableProvider)) ...[
+                  Divider(height: 1, color: c.line),
                   _NavRow(
                     icon: Icons.person_outline_rounded,
                     label: l10n.account,
                     onTap: () => context.go(AppRoutes.account),
                   ),
-                  Divider(height: 1, color: c.line),
                 ],
-                _NavRow(
-                  icon: Icons.settings_outlined,
-                  label: l10n.settings,
-                  onTap: () => context.go(AppRoutes.settings),
-                ),
               ],
             ),
           ),
