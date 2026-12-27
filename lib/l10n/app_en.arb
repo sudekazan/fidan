@@ -2262,9 +2262,9 @@
   "@endEarlyShort": {
     "description": "Erken bitirme onayı: 10 dakikanın altı"
   },
-  "giveUpUnsaved": "Give up without saving",
+  "giveUpUnsaved": "Give up, don't save",
   "@giveUpUnsaved": {
-    "description": "Erken bitirme onayı: seansı sil"
+    "description": "End early sheet: stop now, the focused minutes don't count"
   },
   "proBenefitSounds": "All {n} background sounds",
   "@proBenefitSounds": {
@@ -2328,5 +2328,9 @@
   "signOutBody": "Your farm stays on this phone, but it won't be backed up until you sign in again.",
   "@signOutBody": {
     "description": "Sign out dialog body"
+  },
+  "endEarlySave": "End and save",
+  "@endEarlySave": {
+    "description": "End early sheet: stop now and keep the focused minutes"
   }
 }

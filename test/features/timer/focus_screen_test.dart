@@ -260,8 +260,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     // 5 dakika geçti: çiftlik büyümez.
     expect(find.textContaining("hasn't been 10 minutes"), findsOneWidget);
-    expect(find.text('Give up without saving'), findsOneWidget);
-    await tester.tap(find.text('End early').last);
+    expect(find.text("Give up, don't save"), findsOneWidget);
+    await tester.tap(find.text('End and save'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     expect(focus.finishes, 1);

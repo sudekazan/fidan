@@ -40,7 +40,7 @@ Future<EndChoice> askEndEarly(BuildContext context, Duration elapsed) async {
               foregroundColor: c.primary,
             ),
             onPressed: () => choose(EndChoice.finish),
-            child: Text(l10n.endEarly),
+            child: Text(l10n.endEarlySave),
           ),
           TextButton(
             style: TextButton.styleFrom(foregroundColor: c.error),

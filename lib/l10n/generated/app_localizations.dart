@@ -2759,10 +2759,10 @@ abstract class AppLocalizations {
   /// **'It hasn\'t been 10 minutes yet. Your time goes into your stats, but your farm won\'t grow.'**
   String get endEarlyShort;
 
-  /// Erken bitirme onayı: seansı sil
+  /// End early sheet: stop now, the focused minutes don't count
   ///
   /// In en, this message translates to:
-  /// **'Give up without saving'**
+  /// **'Give up, don\'t save'**
   String get giveUpUnsaved;
 
   /// Pro avantajı; yalnızca ses dosyaları varken görünür
@@ -2836,6 +2836,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your farm stays on this phone, but it won\'t be backed up until you sign in again.'**
   String get signOutBody;
+
+  /// End early sheet: stop now and keep the focused minutes
+  ///
+  /// In en, this message translates to:
+  /// **'End and save'**
+  String get endEarlySave;
 }
 
 class _AppLocalizationsDelegate

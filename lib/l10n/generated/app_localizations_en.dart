@@ -1655,7 +1655,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'It hasn\'t been 10 minutes yet. Your time goes into your stats, but your farm won\'t grow.';
 
   @override
-  String get giveUpUnsaved => 'Give up without saving';
+  String get giveUpUnsaved => 'Give up, don\'t save';
 
   @override
   String proBenefitSounds(int n) {
@@ -1701,4 +1701,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get signOutBody =>
       'Your farm stays on this phone, but it won\'t be backed up until you sign in again.';
+
+  @override
+  String get endEarlySave => 'End and save';
 }

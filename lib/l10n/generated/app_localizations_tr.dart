@@ -1554,7 +1554,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Henüz 10 dakika olmadı. Süren istatistiklerine yazılır ama çiftliğin büyümez.';
 
   @override
-  String get giveUpUnsaved => 'Kaydetmeden vazgeç';
+  String get giveUpUnsaved => 'Vazgeç, kaydetme';
 
   @override
   String proBenefitSounds(int n) {
@@ -1600,4 +1600,7 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get signOutBody =>
       'Çiftliğin bu telefonda kalır ama yeniden giriş yapana kadar yedeklenmez.';
+
+  @override
+  String get endEarlySave => 'Bitir ve kaydet';
 }
