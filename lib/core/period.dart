@@ -47,6 +47,24 @@ class Period {
   Period get previous => shift(-1);
   Period get next => shift(1);
 
+  /// Önceki dönemin [now] ile aynı noktası; bu dönem bittiyse sonu. Yarım
+  /// kalan hafta, geçen haftanın tamamıyla değil aynı gün ve saatine kadarki
+  /// kısmıyla kıyaslansın diye.
+  DateTime previousUntil(DateTime now) {
+    if (!now.isBefore(end)) return start;
+    final p = previous.start;
+    DateTime at(int month, int day) =>
+        DateTime(p.year, month, day, now.hour, now.minute, now.second);
+    final point = switch (kind) {
+      PeriodKind.day => at(p.month, p.day),
+      PeriodKind.week => at(p.month, p.day + (now.weekday - p.weekday) % 7),
+      PeriodKind.month => at(p.month, now.day),
+      PeriodKind.year => at(now.month, now.day),
+    };
+    // 31 Mart'ın şubatta karşılığı yok: şubatın tamamı sayılır.
+    return point.isAfter(start) ? start : point;
+  }
+
   bool contains(DateTime t) => !t.isBefore(start) && t.isBefore(end);
 
   @override

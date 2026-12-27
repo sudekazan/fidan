@@ -65,6 +65,33 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('yarım hafta, geçen haftanın aynı gününe kadar kıyaslanır', (
+    tester,
+  ) async {
+    await tester.runAsync(() async {
+      // Bu hafta 30 dk; geçen hafta aynı güne kadar 30, cumartesi 60 dk daha.
+      for (final (day, minutes) in [(14, 30), (7, 30), (12, 60)]) {
+        final start = DateTime(2026, 12, day, 9);
+        await db
+            .into(db.sessions)
+            .insert(
+              SessionsCompanion.insert(
+                startedAt: start,
+                endedAt: Value(start.add(Duration(minutes: minutes))),
+                mode: SessionMode.pomodoro,
+                status: SessionStatus.completed,
+                speciesId: 'cam',
+                actualSeconds: Value(minutes * 60),
+              ),
+            );
+      }
+    });
+    await tester.pumpWidget(app());
+    await settle(tester);
+    expect(find.text('+0% vs before'), findsOneWidget);
+    await close(tester);
+  });
+
   testWidgets('özet kartları ve grafik başlıkları', (tester) async {
     await tester.runAsync(() async {
       for (var i = 0; i < 6; i++) {

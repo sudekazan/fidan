@@ -71,10 +71,12 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
       period,
       sessionsIn(period.start, period.end),
     );
-    final previous = PeriodStats.from(
-      period.previous,
-      sessionsIn(period.previous.start, period.previous.end),
-    );
+    // Süren dönem, öncekinin aynı noktasına kadarki kısmıyla kıyaslanır.
+    final until = period.previousUntil(now);
+    final previous = PeriodStats.from(period.previous, [
+      for (final s in sessionsIn(period.previous.start, period.previous.end))
+        if (s.startedAt.isBefore(until)) s,
+    ]);
     final hours = productiveHours(
       sessionsIn(
         today.subtract(const Duration(days: 29)),
