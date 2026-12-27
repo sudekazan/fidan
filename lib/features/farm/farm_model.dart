@@ -40,7 +40,7 @@ class FarmItem {
   /// Ne üretiyor? Süs, boş tarla ve depodaki ağaç bir şey üretmez.
   Produce? get produce => switch (thing) {
     FarmThing.field => crop?.produce,
-    FarmThing.tree when cell != null => treeProduce,
+    FarmThing.tree when cell != null => treeProduceOf(species),
     _ => null,
   };
 

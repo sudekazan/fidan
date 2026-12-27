@@ -267,7 +267,7 @@ void main() {
       expect((f.barnTier, f.coopTier), (2, 1));
       expect(f.cows.map((c) => c.id), ['cow_1', 'cow_2']);
       expect(f.hens.map((c) => c.id), ['hen_1']);
-      expect(f.coins, 9999 - 80 - 90 - 400 - 15);
+      expect(f.coins, 9999 - 80 - 90 - 400 - 8);
       await focus(30);
       expect(await progress('cow_2'), cowProduce.seconds);
       final queue = await db.select(db.syncQueue).get();
@@ -285,7 +285,7 @@ void main() {
         buy(offer(OfferKind.hen, 2)),
       ]);
       final f = await farm.watch().first;
-      expect((f.hens.length, f.coins), (2, 9999 - 15 - 10));
+      expect((f.hens.length, f.coins), (2, 9999 - 8 - 10));
     });
 
     test('çiftlikten alınan ağaç odak ekranında da açılır', () async {

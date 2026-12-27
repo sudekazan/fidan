@@ -253,7 +253,7 @@ class _ShopSheetState extends State<_ShopSheet> {
         l10n.farmHoldsCows(animalCapacity(o.number)),
         if (o.number == 1) l10n.farmComesWithCow,
       ],
-      OfferKind.tree => [yield(treeProduce)],
+      OfferKind.tree => [yield(treeProduceOf(o.species))],
     };
   }
 

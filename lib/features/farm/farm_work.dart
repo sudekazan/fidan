@@ -83,7 +83,6 @@ extension FarmWork on FarmState {
 
   /// Hazır süt, yumurta ya da meyvenin tamamını toplar.
   FarmState gather(Gathering what, {bool isPro = false}) {
-    final each = harvestCoins(what.produce, isPro: isPro);
     if (what == Gathering.fruit) {
       final trees = items.where((i) => i.thing == FarmThing.tree && i.ready);
       if (trees.isEmpty) return this;
@@ -94,7 +93,11 @@ extension FarmWork on FarmState {
                 ? i.grown(leftoverOf(i.seconds, treeProduce))
                 : i,
         ],
-        coins: coins + trees.fold(0, (n, t) => n + t.batches) * each,
+        // Her türün meyvesi kendi coin'ini getirir.
+        coins: trees.fold(
+          coins,
+          (n, t) => n! + t.batches * harvestCoins(t.produce!, isPro: isPro),
+        ),
       );
     }
     final milk = what == Gathering.milk;
@@ -111,7 +114,7 @@ extension FarmWork on FarmState {
     return copyWith(
       cows: milk ? left : null,
       hens: milk ? null : left,
-      coins: coins + count * each,
+      coins: coins + count * harvestCoins(what.produce, isPro: isPro),
     );
   }
 

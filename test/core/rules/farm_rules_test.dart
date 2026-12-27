@@ -24,11 +24,29 @@ void main() {
     expect(harvestCoins(Crop.sunflower.produce), 5);
     expect(harvestCoins(Crop.grape.produce), 14);
     expect(harvestCoins(treeProduce), 4);
+    // Pahalı ağaç ucuzundan az kazandırmaz; Pro ağaçları çam kadar verir.
+    int fruit(String id) => harvestCoins(treeProduceOf(id));
+    expect(
+      [
+        'cam',
+        'zeytin',
+        'cinar',
+        'ihlamur',
+        'sedir',
+        'mese',
+        'kiraz',
+        'erguvan',
+      ].map(fruit),
+      [4, 4, 5, 6, 7, 8, 9, 10],
+    );
+    for (final s in speciesCatalog.where((s) => s.pro)) {
+      expect(fruit(s.id), 4, reason: s.id);
+    }
     expect(harvestCoins(cowProduce, isPro: true), 6);
   });
 
   test('dükkânın toplamı denge hesabıyla aynı', () {
-    expect(farmOffers.fold(0, (sum, o) => sum + o.price), 8525);
+    expect(farmOffers.fold(0, (sum, o) => sum + o.price), 8518);
     // Ağaç fiyatları ormandakiyle aynı kaynaktan sapmasın.
     for (final s in speciesCatalog) {
       final o = farmOffers.singleWhere((o) => o.species == s.id);
@@ -47,9 +65,10 @@ void main() {
       bool isPro = false,
     }) => offerLock(o, owned, level: level, coins: coins, isPro: isPro);
 
-    expect(lock(offer(OfferKind.coop, 1), start, level: 1), OfferLock.level);
-    expect(lock(offer(OfferKind.coop, 1), start, coins: 14), OfferLock.coins);
-    expect(lock(offer(OfferKind.coop, 1), start, level: 2, coins: 15), isNull);
+    expect(lock(offer(OfferKind.barn, 1), start, level: 3), OfferLock.level);
+    expect(lock(offer(OfferKind.coop, 1), start, coins: 7), OfferLock.coins);
+    // İlk seansın coin'i: başlangıç 5, buğday 3, günün ilk seansı 1.
+    expect(lock(offer(OfferKind.coop, 1), start, level: 1, coins: 9), isNull);
     expect(lock(offer(OfferKind.hen, 2), start), OfferLock.previous);
     expect(lock(offer(OfferKind.field, 3), start), OfferLock.previous);
     expect(lock(offer(OfferKind.field, 2), start), isNull);

@@ -1,5 +1,6 @@
 import 'package:fidan/core/rules/farm_rules.dart';
 import 'package:fidan/features/farm/farm_model.dart';
+import 'package:fidan/features/farm/farm_outlook.dart';
 import 'package:fidan/features/farm/farm_scene.dart';
 import 'package:fidan/features/farm/farm_work.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -69,14 +70,37 @@ void main() {
     expect(farm.sow('a', Crop.wheat).fields.single.crop, Crop.wheat);
   });
 
-  test('meyve: yalnızca dikili ve hazır ağaçtan', () {
-    FarmItem tree(String id, int minutes, {bool stored = false}) => FarmItem(
-      id: id,
-      thing: FarmThing.tree,
-      cell: stored ? null : const (1, 1),
-      species: 'cam',
-      seconds: minutes * 60,
+  FarmItem tree(
+    String id,
+    int minutes, {
+    bool stored = false,
+    String species = 'cam',
+  }) => FarmItem(
+    id: id,
+    thing: FarmThing.tree,
+    cell: stored ? null : const (1, 1),
+    species: species,
+    seconds: minutes * 60,
+  );
+
+  test('meyve: her tür kendi coinini getirir', () {
+    final farm = FarmState(
+      items: [
+        tree('a', 60),
+        tree('b', 130, species: 'mese'),
+        tree('c', 30, species: 'erguvan'),
+      ],
     );
+    final coins = farm.gather(Gathering.fruit, isPro: true).coins - farm.coins;
+    expect(coins, (4 + 2 * 8) * 2);
+    final now = farm.outlook.single;
+    expect((now.ready, now.coins(), now.coins(isPro: true)), (3, 20, 40));
+    // Bekleyenler sayılmaz: 30 dakikada yalnızca erguvan hazır olur.
+    final later = farm.outlookAfter(const Duration(minutes: 30)).single;
+    expect((later.ready, later.coins()), (1, 10));
+  });
+
+  test('meyve: yalnızca dikili ve hazır ağaçtan', () {
     final farm = FarmState(
       items: [tree('a', 60), tree('b', 59), tree('c', 60, stored: true)],
     );

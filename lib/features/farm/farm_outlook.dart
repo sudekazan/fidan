@@ -40,11 +40,19 @@ enum FarmProduct {
 
 /// Listedeki bir satır; aynı ürünün hepsi tek satırdır.
 class ProductOutlook {
-  const ProductOutlook(this.product, {this.ready = 0, this.nearest});
+  const ProductOutlook(
+    this.product, {
+    this.ready = 0,
+    this.earned = 0,
+    this.nearest,
+  });
   final FarmProduct product;
 
   /// Kaç ürün hazır. Uzun bir seansta aynı inek birkaç süt verebilir.
   final int ready;
+
+  /// Hazır ürünlerin coin'i, Pro'suz. Meyvede ağacın türüne göre değişir.
+  final int earned;
 
   /// Sıradaki üründe en çok ilerleyenin biriken süresi (saniye).
   final int? nearest;
@@ -55,8 +63,7 @@ class ProductOutlook {
     null => 0,
   };
 
-  int coins({bool isPro = false}) =>
-      ready * harvestCoins(product.produce, isPro: isPro);
+  int coins({bool isPro = false}) => proCoins(earned, isPro: isPro);
 }
 
 /// Seanstan önce, seans sırasında ve sonunda gösterilen ürün listeleri.
@@ -77,6 +84,12 @@ extension FarmOutlook on FarmState {
       },
   };
 
+  int _earned(FarmProduct p, List<int> all) => p == FarmProduct.fruit
+      ? placed
+            .where((i) => i.thing == FarmThing.tree)
+            .fold(0, (n, i) => n + i.batches * i.produce!.coins)
+      : all.fold(0, (n, s) => n + batchesOf(s, p.produce) * p.produce.coins);
+
   /// Çiftlikteki ürünlerin şimdiki hâli.
   List<ProductOutlook> get outlook => [
     for (final MapEntry(key: p, value: all) in _seconds.entries)
@@ -84,6 +97,7 @@ extension FarmOutlook on FarmState {
         ProductOutlook(
           p,
           ready: all.fold(0, (n, s) => n + batchesOf(s, p.produce)),
+          earned: _earned(p, all),
           nearest: [for (final s in all) leftoverOf(s, p.produce)]
               .reduce(math.max),
         ),
@@ -93,12 +107,13 @@ extension FarmOutlook on FarmState {
   /// sayılır; zaten toplanmayı bekleyenler sayıya girmez. Önce hazır
   /// olacaklar, sonra en az süresi kalanlar gelir.
   List<ProductOutlook> outlookAfter(Duration focus) {
-    final waiting = {for (final o in outlook) o.product: o.ready};
+    final waiting = {for (final o in outlook) o.product: o};
     return [
       for (final o in grow(focus).outlook)
         ProductOutlook(
           o.product,
-          ready: o.ready - waiting[o.product]!,
+          ready: o.ready - waiting[o.product]!.ready,
+          earned: o.earned - waiting[o.product]!.earned,
           nearest: o.nearest,
         ),
     ]..sort((a, b) {

@@ -190,7 +190,7 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
     expect(find.text('Level 2!'), findsOneWidget);
     expect(find.text('Sunflower'), findsOneWidget);
-    expect(find.text('Coop'), findsOneWidget);
+    expect(find.text('Olive'), findsOneWidget);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getInt('farmLevelSeen'), 2);
 
@@ -210,7 +210,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Place'));
     await settle(tester);
-    expect((await saved(tester)).$1, 25);
+    expect((await saved(tester)).$1, 32);
     expect(scene(tester).farm.hens.length, 1);
     expect(scene(tester).editing, isFalse);
 
@@ -223,7 +223,7 @@ void main() {
     expect(find.text('1 / 3'), findsOneWidget);
     await tester.tap(find.text('Hen'));
     await settle(tester);
-    expect((await saved(tester)).$1, 15);
+    expect((await saved(tester)).$1, 22);
     expect(scene(tester).farm.hens.length, 2);
     await close(tester);
   });

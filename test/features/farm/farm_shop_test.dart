@@ -33,8 +33,8 @@ FarmState buy(FarmState f, FarmOffer o, {bool isPro = false}) {
 
 void main() {
   test('kümes: coin düşer, bir tavukla gelir', () {
-    final f = buy(farmAt(level: 2, coins: 20), offer(OfferKind.coop));
-    expect((f.coins, f.coopTier, f.hens.length), (5, 1, 1));
+    final f = buy(farmAt(level: 1, coins: 9), offer(OfferKind.coop));
+    expect((f.coins, f.coopTier, f.hens.length), (1, 1, 1));
     expect(f.first(FarmThing.henPen), isNotNull);
   });
 
@@ -48,8 +48,8 @@ void main() {
 
   test('seviye, coin, sıra ya da yer uygun değilse hiçbir şey değişmez', () {
     final low = farmAt(level: 1, coins: 999);
-    expect(buy(low, offer(OfferKind.coop)), same(low));
-    final poor = farmAt(level: 2, coins: 14);
+    expect(buy(low, offer(OfferKind.barn)), same(low));
+    final poor = farmAt(level: 2, coins: 7);
     expect(buy(poor, offer(OfferKind.coop)), same(poor));
     final noCoop = farmAt(level: 2, coins: 999);
     expect(buy(noCoop, offer(OfferKind.hen, 2)), same(noCoop));
@@ -59,7 +59,7 @@ void main() {
   });
 
   test('ağaç: açık tür ücretsiz, alınan tür açılır, ikinci kez alınmaz', () {
-    var f = buy(farmAt(level: 6, coins: 30), tree('cam'));
+    var f = buy(farmAt(level: 2, coins: 30), tree('cam'));
     expect(f.coins, 30);
     f = buy(f, tree('zeytin'));
     expect(f.coins, 0);
@@ -69,7 +69,7 @@ void main() {
   });
 
   test('Pro ağacı yalnızca Pro kullanıcıya, coin almadan', () {
-    final f = farmAt(level: 6, coins: 10);
+    final f = farmAt(level: 2, coins: 10);
     final pro = farmOffers.firstWhere((o) => o.pro);
     expect(buy(f, pro), same(f));
     final got = buy(f, pro, isPro: true);

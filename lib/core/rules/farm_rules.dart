@@ -128,7 +128,23 @@ const startingCoins = 5;
 
 const henProduce = Produce(15, 1);
 const cowProduce = Produce(30, 3);
+
+/// Çamın ve Pro ağaçlarının meyvesi. Her ağaç aynı sürede verir; coin'i
+/// [treeProduceOf] belirler.
 const treeProduce = Produce(60, 4);
+
+/// Pahalı ağaç daha çok kazandırır; burada olmayan tür [treeProduce] verir.
+const _treeCoins = {
+  'cinar': 5,
+  'ihlamur': 6,
+  'sedir': 7,
+  'mese': 8,
+  'kiraz': 9,
+  'erguvan': 10,
+};
+
+Produce treeProduceOf(String? species) =>
+    Produce(treeProduce.minutes, _treeCoins[species] ?? treeProduce.coins);
 
 /// Odak süresi kadar ilerler. Üst sınır yoktur: ürün hazır olunca artan
 /// dakikalar sıradakine yazılır, hiçbir dakika boşa gitmez.
@@ -143,7 +159,9 @@ int leftoverOf(int seconds, Produce produce) => seconds % produce.seconds;
 
 /// Toplanan ürünün coin'i; Pro'da 2 kat.
 int harvestCoins(Produce produce, {bool isPro = false}) =>
-    isPro ? produce.coins * 2 : produce.coins;
+    proCoins(produce.coins, isPro: isPro);
+
+int proCoins(int coins, {bool isPro = false}) => isPro ? coins * 2 : coins;
 
 // ---------------------------------------------------------------- Dükkân
 
@@ -177,29 +195,30 @@ class FarmOffer {
 const giftTree = 'cam';
 
 /// Meyve bahçesinin açıldığı seviye.
-const orchardLevel = 6;
+const orchardLevel = 2;
 
 const farmOffers = [
-  FarmOffer(OfferKind.coop, 1, 2, 15),
+  // İlk seansın sonunda 9 coin olur; kümes hemen alınabilsin.
+  FarmOffer(OfferKind.coop, 1, 1, 8),
   FarmOffer(OfferKind.hen, 2, 2, 10),
   FarmOffer(OfferKind.hen, 3, 2, 20),
-  FarmOffer(OfferKind.field, 2, 3, 30),
-  FarmOffer(OfferKind.barn, 1, 4, 80),
-  FarmOffer(OfferKind.cow, 2, 4, 90),
-  FarmOffer(OfferKind.field, 3, 5, 120),
   FarmOffer.tree(giftTree, orchardLevel, 0),
   FarmOffer.tree('zeytin', orchardLevel, 30),
-  FarmOffer.tree('cinar', orchardLevel, 60),
-  FarmOffer.tree('ihlamur', orchardLevel, 100),
   FarmOffer.tree('akcaagac', orchardLevel, 0, pro: true),
   FarmOffer.tree('manolya', orchardLevel, 0, pro: true),
   FarmOffer.tree('karlicam', orchardLevel, 0, pro: true),
   FarmOffer.tree('morsalkim', orchardLevel, 0, pro: true),
+  FarmOffer(OfferKind.field, 2, 3, 30),
+  FarmOffer.tree('cinar', 3, 60),
+  FarmOffer(OfferKind.barn, 1, 4, 80),
+  FarmOffer(OfferKind.cow, 2, 4, 90),
+  FarmOffer(OfferKind.field, 3, 5, 120),
+  FarmOffer.tree('ihlamur', 5, 100),
   FarmOffer(OfferKind.cow, 3, 6, 150),
+  FarmOffer.tree('sedir', 6, 150),
   FarmOffer(OfferKind.coop, 2, 7, 180),
   FarmOffer(OfferKind.hen, 4, 7, 50),
   FarmOffer(OfferKind.hen, 5, 7, 70),
-  FarmOffer.tree('sedir', 7, 150),
   FarmOffer(OfferKind.field, 4, 8, 300),
   FarmOffer.tree('mese', 8, 220),
   FarmOffer(OfferKind.barn, 2, 9, 400),
