@@ -3,7 +3,7 @@ import 'package:fidan/core/app.dart';
 import 'package:fidan/core/notifications/notifications.dart';
 import 'package:fidan/core/settings/settings.dart';
 import 'package:fidan/data/database/app_database.dart';
-import 'package:flutter/widgets.dart' show SizedBox;
+import 'package:flutter/widgets.dart' show PageView, Size, SizedBox, Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -68,6 +68,30 @@ void main() {
     await tester.pump();
     expect(find.text('Start focusing'), findsOneWidget);
     expect(prefs.getBool('onboarding.done'), isTrue);
+    await _close(tester);
+  });
+
+  testWidgets('büyük yazıda resim küçülür, metin kesilmez', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    // Test yazı tipi gerçeğinden çok geniş; 1,3 burada epey büyük.
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await _pumpApp(tester);
+    for (var page = 0; page < 3; page++) {
+      final view = tester.getRect(find.byType(PageView));
+      for (final text in tester.widgetList<Text>(
+        find.descendant(of: find.byType(PageView), matching: find.byType(Text)),
+      )) {
+        final box = tester.getRect(find.byWidget(text));
+        expect(box.bottom, lessThanOrEqualTo(view.bottom), reason: text.data);
+      }
+      if (page == 2) break;
+      await tester.tap(find.text('Next'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+    }
     await _close(tester);
   });
 }

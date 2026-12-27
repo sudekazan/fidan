@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/analytics.dart';
@@ -132,6 +134,38 @@ class _Page extends StatelessWidget {
   final String title;
   final String body;
 
+  static const _textWidth = 420.0;
+  static const _minScene = 120.0;
+
+  /// Metin sığsın diye resme kalan yükseklik. Yazı büyükse resim küçülür;
+  /// o da yetmezse sayfa kayar.
+  double _sceneHeight(BuildContext context, BoxConstraints box) {
+    final width = math.min(box.maxWidth - 2 * AppSpacing.screen, _textWidth);
+    double heightOf(String text, TextStyle style) {
+      final painter = TextPainter(
+        text: TextSpan(
+          text: text,
+          style: DefaultTextStyle.of(context).style.merge(style),
+        ),
+        textAlign: TextAlign.center,
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+      )..layout(maxWidth: width);
+      final height = painter.height;
+      painter.dispose();
+      return height;
+    }
+
+    final text =
+        heightOf(title, AppTypography.display) +
+        heightOf(body, AppTypography.bodyLarge) +
+        AppSpacing.xxl +
+        AppSpacing.m;
+    // Son satır sayfa noktalarına yapışmasın.
+    final left = box.maxHeight - text - AppSpacing.l;
+    return math.max(_minScene, math.min(left, box.maxHeight * 0.62));
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -146,8 +180,7 @@ class _Page extends StatelessWidget {
               ConstrainedBox(
                 constraints: BoxConstraints(
                   maxWidth: 350,
-                  // Kısa ekranlarda metne yer kalsın.
-                  maxHeight: box.maxHeight * 0.62,
+                  maxHeight: _sceneHeight(context, box),
                 ),
                 child: ExcludeSemantics(
                   child: OnboardingScene(page: index, active: active),
@@ -155,7 +188,7 @@ class _Page extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.xxl),
               ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 420),
+                constraints: const BoxConstraints(maxWidth: _textWidth),
                 child: Column(
                   children: [
                     Semantics(
