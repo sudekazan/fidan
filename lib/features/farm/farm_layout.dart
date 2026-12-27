@@ -344,7 +344,8 @@ abstract final class FarmLayout {
   }
 
   /// Açılışta ekranın sol üst köşesine gelen nokta: çiftliğin tamamı görünür.
-  static Offset homeCorner(Size viewport) {
+  /// Üstteki [top] kadar yeri düğmeler örter; harita o kadar aşağıdan başlar.
+  static Offset homeCorner(Size viewport, {double top = 0}) {
     final scale = homeScale(viewport);
     // Bakış açılış bölümünün içinde kalır; ekran ondan genişse ortalanır.
     double start(double view, double from, double to, double home) {
@@ -355,7 +356,10 @@ abstract final class FarmLayout {
 
     return Offset(
       start(viewport.width, frame.left, frame.right, home.dx),
-      start(viewport.height, frame.top, frame.bottom, home.dy),
+      math.max(
+        start(viewport.height, frame.top, frame.bottom, home.dy) - top / scale,
+        world.top,
+      ),
     );
   }
 }

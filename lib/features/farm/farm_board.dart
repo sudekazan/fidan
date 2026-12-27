@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/layout.dart';
 import '../../core/rules/farm_rules.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
@@ -435,6 +436,7 @@ class _FarmBoardState extends State<FarmBoard> {
           FarmScene(
             key: _scene,
             farm: _farm,
+            top: context.mapTop,
             night: Theme.of(context).brightness == Brightness.dark,
             editing: _editing,
             draft: _draft,

@@ -35,6 +35,7 @@ class FarmScene extends ConsumerStatefulWidget {
     this.night = false,
     this.calm = false,
     this.signs = true,
+    this.top = 0,
     this.editing = false,
     this.draft,
     this.controls,
@@ -60,6 +61,9 @@ class FarmScene extends ConsumerStatefulWidget {
 
   /// Satılık parsellerin tabelaları görünsün mü?
   final bool signs;
+
+  /// Üstte düğmelerin örttüğü yer; harita açılırken altından başlar.
+  final double top;
 
   /// Kare çizgileri görünür; dokunmak nesneyi seçer.
   final bool editing;
@@ -365,7 +369,9 @@ class FarmSceneState extends ConsumerState<FarmScene>
   void _resetView(Size viewport) {
     _viewport = viewport;
     final scale = FarmLayout.homeScale(viewport);
-    final at = FarmLayout.homeCorner(viewport) - FarmLayout.world.topLeft;
+    final at =
+        FarmLayout.homeCorner(viewport, top: widget.top) -
+        FarmLayout.world.topLeft;
     _view.value = Matrix4.identity()
       ..translateByDouble(-at.dx * scale, -at.dy * scale, 0, 1)
       ..scaleByDouble(scale, scale, 1, 1);

@@ -31,6 +31,13 @@ extension LayoutX on BuildContext {
     return isTablet && size.width > size.height;
   }
 
+  /// Haritanın, üstündeki düğme sırasına bıraktığı yer. Tabelaların üstünde
+  /// biraz çimen var; pay ona göre kısılır ki alttakiler de açıkta kalsın.
+  double get mapTop =>
+      math.max(MediaQuery.paddingOf(this).top, AppSpacing.l) +
+      AppSpacing.minTouch -
+      AppSpacing.m;
+
   /// Sistem yazısı, yan yana duran şeyleri sığdırmayacak kadar büyük.
   bool get bigText => MediaQuery.textScalerOf(this).scale(10) > 13;
 

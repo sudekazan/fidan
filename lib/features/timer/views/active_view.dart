@@ -112,6 +112,7 @@ class _ActiveViewState extends ConsumerState<ActiveView> {
                         child: FarmScene(
                           farm: _farmAt(farm, elapsed),
                           calm: true,
+                          top: wide ? 0 : context.mapTop,
                           night:
                               Theme.of(context).brightness == Brightness.dark,
                         ),
@@ -279,10 +280,10 @@ class _ActiveViewState extends ConsumerState<ActiveView> {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        stops: const [0, 0.32, 0.6, 1],
+                        stops: const [0, 0.36, 0.6, 1],
                         colors: [
                           shade.withValues(alpha: 0.86),
-                          shade.withValues(alpha: 0.5),
+                          shade.withValues(alpha: 0.7),
                           shade.withValues(alpha: 0.24),
                           shade.withValues(alpha: 0.88),
                         ],

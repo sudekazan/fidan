@@ -4,7 +4,9 @@ import 'package:fidan/core/rules/farm_rules.dart';
 import 'package:fidan/core/rules/game_rules.dart';
 import 'package:fidan/core/settings/settings.dart';
 import 'package:fidan/core/theme/app_theme.dart';
+import 'package:fidan/core/widgets/pills.dart';
 import 'package:fidan/data/database/app_database.dart';
+import 'package:fidan/features/farm/farm_editing.dart';
 import 'package:fidan/features/farm/farm_layout.dart';
 import 'package:fidan/features/farm/farm_scene.dart';
 import 'package:fidan/features/farm/farm_screen.dart';
@@ -31,10 +33,17 @@ void main() {
   }
 
   /// Tarlada [wheat] dakika birikmiş gerçek çiftlik.
-  Future<void> open(WidgetTester tester, {required int wheat}) async {
-    SharedPreferences.setMockInitialValues({});
+  Future<void> open(
+    WidgetTester tester, {
+    required int wheat,
+    Size size = const Size(390, 844),
+    double notch = 0,
+    int seenLevel = 1,
+  }) async {
+    SharedPreferences.setMockInitialValues({'farmLevelSeen': seenLevel});
     final prefs = await SharedPreferences.getInstance();
-    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.physicalSize = size * 3;
+    tester.view.padding = FakeViewPadding(top: notch * 3);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     await tester.runAsync(
@@ -86,6 +95,41 @@ void main() {
 
   Offset field(WidgetTester tester) =>
       FarmLayout.center(scene(tester).farm.fields.first);
+
+  // Alt sekmeler çıkınca haritaya kalan yer ve çentiğin boyu.
+  for (final (name, size, notch) in const [
+    ('iPhone SE', Size(375, 587), 20.0),
+    ('iPhone 14', Size(390, 761), 47.0),
+    ('iPhone 16', Size(393, 769), 59.0),
+    ('iPhone 16 Pro Max', Size(440, 873), 62.0),
+  ]) {
+    testWidgets('$name: açılışta düğmeler tabelaları örtmez', (tester) async {
+      await tester.runAsync(
+        () => db
+            .update(db.userProgress)
+            .write(UserProgressCompanion(xp: Value(totalXpForLevel(6)))),
+      );
+      await open(tester, wheat: 15, size: size, notch: notch, seenLevel: 6);
+      final buttons = [
+        for (final t in ['Share', 'Shop', 'Arrange'])
+          tester.getRect(find.byTooltip(t)),
+        tester.getRect(find.byType(FilledButton)),
+        tester.getRect(find.byType(CoinPill)),
+      ];
+      final farm = scene(tester).farm;
+      for (final p in FarmParcel.values.where(farm.reaches)) {
+        final at = FarmLayout.signs[p]!;
+        final board = Rect.fromPoints(
+          screen(tester, at + const Offset(-20, -46)),
+          screen(tester, at + const Offset(20, -14)),
+        );
+        for (final b in buttons) {
+          expect(b.overlaps(board), isFalse, reason: '$p $board, düğme $b');
+        }
+      }
+      await close(tester);
+    });
+  }
 
   testWidgets('dokununca biçilir, tohumla ekilir, ikisi de kaydedilir', (
     tester,
