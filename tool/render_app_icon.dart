@@ -1,7 +1,8 @@
 // Uygulama simgesini üretir (EK A.1): açık, koyu ve renklendirilmiş.
 // Çalıştırma (proje kökünden):
 //   flutter test tool/render_app_icon.dart
-// Çıktı: ios/Runner/Assets.xcassets/AppIcon.appiconset/*.png
+// Çıktı: ios/Runner/Assets.xcassets/AppIcon.appiconset/*.png ve canlı
+// etkinliğin küçük görünümündeki logo (fidan_logo.png).
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -14,6 +15,8 @@ import 'package:flutter_test/flutter_test.dart';
 const _dir = 'ios/Runner/Assets.xcassets/AppIcon.appiconset';
 
 void main() {
+  test('canlı etkinlik logosu', _liveActivityLogo);
+
   test('uygulama simgesi', () async {
     final json =
         jsonDecode(File('$_dir/Contents.json').readAsStringSync()) as Map;
@@ -47,6 +50,30 @@ void main() {
       File('$_dir/$file').writeAsBytesSync(_png(rgba!, px));
     }
   });
+}
+
+/// Zemini saydam logo; halka kenarlara dayanır, 22 pt'de okunur.
+Future<void> _liveActivityLogo() async {
+  const px = 192;
+  // Simgede halkanın dış çapı kenarın %67'si.
+  const side = px / 0.68;
+  final rec = ui.PictureRecorder();
+  paintLogo(
+    ui.Canvas(rec),
+    ui.Rect.fromCenter(
+      center: const ui.Offset(px / 2, px / 2),
+      width: side,
+      height: side,
+    ),
+    ground: const ui.Color(0x00000000),
+    ink: const ui.Color(0xFF7BC4A0),
+    corner: 0,
+  );
+  final img = await rec.endRecording().toImage(px, px);
+  final png = await img.toByteData(format: ui.ImageByteFormat.png);
+  File(
+    'ios/FidanLiveActivity/Assets.xcassets/fidan_logo.imageset/fidan_logo.png',
+  ).writeAsBytesSync(png!.buffer.asUint8List());
 }
 
 /// Saydamlık kanalı olmayan PNG. App Store saydamlıklı simgeyi geri çevirir,

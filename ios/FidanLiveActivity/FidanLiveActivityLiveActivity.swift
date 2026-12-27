@@ -69,6 +69,19 @@ private struct TreeBox: View {
   }
 }
 
+/// Dynamic Island'ın ve Mac menü çubuğunun küçük görünümündeki Fidan logosu.
+private struct CompactLogo: View {
+  let size: CGFloat
+
+  var body: some View {
+    Image("fidan_logo")
+      .resizable()
+      .scaledToFit()
+      .frame(width: size, height: size)
+      .accessibilityLabel("Fidan")
+  }
+}
+
 private struct LockScreenView: View {
   let state: FocusActivityAttributes.ContentState
 
@@ -128,14 +141,14 @@ struct FidanLiveActivity: Widget {
           }
         }
       } compactLeading: {
-        Image(state.image).resizable().scaledToFit().frame(width: 22, height: 22)
+        CompactLogo(size: 22)
       } compactTrailing: {
         Clock(state: state)
           .font(.system(size: 14, weight: .heavy, design: .rounded).monospacedDigit())
           .foregroundStyle(state.accent)
           .frame(maxWidth: 56)
       } minimal: {
-        Image(state.image).resizable().scaledToFit().frame(width: 20, height: 20)
+        CompactLogo(size: 20)
       }
     }
   }
