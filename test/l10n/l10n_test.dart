@@ -24,4 +24,12 @@ void main() {
       '5 günlük serin devam etsin mi? 25 dakika yeter.',
     );
   });
+
+  test('büyük harfli başlıkta Türkçe i harfi İ olur', () {
+    final tr = lookupAppLocalizations(const Locale('tr'));
+    final en = lookupAppLocalizations(const Locale('en'));
+    expect(tr.upper('Ses ve titreşim'), 'SES VE TİTREŞİM');
+    expect(tr.upper('Zamanlayıcı'), 'ZAMANLAYICI');
+    expect(en.upper('Notifications'), 'NOTIFICATIONS');
+  });
 }

@@ -185,7 +185,7 @@ class _Sample extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                l10n.coachSample.toUpperCase(),
+                l10n.upper(l10n.coachSample),
                 style: AppTypography.small.copyWith(
                   color: c.textSecondary,
                   fontWeight: FontWeight.w800,

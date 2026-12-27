@@ -522,7 +522,7 @@ class _Group extends StatelessWidget {
             child: Semantics(
               header: true,
               child: Text(
-                title.toUpperCase(),
+                context.l10n.upper(title),
                 style: AppTypography.small.copyWith(
                   fontSize: 12,
                   fontWeight: FontWeight.w800,
