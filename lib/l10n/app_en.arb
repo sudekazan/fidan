@@ -2308,5 +2308,25 @@
   "settingsLegal": "Legal",
   "@settingsLegal": {
     "description": "Ayarlar: gizlilik ve koşullar grubunun başlığı"
+  },
+  "signedInWithApple": "Signed in with Apple",
+  "@signedInWithApple": {
+    "description": "Account title when Apple gave no name"
+  },
+  "autoBackupHint": "Your sessions and farm are backed up automatically.",
+  "@autoBackupHint": {
+    "description": "Under the last backup time on the account screen"
+  },
+  "backupRetry": "Try again",
+  "@backupRetry": {
+    "description": "Backup button after a failed backup"
+  },
+  "signOutTitle": "Sign out?",
+  "@signOutTitle": {
+    "description": "Sign out dialog title"
+  },
+  "signOutBody": "Your farm stays on this phone, but it won't be backed up until you sign in again.",
+  "@signOutBody": {
+    "description": "Sign out dialog body"
   }
 }

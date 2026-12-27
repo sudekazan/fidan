@@ -2806,6 +2806,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Legal'**
   String get settingsLegal;
+
+  /// Account title when Apple gave no name
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in with Apple'**
+  String get signedInWithApple;
+
+  /// Under the last backup time on the account screen
+  ///
+  /// In en, this message translates to:
+  /// **'Your sessions and farm are backed up automatically.'**
+  String get autoBackupHint;
+
+  /// Backup button after a failed backup
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get backupRetry;
+
+  /// Sign out dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get signOutTitle;
+
+  /// Sign out dialog body
+  ///
+  /// In en, this message translates to:
+  /// **'Your farm stays on this phone, but it won\'t be backed up until you sign in again.'**
+  String get signOutBody;
 }
 
 class _AppLocalizationsDelegate

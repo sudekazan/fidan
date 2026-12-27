@@ -41,79 +41,72 @@ class AccountScreen extends ConsumerWidget {
           if (!a.signedIn)
             AccountCard(onOpen: () {})
           else ...[
-            FidanCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    a.name ?? l10n.appleAccount,
-                    style: AppTypography.titleMedium,
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    a.busy
-                        ? l10n.backingUp
-                        : lastBackupText(context, a.lastBackupAt),
-                    style: AppTypography.body.copyWith(color: c.textSecondary),
-                  ),
-                  if (a.failed && !a.busy) ...[
-                    const SizedBox(height: AppSpacing.s),
-                    Text(
-                      l10n.backupFailed,
-                      style: AppTypography.small.copyWith(color: c.error),
-                    ),
-                  ],
-                  const SizedBox(height: AppSpacing.l),
-                  FilledButton(
-                    onPressed: a.busy
-                        ? null
-                        : () async {
-                            final ok = await ctrl.backup();
-                            if (!context.mounted) return;
-                            snack(ok ? l10n.backupDone : l10n.backupFailed);
-                          },
-                    child: Text(a.busy ? l10n.backingUp : l10n.backupNow),
-                  ),
-                ],
-              ),
+            _BackupCard(
+              account: a,
+              onBackup: () async {
+                final ok = await ctrl.backup();
+                if (context.mounted && ok) snack(l10n.backupDone);
+              },
             ),
             const SizedBox(height: AppSpacing.xl),
             FidanCard(
               padding: EdgeInsets.zero,
-              child: Column(
-                children: [
-                  ListTile(
-                    minTileHeight: AppSpacing.minTouch,
-                    title: Text(l10n.signOut),
-                    subtitle: Text(
-                      l10n.signOutHint,
-                      style: AppTypography.small.copyWith(
-                        color: c.textSecondary,
-                      ),
-                    ),
-                    onTap: a.busy
-                        ? null
-                        : () async {
-                            await ctrl.signOut();
-                            if (context.mounted) context.go(AppRoutes.profile);
-                          },
-                  ),
-                  Divider(height: 1, color: c.line),
-                  ListTile(
-                    minTileHeight: AppSpacing.minTouch,
-                    title: Text(
-                      l10n.deleteAccount,
-                      style: TextStyle(color: c.error),
-                    ),
-                    onTap: a.busy ? null : () => _delete(context, ref),
-                  ),
-                ],
+              child: ListTile(
+                minTileHeight: 64,
+                minVerticalPadding: AppSpacing.m,
+                leading: Icon(Icons.logout_rounded, color: c.primary),
+                title: Text(
+                  l10n.signOut,
+                  style: AppTypography.body.copyWith(color: c.text),
+                ),
+                subtitle: Text(
+                  l10n.signOutHint,
+                  style: AppTypography.small.copyWith(color: c.textSecondary),
+                ),
+                onTap: a.busy ? null : () => _signOut(context, ref),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.cardGap),
+            FidanCard(
+              padding: EdgeInsets.zero,
+              child: ListTile(
+                minTileHeight: 64,
+                leading: Icon(Icons.delete_outline_rounded, color: c.error),
+                title: Text(
+                  l10n.deleteAccount,
+                  style: AppTypography.body.copyWith(color: c.error),
+                ),
+                onTap: a.busy ? null : () => _delete(context, ref),
               ),
             ),
           ],
         ],
       ),
     );
+  }
+
+  Future<void> _signOut(BuildContext context, WidgetRef ref) async {
+    final l10n = context.l10n;
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.signOutTitle),
+        content: Text(l10n.signOutBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.signOut),
+          ),
+        ],
+      ),
+    );
+    if (sure != true) return;
+    await ref.read(accountProvider.notifier).signOut();
+    if (context.mounted) context.go(AppRoutes.profile);
   }
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
@@ -132,6 +125,99 @@ class AccountScreen extends ConsumerWidget {
       ),
     );
     if (ok) context.go(AppRoutes.profile);
+  }
+}
+
+/// Hesap ve yedekleme durumu. Yedekleme kendiliğinden yapıldığı için düğme
+/// sakin durur; yedeklenemezse öne çıkar.
+class _BackupCard extends StatelessWidget {
+  const _BackupCard({required this.account, required this.onBackup});
+
+  final AccountState account;
+  final VoidCallback onBackup;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final c = context.colors;
+    final a = account;
+    final failed = a.failed && !a.busy;
+    return FidanCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              CircleAvatar(
+                backgroundColor: c.primaryContainer,
+                child: Icon(
+                  failed ? Icons.cloud_off_outlined : Icons.cloud_done_outlined,
+                  color: c.primary,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.m),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      a.name ?? l10n.signedInWithApple,
+                      style: AppTypography.titleMedium,
+                    ),
+                    Text(
+                      a.busy
+                          ? l10n.backingUp
+                          : lastBackupText(context, a.lastBackupAt),
+                      style: AppTypography.small.copyWith(
+                        color: c.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.m),
+          if (failed)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.error_outline_rounded, size: 20, color: c.error),
+                const SizedBox(width: AppSpacing.s),
+                Expanded(
+                  child: Text(
+                    l10n.backupFailed,
+                    style: AppTypography.body.copyWith(color: c.error),
+                  ),
+                ),
+              ],
+            )
+          else
+            Text(
+              l10n.autoBackupHint,
+              style: AppTypography.body.copyWith(color: c.textSecondary),
+            ),
+          const SizedBox(height: AppSpacing.l),
+          FilledButton(
+            style: failed
+                ? null
+                : FilledButton.styleFrom(
+                    backgroundColor: c.primaryContainer,
+                    foregroundColor: c.primary,
+                    minimumSize: const Size.fromHeight(AppSpacing.minTouch),
+                  ),
+            onPressed: a.busy ? null : onBackup,
+            child: Text(
+              a.busy
+                  ? l10n.backingUp
+                  : failed
+                  ? l10n.backupRetry
+                  : l10n.backupNow,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 

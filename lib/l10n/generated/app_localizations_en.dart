@@ -1684,4 +1684,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsLegal => 'Legal';
+
+  @override
+  String get signedInWithApple => 'Signed in with Apple';
+
+  @override
+  String get autoBackupHint =>
+      'Your sessions and farm are backed up automatically.';
+
+  @override
+  String get backupRetry => 'Try again';
+
+  @override
+  String get signOutTitle => 'Sign out?';
+
+  @override
+  String get signOutBody =>
+      'Your farm stays on this phone, but it won\'t be backed up until you sign in again.';
 }

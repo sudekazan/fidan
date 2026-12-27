@@ -451,5 +451,10 @@
   "settingDailyGoal": "Günlük hedef",
   "blockingLimitOnly": "En fazla 3 uygulama engelleyebilirsin. Kategoriler henüz seçilemiyor.",
   "blockingLimitOnlyTitle": "En fazla 3 uygulama seç",
-  "settingsLegal": "Yasal"
+  "settingsLegal": "Yasal",
+  "signedInWithApple": "Apple ile giriş yapıldı",
+  "autoBackupHint": "Seansların ve çiftliğin kendiliğinden yedeklenir.",
+  "backupRetry": "Tekrar dene",
+  "signOutTitle": "Çıkış yapılsın mı?",
+  "signOutBody": "Çiftliğin bu telefonda kalır ama yeniden giriş yapana kadar yedeklenmez."
 }

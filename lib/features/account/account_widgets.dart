@@ -94,7 +94,7 @@ class AccountCard extends ConsumerWidget {
           child: Icon(Icons.cloud_done_outlined, color: c.primary),
         ),
         title: Text(
-          a.name ?? l10n.appleAccount,
+          a.name ?? l10n.signedInWithApple,
           style: AppTypography.body.copyWith(
             color: c.text,
             fontWeight: FontWeight.w700,

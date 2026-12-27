@@ -1583,4 +1583,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsLegal => 'Yasal';
+
+  @override
+  String get signedInWithApple => 'Apple ile giriş yapıldı';
+
+  @override
+  String get autoBackupHint =>
+      'Seansların ve çiftliğin kendiliğinden yedeklenir.';
+
+  @override
+  String get backupRetry => 'Tekrar dene';
+
+  @override
+  String get signOutTitle => 'Çıkış yapılsın mı?';
+
+  @override
+  String get signOutBody =>
+      'Çiftliğin bu telefonda kalır ama yeniden giriş yapana kadar yedeklenmez.';
 }
