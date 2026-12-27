@@ -82,6 +82,36 @@ private struct CompactLogo: View {
   }
 }
 
+/// Küçük görünümdeki süre. Yer yalnızca rakamlar kadar tutulur; Mac menü
+/// çubuğu gibi dar yerlerde yazı kesilmez, küçülür.
+private struct CompactClock: View {
+  let state: FocusActivityAttributes.ContentState
+
+  private var template: String {
+    if state.paused { return state.frozenClock }
+    guard let end = state.end else { return "00:00" }
+    return end.timeIntervalSince(state.start) >= 3600 ? "0:00:00" : "00:00"
+  }
+
+  var body: some View {
+    Group {
+      if state.kind == "planted" {
+        Clock(state: state)
+      } else {
+        Text(template)
+          .hidden()
+          .overlay(alignment: .trailing) {
+            Clock(state: state).multilineTextAlignment(.trailing)
+          }
+      }
+    }
+    .font(.system(size: 14, weight: .heavy, design: .rounded).monospacedDigit())
+    .lineLimit(1)
+    .minimumScaleFactor(0.5)
+    .foregroundStyle(state.accent)
+  }
+}
+
 private struct LockScreenView: View {
   let state: FocusActivityAttributes.ContentState
 
@@ -143,10 +173,7 @@ struct FidanLiveActivity: Widget {
       } compactLeading: {
         CompactLogo(size: 22)
       } compactTrailing: {
-        Clock(state: state)
-          .font(.system(size: 14, weight: .heavy, design: .rounded).monospacedDigit())
-          .foregroundStyle(state.accent)
-          .frame(maxWidth: 56)
+        CompactClock(state: state)
       } minimal: {
         CompactLogo(size: 20)
       }
