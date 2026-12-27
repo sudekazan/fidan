@@ -17,6 +17,30 @@ import 'farm_thing_view.dart';
 
 enum ShopTab { animals, buildings, trees, decor }
 
+/// Dükkânın açılacağı sekme: [last] sekmesinde alınabilecek bir şey varsa
+/// orası, yoksa alınabileni olan ilk sekme. Süsler kendiliğinden açılmaz:
+/// neredeyse hep alınabilir ama coin kazandırmaz.
+ShopTab openingTab(FarmState farm, ShopTab last, {bool isPro = false}) {
+  bool offers(List<OfferKind> kinds) => farmOffers.any(
+    (o) => kinds.contains(o.kind) && farm.lockOfOffer(o, isPro: isPro) == null,
+  );
+  bool canBuy(ShopTab tab) => switch (tab) {
+    ShopTab.animals => offers([OfferKind.hen, OfferKind.cow]),
+    ShopTab.buildings => offers([
+      OfferKind.field,
+      OfferKind.coop,
+      OfferKind.barn,
+    ]),
+    ShopTab.trees => offers([OfferKind.tree]),
+    ShopTab.decor => FarmThing.decor.any(farm.canAfford),
+  };
+  if (canBuy(last)) return last;
+  return ShopTab.values
+          .where((t) => t != ShopTab.decor && canBuy(t))
+          .firstOrNull ??
+      last;
+}
+
 /// Dükkânda dokunulan: çiftliğin bir parçası, bir süs ya da Pro ağacı.
 sealed class ShopChoice {
   const ShopChoice();

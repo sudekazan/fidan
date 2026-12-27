@@ -4,6 +4,7 @@ import 'package:fidan/features/farm/farm_layout.dart';
 import 'package:fidan/features/farm/farm_model.dart';
 import 'package:fidan/features/farm/farm_samples.dart';
 import 'package:fidan/features/farm/farm_shop.dart';
+import 'package:fidan/features/farm/farm_shop_sheet.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 FarmState farmAt({required int level, required int coins}) {
@@ -76,6 +77,21 @@ void main() {
     expect(got.coins, 10);
     expect(got.owned.trees, {pro.species});
     expect(got.openSpecies, f.openSpecies);
+  });
+
+  test('dükkân alınabilecek bir şey olan sekmede açılır', () {
+    const first = ShopTab.animals;
+    // İlk seanstan sonra yalnızca kümes alınabilir.
+    var f = farmAt(level: 1, coins: 9);
+    expect(openingTab(f, first), ShopTab.buildings);
+    // Kümes alınınca tavuk açılana kadar sekme değişmez; süse atlanmaz.
+    f = buy(f, offer(OfferKind.coop)).copyWith(coins: 10);
+    expect(openingTab(f, first), first);
+    expect(openingTab(f, ShopTab.decor), ShopTab.decor);
+    // Son sekmede alınabilecek bir şey varsa orada kalınır.
+    final rich = farmAt(level: 2, coins: 99);
+    expect(openingTab(rich, ShopTab.trees), ShopTab.trees);
+    expect(openingTab(rich, first), ShopTab.buildings);
   });
 
   test('parsel almadan da dükkândaki her şey sığar', () {

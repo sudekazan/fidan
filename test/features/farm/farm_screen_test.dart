@@ -198,7 +198,11 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Level 2!'), findsNothing);
+    // Kümes alınabildiği için dükkân onun sekmesinde açılır.
+    expect(find.text('Coop'), findsOneWidget);
     // Kümes yokken tavuk alınmaz.
+    await tester.tap(find.text('Animals'));
+    await tester.pump();
     expect(find.text('Get a coop first'), findsOneWidget);
     await tester.tap(find.text('Buildings'));
     await tester.pump();

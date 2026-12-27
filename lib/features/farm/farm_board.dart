@@ -182,8 +182,7 @@ class _FarmBoardState extends State<FarmBoard> {
       setState(_putDown);
     } else if (item.thing == FarmThing.barn) {
       setState(_putDown);
-      _shopTab = ShopTab.buildings;
-      _shop();
+      _shop(tab: ShopTab.buildings);
     } else if (item.thing == FarmThing.field) {
       setState(() {
         _putDown();
@@ -357,11 +356,13 @@ class _FarmBoardState extends State<FarmBoard> {
     });
   }
 
-  Future<void> _shop() async {
+  /// [tab] verilmezse dükkân, alınabilecek bir şey olan sekmede açılır.
+  Future<void> _shop({ShopTab? tab}) async {
     setState(() {
       if (_buying) _drop();
       _keep();
     });
+    _shopTab = tab ?? openingTab(_farm, _shopTab, isPro: widget.isPro);
     final choice = await showShopSheet(
       context,
       _farm,
