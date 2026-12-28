@@ -67,6 +67,11 @@ int coinsForSession({
   return isPro ? coins * 2 : coins;
 }
 
+// ---------------------------------------------------------------- Günlük hedef
+
+/// Yeni kullanıcının günlük hedefi (dk); ayarlardan değişir.
+const defaultDailyGoal = 60;
+
 // ---------------------------------------------------------------- XP ve seviye
 
 /// Her odak dakikası 1 XP. Kuruyan seans XP vermez.

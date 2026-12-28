@@ -22,7 +22,7 @@ void main() {
     final rows = await db.select(db.userProgress).get();
     expect(rows, hasLength(1));
     expect(rows.single.coins, 5);
-    expect(rows.single.dailyGoalMinutes, 120);
+    expect(rows.single.dailyGoalMinutes, 60);
   });
 
   test('Seans UUID ve zaman damgalarıyla kaydedilir', () async {
@@ -80,6 +80,8 @@ void main() {
     final farm = await db.select(db.farmItems).get();
     expect(farm, hasLength(3));
     expect((await db.exportAll())['farmItems'], hasLength(3));
+    final progress = await db.select(db.userProgress).getSingle();
+    expect(progress.dailyGoalMinutes, 60);
   });
 
   test('Etiket rengi 0–7 dışında olamaz', () async {

@@ -16,6 +16,7 @@ import '../../core/format.dart';
 import '../../core/notifications/notifications.dart';
 import '../../core/notifications/reminder_plan.dart';
 import '../../core/router.dart';
+import '../../core/rules/game_rules.dart';
 import '../../core/settings/settings.dart';
 import '../../core/layout.dart';
 import '../../core/theme/app_spacing.dart';
@@ -44,7 +45,8 @@ class SettingsScreen extends ConsumerWidget {
     final sounds = ref.watch(soundLibraryProvider).value ?? SoundLibrary.empty;
     final ctrl = ref.read(settingsProvider.notifier);
     final legal = ref.watch(remoteConfigProvider);
-    final goal = ref.watch(progressProvider).value?.dailyGoalMinutes ?? 120;
+    final goal =
+        ref.watch(progressProvider).value?.dailyGoalMinutes ?? defaultDailyGoal;
 
     Future<void> set(AppSettings next) => ctrl.update(next);
 

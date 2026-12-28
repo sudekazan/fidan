@@ -1,6 +1,8 @@
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../core/rules/game_rules.dart';
+
 /// Seans modu.
 enum SessionMode { pomodoro, stopwatch }
 
@@ -93,7 +95,8 @@ class UserProgress extends Table with SyncColumns {
   DateTimeColumn get lastFocusDate => dateTime().nullable()();
   IntColumn get streakFreezes => integer().withDefault(const Constant(0))();
 
-  /// Günlük hedef; varsayılan 2 saat.
+  /// Günlük hedef. Yeni kayda [defaultDailyGoal] yazılır; buradaki 120 eski
+  /// kurulumların tablosuyla aynı kalsın diye değişmez.
   IntColumn get dailyGoalMinutes =>
       integer().withDefault(const Constant(120))();
 

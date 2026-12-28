@@ -120,7 +120,10 @@ class AppDatabase extends _$AppDatabase {
       ]);
       b.insert(
         userProgress,
-        UserProgressCompanion.insert(coins: const Value(startingCoins)),
+        UserProgressCompanion.insert(
+          coins: const Value(startingCoins),
+          dailyGoalMinutes: const Value(defaultDailyGoal),
+        ),
       );
     });
     await _seedFarm();

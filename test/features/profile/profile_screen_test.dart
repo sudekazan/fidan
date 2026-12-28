@@ -165,7 +165,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Daily goal'));
     await settle(tester);
-    // Tekerlekte bir satır aşağısı: 2 h 15 min.
+    // Tekerlekte bir satır aşağısı: 1 h 15 min.
     await tester.drag(find.byType(ListWheelScrollView), const Offset(0, -80));
     await settle(tester);
     await tester.tap(find.byType(FilledButton));
@@ -173,8 +173,8 @@ void main() {
     final p = await tester.runAsync(
       () => db.select(db.userProgress).getSingle(),
     );
-    expect(p!.dailyGoalMinutes, greaterThan(120));
-    expect(find.text('2 h'), findsNothing);
+    expect(p!.dailyGoalMinutes, greaterThan(60));
+    expect(find.text('1 h'), findsNothing);
     await close(tester);
   });
 

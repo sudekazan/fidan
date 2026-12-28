@@ -52,7 +52,7 @@ class IdleView extends ConsumerWidget {
             ),
             ref.watch(todayProvider),
           );
-    final goal = progress?.dailyGoalMinutes ?? 120;
+    final goal = progress?.dailyGoalMinutes ?? defaultDailyGoal;
     final custom = !_quickMinutes.contains(settings.focusMinutes);
 
     void set(AppSettings next) => settingsCtrl.update(next);
