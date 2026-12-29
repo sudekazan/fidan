@@ -3,7 +3,7 @@
 Odaklandıkça çiftliği büyüyen bir Pomodoro uygulaması: her odak seansı ekinleri, ağaçları ve hayvanları ilerletir.
 
 **Durum:** Geliştiriliyor, App Store'da henüz yok. Önce iPhone ve iPad için çıkacak. Diller: İngilizce ve Türkçe.
-**Bağlantı:** [Sude dolduracak]
+**Bağlantı:** App Store sayfası yayınla birlikte eklenecek. [Gizlilik politikası](https://sudenurkazan.com.tr/fidan/privacy.html) · [Kullanım koşulları](https://sudenurkazan.com.tr/fidan/terms.html)
 
 | Odak | Seans | Çiftlik |
 |---|---|---|
@@ -55,7 +55,7 @@ flutter analyze
 flutter test
 ```
 
-29 Aralık 2026'da 266 test geçti. Zamanlayıcı, oyun kuralları, veritabanı, yedekleme ve ekranlar test edilir. Aynı iki komut her PR'da GitHub Actions'ta da çalışır.
+29 Aralık 2026'da 274 test geçti. Zamanlayıcı, oyun kuralları, veritabanı, yedekleme ve ekranlar test edilir. Aynı iki komut her PR'da GitHub Actions'ta da çalışır.
 
 ## Bilinen sınırlar
 
