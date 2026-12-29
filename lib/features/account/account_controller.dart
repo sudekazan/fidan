@@ -4,6 +4,7 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import '../../core/analytics.dart';
 import '../../core/api/api.dart';
+import '../../core/crash_reporting.dart';
 import '../../core/rules/game_rules.dart';
 import '../../core/settings/settings.dart';
 import '../../data/database/app_database.dart';
@@ -95,6 +96,7 @@ enum SignInResult { signedIn, canceled, failed }
 
 class AccountController extends Notifier<AccountState> {
   SyncService get _sync => ref.read(syncServiceProvider);
+  ErrorLog get _log => ref.read(errorLogProvider);
 
   @override
   AccountState build() {
@@ -110,7 +112,8 @@ class AccountController extends Notifier<AccountState> {
     final AppleCredential? cred;
     try {
       cred = await ref.read(appleSignInProvider).request();
-    } catch (_) {
+    } catch (e) {
+      _log('Apple ile giriş', e);
       return SignInResult.failed;
     }
     if (cred == null) return SignInResult.canceled;
@@ -123,7 +126,8 @@ class AccountController extends Notifier<AccountState> {
             identityToken: cred.identityToken,
             authorizationCode: cred.authorizationCode,
           );
-    } catch (_) {
+    } catch (e) {
+      _log('Sunucuya giriş', e);
       state = state.copyWith(busy: false);
       return SignInResult.failed;
     }
@@ -134,7 +138,10 @@ class AccountController extends Notifier<AccountState> {
     try {
       await ref.read(purchaseGatewayProvider).logIn(userId);
       await ref.read(proProvider.notifier).refresh();
-    } catch (_) {}
+    } catch (e) {
+      // Bilerek durdurmaz: giriş yapıldı, yalnızca abonelik eşlenemedi.
+      _log('Mağaza hesabını eşleme', e);
+    }
     if (cred.name != null) await prefs.setString(_nameKey, cred.name!);
     state = state.copyWith(
       signedIn: true,
@@ -162,7 +169,8 @@ class AccountController extends Notifier<AccountState> {
     } on SignedOutException {
       await _clearLocalSession();
       return false;
-    } catch (_) {
+    } catch (e) {
+      _log('Yedekleme', e);
       state = state.copyWith(busy: false, failed: true);
       return false;
     }
@@ -197,7 +205,8 @@ class AccountController extends Notifier<AccountState> {
       // Oturum zaten geçersiz: sunucuya ulaşılamadı sayılır.
       state = state.copyWith(busy: false);
       return false;
-    } catch (_) {
+    } catch (e) {
+      _log('Hesap silme', e);
       state = state.copyWith(busy: false);
       return false;
     }
@@ -214,7 +223,10 @@ class AccountController extends Notifier<AccountState> {
     await prefs.remove(_userIdKey);
     try {
       await ref.read(purchaseGatewayProvider).logOut();
-    } catch (_) {}
+    } catch (e) {
+      // Bilerek durdurmaz: mağazaya ulaşılamasa da çıkış tamamlanır.
+      _log('Mağaza hesabından çıkış', e);
+    }
     state = const AccountState();
   }
 }

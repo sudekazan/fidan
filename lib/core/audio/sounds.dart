@@ -135,7 +135,9 @@ class JustAudioSoundPlayer implements SoundPlayer {
     _loopPath = null;
     try {
       await _loop?.stop();
-    } catch (_) {}
+    } catch (_) {
+      // Bilerek yutulur: ses isteğe bağlı, durmaması seansı etkilemesin.
+    }
   }
 
   @override
@@ -145,7 +147,9 @@ class JustAudioSoundPlayer implements SoundPlayer {
       final p = _once ??= AudioPlayer();
       await p.setAsset(path);
       p.play().ignore();
-    } catch (_) {}
+    } catch (_) {
+      // Bilerek yutulur: çalmayan bitiş sesi seansın sonucunu engellemesin.
+    }
   }
 }
 
