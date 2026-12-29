@@ -3,6 +3,7 @@ import 'package:fidan/core/settings/settings.dart';
 import 'package:fidan/features/farm/farm_editing.dart';
 import 'package:fidan/features/farm/farm_layout.dart';
 import 'package:fidan/features/farm/farm_model.dart';
+import 'package:fidan/features/farm/farm_painter.dart';
 import 'package:fidan/features/farm/farm_samples.dart';
 import 'package:fidan/features/farm/farm_scene.dart';
 import 'package:fidan/features/farm/farm_tool.dart';

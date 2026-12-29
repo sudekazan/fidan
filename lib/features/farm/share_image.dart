@@ -7,7 +7,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import 'farm_model.dart';
-import 'farm_scene.dart';
+import 'farm_painter.dart';
 
 const shareSize = Size(1080, 1920);
 

@@ -55,7 +55,7 @@ flutter analyze
 flutter test
 ```
 
-29 Aralık 2026'da 274 test geçti. Zamanlayıcı, oyun kuralları, veritabanı, yedekleme ve ekranlar test edilir. Aynı iki komut her PR'da GitHub Actions'ta da çalışır.
+29 Aralık 2026'da 282 test geçti. Zamanlayıcı, oyun kuralları, veritabanı, yedekleme ve ekranlar test edilir; çiftlik haritası kayıtlı görüntülerle karşılaştırılır. Aynı iki komut her PR'da GitHub Actions'ta da çalışır.
 
 ## Bilinen sınırlar
 

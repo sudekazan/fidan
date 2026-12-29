@@ -21,6 +21,7 @@ Belgede olmayan bir şeyi icat etme, sor.
 - Tablo değişince: `dart run build_runner build`
 - ARB değişince: `flutter gen-l10n`
 - Belgedeki SVG'ler değişince: `python3 tool/gen_art.py docs/fidan-yapim-belgesi.md && dart format lib/features/forest/art`
+- Haritanın görünümü bilerek değişince: `flutter test --update-goldens test/features/farm/farm_scene_picture_test.dart`
 
 ## Git
 - Her değişiklikten sonra commit at ve `git push` yap (Sude onayladı).

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/rules/farm_rules.dart';
 import '../../core/theme/app_typography.dart';
 import 'art/farm_palette.dart';
+import 'farm_editing.dart';
 import 'farm_layout.dart';
 import 'farm_model.dart';
 
@@ -472,4 +473,43 @@ void paintParcelFence(
         top,
       );
   }
+}
+
+/// Satılmamış arazi, tarlalar ve öbür kıpırdamayan zemin.
+ui.Picture recordLayer(FarmState farm, {bool editing = false, String? lifted}) {
+  final recorder = ui.PictureRecorder();
+  final canvas = Canvas(recorder);
+  final ground = FarmGround(canvas);
+  final locked = [
+    for (final p in FarmParcel.values)
+      if (!farm.parcels.contains(p)) p,
+  ];
+  for (final zone in FarmZone.values) {
+    final here = locked.where((p) => p.zone == zone);
+    if (here.isEmpty) continue;
+    canvas
+      ..save()
+      ..clipPath(FarmLayout.shore(zone));
+    for (final p in here) {
+      ground.wild(p, next: farm.reaches(p));
+    }
+    canvas.restore();
+  }
+  ground.tufts([
+    for (final e in FarmLayout.land.entries)
+      if (!farm.parcels.contains(e.value)) e.key,
+  ]);
+  // İki yanı da satılmamış çitlerin önünde ya da arkasında bir şey duramaz;
+  // her karede yeniden sıralanmasınlar diye zemine çizilir.
+  ground.parcelFences([
+    for (final e in FarmLayout.borders)
+      if (!farm.parcels.contains(e.$3) && !farm.parcels.contains(e.$4))
+        (e.$1, e.$2),
+  ]);
+  if (farm.parcels.contains(FarmParcel.far1)) ground.bridge();
+  if (editing) ground.grid(farm.parcels);
+  for (final item in farm.placed) {
+    item.id == lifted ? ground.origin(item) : ground.item(item);
+  }
+  return recorder.endRecording();
 }
