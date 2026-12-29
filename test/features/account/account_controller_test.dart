@@ -1,14 +1,17 @@
 import 'package:drift/native.dart';
 import 'package:fidan/core/api/api.dart';
 import 'package:fidan/core/api/token_store.dart';
+import 'package:fidan/core/crash_reporting.dart';
 import 'package:fidan/core/rules/game_rules.dart';
 import 'package:fidan/core/settings/settings.dart';
 import 'package:fidan/data/database/app_database.dart';
 import 'package:fidan/features/account/account_controller.dart';
+import 'package:fidan/features/pro/pro_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helpers/fake_purchases.dart';
 import '../../helpers/fake_server.dart';
 
 class FakeApi extends FakeServer {
@@ -16,24 +19,49 @@ class FakeApi extends FakeServer {
   final MemoryTokenStore tokens;
   var deleted = false;
 
+  /// Doluysa her istek bu hatayı verir.
+  Object? error;
+
+  @override
+  Future<PullPage> pull(int since) async {
+    if (error case final e?) throw e;
+    return super.pull(since);
+  }
+
   @override
   Future<String> signInWithApple({
     required String identityToken,
     String? authorizationCode,
   }) async {
+    if (error case final e?) throw e;
     final t = (accessToken: 'a', refreshToken: 'r');
     await tokens.save(t);
     return 'user-1';
   }
 
   @override
-  Future<void> deleteAccount() async => deleted = true;
+  Future<void> deleteAccount() async {
+    if (error case final e?) throw e;
+    deleted = true;
+  }
+}
+
+/// Mağaza hesabı eşlenemiyor.
+class BrokenPurchases extends FakePurchases {
+  @override
+  Future<void> logIn(String userId) async => throw StateError('logIn');
+  @override
+  Future<void> logOut() async => throw StateError('logOut');
 }
 
 class FakeApple implements AppleSignIn {
   AppleCredential? next;
+  Object? error;
   @override
-  Future<AppleCredential?> request() async => next;
+  Future<AppleCredential?> request() async {
+    if (error case final e?) throw e;
+    return next;
+  }
 }
 
 void main() {
@@ -41,6 +69,8 @@ void main() {
   late FakeApi api;
   late FakeApple apple;
   late MemoryTokenStore tokens;
+  late FakePurchases purchases;
+  late List<String> notes;
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
@@ -50,6 +80,8 @@ void main() {
     tokens = MemoryTokenStore();
     api = FakeApi(tokens);
     apple = FakeApple();
+    purchases = FakePurchases();
+    notes = [];
     container = ProviderContainer(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
@@ -57,6 +89,8 @@ void main() {
         tokenStoreProvider.overrideWithValue(tokens),
         fidanApiProvider.overrideWithValue(api),
         appleSignInProvider.overrideWithValue(apple),
+        purchaseGatewayProvider.overrideWith((ref) => purchases),
+        errorLogProvider.overrideWithValue((where, _) => notes.add(where)),
       ],
     );
     addTearDown(container.dispose);
@@ -118,5 +152,57 @@ void main() {
     };
     await ctrl().signIn();
     expect(container.read(settingsProvider).farmLevelSeen, 8);
+  });
+
+  group('hatalar not edilir', () {
+    setUp(
+      () => apple.next = (
+        identityToken: 'tok',
+        authorizationCode: null,
+        name: null,
+      ),
+    );
+
+    test('Apple penceresi hatası', () async {
+      apple.error = StateError('apple');
+      expect(await ctrl().signIn(), SignInResult.failed);
+      expect(notes, ['Apple ile giriş']);
+    });
+
+    test('sunucuya giriş hatası', () async {
+      api.error = StateError('sunucu');
+      expect(await ctrl().signIn(), SignInResult.failed);
+      expect(notes, ['Sunucuya giriş']);
+    });
+
+    test('mağaza eşlenemezse giriş ve çıkış yine tamamlanır', () async {
+      purchases = BrokenPurchases();
+      expect(await ctrl().signIn(), SignInResult.signedIn);
+      expect(state().signedIn, isTrue);
+      expect(notes, ['Mağaza hesabını eşleme']);
+
+      await ctrl().signOut();
+      expect(state().signedIn, isFalse);
+      expect(notes.last, 'Mağaza hesabından çıkış');
+    });
+
+    test('yedekleme ve hesap silme hatası', () async {
+      await ctrl().signIn();
+      api.error = StateError('sunucu');
+      expect(await ctrl().backup(), isFalse);
+      expect(state().failed, isTrue);
+      expect(await ctrl().deleteAccount(), isFalse);
+      expect(notes, ['Yedekleme', 'Hesap silme']);
+    });
+
+    test('vazgeçme ve süresi dolan oturum hata sayılmaz', () async {
+      apple.next = null;
+      await ctrl().signIn();
+      apple.next = (identityToken: 't', authorizationCode: null, name: null);
+      await ctrl().signIn();
+      api.error = SignedOutException();
+      expect(await ctrl().backup(), isFalse);
+      expect(notes, isEmpty);
+    });
   });
 }

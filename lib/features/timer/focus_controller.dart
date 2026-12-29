@@ -349,7 +349,10 @@ class FocusController extends Notifier<FocusState> {
   Future<void> _shieldOff() async {
     try {
       await ref.read(appBlockingProvider).stopShield();
-    } catch (_) {}
+    } catch (_) {
+      // Bilerek yutulur: seansın bitişi kalkan yüzünden yarım kalmasın.
+      // Kalkanı planlanan bitişte iOS eklentisi de kaldırır.
+    }
   }
 
   Future<String> _resolveSpecies(String choice) async {
