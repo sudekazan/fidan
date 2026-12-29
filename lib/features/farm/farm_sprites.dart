@@ -62,3 +62,20 @@ class FarmSprites {
     _cache.clear();
   }
 }
+
+/// Hazır görüntüleri basan boya.
+final spritePaint = Paint()..filterQuality = FilterQuality.medium;
+
+/// [s] görüntüsünü orijini [at] noktasına gelecek şekilde basar.
+void drawSprite(Canvas canvas, FarmSprite s, Offset at, double scale) =>
+    canvas.drawImageRect(
+      s.image,
+      s.source,
+      Rect.fromLTRB(
+        at.dx + s.box.left * scale,
+        at.dy + s.box.top * scale,
+        at.dx + s.box.right * scale,
+        at.dy + s.box.bottom * scale,
+      ),
+      spritePaint,
+    );

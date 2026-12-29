@@ -1,7 +1,7 @@
 import 'package:fidan/core/rules/farm_rules.dart';
 import 'package:fidan/features/farm/farm_model.dart';
 import 'package:fidan/features/farm/farm_outlook.dart';
-import 'package:fidan/features/farm/farm_scene.dart';
+import 'package:fidan/features/farm/farm_motion.dart';
 import 'package:fidan/features/farm/farm_work.dart';
 import 'package:flutter_test/flutter_test.dart';
 
