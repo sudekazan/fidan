@@ -57,6 +57,8 @@ void main() {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearAllTestValues);
 
+    // Test yardımcısı; bu dosya da yalnızca `flutter test` ile çalışır.
+    // ignore: invalid_use_of_visible_for_testing_member
     SharedPreferences.setMockInitialValues({
       'onboarding.done': true,
       'farmLevelSeen': 99,
